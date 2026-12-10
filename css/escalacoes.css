@@ -39,3 +39,70 @@
   .resumo { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 12px 20px; align-items: start; }
   .stat .muted { font-size: 13px; line-height: 1.3; }
 }
+
+/* Partida: barra fixa no topo (escura no tema claro; no escuro, superfície afundada com filete) */
+#tela-partida {
+  --barra-fundo: var(--fg); --barra-texto: var(--bg); --barra-campo: #FFFFFF; --barra-campo-texto: #111612; --barra-filete: #59605B; --barra-alerta: #FF8A80;
+}
+@media (prefers-color-scheme: dark) {
+  #tela-partida { --barra-fundo: var(--sunk); --barra-texto: var(--fg); --barra-campo: var(--bg); --barra-campo-texto: var(--fg); --barra-filete: var(--line); --barra-alerta: var(--neg); }
+}
+.barra-chute {
+  position: sticky; top: 0; z-index: 10; margin: 16px -16px 0; padding: 12px 16px;
+  background: var(--barra-fundo); color: var(--barra-texto); border-bottom: 1px solid var(--barra-filete);
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; gap: 10px 22px; align-items: center;
+}
+.barra-chute .escudo { width: 34px; height: 34px; object-fit: contain; background: #FFFFFF; border-radius: 50%; padding: 3px; }
+.form-chute { display: flex; gap: 8px; min-width: 0; }
+#chute {
+  flex: 1; min-width: 0; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--barra-filete);
+  font-size: 17px; background: var(--barra-campo); color: var(--barra-campo-texto);
+}
+#chute::placeholder { color: var(--muted); }
+.barra-chute .btn { background: transparent; color: var(--barra-texto); border-color: var(--barra-filete); }
+.barra-chute .btn:hover { border-color: var(--barra-texto); }
+.barra-chute .chutar { display: none; }
+.marcador { display: flex; flex-direction: column; }
+.marcador .k { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; opacity: .7; }
+.marcador .v { font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#relogio.acabando { color: var(--barra-alerta); }
+
+/* Recado do último chute: a linha fica reservada para a grade não pular */
+.recado { margin: 10px 0 0; min-height: 32px; padding: 5px 12px; border-radius: 6px; display: inline-block; font-weight: 600; }
+.recado:empty { padding: 0; }
+.recado[data-tipo="acerto"] { background: var(--accent-soft); color: var(--accent); }
+.recado[data-tipo="ja-foi"], .recado[data-tipo="nao-esta"] { background: var(--sunk); color: var(--fg); }
+.recado[data-tipo="ambiguo"] { background: var(--warn-soft); color: var(--warn); }
+
+/* Cartões por temporada */
+.grade-temporadas { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 8px; }
+.temporada { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 8px; min-width: 0; }
+.temporada header { display: flex; align-items: baseline; gap: 8px; }
+.temporada .ano { margin: 0; font-family: var(--display); font-weight: 800; font-size: 24px; line-height: 1.1; color: var(--accent); }
+.temporada .contagem { margin-left: auto; font-family: var(--display); font-weight: 700; font-size: 16px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.selo-parcial { font-size: 11px; font-weight: 600; color: var(--warn); background: var(--warn-soft); padding: 1px 7px; border-radius: 999px; white-space: nowrap; text-decoration: none; }
+.selo-parcial:hover { text-decoration: underline; }
+.avisos-temporada { margin: 2px 0 0; line-height: 1.3; color: var(--muted); }
+.avisos-temporada small { font-size: 11.5px; }
+.vagas { list-style: none; margin: 6px 0 0; padding: 0; }
+.vaga {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 6px; align-items: center; min-height: 29px; padding: 4px 0;
+  border-top: 1px solid var(--sunk); font-weight: 600;
+}
+.vaga .nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A posição vem do data-pos: fica fora do texto da vaga, que é só o nome. */
+.vaga::before { content: attr(data-pos); font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: .04em; }
+.vaga.nova { animation: vaga-nova 1.2s ease-out; }
+@keyframes vaga-nova { from { background: var(--accent-soft); } to { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .vaga.nova { animation: none; background: var(--accent-soft); } }
+.competicoes { margin: 4px 0 0; font-size: 11.5px; color: var(--muted); }
+
+/* Celular: campo e "Chutar" na primeira linha; acertos, tempo e desistir embaixo */
+@media (max-width: 720px) {
+  .barra-chute { grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px 18px; }
+  .barra-chute .escudo { display: none; }
+  .form-chute { grid-column: 1 / -1; }
+  .barra-chute .chutar { display: inline-flex; }
+  .marcador .v { font-size: 26px; }
+  .desistir { justify-self: end; }
+}
