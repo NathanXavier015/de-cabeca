@@ -1,0 +1,2679 @@
+{
+ "sigla": "INT",
+ "nome": "Internacional",
+ "ano_confiavel": 2016,
+ "nota": null,
+ "temporadas": [
+  {
+   "ano": 2006,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 18
+    },
+    {
+     "liga": "fifa.cwc",
+     "nome": "Mundial",
+     "jogos": 2,
+     "usados": 2
+    }
+   ],
+   "time": [
+    {
+     "id": "77803",
+     "pos": "GOL",
+     "min": 900,
+     "tit": 10,
+     "jogos": 10
+    },
+    {
+     "id": "77810",
+     "pos": "DEF",
+     "min": 1440,
+     "tit": 16,
+     "jogos": 16
+    },
+    {
+     "id": "77809",
+     "pos": "DEF",
+     "min": 1350,
+     "tit": 15,
+     "jogos": 15
+    },
+    {
+     "id": "76452",
+     "pos": "DEF",
+     "min": 1350,
+     "tit": 15,
+     "jogos": 15
+    },
+    {
+     "id": "77823",
+     "pos": "MEI",
+     "min": 1350,
+     "tit": 15,
+     "jogos": 15
+    },
+    {
+     "id": "77826",
+     "pos": "MEI",
+     "min": 1170,
+     "tit": 13,
+     "jogos": 13
+    },
+    {
+     "id": "77622",
+     "pos": "MEI",
+     "min": 1080,
+     "tit": 12,
+     "jogos": 12
+    },
+    {
+     "id": "77820",
+     "pos": "MEI",
+     "min": 720,
+     "tit": 8,
+     "jogos": 8
+    },
+    {
+     "id": "77829",
+     "pos": "MEI",
+     "min": 540,
+     "tit": 6,
+     "jogos": 6
+    },
+    {
+     "id": "77835",
+     "pos": "ATA",
+     "min": 1530,
+     "tit": 17,
+     "jogos": 17
+    },
+    {
+     "id": "77832",
+     "pos": "ATA",
+     "min": 990,
+     "tit": 11,
+     "jogos": 11
+    }
+   ],
+   "avisos": [
+    {
+     "tipo": "sem-estadual",
+     "texto": "Sem o Gaúcho: a fonte não tem os jogos do estadual deste ano."
+    },
+    {
+     "tipo": "jogos-descartados",
+     "texto": "20 jogos sem escalação confiável ficaram fora da conta."
+    }
+   ]
+  },
+  {
+   "ano": 2007,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 22
+    },
+    {
+     "liga": "bra.camp.gaucho",
+     "nome": "Gaúcho",
+     "jogos": 16,
+     "usados": 13
+    },
+    {
+     "liga": "conmebol.libertadores",
+     "nome": "Libertadores",
+     "jogos": 6,
+     "usados": 6
+    }
+   ],
+   "time": [
+    {
+     "id": "77803",
+     "pos": "GOL",
+     "min": 2160,
+     "tit": 24,
+     "jogos": 24
+    },
+    {
+     "id": "77810",
+     "pos": "DEF",
+     "min": 2250,
+     "tit": 25,
+     "jogos": 25
+    },
+    {
+     "id": "77809",
+     "pos": "DEF",
+     "min": 1419,
+     "tit": 16,
+     "jogos": 16
+    },
+    {
+     "id": "77823",
+     "pos": "MEI",
+     "min": 1951,
+     "tit": 22,
+     "jogos": 22
+    },
+    {
+     "id": "77826",
+     "pos": "MEI",
+     "min": 1615,
+     "tit": 18,
+     "jogos": 19
+    },
+    {
+     "id": "94728",
+     "pos": "MEI",
+     "min": 1359,
+     "tit": 15,
+     "jogos": 17
+    },
+    {
+     "id": "77816",
+     "pos": "MEI",
+     "min": 1282,
+     "tit": 15,
+     "jogos": 15
+    },
+    {
+     "id": "99062",
+     "pos": "MEI",
+     "min": 1073,
+     "tit": 12,
+     "jogos": 13
+    },
+    {
+     "id": "77829",
+     "pos": "MEI",
+     "min": 1007,
+     "tit": 11,
+     "jogos": 12
+    },
+    {
+     "id": "93011",
+     "pos": "MEI",
+     "min": 900,
+     "tit": 10,
+     "jogos": 11
+    },
+    {
+     "id": "77835",
+     "pos": "ATA",
+     "min": 1704,
+     "tit": 20,
+     "jogos": 20
+    }
+   ],
+   "avisos": [
+    {
+     "tipo": "jogos-descartados",
+     "texto": "19 jogos sem escalação confiável ficaram fora da conta."
+    }
+   ]
+  },
+  {
+   "ano": 2008,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 19
+    },
+    {
+     "liga": "bra.camp.gaucho",
+     "nome": "Gaúcho",
+     "jogos": 20,
+     "usados": 15
+    },
+    {
+     "liga": "conmebol.sudamericana",
+     "nome": "Sul-Americana",
+     "jogos": 10,
+     "usados": 6
+    }
+   ],
+   "time": [
+    {
+     "id": "77803",
+     "pos": "GOL",
+     "min": 1530,
+     "tit": 17,
+     "jogos": 17
+    },
+    {
+     "id": "77810",
+     "pos": "DEF",
+     "min": 2500,
+     "tit": 28,
+     "jogos": 29
+    },
+    {
+     "id": "68731",
+     "pos": "DEF",
+     "min": 1395,
+     "tit": 15,
+     "jogos": 16
+    },
+    {
+     "id": "47364",
+     "pos": "DEF",
+     "min": 1260,
+     "tit": 14,
+     "jogos": 14
+    },
+    {
+     "id": "99062",
+     "pos": "MEI",
+     "min": 2676,
+     "tit": 30,
+     "jogos": 32
+    },
+    {
+     "id": "72678",
+     "pos": "MEI",
+     "min": 2617,
+     "tit": 29,
+     "jogos": 30
+    },
+    {
+     "id": "108794",
+     "pos": "MEI",
+     "min": 2562,
+     "tit": 29,
+     "jogos": 31
+    },
+    {
+     "id": "77823",
+     "pos": "MEI",
+     "min": 2413,
+     "tit": 28,
+     "jogos": 28
+    },
+    {
+     "id": "77816",
+     "pos": "MEI",
+     "min": 2198,
+     "tit": 26,
+     "jogos": 26
+    },
+    {
+     "id": "220746",
+     "pos": "MEI",
+     "min": 1386,
+     "tit": 15,
+     "jogos": 22
+    },
+    {
+     "id": "107251",
+     "pos": "ATA",
+     "min": 1854,
+     "tit": 21,
+     "jogos": 22
+    }
+   ],
+   "avisos": [
+    {
+     "tipo": "jogos-descartados",
+     "texto": "28 jogos sem escalação confiável ficaram fora da conta."
+    }
+   ]
+  },
+  {
+   "ano": 2009,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 18
+    },
+    {
+     "liga": "bra.camp.gaucho",
+     "nome": "Gaúcho",
+     "jogos": 21,
+     "usados": 13
+    },
+    {
+     "liga": "conmebol.sudamericana",
+     "nome": "Sul-Americana",
+     "jogos": 2,
+     "usados": 0
+    }
+   ],
+   "time": [
+    {
+     "id": "82397",
+     "pos": "GOL",
+     "min": 2520,
+     "tit": 28,
+     "jogos": 28
+    },
+    {
+     "id": "47364",
+     "pos": "DEF",
+     "min": 2240,
+     "tit": 25,
+     "jogos": 25
+    },
+    {
+     "id": "75458",
+     "pos": "DEF",
+     "min": 2192,
+     "tit": 25,
+     "jogos": 25
+    },
+    {
+     "id": "77810",
+     "pos": "DEF",
+     "min": 1945,
+     "tit": 22,
+     "jogos": 22
+    },
+    {
+     "id": "94557",
+     "pos": "DEF",
+     "min": 1197,
+     "tit": 13,
+     "jogos": 16
+    },
+    {
+     "id": "72678",
+     "pos": "MEI",
+     "min": 2250,
+     "tit": 25,
+     "jogos": 25
+    },
+    {
+     "id": "147337",
+     "pos": "MEI",
+     "min": 2005,
+     "tit": 23,
+     "jogos": 23
+    },
+    {
+     "id": "220746",
+     "pos": "MEI",
+     "min": 1720,
+     "tit": 18,
+     "jogos": 27
+    },
+    {
+     "id": "108794",
+     "pos": "MEI",
+     "min": 1534,
+     "tit": 18,
+     "jogos": 19
+    },
+    {
+     "id": "120209",
+     "pos": "ATA",
+     "min": 1904,
+     "tit": 22,
+     "jogos": 27
+    },
+    {
+     "id": "85680",
+     "pos": "ATA",
+     "min": 1475,
+     "tit": 18,
+     "jogos": 25
+    }
+   ],
+   "avisos": [
+    {
+     "tipo": "jogos-descartados",
+     "texto": "30 jogos sem escalação confiável ficaram fora da conta."
+    }
+   ]
+  },
+  {
+   "ano": 2010,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 22
+    },
+    {
+     "liga": "bra.camp.gaucho",
+     "nome": "Gaúcho",
+     "jogos": 20,
+     "usados": 10
+    },
+    {
+     "liga": "conmebol.libertadores",
+     "nome": "Libertadores",
+     "jogos": 14,
+     "usados": 3
+    },
+    {
+     "liga": "fifa.cwc",
+     "nome": "Mundial",
+     "jogos": 2,
+     "usados": 2
+    }
+   ],
+   "time": [
+    {
+     "id": "77805",
+     "pos": "GOL",
+     "min": 1424,
+     "tit": 16,
+     "jogos": 16
+    },
+    {
+     "id": "47364",
+     "pos": "DEF",
+     "min": 2790,
+     "tit": 31,
+     "jogos": 31
+    },
+    {
+     "id": "75458",
+     "pos": "DEF",
+     "min": 2596,
+     "tit": 29,
+     "jogos": 29
+    },
+    {
+     "id": "83946",
+     "pos": "DEF",
+     "min": 2484,
+     "tit": 28,
+     "jogos": 29
+    },
+    {
+     "id": "77810",
+     "pos": "DEF",
+     "min": 1934,
+     "tit": 22,
+     "jogos": 23
+    },
+    {
+     "id": "68713",
+     "pos": "DEF",
+     "min": 1223,
+     "tit": 14,
+     "jogos": 14
+    },
+    {
+     "id": "72678",
+     "pos": "MEI",
+     "min": 2196,
+     "tit": 24,
+     "jogos": 25
+    },
+    {
+     "id": "20120",
+     "pos": "MEI",
+     "min": 1606,
+     "tit": 19,
+     "jogos": 20
+    },
+    {
+     "id": "125527",
+     "pos": "MEI",
+     "min": 1600,
+     "tit": 19,
+     "jogos": 26
+    },
+    {
+     "id": "66713",
+     "pos": "MEI",
+     "min": 1494,
+     "tit": 17,
+     "jogos": 21
+    },
+    {
+     "id": "85680",
+     "pos": "ATA",
+     "min": 1754,
+     "tit": 21,
+     "jogos": 23
+    }
+   ],
+   "avisos": [
+    {
+     "tipo": "jogos-descartados",
+     "texto": "37 jogos sem escalação confiável ficaram fora da conta."
+    }
+   ]
+  },
+  {
+   "ano": 2011,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 31
+    },
+    {
+     "liga": "bra.camp.gaucho",
+     "nome": "Gaúcho",
+     "jogos": 21,
+     "usados": 14
+    },
+    {
+     "liga": "conmebol.libertadores",
+     "nome": "Libertadores",
+     "jogos": 8,
+     "usados": 3
+    }
+   ],
+   "time": [
+    {
+     "id": "101731",
+     "pos": "GOL",
+     "min": 2790,
+     "tit": 31,
+     "jogos": 31
+    },
+    {
+     "id": "83946",
+     "pos": "DEF",
+     "min": 3315,
+     "tit": 37,
+     "jogos": 37
+    },
+    {
+     "id": "75458",
+     "pos": "DEF",
+     "min": 3086,
+     "tit": 35,
+     "jogos": 35
+    },
+    {
+     "id": "47364",
+     "pos": "DEF",
+     "min": 2430,
+     "tit": 27,
+     "jogos": 27
+    },
+    {
+     "id": "155268",
+     "pos": "DEF",
+     "min": 1811,
+     "tit": 20,
+     "jogos": 21
+    },
+    {
+     "id": "72678",
+     "pos": "MEI",
+     "min": 3183,
+     "tit": 36,
+     "jogos": 36
+    },
+    {
+     "id": "20120",
+     "pos": "MEI",
+     "min": 2891,
+     "tit": 33,
+     "jogos": 34
+    },
+    {
+     "id": "173667",
+     "pos": "MEI",
+     "min": 2487,
+     "tit": 27,
+     "jogos": 32
+    },
+    {
+     "id": "220746",
+     "pos": "MEI",
+     "min": 1928,
+     "tit": 23,
+     "jogos": 32
+    },
+    {
+     "id": "80114",
+     "pos": "MEI",
+     "min": 1910,
+     "tit": 22,
+     "jogos": 25
+    },
+    {
+     "id": "144196",
+     "pos": "ATA",
+     "min": 2899,
+     "tit": 33,
+     "jogos": 34
+    }
+   ],
+   "avisos": [
+    {
+     "tipo": "jogos-descartados",
+     "texto": "19 jogos sem escalação confiável ficaram fora da conta."
+    }
+   ]
+  },
+  {
+   "ano": 2012,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 29
+    },
+    {
+     "liga": "bra.camp.gaucho",
+     "nome": "Gaúcho",
+     "jogos": 21,
+     "usados": 17
+    },
+    {
+     "liga": "conmebol.libertadores",
+     "nome": "Libertadores",
+     "jogos": 10,
+     "usados": 5
+    }
+   ],
+   "time": [
+    {
+     "id": "101731",
+     "pos": "GOL",
+     "min": 4320,
+     "tit": 48,
+     "jogos": 48
+    },
+    {
+     "id": "77810",
+     "pos": "DEF",
+     "min": 3661,
+     "tit": 40,
+     "jogos": 41
+    },
+    {
+     "id": "83946",
+     "pos": "DEF",
+     "min": 3256,
+     "tit": 37,
+     "jogos": 37
+    },
+    {
+     "id": "155268",
+     "pos": "DEF",
+     "min": 3017,
+     "tit": 34,
+     "jogos": 35
+    },
+    {
+     "id": "157230",
+     "pos": "DEF",
+     "min": 2640,
+     "tit": 26,
+     "jogos": 35
+    },
+    {
+     "id": "75458",
+     "pos": "DEF",
+     "min": 1759,
+     "tit": 23,
+     "jogos": 23
+    },
+    {
+     "id": "72678",
+     "pos": "MEI",
+     "min": 2771,
+     "tit": 31,
+     "jogos": 31
+    },
+    {
+     "id": "141716",
+     "pos": "MEI",
+     "min": 2513,
+     "tit": 29,
+     "jogos": 33
+    },
+    {
+     "id": "20120",
+     "pos": "MEI",
+     "min": 1825,
+     "tit": 22,
+     "jogos": 25
+    },
+    {
+     "id": "144196",
+     "pos": "ATA",
+     "min": 2855,
+     "tit": 33,
+     "jogos": 33
+    },
+    {
+     "id": "83956",
+     "pos": "ATA",
+     "min": 2034,
+     "tit": 24,
+     "jogos": 29
+    }
+   ],
+   "avisos": [
+    {
+     "tipo": "jogos-descartados",
+     "texto": "18 jogos sem escalação confiável ficaram fora da conta."
+    }
+   ]
+  },
+  {
+   "ano": 2013,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 19
+    },
+    {
+     "liga": "bra.copa_do_brazil",
+     "nome": "Copa do Brasil",
+     "jogos": 9,
+     "usados": 1
+    }
+   ],
+   "time": [
+    {
+     "id": "101731",
+     "pos": "GOL",
+     "min": 1553,
+     "tit": 17,
+     "jogos": 18
+    },
+    {
+     "id": "22438",
+     "pos": "DEF",
+     "min": 1395,
+     "tit": 16,
+     "jogos": 16
+    },
+    {
+     "id": "115368",
+     "pos": "DEF",
+     "min": 1215,
+     "tit": 14,
+     "jogos": 14
+    },
+    {
+     "id": "157230",
+     "pos": "DEF",
+     "min": 1080,
+     "tit": 12,
+     "jogos": 12
+    },
+    {
+     "id": "75458",
+     "pos": "DEF",
+     "min": 942,
+     "tit": 11,
+     "jogos": 12
+    },
+    {
+     "id": "77810",
+     "pos": "DEF",
+     "min": 807,
+     "tit": 9,
+     "jogos": 10
+    },
+    {
+     "id": "20120",
+     "pos": "MEI",
+     "min": 1799,
+     "tit": 20,
+     "jogos": 20
+    },
+    {
+     "id": "130404",
+     "pos": "MEI",
+     "min": 1585,
+     "tit": 18,
+     "jogos": 18
+    },
+    {
+     "id": "175091",
+     "pos": "MEI",
+     "min": 910,
+     "tit": 10,
+     "jogos": 15
+    },
+    {
+     "id": "94726",
+     "pos": "MEI",
+     "min": 659,
+     "tit": 6,
+     "jogos": 12
+    },
+    {
+     "id": "144196",
+     "pos": "ATA",
+     "min": 872,
+     "tit": 10,
+     "jogos": 12
+    }
+   ],
+   "avisos": [
+    {
+     "tipo": "sem-estadual",
+     "texto": "Sem o Gaúcho: a fonte não tem os jogos do estadual deste ano."
+    },
+    {
+     "tipo": "jogos-descartados",
+     "texto": "27 jogos sem escalação confiável ficaram fora da conta."
+    }
+   ]
+  },
+  {
+   "ano": 2014,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 38
+    },
+    {
+     "liga": "bra.copa_do_brazil",
+     "nome": "Copa do Brasil",
+     "jogos": 5,
+     "usados": 5
+    },
+    {
+     "liga": "bra.camp.gaucho",
+     "nome": "Gaúcho",
+     "jogos": 19,
+     "usados": 4
+    },
+    {
+     "liga": "conmebol.sudamericana",
+     "nome": "Sul-Americana",
+     "jogos": 2,
+     "usados": 2
+    }
+   ],
+   "time": [
+    {
+     "id": "2726",
+     "pos": "GOL",
+     "min": 3375,
+     "tit": 37,
+     "jogos": 38
+    },
+    {
+     "id": "196872",
+     "pos": "DEF",
+     "min": 3935,
+     "tit": 44,
+     "jogos": 44
+    },
+    {
+     "id": "179954",
+     "pos": "DEF",
+     "min": 3129,
+     "tit": 33,
+     "jogos": 38
+    },
+    {
+     "id": "199678",
+     "pos": "DEF",
+     "min": 2865,
+     "tit": 32,
+     "jogos": 33
+    },
+    {
+     "id": "22438",
+     "pos": "DEF",
+     "min": 2193,
+     "tit": 25,
+     "jogos": 27
+    },
+    {
+     "id": "20120",
+     "pos": "MEI",
+     "min": 3378,
+     "tit": 40,
+     "jogos": 40
+    },
+    {
+     "id": "130404",
+     "pos": "MEI",
+     "min": 3130,
+     "tit": 36,
+     "jogos": 37
+    },
+    {
+     "id": "76778",
+     "pos": "MEI",
+     "min": 2900,
+     "tit": 33,
+     "jogos": 33
+    },
+    {
+     "id": "77816",
+     "pos": "MEI",
+     "min": 2806,
+     "tit": 35,
+     "jogos": 38
+    },
+    {
+     "id": "165232",
+     "pos": "MEI",
+     "min": 1941,
+     "tit": 25,
+     "jogos": 34
+    },
+    {
+     "id": "196875",
+     "pos": "ATA",
+     "min": 2750,
+     "tit": 30,
+     "jogos": 34
+    }
+   ],
+   "avisos": [
+    {
+     "tipo": "jogos-descartados",
+     "texto": "15 jogos sem escalação confiável ficaram fora da conta."
+    }
+   ]
+  },
+  {
+   "ano": 2015,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 38
+    },
+    {
+     "liga": "bra.copa_do_brazil",
+     "nome": "Copa do Brasil",
+     "jogos": 4,
+     "usados": 4
+    },
+    {
+     "liga": "bra.camp.gaucho",
+     "nome": "Gaúcho",
+     "jogos": 20,
+     "usados": 20
+    },
+    {
+     "liga": "conmebol.libertadores",
+     "nome": "Libertadores",
+     "jogos": 12,
+     "usados": 12
+    }
+   ],
+   "time": [
+    {
+     "id": "196876",
+     "pos": "GOL",
+     "min": 5056,
+     "tit": 57,
+     "jogos": 57
+    },
+    {
+     "id": "179954",
+     "pos": "DEF",
+     "min": 4967,
+     "tit": 56,
+     "jogos": 56
+    },
+    {
+     "id": "212077",
+     "pos": "DEF",
+     "min": 4184,
+     "tit": 47,
+     "jogos": 47
+    },
+    {
+     "id": "199678",
+     "pos": "DEF",
+     "min": 3497,
+     "tit": 38,
+     "jogos": 40
+    },
+    {
+     "id": "170506",
+     "pos": "MEI",
+     "min": 4587,
+     "tit": 51,
+     "jogos": 54
+    },
+    {
+     "id": "196871",
+     "pos": "MEI",
+     "min": 3814,
+     "tit": 42,
+     "jogos": 53
+    },
+    {
+     "id": "199016",
+     "pos": "MEI",
+     "min": 3302,
+     "tit": 38,
+     "jogos": 41
+    },
+    {
+     "id": "77816",
+     "pos": "MEI",
+     "min": 3008,
+     "tit": 34,
+     "jogos": 48
+    },
+    {
+     "id": "199680",
+     "pos": "MEI",
+     "min": 2803,
+     "tit": 33,
+     "jogos": 38
+    },
+    {
+     "id": "88360",
+     "pos": "MEI",
+     "min": 2723,
+     "tit": 29,
+     "jogos": 45
+    },
+    {
+     "id": "69197",
+     "pos": "ATA",
+     "min": 2774,
+     "tit": 30,
+     "jogos": 39
+    }
+   ],
+   "avisos": []
+  },
+  {
+   "ano": 2016,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 38
+    },
+    {
+     "liga": "bra.copa_do_brazil",
+     "nome": "Copa do Brasil",
+     "jogos": 6,
+     "usados": 6
+    },
+    {
+     "liga": "bra.camp.gaucho",
+     "nome": "Gaúcho",
+     "jogos": 18,
+     "usados": 17
+    }
+   ],
+   "time": [
+    {
+     "id": "143818",
+     "pos": "GOL",
+     "min": 2970,
+     "tit": 33,
+     "jogos": 33
+    },
+    {
+     "id": "179954",
+     "pos": "DEF",
+     "min": 4668,
+     "tit": 52,
+     "jogos": 52
+    },
+    {
+     "id": "199678",
+     "pos": "DEF",
+     "min": 4220,
+     "tit": 48,
+     "jogos": 48
+    },
+    {
+     "id": "212077",
+     "pos": "DEF",
+     "min": 3926,
+     "tit": 44,
+     "jogos": 46
+    },
+    {
+     "id": "196882",
+     "pos": "DEF",
+     "min": 3286,
+     "tit": 37,
+     "jogos": 38
+    },
+    {
+     "id": "113818",
+     "pos": "MEI",
+     "min": 3664,
+     "tit": 42,
+     "jogos": 43
+    },
+    {
+     "id": "199680",
+     "pos": "MEI",
+     "min": 3613,
+     "tit": 41,
+     "jogos": 51
+    },
+    {
+     "id": "170506",
+     "pos": "MEI",
+     "min": 2967,
+     "tit": 33,
+     "jogos": 35
+    },
+    {
+     "id": "198515",
+     "pos": "MEI",
+     "min": 2657,
+     "tit": 31,
+     "jogos": 32
+    },
+    {
+     "id": "88360",
+     "pos": "MEI",
+     "min": 2205,
+     "tit": 26,
+     "jogos": 38
+    },
+    {
+     "id": "171652",
+     "pos": "ATA",
+     "min": 3169,
+     "tit": 37,
+     "jogos": 43
+    }
+   ],
+   "avisos": [
+    {
+     "tipo": "jogos-descartados",
+     "texto": "1 jogo sem escalação confiável ficou fora da conta."
+    }
+   ]
+  },
+  {
+   "ano": 2017,
+   "competicoes": [
+    {
+     "liga": "bra.2",
+     "nome": "Série B",
+     "jogos": 38,
+     "usados": 37
+    },
+    {
+     "liga": "bra.copa_do_brazil",
+     "nome": "Copa do Brasil",
+     "jogos": 8,
+     "usados": 8
+    },
+    {
+     "liga": "bra.camp.gaucho",
+     "nome": "Gaúcho",
+     "jogos": 17,
+     "usados": 16
+    }
+   ],
+   "time": [
+    {
+     "id": "143818",
+     "pos": "GOL",
+     "min": 4500,
+     "tit": 50,
+     "jogos": 50
+    },
+    {
+     "id": "120484",
+     "pos": "DEF",
+     "min": 4948,
+     "tit": 56,
+     "jogos": 56
+    },
+    {
+     "id": "200303",
+     "pos": "DEF",
+     "min": 3510,
+     "tit": 39,
+     "jogos": 39
+    },
+    {
+     "id": "252316",
+     "pos": "DEF",
+     "min": 2462,
+     "tit": 26,
+     "jogos": 29
+    },
+    {
+     "id": "159052",
+     "pos": "DEF",
+     "min": 1709,
+     "tit": 20,
+     "jogos": 20
+    },
+    {
+     "id": "170506",
+     "pos": "MEI",
+     "min": 4456,
+     "tit": 51,
+     "jogos": 51
+    },
+    {
+     "id": "20120",
+     "pos": "MEI",
+     "min": 4056,
+     "tit": 47,
+     "jogos": 49
+    },
+    {
+     "id": "196849",
+     "pos": "MEI",
+     "min": 3249,
+     "tit": 37,
+     "jogos": 37
+    },
+    {
+     "id": "166488",
+     "pos": "MEI",
+     "min": 2577,
+     "tit": 31,
+     "jogos": 31
+    },
+    {
+     "id": "199680",
+     "pos": "MEI",
+     "min": 1725,
+     "tit": 23,
+     "jogos": 26
+    },
+    {
+     "id": "123859",
+     "pos": "ATA",
+     "min": 2856,
+     "tit": 31,
+     "jogos": 49
+    }
+   ],
+   "avisos": [
+    {
+     "tipo": "jogos-descartados",
+     "texto": "2 jogos sem escalação confiável ficaram fora da conta."
+    }
+   ]
+  },
+  {
+   "ano": 2018,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 37
+    },
+    {
+     "liga": "bra.copa_do_brazil",
+     "nome": "Copa do Brasil",
+     "jogos": 6,
+     "usados": 6
+    },
+    {
+     "liga": "bra.camp.gaucho",
+     "nome": "Gaúcho",
+     "jogos": 13,
+     "usados": 13
+    }
+   ],
+   "time": [
+    {
+     "id": "201622",
+     "pos": "GOL",
+     "min": 3240,
+     "tit": 36,
+     "jogos": 36
+    },
+    {
+     "id": "252800",
+     "pos": "DEF",
+     "min": 4337,
+     "tit": 48,
+     "jogos": 49
+    },
+    {
+     "id": "200303",
+     "pos": "DEF",
+     "min": 4136,
+     "tit": 46,
+     "jogos": 46
+    },
+    {
+     "id": "155268",
+     "pos": "DEF",
+     "min": 2925,
+     "tit": 33,
+     "jogos": 33
+    },
+    {
+     "id": "198362",
+     "pos": "MEI",
+     "min": 4164,
+     "tit": 47,
+     "jogos": 50
+    },
+    {
+     "id": "170506",
+     "pos": "MEI",
+     "min": 4114,
+     "tit": 46,
+     "jogos": 46
+    },
+    {
+     "id": "196849",
+     "pos": "MEI",
+     "min": 3939,
+     "tit": 44,
+     "jogos": 46
+    },
+    {
+     "id": "123859",
+     "pos": "MEI",
+     "min": 3144,
+     "tit": 34,
+     "jogos": 49
+    },
+    {
+     "id": "20120",
+     "pos": "MEI",
+     "min": 2338,
+     "tit": 24,
+     "jogos": 36
+    },
+    {
+     "id": "166488",
+     "pos": "ATA",
+     "min": 2810,
+     "tit": 33,
+     "jogos": 39
+    },
+    {
+     "id": "157262",
+     "pos": "ATA",
+     "min": 2152,
+     "tit": 24,
+     "jogos": 31
+    }
+   ],
+   "avisos": [
+    {
+     "tipo": "jogos-descartados",
+     "texto": "1 jogo sem escalação confiável ficou fora da conta."
+    }
+   ]
+  },
+  {
+   "ano": 2019,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 38
+    },
+    {
+     "liga": "bra.copa_do_brazil",
+     "nome": "Copa do Brasil",
+     "jogos": 8,
+     "usados": 8
+    },
+    {
+     "liga": "bra.camp.gaucho",
+     "nome": "Gaúcho",
+     "jogos": 17,
+     "usados": 17
+    },
+    {
+     "liga": "conmebol.libertadores",
+     "nome": "Libertadores",
+     "jogos": 10,
+     "usados": 10
+    }
+   ],
+   "time": [
+    {
+     "id": "201622",
+     "pos": "GOL",
+     "min": 5940,
+     "tit": 66,
+     "jogos": 66
+    },
+    {
+     "id": "200303",
+     "pos": "DEF",
+     "min": 5315,
+     "tit": 59,
+     "jogos": 60
+    },
+    {
+     "id": "155268",
+     "pos": "DEF",
+     "min": 3648,
+     "tit": 42,
+     "jogos": 43
+    },
+    {
+     "id": "120484",
+     "pos": "DEF",
+     "min": 3190,
+     "tit": 37,
+     "jogos": 38
+    },
+    {
+     "id": "201498",
+     "pos": "DEF",
+     "min": 3071,
+     "tit": 34,
+     "jogos": 37
+    },
+    {
+     "id": "196849",
+     "pos": "MEI",
+     "min": 4906,
+     "tit": 55,
+     "jogos": 58
+    },
+    {
+     "id": "143878",
+     "pos": "MEI",
+     "min": 3894,
+     "tit": 43,
+     "jogos": 46
+    },
+    {
+     "id": "198362",
+     "pos": "MEI",
+     "min": 3464,
+     "tit": 41,
+     "jogos": 48
+    },
+    {
+     "id": "20120",
+     "pos": "MEI",
+     "min": 2950,
+     "tit": 31,
+     "jogos": 46
+    },
+    {
+     "id": "123859",
+     "pos": "ATA",
+     "min": 3607,
+     "tit": 43,
+     "jogos": 51
+    },
+    {
+     "id": "40270",
+     "pos": "ATA",
+     "min": 3513,
+     "tit": 40,
+     "jogos": 41
+    }
+   ],
+   "avisos": []
+  },
+  {
+   "ano": 2020,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 38
+    },
+    {
+     "liga": "bra.copa_do_brazil",
+     "nome": "Copa do Brasil",
+     "jogos": 4,
+     "usados": 4
+    },
+    {
+     "liga": "bra.camp.gaucho",
+     "nome": "Gaúcho",
+     "jogos": 14,
+     "usados": 14
+    },
+    {
+     "liga": "conmebol.libertadores",
+     "nome": "Libertadores",
+     "jogos": 12,
+     "usados": 12
+    }
+   ],
+   "time": [
+    {
+     "id": "201622",
+     "pos": "GOL",
+     "min": 5758,
+     "tit": 64,
+     "jogos": 64
+    },
+    {
+     "id": "200303",
+     "pos": "DEF",
+     "min": 4990,
+     "tit": 56,
+     "jogos": 57
+    },
+    {
+     "id": "198350",
+     "pos": "DEF",
+     "min": 3456,
+     "tit": 38,
+     "jogos": 41
+    },
+    {
+     "id": "182187",
+     "pos": "DEF",
+     "min": 3277,
+     "tit": 36,
+     "jogos": 39
+    },
+    {
+     "id": "290090",
+     "pos": "DEF",
+     "min": 2589,
+     "tit": 28,
+     "jogos": 36
+    },
+    {
+     "id": "196849",
+     "pos": "MEI",
+     "min": 4353,
+     "tit": 48,
+     "jogos": 54
+    },
+    {
+     "id": "198362",
+     "pos": "MEI",
+     "min": 3833,
+     "tit": 46,
+     "jogos": 52
+    },
+    {
+     "id": "143878",
+     "pos": "MEI",
+     "min": 3263,
+     "tit": 33,
+     "jogos": 53
+    },
+    {
+     "id": "198960",
+     "pos": "MEI",
+     "min": 2698,
+     "tit": 32,
+     "jogos": 51
+    },
+    {
+     "id": "164231",
+     "pos": "MEI",
+     "min": 2148,
+     "tit": 22,
+     "jogos": 34
+    },
+    {
+     "id": "203165",
+     "pos": "ATA",
+     "min": 3421,
+     "tit": 37,
+     "jogos": 54
+    }
+   ],
+   "avisos": []
+  },
+  {
+   "ano": 2021,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 38
+    },
+    {
+     "liga": "bra.copa_do_brazil",
+     "nome": "Copa do Brasil",
+     "jogos": 2,
+     "usados": 2
+    },
+    {
+     "liga": "bra.camp.gaucho",
+     "nome": "Gaúcho",
+     "jogos": 15,
+     "usados": 14
+    },
+    {
+     "liga": "conmebol.libertadores",
+     "nome": "Libertadores",
+     "jogos": 8,
+     "usados": 8
+    }
+   ],
+   "time": [
+    {
+     "id": "243832",
+     "pos": "GOL",
+     "min": 2880,
+     "tit": 32,
+     "jogos": 32
+    },
+    {
+     "id": "200303",
+     "pos": "DEF",
+     "min": 4801,
+     "tit": 53,
+     "jogos": 54
+    },
+    {
+     "id": "198350",
+     "pos": "DEF",
+     "min": 3575,
+     "tit": 42,
+     "jogos": 43
+    },
+    {
+     "id": "184717",
+     "pos": "DEF",
+     "min": 2443,
+     "tit": 30,
+     "jogos": 33
+    },
+    {
+     "id": "269902",
+     "pos": "DEF",
+     "min": 2397,
+     "tit": 27,
+     "jogos": 27
+    },
+    {
+     "id": "196849",
+     "pos": "MEI",
+     "min": 4226,
+     "tit": 49,
+     "jogos": 53
+    },
+    {
+     "id": "170506",
+     "pos": "MEI",
+     "min": 3597,
+     "tit": 42,
+     "jogos": 45
+    },
+    {
+     "id": "198362",
+     "pos": "MEI",
+     "min": 3363,
+     "tit": 43,
+     "jogos": 47
+    },
+    {
+     "id": "289046",
+     "pos": "MEI",
+     "min": 2357,
+     "tit": 25,
+     "jogos": 46
+    },
+    {
+     "id": "182682",
+     "pos": "MEI",
+     "min": 2240,
+     "tit": 29,
+     "jogos": 29
+    },
+    {
+     "id": "266666",
+     "pos": "ATA",
+     "min": 3872,
+     "tit": 42,
+     "jogos": 54
+    }
+   ],
+   "avisos": [
+    {
+     "tipo": "jogos-descartados",
+     "texto": "1 jogo sem escalação confiável ficou fora da conta."
+    }
+   ]
+  },
+  {
+   "ano": 2022,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 38
+    },
+    {
+     "liga": "bra.copa_do_brazil",
+     "nome": "Copa do Brasil",
+     "jogos": 1,
+     "usados": 1
+    },
+    {
+     "liga": "bra.camp.gaucho",
+     "nome": "Gaúcho",
+     "jogos": 13,
+     "usados": 13
+    },
+    {
+     "liga": "conmebol.sudamericana",
+     "nome": "Sul-Americana",
+     "jogos": 10,
+     "usados": 10
+    }
+   ],
+   "time": [
+    {
+     "id": "243832",
+     "pos": "GOL",
+     "min": 4140,
+     "tit": 46,
+     "jogos": 46
+    },
+    {
+     "id": "242711",
+     "pos": "DEF",
+     "min": 3973,
+     "tit": 46,
+     "jogos": 46
+    },
+    {
+     "id": "254145",
+     "pos": "DEF",
+     "min": 3359,
+     "tit": 38,
+     "jogos": 38
+    },
+    {
+     "id": "173588",
+     "pos": "DEF",
+     "min": 3024,
+     "tit": 34,
+     "jogos": 35
+    },
+    {
+     "id": "76818",
+     "pos": "DEF",
+     "min": 2983,
+     "tit": 32,
+     "jogos": 37
+    },
+    {
+     "id": "196849",
+     "pos": "MEI",
+     "min": 4054,
+     "tit": 46,
+     "jogos": 54
+    },
+    {
+     "id": "171993",
+     "pos": "MEI",
+     "min": 3349,
+     "tit": 39,
+     "jogos": 43
+    },
+    {
+     "id": "199087",
+     "pos": "MEI",
+     "min": 3347,
+     "tit": 38,
+     "jogos": 43
+    },
+    {
+     "id": "289046",
+     "pos": "MEI",
+     "min": 2818,
+     "tit": 34,
+     "jogos": 55
+    },
+    {
+     "id": "11632",
+     "pos": "MEI",
+     "min": 2067,
+     "tit": 27,
+     "jogos": 32
+    },
+    {
+     "id": "313024",
+     "pos": "ATA",
+     "min": 2455,
+     "tit": 27,
+     "jogos": 42
+    }
+   ],
+   "avisos": []
+  },
+  {
+   "ano": 2023,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 38
+    },
+    {
+     "liga": "bra.copa_do_brazil",
+     "nome": "Copa do Brasil",
+     "jogos": 4,
+     "usados": 4
+    },
+    {
+     "liga": "bra.camp.gaucho",
+     "nome": "Gaúcho",
+     "jogos": 13,
+     "usados": 13
+    },
+    {
+     "liga": "conmebol.libertadores",
+     "nome": "Libertadores",
+     "jogos": 12,
+     "usados": 12
+    }
+   ],
+   "time": [
+    {
+     "id": "234080",
+     "pos": "GOL",
+     "min": 2520,
+     "tit": 28,
+     "jogos": 28
+    },
+    {
+     "id": "173588",
+     "pos": "DEF",
+     "min": 4393,
+     "tit": 48,
+     "jogos": 52
+    },
+    {
+     "id": "254145",
+     "pos": "DEF",
+     "min": 4274,
+     "tit": 49,
+     "jogos": 51
+    },
+    {
+     "id": "242711",
+     "pos": "DEF",
+     "min": 3972,
+     "tit": 44,
+     "jogos": 50
+    },
+    {
+     "id": "76818",
+     "pos": "DEF",
+     "min": 3846,
+     "tit": 44,
+     "jogos": 45
+    },
+    {
+     "id": "165232",
+     "pos": "MEI",
+     "min": 4804,
+     "tit": 55,
+     "jogos": 62
+    },
+    {
+     "id": "11632",
+     "pos": "MEI",
+     "min": 4549,
+     "tit": 52,
+     "jogos": 61
+    },
+    {
+     "id": "289046",
+     "pos": "MEI",
+     "min": 3361,
+     "tit": 41,
+     "jogos": 48
+    },
+    {
+     "id": "290802",
+     "pos": "MEI",
+     "min": 3349,
+     "tit": 41,
+     "jogos": 49
+    },
+    {
+     "id": "199087",
+     "pos": "MEI",
+     "min": 3084,
+     "tit": 32,
+     "jogos": 54
+    },
+    {
+     "id": "143702",
+     "pos": "MEI",
+     "min": 2586,
+     "tit": 29,
+     "jogos": 50
+    }
+   ],
+   "avisos": []
+  },
+  {
+   "ano": 2024,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 38
+    },
+    {
+     "liga": "bra.copa_do_brazil",
+     "nome": "Copa do Brasil",
+     "jogos": 4,
+     "usados": 4
+    },
+    {
+     "liga": "bra.camp.gaucho",
+     "nome": "Gaúcho",
+     "jogos": 14,
+     "usados": 14
+    },
+    {
+     "liga": "conmebol.sudamericana",
+     "nome": "Sul-Americana",
+     "jogos": 8,
+     "usados": 8
+    }
+   ],
+   "time": [
+    {
+     "id": "184206",
+     "pos": "GOL",
+     "min": 3150,
+     "tit": 35,
+     "jogos": 35
+    },
+    {
+     "id": "254145",
+     "pos": "DEF",
+     "min": 4276,
+     "tit": 48,
+     "jogos": 51
+    },
+    {
+     "id": "242711",
+     "pos": "DEF",
+     "min": 2859,
+     "tit": 31,
+     "jogos": 36
+    },
+    {
+     "id": "173588",
+     "pos": "DEF",
+     "min": 2754,
+     "tit": 31,
+     "jogos": 36
+    },
+    {
+     "id": "295006",
+     "pos": "DEF",
+     "min": 2699,
+     "tit": 29,
+     "jogos": 43
+    },
+    {
+     "id": "337099",
+     "pos": "DEF",
+     "min": 2324,
+     "tit": 24,
+     "jogos": 31
+    },
+    {
+     "id": "165232",
+     "pos": "MEI",
+     "min": 3516,
+     "tit": 40,
+     "jogos": 45
+    },
+    {
+     "id": "188485",
+     "pos": "MEI",
+     "min": 3349,
+     "tit": 39,
+     "jogos": 62
+    },
+    {
+     "id": "288887",
+     "pos": "MEI",
+     "min": 3341,
+     "tit": 39,
+     "jogos": 48
+    },
+    {
+     "id": "290441",
+     "pos": "MEI",
+     "min": 2512,
+     "tit": 27,
+     "jogos": 47
+    },
+    {
+     "id": "197052",
+     "pos": "ATA",
+     "min": 2359,
+     "tit": 28,
+     "jogos": 29
+    }
+   ],
+   "avisos": []
+  },
+  {
+   "ano": 2025,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 38
+    },
+    {
+     "liga": "bra.copa_do_brazil",
+     "nome": "Copa do Brasil",
+     "jogos": 4,
+     "usados": 4
+    },
+    {
+     "liga": "bra.camp.gaucho",
+     "nome": "Gaúcho",
+     "jogos": 12,
+     "usados": 12
+    },
+    {
+     "liga": "conmebol.libertadores",
+     "nome": "Libertadores",
+     "jogos": 8,
+     "usados": 8
+    }
+   ],
+   "time": [
+    {
+     "id": "315428",
+     "pos": "GOL",
+     "min": 3330,
+     "tit": 36,
+     "jogos": 38
+    },
+    {
+     "id": "254145",
+     "pos": "DEF",
+     "min": 4611,
+     "tit": 52,
+     "jogos": 52
+    },
+    {
+     "id": "309131",
+     "pos": "DEF",
+     "min": 4479,
+     "tit": 52,
+     "jogos": 54
+    },
+    {
+     "id": "285029",
+     "pos": "DEF",
+     "min": 4416,
+     "tit": 50,
+     "jogos": 51
+    },
+    {
+     "id": "319790",
+     "pos": "DEF",
+     "min": 2584,
+     "tit": 30,
+     "jogos": 32
+    },
+    {
+     "id": "165232",
+     "pos": "MEI",
+     "min": 4203,
+     "tit": 49,
+     "jogos": 50
+    },
+    {
+     "id": "213239",
+     "pos": "MEI",
+     "min": 3009,
+     "tit": 38,
+     "jogos": 49
+    },
+    {
+     "id": "288887",
+     "pos": "MEI",
+     "min": 2679,
+     "tit": 34,
+     "jogos": 38
+    },
+    {
+     "id": "287903",
+     "pos": "MEI",
+     "min": 2679,
+     "tit": 28,
+     "jogos": 48
+    },
+    {
+     "id": "188485",
+     "pos": "MEI",
+     "min": 2342,
+     "tit": 32,
+     "jogos": 48
+    },
+    {
+     "id": "197052",
+     "pos": "ATA",
+     "min": 2855,
+     "tit": 31,
+     "jogos": 47
+    }
+   ],
+   "avisos": []
+  }
+ ],
+ "jogadores": {
+  "2726": {
+   "nome": "Dida",
+   "outros": []
+  },
+  "11632": {
+   "nome": "Wanderson",
+   "outros": []
+  },
+  "20120": {
+   "nome": "Andrés D'Alessandro",
+   "outros": []
+  },
+  "22438": {
+   "nome": "Juan",
+   "outros": []
+  },
+  "40270": {
+   "nome": "Paolo Guerrero",
+   "outros": []
+  },
+  "47364": {
+   "nome": "Bolívar",
+   "outros": [
+    "Bolivar Guedes"
+   ]
+  },
+  "66713": {
+   "nome": "Wilson Mathías",
+   "outros": []
+  },
+  "68713": {
+   "nome": "Gonzalo Sorondo",
+   "outros": []
+  },
+  "68731": {
+   "nome": "Andrés Orozco",
+   "outros": []
+  },
+  "69197": {
+   "nome": "Lisandro López",
+   "outros": []
+  },
+  "72678": {
+   "nome": "Pablo Guiñazú",
+   "outros": []
+  },
+  "75458": {
+   "nome": "Kléber",
+   "outros": [
+    "Kléber Correia"
+   ]
+  },
+  "76452": {
+   "nome": "Fabiano Eller",
+   "outros": [
+    "Dos Santos Fabiano Eller"
+   ]
+  },
+  "76778": {
+   "nome": "Charles Aránguiz",
+   "outros": []
+  },
+  "76818": {
+   "nome": "Gabriel Mercado",
+   "outros": []
+  },
+  "77622": {
+   "nome": "Adriano Gabiru",
+   "outros": []
+  },
+  "77803": {
+   "nome": "Clemer",
+   "outros": []
+  },
+  "77805": {
+   "nome": "Renan",
+   "outros": []
+  },
+  "77809": {
+   "nome": "Ceará",
+   "outros": []
+  },
+  "77810": {
+   "nome": "Índio",
+   "outros": [
+    "Marcos Antônio de Lima"
+   ]
+  },
+  "77816": {
+   "nome": "Alex",
+   "outros": []
+  },
+  "77820": {
+   "nome": "Rubens Cardoso",
+   "outros": []
+  },
+  "77823": {
+   "nome": "Edinho",
+   "outros": []
+  },
+  "77826": {
+   "nome": "Wellington",
+   "outros": []
+  },
+  "77829": {
+   "nome": "Maycon",
+   "outros": [
+    "Maycon Vieira de Freitas"
+   ]
+  },
+  "77832": {
+   "nome": "Fernandão",
+   "outros": [
+    "Fernando Lúcio da Costa"
+   ]
+  },
+  "77835": {
+   "nome": "Iarley",
+   "outros": []
+  },
+  "80114": {
+   "nome": "Mario Bolatti",
+   "outros": []
+  },
+  "82397": {
+   "nome": "Lauro",
+   "outros": []
+  },
+  "83946": {
+   "nome": "Nei",
+   "outros": []
+  },
+  "83956": {
+   "nome": "Dagoberto",
+   "outros": []
+  },
+  "85680": {
+   "nome": "Alecsandro",
+   "outros": []
+  },
+  "88360": {
+   "nome": "Anderson",
+   "outros": []
+  },
+  "93011": {
+   "nome": "Alexandre Pato",
+   "outros": []
+  },
+  "94557": {
+   "nome": "Danilo Silva",
+   "outros": []
+  },
+  "94726": {
+   "nome": "Josimar",
+   "outros": []
+  },
+  "94728": {
+   "nome": "Pinga",
+   "outros": []
+  },
+  "99062": {
+   "nome": "Marcão",
+   "outros": [
+    "Marcos Alberto Skavinski"
+   ]
+  },
+  "101731": {
+   "nome": "Muriel",
+   "outros": []
+  },
+  "107251": {
+   "nome": "Nilmar",
+   "outros": []
+  },
+  "108794": {
+   "nome": "Magrão",
+   "outros": [
+    "Magrao"
+   ]
+  },
+  "113818": {
+   "nome": "Fabinho",
+   "outros": []
+  },
+  "115368": {
+   "nome": "Gabriel",
+   "outros": []
+  },
+  "120209": {
+   "nome": "Taison",
+   "outros": []
+  },
+  "120484": {
+   "nome": "Uendel",
+   "outros": []
+  },
+  "123859": {
+   "nome": "Nico López",
+   "outros": []
+  },
+  "125527": {
+   "nome": "Giuliano",
+   "outros": []
+  },
+  "130404": {
+   "nome": "Willians",
+   "outros": []
+  },
+  "141716": {
+   "nome": "Elton",
+   "outros": []
+  },
+  "143702": {
+   "nome": "Pedro Henrique",
+   "outros": []
+  },
+  "143818": {
+   "nome": "Danilo Fernandes",
+   "outros": []
+  },
+  "143878": {
+   "nome": "Rodrigo Lindoso",
+   "outros": []
+  },
+  "144196": {
+   "nome": "Leandro Damiao",
+   "outros": []
+  },
+  "147337": {
+   "nome": "Sandro",
+   "outros": [
+    "Sandro Ranieri Guimarães Cordeiro"
+   ]
+  },
+  "155268": {
+   "nome": "Rodrigo Moledo",
+   "outros": []
+  },
+  "157230": {
+   "nome": "Fabricio",
+   "outros": []
+  },
+  "157262": {
+   "nome": "Leandro Damião",
+   "outros": []
+  },
+  "159052": {
+   "nome": "Cláudio Winck",
+   "outros": []
+  },
+  "164231": {
+   "nome": "Damián Musto",
+   "outros": []
+  },
+  "165232": {
+   "nome": "Alan Patrick",
+   "outros": []
+  },
+  "166488": {
+   "nome": "William Pottker",
+   "outros": []
+  },
+  "170506": {
+   "nome": "Rodrigo Dourado",
+   "outros": []
+  },
+  "171652": {
+   "nome": "Vitinho",
+   "outros": []
+  },
+  "171993": {
+   "nome": "Gabriel",
+   "outros": []
+  },
+  "173588": {
+   "nome": "René",
+   "outros": []
+  },
+  "173667": {
+   "nome": "Oscar",
+   "outros": [
+    "Oscar dos Santos Emboaba Júnior"
+   ]
+  },
+  "175091": {
+   "nome": "Otavinho",
+   "outros": []
+  },
+  "179954": {
+   "nome": "Ernando",
+   "outros": []
+  },
+  "182187": {
+   "nome": "Rodinei",
+   "outros": []
+  },
+  "182682": {
+   "nome": "Taison",
+   "outros": []
+  },
+  "184206": {
+   "nome": "Sergio Rochet",
+   "outros": []
+  },
+  "184717": {
+   "nome": "Renzo Saravia",
+   "outros": []
+  },
+  "188485": {
+   "nome": "Bruno Henrique",
+   "outros": []
+  },
+  "196849": {
+   "nome": "Edenilson",
+   "outros": []
+  },
+  "196871": {
+   "nome": "Valdívia",
+   "outros": []
+  },
+  "196872": {
+   "nome": "Fabrício",
+   "outros": []
+  },
+  "196875": {
+   "nome": "Rafael Moura",
+   "outros": []
+  },
+  "196876": {
+   "nome": "Alisson Becker",
+   "outros": []
+  },
+  "196882": {
+   "nome": "Artur",
+   "outros": []
+  },
+  "197052": {
+   "nome": "Rafael Borré",
+   "outros": []
+  },
+  "198350": {
+   "nome": "Moisés",
+   "outros": []
+  },
+  "198362": {
+   "nome": "Patrick",
+   "outros": []
+  },
+  "198515": {
+   "nome": "Fernando Bob",
+   "outros": []
+  },
+  "198960": {
+   "nome": "Marcão",
+   "outros": [
+    "Marcao"
+   ]
+  },
+  "199016": {
+   "nome": "Nílton",
+   "outros": [
+    "Nilton"
+   ]
+  },
+  "199087": {
+   "nome": "Carlos De Peña",
+   "outros": []
+  },
+  "199678": {
+   "nome": "Paulão",
+   "outros": []
+  },
+  "199680": {
+   "nome": "Eduardo Sasha",
+   "outros": []
+  },
+  "200303": {
+   "nome": "Víctor Cuesta",
+   "outros": []
+  },
+  "201498": {
+   "nome": "Zeca",
+   "outros": []
+  },
+  "201622": {
+   "nome": "Marcelo Lomba",
+   "outros": []
+  },
+  "203165": {
+   "nome": "Thiago Galhardo",
+   "outros": []
+  },
+  "212077": {
+   "nome": "William",
+   "outros": []
+  },
+  "213239": {
+   "nome": "Thiago Maia",
+   "outros": []
+  },
+  "220746": {
+   "nome": "Andrezinho",
+   "outros": []
+  },
+  "234080": {
+   "nome": "Keiller",
+   "outros": []
+  },
+  "242711": {
+   "nome": "Fabricio Bustos",
+   "outros": []
+  },
+  "243832": {
+   "nome": "Daniel",
+   "outros": []
+  },
+  "252316": {
+   "nome": "Léo Ortiz",
+   "outros": []
+  },
+  "252800": {
+   "nome": "Iago",
+   "outros": []
+  },
+  "254145": {
+   "nome": "Vitão",
+   "outros": []
+  },
+  "266666": {
+   "nome": "Yuri Alberto",
+   "outros": []
+  },
+  "269902": {
+   "nome": "Bruno Méndez",
+   "outros": []
+  },
+  "285029": {
+   "nome": "Alexander Bernabei",
+   "outros": []
+  },
+  "287903": {
+   "nome": "Vitinho",
+   "outros": []
+  },
+  "288887": {
+   "nome": "Wesley",
+   "outros": []
+  },
+  "289046": {
+   "nome": "Maurício",
+   "outros": []
+  },
+  "290090": {
+   "nome": "José Gabriel",
+   "outros": []
+  },
+  "290441": {
+   "nome": "Rômulo",
+   "outros": []
+  },
+  "290802": {
+   "nome": "Johnny Cardoso",
+   "outros": []
+  },
+  "295006": {
+   "nome": "Bruno Gomes",
+   "outros": []
+  },
+  "309131": {
+   "nome": "Brian Aguirre",
+   "outros": []
+  },
+  "313024": {
+   "nome": "Alexandre Alemão",
+   "outros": []
+  },
+  "315428": {
+   "nome": "Anthoni",
+   "outros": []
+  },
+  "319790": {
+   "nome": "Victor Gabriel",
+   "outros": []
+  },
+  "337099": {
+   "nome": "Robert",
+   "outros": []
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "quando": "2026-12-10",
+ "alterados": [
+  "dados/clubes/BOT.json",
+  "dados/clubes/CAM.json",
+  "dados/clubes/CAP.json",
+  "dados/clubes/COR.json",
+  "dados/clubes/CRU.json",
+  "dados/clubes/FLA.json",
+  "dados/clubes/FLU.json",
+  "dados/clubes/GRE.json",
+  "dados/clubes/INT.json",
+  "dados/clubes/PAL.json",
+  "dados/clubes/SAN.json",
+  "dados/clubes/SAO.json",
+  "dados/clubes/VAS.json",
+  "dados/indice.json"
+ ]
+}
