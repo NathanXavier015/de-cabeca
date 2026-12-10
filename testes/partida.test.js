@@ -58,3 +58,30 @@ test('resultado marca acerto por vaga', () => {
   assert.deepEqual(r.temporadas[0].vagas.map((x) => x.acertou), [true, false, false, false, false, false, true, false, true, true, false]);
   assert.deepEqual(r.temporadas[0].vagas[0], { id: '101', pos: 'GOL', min: 5400, acertou: true });
 });
+test('nome completo idêntico de dois jogadores preenche os dois', () => {
+  const c = clubeDeTeste(); c.jogadores['112'].nome = 'Elias';
+  const { p } = nova(2016, 2018, c);
+  assert.deepEqual(p.chutar('Elias'), { tipo: 'acerto', ids: ['112', '113'], vagas: 3, temporadas: 2 });
+  assert.deepEqual([p.acertou('112'), p.acertou('113')], [true, true]);
+  assert.equal(p.chutar('elias').tipo, 'ja-foi');
+});
+test('sobreposição parcial: só os ids novos contam', () => {
+  const c = clubeDeTeste(); c.jogadores['111'].outros = ['Fred'];
+  const { p } = nova(2016, 2018, c);
+  assert.equal(p.chutar('Frederico Chaves Guedes').tipo, 'acerto');
+  assert.deepEqual(p.chutar('Fred'), { tipo: 'acerto', ids: ['111'], vagas: 1, temporadas: 1 });
+});
+test('métodos funcionam desestruturados', () => {
+  const { p } = nova();
+  const { chutar, acertos, desistir, encerrada } = p;
+  assert.equal(chutar('Victor').tipo, 'acerto');
+  assert.equal(acertos(), 3);
+  desistir();
+  assert.equal(encerrada(), true);
+});
+test('chutar depois de desistir devolve encerrada', () => {
+  const { p } = nova();
+  p.desistir();
+  assert.deepEqual(p.chutar('Victor'), { tipo: 'encerrada', ids: [], vagas: 0, temporadas: 0 });
+  assert.equal(p.acertos(), 0);
+});
