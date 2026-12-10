@@ -71,18 +71,18 @@
      "jogos": 32
     },
     {
+     "id": "77717",
+     "pos": "MEI",
+     "min": 1833,
+     "tit": 18,
+     "jogos": 28
+    },
+    {
      "id": "74945",
      "pos": "MEI",
      "min": 1709,
      "tit": 20,
      "jogos": 22
-    },
-    {
-     "id": "96473",
-     "pos": "MEI",
-     "min": 1581,
-     "tit": 20,
-     "jogos": 20
     },
     {
      "id": "76277",
@@ -252,6 +252,13 @@
      "jogos": 20
     },
     {
+     "id": "101283",
+     "pos": "DEF",
+     "min": 1546,
+     "tit": 17,
+     "jogos": 19
+    },
+    {
      "id": "75539",
      "pos": "DEF",
      "min": 1440,
@@ -270,13 +277,6 @@
      "pos": "DEF",
      "min": 941,
      "tit": 11,
-     "jogos": 11
-    },
-    {
-     "id": "122178",
-     "pos": "DEF",
-     "min": 851,
-     "tit": 10,
      "jogos": 11
     },
     {
@@ -347,7 +347,7 @@
      "jogos": 19
     },
     {
-     "id": "120779",
+     "id": "101283",
      "pos": "DEF",
      "min": 2763,
      "tit": 31,
@@ -455,7 +455,7 @@
      "jogos": 22
     },
     {
-     "id": "120779",
+     "id": "101283",
      "pos": "DEF",
      "min": 2798,
      "tit": 32,
@@ -2208,8 +2208,10 @@
    "outros": []
   },
   "77839": {
-   "nome": "Rafael Sobis",
-   "outros": []
+   "nome": "Rafael Sóbis",
+   "outros": [
+    "Rafael Sobis"
+   ]
   },
   "82402": {
    "nome": "Júlio César",
@@ -2234,8 +2236,10 @@
    "outros": []
   },
   "94341": {
-   "nome": "Junior César",
-   "outros": []
+   "nome": "Júnior César",
+   "outros": [
+    "Junior César"
+   ]
   },
   "95558": {
    "nome": "Caio Paulista",
@@ -2266,6 +2270,10 @@
    "nome": "Thiago Neves",
    "outros": []
   },
+  "101283": {
+   "nome": "Mariano",
+   "outros": []
+  },
   "101731": {
    "nome": "Muriel",
    "outros": []
@@ -2286,20 +2294,12 @@
    "nome": "Digão",
    "outros": []
   },
-  "120779": {
-   "nome": "Mariano",
-   "outros": []
-  },
   "121532": {
    "nome": "Henrique",
    "outros": []
   },
   "121774": {
    "nome": "Jean",
-   "outros": []
-  },
-  "122178": {
-   "nome": "João Paulo",
    "outros": []
   },
   "123995": {

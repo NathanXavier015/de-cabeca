@@ -42,11 +42,11 @@
      "jogos": 39
     },
     {
-     "id": "95001",
+     "id": "99517",
      "pos": "DEF",
-     "min": 1730,
-     "tit": 20,
-     "jogos": 21
+     "min": 2080,
+     "tit": 25,
+     "jogos": 26
     },
     {
      "id": "74829",
@@ -91,18 +91,18 @@
      "jogos": 21
     },
     {
-     "id": "74825",
-     "pos": "MEI",
-     "min": 1730,
-     "tit": 19,
-     "jogos": 23
-    },
-    {
      "id": "74832",
      "pos": "ATA",
      "min": 3143,
      "tit": 35,
      "jogos": 35
+    },
+    {
+     "id": "86901",
+     "pos": "ATA",
+     "min": 2860,
+     "tit": 33,
+     "jogos": 33
     }
    ],
    "avisos": [
@@ -185,7 +185,7 @@
      "jogos": 39
     },
     {
-     "id": "102499",
+     "id": "86901",
      "pos": "MEI",
      "min": 2937,
      "tit": 33,
@@ -279,13 +279,6 @@
      "jogos": 16
     },
     {
-     "id": "135310",
-     "pos": "DEF",
-     "min": 1056,
-     "tit": 11,
-     "jogos": 13
-    },
-    {
      "id": "94890",
      "pos": "MEI",
      "min": 2773,
@@ -300,6 +293,13 @@
      "jogos": 16
     },
     {
+     "id": "103132",
+     "pos": "MEI",
+     "min": 1344,
+     "tit": 18,
+     "jogos": 22
+    },
+    {
      "id": "125564",
      "pos": "MEI",
      "min": 1306,
@@ -307,18 +307,18 @@
      "jogos": 22
     },
     {
-     "id": "122181",
-     "pos": "MEI",
-     "min": 1153,
-     "tit": 13,
-     "jogos": 14
-    },
-    {
      "id": "69344",
      "pos": "ATA",
      "min": 2327,
      "tit": 25,
      "jogos": 28
+    },
+    {
+     "id": "74836",
+     "pos": "ATA",
+     "min": 1202,
+     "tit": 13,
+     "jogos": 17
     }
    ],
    "avisos": [
@@ -2124,6 +2124,10 @@
    "nome": "Dodô",
    "outros": []
   },
+  "74836": {
+   "nome": "Reinaldo",
+   "outros": []
+  },
   "74895": {
    "nome": "Fellype Gabriel",
    "outros": []
@@ -2169,14 +2173,20 @@
    "outros": []
   },
   "83992": {
-   "nome": "Aléx",
-   "outros": []
+   "nome": "Alex",
+   "outros": [
+    "Aléx"
+   ]
   },
   "85986": {
    "nome": "Bolívar",
    "outros": [
     "Fabian Guedes Bolivar"
    ]
+  },
+  "86901": {
+   "nome": "Jorge Henrique",
+   "outros": []
   },
   "87203": {
    "nome": "Pablo Zeballos",
@@ -2195,8 +2205,10 @@
    "outros": []
   },
   "94421": {
-   "nome": "Somalia",
-   "outros": []
+   "nome": "Somália",
+   "outros": [
+    "Somalia"
+   ]
   },
   "94780": {
    "nome": "Alessandro",
@@ -2207,23 +2219,25 @@
    "outros": []
   },
   "94891": {
-   "nome": "Túlio Guerreiro",
+   "nome": "Túlio",
    "outros": [
     "Túlio Lustosa Seixas Pinheiro",
-    "Túlio"
+    "Túlio Guerreiro"
    ]
-  },
-  "95001": {
-   "nome": "Renato Silva",
-   "outros": []
   },
   "99110": {
    "nome": "Lucas",
    "outros": []
   },
-  "102499": {
-   "nome": "Jorge Henrique",
+  "99517": {
+   "nome": "Luciano Almeida",
    "outros": []
+  },
+  "103132": {
+   "nome": "Léo Silva",
+   "outros": [
+    "Leo Silva"
+   ]
   },
   "105957": {
    "nome": "Nicolás Lodeiro",
@@ -2246,8 +2260,10 @@
    "outros": []
   },
   "113865": {
-   "nome": "Ze Carlos",
-   "outros": []
+   "nome": "Zé Carlos",
+   "outros": [
+    "Ze Carlos"
+   ]
   },
   "114331": {
    "nome": "Juninho",
@@ -2267,10 +2283,6 @@
   },
   "120905": {
    "nome": "Joel Carli",
-   "outros": []
-  },
-  "122181": {
-   "nome": "Maurinho",
    "outros": []
   },
   "125254": {
@@ -2296,12 +2308,6 @@
   "134636": {
    "nome": "Elkeson",
    "outros": []
-  },
-  "135310": {
-   "nome": "Wellington",
-   "outros": [
-    "Wellington Oliveira dos Reis"
-   ]
   },
   "140728": {
    "nome": "Jefferson",
@@ -2344,8 +2350,10 @@
    "outros": []
   },
   "158225": {
-   "nome": "Bruno Cortes",
-   "outros": []
+   "nome": "Bruno Cortez",
+   "outros": [
+    "Bruno Cortes"
+   ]
   },
   "158295": {
    "nome": "Emerson Silva",
@@ -2638,8 +2646,10 @@
    ]
   },
   "259879": {
-   "nome": "Joao Victor",
-   "outros": []
+   "nome": "João Victor",
+   "outros": [
+    "Joao Victor"
+   ]
   },
   "266281": {
    "nome": "Lucas Halter",

@@ -32,6 +32,13 @@ Um único erro da ESPN (depois das tentativas automáticas) aborta a execução 
 ## Corrigir um nome
 Edite `dados/apelidos.csv` (colunas `id_espn;apelido;outros`; `outros` são nomes aceitos a mais, separados por `|`). Depois rode com `--sem-coleta` ou espere a próxima execução.
 
+## Corrigir um id da ESPN
+A ESPN às vezes registra o mesmo jogador com dois ids (feeds de Libertadores 2007, Sul-Americana 2006 e Mundial de Clubes, ou troca de id no meio do ano) e às vezes usa um id para dois jogadores. Isso muda o time, porque os minutos ficam divididos ou somados errado. Para corrigir, edite `dados/correcoes-ids.csv` (colunas `sigla;ano;id_origem;id_destino`; `ano` pode ser `*` para todas as temporadas do clube; linhas com `#` são comentários):
+- fusão: `GRE;2007;96435;78961` faz o id `96435` contar como `78961` naquele clube-ano. Vale o nome da ESPN do id de destino;
+- separação: `FLA;*;113878;113878-FLA` dá um id próprio ao jogador do Flamengo. Use `<id>-<SIGLA>` ou `<id>-<SIGLA><ano>`; o nome vem do id de origem e o apelido se põe em `dados/apelidos.csv` com o id novo. Ids com hífen não são consultados no Wikidata.
+
+Numa partida em que os dois ids aparecem juntos, nada é reescrito (seriam jogadores diferentes). Para achar candidatos, rode `node ferramentas/ids-duplicados.mjs` (`--todos` mostra também os pares que não mudam o time e as temporadas não publicadas) e confira cada um antes de incluir. Depois rode com `--sem-coleta` e regenere o relatório de conferência.
+
 ## Adicionar um clube
 1. Inclua uma entrada em `CLUBES` (`js/config.js`) e o escudo em `img/`. Exemplos: Bahia, id ESPN `9967`, estadual `bra.camp.baiano` (se o código existir na ESPN); Bragantino, id `6079`, `bra.camp.paulista`.
 2. Rode `--clubes BAH --desde 2006 --ate <ano>` (use a sigla do clube novo).

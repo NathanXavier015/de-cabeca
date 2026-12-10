@@ -136,7 +136,7 @@
      "jogos": 18
     },
     {
-     "id": "120779",
+     "id": "101283",
      "pos": "DEF",
      "min": 1115,
      "tit": 13,
@@ -164,18 +164,18 @@
      "jogos": 10
     },
     {
+     "id": "107092",
+     "pos": "MEI",
+     "min": 1919,
+     "tit": 22,
+     "jogos": 22
+    },
+    {
      "id": "99143",
      "pos": "MEI",
      "min": 1317,
      "tit": 15,
      "jogos": 16
-    },
-    {
-     "id": "107092",
-     "pos": "MEI",
-     "min": 1138,
-     "tit": 13,
-     "jogos": 13
     },
     {
      "id": "119181",
@@ -455,16 +455,16 @@
     {
      "id": "77757",
      "pos": "DEF",
-     "min": 1890,
-     "tit": 21,
-     "jogos": 21
+     "min": 2070,
+     "tit": 23,
+     "jogos": 23
     },
     {
      "id": "134915",
      "pos": "DEF",
-     "min": 1822,
-     "tit": 21,
-     "jogos": 21
+     "min": 1975,
+     "tit": 23,
+     "jogos": 23
     },
     {
      "id": "75316",
@@ -476,9 +476,9 @@
     {
      "id": "77574",
      "pos": "DEF",
-     "min": 1200,
+     "min": 1257,
      "tit": 13,
-     "jogos": 15
+     "jogos": 16
     },
     {
      "id": "75205",
@@ -504,16 +504,16 @@
     {
      "id": "83942",
      "pos": "ATA",
-     "min": 1741,
-     "tit": 21,
-     "jogos": 21
+     "min": 1921,
+     "tit": 23,
+     "jogos": 23
     },
     {
      "id": "125506",
      "pos": "ATA",
-     "min": 1337,
-     "tit": 16,
-     "jogos": 16
+     "min": 1487,
+     "tit": 18,
+     "jogos": 18
     },
     {
      "id": "174474",
@@ -687,18 +687,18 @@
      "jogos": 39
     },
     {
+     "id": "186575",
+     "pos": "DEF",
+     "min": 3404,
+     "tit": 39,
+     "jogos": 39
+    },
+    {
      "id": "185994",
      "pos": "DEF",
      "min": 2378,
      "tit": 27,
      "jogos": 27
-    },
-    {
-     "id": "186575",
-     "pos": "DEF",
-     "min": 2268,
-     "tit": 26,
-     "jogos": 26
     },
     {
      "id": "156520",
@@ -1949,7 +1949,9 @@
   },
   "77757": {
    "nome": "Leonardo Silva",
-   "outros": []
+   "outros": [
+    "Léo Silva"
+   ]
   },
   "82413": {
    "nome": "Jonilson",
@@ -1990,12 +1992,16 @@
    "outros": []
   },
   "99142": {
-   "nome": "Márcinho",
-   "outros": []
+   "nome": "Marcinho",
+   "outros": [
+    "Márcinho"
+   ]
   },
   "99143": {
-   "nome": "Sérginho",
-   "outros": []
+   "nome": "Serginho",
+   "outros": [
+    "Sérginho"
+   ]
   },
   "99144": {
    "nome": "Rafael Miranda",
@@ -2057,10 +2063,6 @@
   },
   "119876": {
    "nome": "Welton Felipe",
-   "outros": []
-  },
-  "120779": {
-   "nome": "Mariano",
    "outros": []
   },
   "124068": {
@@ -2159,7 +2161,9 @@
   },
   "196822": {
    "nome": "Léo Silva",
-   "outros": []
+   "outros": [
+    "Leonardo Silva"
+   ]
   },
   "196826": {
    "nome": "Carlos",

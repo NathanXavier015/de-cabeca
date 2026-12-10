@@ -78,7 +78,7 @@
      "jogos": 20
     },
     {
-     "id": "95558",
+     "id": "95558-PAL2007",
      "pos": "MEI",
      "min": 1478,
      "tit": 16,
@@ -266,6 +266,13 @@
      "jogos": 17
     },
     {
+     "id": "83015",
+     "pos": "DEF",
+     "min": 1123,
+     "tit": 13,
+     "jogos": 14
+    },
+    {
      "id": "99062",
      "pos": "DEF",
      "min": 1034,
@@ -291,13 +298,6 @@
      "pos": "MEI",
      "min": 1085,
      "tit": 13,
-     "jogos": 13
-    },
-    {
-     "id": "114689",
-     "pos": "MEI",
-     "min": 958,
-     "tit": 11,
      "jogos": 13
     },
     {
@@ -2133,8 +2133,10 @@
    "outros": []
   },
   "69878": {
-   "nome": "Jorge Valdivia",
-   "outros": []
+   "nome": "Valdivia",
+   "outros": [
+    "Jorge Valdivia"
+   ]
   },
   "72655": {
    "nome": "Hernán Barcos",
@@ -2223,10 +2225,6 @@
    "nome": "Patrick Hiago",
    "outros": []
   },
-  "95558": {
-   "nome": "Caio Paulista",
-   "outros": []
-  },
   "96249": {
    "nome": "Leandro Amaro",
    "outros": []
@@ -2278,8 +2276,10 @@
    "outros": []
   },
   "106356": {
-   "nome": "Marcos Assunçao",
-   "outros": []
+   "nome": "Marcos Assunção",
+   "outros": [
+    "Marcos Assunçao"
+   ]
   },
   "106584": {
    "nome": "Wesley",
@@ -2306,12 +2306,10 @@
    "outros": []
   },
   "114065": {
-   "nome": "Joao Vitor",
-   "outros": []
-  },
-  "114689": {
-   "nome": "Fabinho Capixaba",
-   "outros": []
+   "nome": "João Vitor",
+   "outros": [
+    "Joao Vitor"
+   ]
   },
   "114761": {
    "nome": "Luan",
@@ -2354,16 +2352,21 @@
    "outros": []
   },
   "129515": {
-   "nome": "Jorge Valdívia",
-   "outros": []
+   "nome": "Valdivia",
+   "outros": [
+    "Jorge Valdívia",
+    "Jorge Valdivia"
+   ]
   },
   "130742": {
    "nome": "Danilo",
    "outros": []
   },
   "130743": {
-   "nome": "Mauricio Ramos",
-   "outros": []
+   "nome": "Maurício Ramos",
+   "outros": [
+    "Mauricio Ramos"
+   ]
   },
   "131186": {
    "nome": "Edmílson",
@@ -2586,6 +2589,12 @@
   "376481": {
    "nome": "Estêvão",
    "outros": []
+  },
+  "95558-PAL2007": {
+   "nome": "Caio",
+   "outros": [
+    "Caio Paulista"
+   ]
   }
  }
 }

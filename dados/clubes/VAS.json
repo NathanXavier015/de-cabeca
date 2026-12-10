@@ -30,72 +30,72 @@
     {
      "id": "75031",
      "pos": "GOL",
-     "min": 1710,
-     "tit": 19,
-     "jogos": 19
+     "min": 1890,
+     "tit": 21,
+     "jogos": 21
     },
     {
      "id": "75043",
      "pos": "DEF",
-     "min": 1620,
-     "tit": 18,
-     "jogos": 18
+     "min": 1800,
+     "tit": 20,
+     "jogos": 20
     },
     {
      "id": "75035",
      "pos": "DEF",
-     "min": 1350,
-     "tit": 15,
-     "jogos": 15
+     "min": 1530,
+     "tit": 17,
+     "jogos": 17
     },
     {
      "id": "75034",
+     "pos": "DEF",
+     "min": 900,
+     "tit": 10,
+     "jogos": 10
+    },
+    {
+     "id": "75037",
      "pos": "DEF",
      "min": 810,
      "tit": 9,
      "jogos": 9
     },
     {
-     "id": "75038",
-     "pos": "DEF",
-     "min": 720,
-     "tit": 8,
-     "jogos": 8
-    },
-    {
-     "id": "75037",
-     "pos": "DEF",
-     "min": 630,
-     "tit": 7,
-     "jogos": 7
+     "id": "75061",
+     "pos": "MEI",
+     "min": 1710,
+     "tit": 19,
+     "jogos": 19
     },
     {
      "id": "75048",
      "pos": "MEI",
-     "min": 1530,
-     "tit": 17,
-     "jogos": 17
+     "min": 1620,
+     "tit": 18,
+     "jogos": 18
     },
     {
      "id": "75053",
      "pos": "MEI",
-     "min": 1530,
-     "tit": 17,
-     "jogos": 17
-    },
-    {
-     "id": "75061",
-     "pos": "MEI",
-     "min": 1530,
-     "tit": 17,
-     "jogos": 17
+     "min": 1593,
+     "tit": 18,
+     "jogos": 18
     },
     {
      "id": "75047",
      "pos": "MEI",
-     "min": 1170,
-     "tit": 13,
-     "jogos": 13
+     "min": 1260,
+     "tit": 14,
+     "jogos": 14
+    },
+    {
+     "id": "74788",
+     "pos": "MEI",
+     "min": 798,
+     "tit": 9,
+     "jogos": 9
     },
     {
      "id": "85874",
@@ -381,13 +381,6 @@
      "jogos": 16
     },
     {
-     "id": "77759",
-     "pos": "DEF",
-     "min": 1170,
-     "tit": 13,
-     "jogos": 13
-    },
-    {
      "id": "119308",
      "pos": "MEI",
      "min": 2535,
@@ -414,6 +407,13 @@
      "min": 1300,
      "tit": 15,
      "jogos": 17
+    },
+    {
+     "id": "75511",
+     "pos": "MEI",
+     "min": 1292,
+     "tit": 15,
+     "jogos": 15
     },
     {
      "id": "99146",
@@ -510,11 +510,11 @@
      "jogos": 20
     },
     {
-     "id": "147552",
+     "id": "143883",
      "pos": "MEI",
-     "min": 1148,
+     "min": 1171,
      "tit": 12,
-     "jogos": 16
+     "jogos": 17
     },
     {
      "id": "99146",
@@ -2071,6 +2071,10 @@
    "nome": "Pablo Guiñazú",
    "outros": []
   },
+  "74788": {
+   "nome": "Faioli",
+   "outros": []
+  },
   "74876": {
    "nome": "Renato Silva",
    "outros": [
@@ -2137,16 +2141,16 @@
    "nome": "Silvio Luiz",
    "outros": []
   },
+  "75511": {
+   "nome": "Zé Roberto",
+   "outros": []
+  },
   "77615": {
    "nome": "Guilherme",
    "outros": []
   },
   "77638": {
    "nome": "Wagner",
-   "outros": []
-  },
-  "77759": {
-   "nome": "Márcio Ferreira",
    "outros": []
   },
   "82413": {
@@ -2196,8 +2200,10 @@
    ]
   },
   "94240": {
-   "nome": "Romulo",
-   "outros": []
+   "nome": "Rômulo",
+   "outros": [
+    "Romulo"
+   ]
   },
   "94287": {
    "nome": "Nilton",
@@ -2224,8 +2230,10 @@
    "outros": []
   },
   "99143": {
-   "nome": "Sérginho",
-   "outros": []
+   "nome": "Serginho",
+   "outros": [
+    "Sérginho"
+   ]
   },
   "99146": {
    "nome": "Eder Luis",
@@ -2339,16 +2347,16 @@
    "nome": "Leonardo Gil",
    "outros": []
   },
+  "143883": {
+   "nome": "Allan",
+   "outros": []
+  },
   "144162": {
    "nome": "Douglas Silva",
    "outros": []
   },
   "147341": {
    "nome": "Gary Medel",
-   "outros": []
-  },
-  "147552": {
-   "nome": "Marcio Careca",
    "outros": []
   },
   "152333": {
@@ -2466,8 +2474,10 @@
    "outros": []
   },
   "199071": {
-   "nome": "Kleber",
-   "outros": []
+   "nome": "Kléber",
+   "outros": [
+    "Kleber"
+   ]
   },
   "199678": {
    "nome": "Paulão",

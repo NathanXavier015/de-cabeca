@@ -1,14 +1,18 @@
 ## Dúvidas
 
-- Athletico-PR · 2015 · DEF · ESPN "Ricardo Cardoso Martins" (id 102450) · palpite: não sei (o Wikidata só mostra um "Ricardo Martins" venezuelano; pode ser outro jogador)
-- Flamengo · 2013 · MEI · ESPN "Elias Da Silva" (id 158118) · palpite: Elias (o do Corinthians, que jogou no Flamengo em 2013), mas o nome de registro dele é outro
-- Grêmio · 2010 · DEF · ESPN "Da Costa Rodrigo" (id 84439) · palpite: Rodrigo (zagueiro)
-- Vasco · 2015 · MEI · ESPN "Julio dos Santos" (id 100047) · palpite: Julio dos Santos (já é o nome de futebol, paraguaio; o ⚠ fica só por ter 3 palavras)
-- Athletico-PR · 2014 · DEF · ESPN "Kieran Gibbons" (id 198973) · palpite: não sei; nome não parece de jogador do Athletico 2014 (erro da ESPN?)
-- Athletico-PR · 2014 · DEF · ESPN "Natanael Pimienta" (id 199766) · palpite: Natanael (lateral-esquerdo)
-- Palmeiras · 2007 · MEI · ESPN "Caio Paulista" (id 95558) · palpite: outro Caio (o Caio Paulista nasceu em 1998); o mesmo id aparece no São Paulo e no Fluminense recentes — a ESPN pode ter juntado dois jogadores
+- Vasco · 2015 · MEI · ESPN "Julio dos Santos" (id 100047) · já é o nome de futebol (paraguaio); o ⚠ fica só por ter 3 palavras (repetir o nome em apelidos.csv não tira o ⚠, então não foi posto)
+- Athletico-PR · 2014 · DEF · ESPN "Kieran Gibbons" (id 198973) · palpite: Cléberson (zagueiro do Athletico desde 2012 segundo o Wikidata), mas não dá para confirmar: o id tem 3.600 min em 2014 e aparece pouco em 2015–2017; a ESPN tem outro id "Cleberson" (114252) só em 2013. Nome mantido
+- Palmeiras · 2007 · MEI · ESPN "Caio Paulista" (id 95558) · separado como 95558-PAL2007 com apelido "Caio" (o Caio Paulista nasceu em 1998); conferir quem era esse Caio
 - Palmeiras · 2007 · DEF · ESPN "Irondino" (id 85624) · apelido posto: Dininho (o Wikidata liga "Irondino" ao Dininho) — conferir
-- Botafogo · 2007/2008 · MEI · ESPN "Túlio Lustosa Seixas Pinheiro" (id 94891) · apelido posto: Túlio Guerreiro (aceita "Túlio") — conferir qual dos dois a torcida usava
+- Flamengo · 2007 · ATA · "Souza": a ESPN tem três ids (96520 "José Ivanaldo De Souza", 77789 "Souza" e 77180 na Libertadores) que nunca aparecem na mesma escalação em 2007–2008 (só em jogos com escalação duplicada, descartados); juntados como um só (apelido Souza) — conferir se o Flamengo tinha dois Souza
+- Flamengo 2008–2010 e Athletico-PR 2011 · MEI · id 113878 "Kléber" separado como Kléberson (113878-FLA, 113878-CAP): o Kléber Gladiador jogava pelo Palmeiras nas mesmas datas; conferir o Athletico 2011 (não está no time)
+- Athletico-PR · 2006 · "Alan Bahia" da Sul-Americana (48612) juntado ao "Alan Pereira Costa" (77914), que já tinha o apelido Alan Bahia — conferir se é o mesmo
+- Grêmio · 2007 · "William" da Libertadores (96441, 180 min, meio-campo) juntado ao William Magrão; o outro "William" da Libertadores (96426) foi juntado ao William Machado (zagueiro)
+- Atlético-MG · 2009 · MEI · "Renan" (83930, jul–nov, 633 min) e "Renan Fernandes Garcia" (102158, até jun) nunca jogam juntos; se forem o mesmo, Renan entra no time no lugar de Júnior. Não juntados: o 83930 aparece no Cruzeiro em jul/2007, quando o Renan Garcia jogava no Atlético
+- Fluminense · 2008 · "Gabriel" (107341, meio/lateral) e "Gabriel" (115368, lateral, depois Grêmio e Inter) nunca jogam juntos; se forem o mesmo, Gabriel entra no lugar de Roger. Não juntados
+- Santos · 2010 · "Wesley dos Santos" (145081, 500 min, defensor) e Wesley (106584) nunca jogam juntos; se forem o mesmo, Wesley entra no lugar de Roberto Brum. Não juntados (o nome não bate com o do Wesley)
+- Grêmio 2007 "Lucio" (47380, 1.080 min na Libertadores) e Internacional 2006/2007 "Índio" (Mundial e Libertadores) não têm id equivalente nos outros campeonatos do ano; ficaram como estão (não mudam o time)
+- Corinthians 2026 "Matheus Pereira" (216098) e Botafogo 2026 "Lucas Villalba" (176810): mesmo id dos jogadores do Cruzeiro, com jogos nas mesmas datas; separados (216098-COR, 176810-BOT2026) com o nome da ESPN, que provavelmente está errado. Nenhum dos dois entra no time de 2026
 
 ## Atlético-MG (CAM) · ano confiável 2017
 
@@ -18,7 +22,7 @@ Competições: Brasileirão 26/38
 
 Avisos: Sem o Mineiro: a fonte não tem os jogos do estadual deste ano. · 12 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Diego (900 min) · DEF Marcos (2.026 min) · DEF Thiago Feltri (1.955 min) · DEF Coelho (1.546 min) · DEF Leandro Almeida (1.350 min) · MEI Bilu (1.761 min) · MEI Márcinho (1.139 min) · MEI Xaves (1.085 min) · MEI Rafael Miranda (1.031 min) · ATA Eder Luis (2.001 min) · ATA Danilinho (1.800 min)
+GOL Diego (900 min) · DEF Marcos (2.026 min) · DEF Thiago Feltri (1.955 min) · DEF Coelho (1.546 min) · DEF Leandro Almeida (1.350 min) · MEI Bilu (1.761 min) · MEI Marcinho (1.139 min) · MEI Xaves (1.085 min) · MEI Rafael Miranda (1.031 min) · ATA Eder Luis (2.001 min) · ATA Danilinho (1.800 min)
 
 ### 2008 · dados parciais
 
@@ -26,7 +30,7 @@ Competições: Brasileirão 22/38 · Sul-Americana 1/2
 
 Avisos: Sem o Mineiro: a fonte não tem os jogos do estadual deste ano. · 17 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Edson (1.503 min) · DEF Leandro Almeida (1.565 min) · DEF Mariano (1.115 min) · DEF César Prates (1.012 min) · DEF Vinícius (945 min) · DEF Marcos (900 min) · MEI Sérginho (1.317 min) · MEI Márcio Araújo (1.138 min) · MEI Renan Oliveira (1.020 min) · MEI Dejan Petkovic (886 min) · ATA Marques (950 min)
+GOL Edson (1.503 min) · DEF Leandro Almeida (1.565 min) · DEF Mariano (1.115 min) · DEF César Prates (1.012 min) · DEF Vinícius (945 min) · DEF Marcos (900 min) · MEI Márcio Araújo (1.919 min) · MEI Serginho (1.317 min) · MEI Renan Oliveira (1.020 min) · MEI Dejan Petkovic (886 min) · ATA Marques (950 min)
 
 ### 2009 · dados parciais
 
@@ -50,7 +54,7 @@ Competições: Brasileirão 18/38 · Copa do Brasil 0/2 · Libertadores 6/14 · 
 
 Avisos: Sem o Mineiro: a fonte não tem os jogos do estadual deste ano. · 30 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Victor (1.800 min) · DEF Leonardo Silva (1.890 min) · DEF Marcos Rocha (1.822 min) · DEF Réver (1.445 min) · DEF Júnior César (1.200 min) · MEI Pierre (2.020 min) · MEI Josué (1.459 min) · MEI Ronaldinho (1.260 min) · ATA Diego Tardelli (1.741 min) · ATA Jô (1.337 min) · ATA Luan (1.328 min)
+GOL Victor (1.800 min) · DEF Leonardo Silva (2.070 min) · DEF Marcos Rocha (1.975 min) · DEF Réver (1.445 min) · DEF Júnior César (1.257 min) · MEI Pierre (2.020 min) · MEI Josué (1.459 min) · MEI Ronaldinho (1.260 min) · ATA Diego Tardelli (1.921 min) · ATA Jô (1.487 min) · ATA Luan (1.328 min)
 
 ### 2014 · dados parciais
 
@@ -66,7 +70,7 @@ Competições: Brasileirão 38/38 · Copa do Brasil 2/2 · Libertadores 8/8
 
 Avisos: Sem o Mineiro: a fonte não tem os jogos do estadual deste ano.
 
-GOL Victor (4.320 min) · DEF Jemerson (4.050 min) · DEF Léo Silva (3.458 min) · DEF Marcos Rocha (2.378 min) · DEF Douglas Santos (2.268 min) · MEI Rafael Carioca (4.040 min) · MEI Leandro Donizete (3.045 min) · MEI Luan (2.894 min) · MEI Giovanni Augusto (2.886 min) · MEI Dátolo (2.568 min) · ATA Lucas Pratto (3.800 min)
+GOL Victor (4.320 min) · DEF Jemerson (4.050 min) · DEF Léo Silva (3.458 min) · DEF Douglas Santos (3.404 min) · DEF Marcos Rocha (2.378 min) · MEI Rafael Carioca (4.040 min) · MEI Leandro Donizete (3.045 min) · MEI Luan (2.894 min) · MEI Giovanni Augusto (2.886 min) · MEI Dátolo (2.568 min) · ATA Lucas Pratto (3.800 min)
 
 ### 2016 · dados parciais
 
@@ -148,7 +152,7 @@ Competições: Brasileirão 21/38 · Sul-Americana 8/8
 
 Avisos: 17 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Cléber (1.710 min) · DEF Danilo (1.800 min) · DEF João Leonardo (1.800 min) · DEF Jancarlos (1.260 min) · DEF Michel (1.260 min) · MEI Cristian (1.800 min) · MEI Marcos Aurelio (1.530 min) · MEI Erandir (1.350 min) · ATA Ferreira (1.800 min) · ATA Denis Marques (1.710 min) · ATA Alan Bahia (1.170 min)
+GOL Cléber (2.340 min) · DEF Danilo (2.520 min) · DEF João Leonardo (2.340 min) · DEF Michel (1.980 min) · DEF Jancarlos (1.834 min) · MEI Cristian (2.412 min) · MEI Marcos Aurélio (2.015 min) · MEI Erandir (1.960 min) · ATA Ferreira (2.476 min) · ATA Denis Marques (2.381 min) · ATA Alan Bahia (1.530 min)
 
 ### 2007 · dados parciais
 
@@ -164,7 +168,7 @@ Competições: Brasileirão 23/38 · Sul-Americana 1/2
 
 Avisos: 16 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Renan (1.800 min) · DEF Manoel (1.890 min) · DEF Marcelo Oliveira (1.326 min) · DEF Fabricio Silva (924 min) · DEF Heracles (921 min) · MEI Deivid (1.867 min) · MEI Cléber Santana (1.338 min) · MEI Madson (961 min) · MEI Paulo Baier (948 min) · ATA Marcinho (1.194 min) · ATA Joffre Guerrón (1.091 min)
+GOL Renan (1.800 min) · DEF Manoel (1.890 min) · DEF Marcelo Oliveira (1.326 min) · DEF Fabricio Silva (924 min) · DEF Héracles (921 min) · MEI Deivid (1.867 min) · MEI Cléber Santana (1.338 min) · MEI Madson (961 min) · MEI Paulo Baier (948 min) · ATA Marcinho (1.194 min) · ATA Joffre Guerrón (1.091 min)
 
 ### 2014 · dados parciais
 
@@ -172,7 +176,7 @@ Competições: Brasileirão 37/38 · Copa do Brasil 0/2 · Libertadores 8/8
 
 Avisos: 3 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Weverton (3.780 min) · DEF Kieran Gibbons (3.600 min) · DEF Natanael Pimienta (3.387 min) · DEF Sueliton (3.187 min) · MEI Deivid (3.239 min) · MEI Marcão (2.666 min) · MEI Paulinho Dias (2.262 min) · MEI Bady (1.649 min) · ATA Marcelo Cirino (2.985 min) · ATA Douglas Coutinho (1.636 min) · ATA Ederson (1.542 min)
+GOL Weverton (3.780 min) · DEF Kieran Gibbons (3.600 min) · DEF Natanael (3.387 min) · DEF Sueliton (3.187 min) · MEI Deivid (3.239 min) · MEI Marcão (2.666 min) · MEI Paulinho Dias (2.262 min) · MEI Bady (1.649 min) · ATA Marcelo Cirino (2.985 min) · ATA Douglas Coutinho (1.636 min) · ATA Ederson (1.542 min)
 
 ### 2015 · dados parciais
 
@@ -180,7 +184,7 @@ Competições: Brasileirão 38/38 · Copa do Brasil 0/4 · Sul-Americana 6/6
 
 Avisos: 4 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Weverton (3.780 min) · DEF Eduardo (3.353 min) · DEF Ricardo Cardoso Martins (3.206 min) · DEF Cristián Vilches (2.311 min) · DEF Sidcley (2.183 min) · DEF Gustavo Schiavolin (1.279 min) · MEI Otávio (3.368 min) · MEI Marcão (2.621 min) · MEI Hernani (2.514 min) · MEI Nikão (2.464 min) · ATA Walter (2.883 min)
+GOL Weverton (3.780 min) · DEF Eduardo (3.353 min) · DEF Kadu (3.206 min) · DEF Cristián Vilches (2.311 min) · DEF Sidcley (2.183 min) · DEF Gustavo Schiavolin (1.279 min) · MEI Otávio (3.368 min) · MEI Marcão (2.621 min) · MEI Hernani (2.514 min) · MEI Nikão (2.464 min) · ATA Walter (2.883 min)
 
 ### 2016 · dados parciais
 
@@ -254,8 +258,6 @@ Avisos: 2 jogos sem escalação confiável ficaram fora da conta.
 
 GOL Santos (2.250 min) · DEF Léo (2.473 min) · DEF Lucas Esquivel (2.126 min) · DEF Gastón Benavídez (1.891 min) · DEF Arthur Dias (1.466 min) · MEI Bruno Zapelli (2.943 min) · MEI Filipinho (2.373 min) · MEI Patrick (2.296 min) · MEI Luiz Fernando (2.073 min) · ATA Kevin Viveros (1.951 min) · ATA Stiven Mendoza (1.633 min)
 
-⚠ Ricardo Cardoso Martins (id 102450)
-
 ## Botafogo (BOT) · ano confiável 2016
 
 ### 2007 · dados parciais
@@ -264,7 +266,7 @@ Competições: Brasileirão 26/38 · Carioca 15/16 · Sul-Americana 4/4
 
 Avisos: 13 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Júlio César (2.160 min) · DEF Juninho (3.510 min) · DEF Renato Silva (1.730 min) · MEI Joílson (3.551 min) · MEI Leandro Guerreiro (3.510 min) · MEI Lúcio Flávio (3.159 min) · MEI Túlio Guerreiro (2.746 min) · MEI Zé Roberto (2.719 min) · MEI Aléx (1.764 min) · MEI Diguinho (1.730 min) · ATA Dodô (3.143 min)
+GOL Júlio César (2.160 min) · DEF Juninho (3.510 min) · DEF Luciano Almeida (2.080 min) · MEI Joílson (3.551 min) · MEI Leandro Guerreiro (3.510 min) · MEI Lúcio Flávio (3.159 min) · MEI Túlio (2.746 min) · MEI Zé Roberto (2.719 min) · MEI Alex (1.764 min) · ATA Dodô (3.143 min) · ATA Jorge Henrique (2.860 min)
 
 ### 2008 · dados parciais
 
@@ -272,7 +274,7 @@ Competições: Brasileirão 28/38 · Carioca 19/21 · Sul-Americana 1/6
 
 Avisos: 17 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Juan Castillo (2.625 min) · DEF Renato Silva (3.500 min) · DEF Triguinho (2.955 min) · DEF André Luis (2.441 min) · DEF Ze Carlos (1.858 min) · MEI Lúcio Flávio (3.496 min) · MEI Diguinho (3.324 min) · MEI Jorge Henrique (2.937 min) · MEI Alessandro (2.639 min) · MEI Túlio Guerreiro (2.171 min) · ATA Wellington Paulista (3.160 min)
+GOL Juan Castillo (2.625 min) · DEF Renato Silva (3.500 min) · DEF Triguinho (2.955 min) · DEF André Luis (2.441 min) · DEF Zé Carlos (1.858 min) · MEI Lúcio Flávio (3.496 min) · MEI Diguinho (3.324 min) · MEI Jorge Henrique (2.937 min) · MEI Alessandro (2.639 min) · MEI Túlio (2.171 min) · ATA Wellington Paulista (3.160 min)
 
 ### 2009 · dados parciais
 
@@ -280,7 +282,7 @@ Competições: Brasileirão 18/38 · Carioca 13/21 · Sul-Americana 2/6
 
 Avisos: 32 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Renan (1.440 min) · DEF Alessandro (2.514 min) · DEF Juninho (2.493 min) · DEF Emerson (1.707 min) · DEF Eduardo (1.306 min) · DEF Wellington (1.056 min) · MEI Leandro Guerreiro (2.773 min) · MEI Lúcio Flávio (1.425 min) · MEI Thiaguinho (1.306 min) · MEI Maurinho (1.153 min) · ATA Victor Simões (2.327 min)
+GOL Renan (1.440 min) · DEF Alessandro (2.514 min) · DEF Juninho (2.493 min) · DEF Emerson (1.707 min) · DEF Eduardo (1.306 min) · MEI Leandro Guerreiro (2.773 min) · MEI Lúcio Flávio (1.425 min) · MEI Léo Silva (1.344 min) · MEI Thiaguinho (1.306 min) · ATA Victor Simões (2.327 min) · ATA Reinaldo (1.202 min)
 
 ### 2010 · dados parciais
 
@@ -288,7 +290,7 @@ Competições: Brasileirão 22/38 · Carioca 16/19
 
 Avisos: 19 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Jefferson (3.014 min) · DEF Antonio Carlos (2.754 min) · DEF Fábio Ferreira (1.924 min) · MEI Leandro Guerreiro (3.132 min) · MEI Alessandro (2.789 min) · MEI Marcelo (2.700 min) · MEI Leandro Fahel (2.561 min) · MEI Lúcio Flávio (2.351 min) · MEI Somalia (1.836 min) · ATA Germán Herrera (2.305 min) · ATA Sebastián Abreu (1.890 min)
+GOL Jefferson (3.014 min) · DEF Antonio Carlos (2.754 min) · DEF Fábio Ferreira (1.924 min) · MEI Leandro Guerreiro (3.132 min) · MEI Alessandro (2.789 min) · MEI Marcelo (2.700 min) · MEI Leandro Fahel (2.561 min) · MEI Lúcio Flávio (2.351 min) · MEI Somália (1.836 min) · ATA Germán Herrera (2.305 min) · ATA Sebastián Abreu (1.890 min)
 
 ### 2011 · dados parciais
 
@@ -296,7 +298,7 @@ Competições: Brasileirão 26/38 · Carioca 8/15 · Sul-Americana 0/4
 
 Avisos: 23 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Jefferson (2.700 min) · DEF Antonio Carlos (2.509 min) · DEF Fábio Ferreira (2.070 min) · DEF Bruno Cortes (1.677 min) · DEF Lucas (1.608 min) · MEI Marcelo Mattos (2.278 min) · MEI Elkeson (1.844 min) · MEI Renato (1.800 min) · ATA Maicosuel (2.157 min) · ATA Germán Herrera (2.051 min) · ATA Sebastián Abreu (1.872 min)
+GOL Jefferson (2.700 min) · DEF Antonio Carlos (2.509 min) · DEF Fábio Ferreira (2.070 min) · DEF Bruno Cortez (1.677 min) · DEF Lucas (1.608 min) · MEI Marcelo Mattos (2.278 min) · MEI Elkeson (1.844 min) · MEI Renato (1.800 min) · ATA Maicosuel (2.157 min) · ATA Germán Herrera (2.051 min) · ATA Sebastián Abreu (1.872 min)
 
 ### 2012 · dados parciais
 
@@ -376,13 +378,13 @@ Competições: Brasileirão 37/38 · Copa do Brasil 4/4 · Carioca 13/13
 
 Avisos: 1 jogo sem escalação confiável ficou fora da conta.
 
-GOL Gatito Fernández (3.800 min) · DEF Daniel Borges (3.044 min) · DEF Kanu (2.752 min) · DEF Víctor Cuesta (2.479 min) · DEF Renzo Saravia (1.998 min) · MEI Tchê Tchê (2.473 min) · MEI Joao Victor (1.883 min) · MEI Lucas Fernandes (1.710 min) · MEI Jeffinho (1.697 min) · ATA Erison (2.183 min) · ATA Matheus Nascimento (1.641 min)
+GOL Gatito Fernández (3.800 min) · DEF Daniel Borges (3.044 min) · DEF Kanu (2.752 min) · DEF Víctor Cuesta (2.479 min) · DEF Renzo Saravia (1.998 min) · MEI Tchê Tchê (2.473 min) · MEI João Victor (1.883 min) · MEI Lucas Fernandes (1.710 min) · MEI Jeffinho (1.697 min) · ATA Erison (2.183 min) · ATA Matheus Nascimento (1.641 min)
 
 ### 2023
 
 Competições: Brasileirão 38/38 · Copa do Brasil 6/6 · Carioca 14/14 · Sul-Americana 12/12
 
-GOL Lucas Perri (5.535 min) · DEF Víctor Cuesta (5.338 min) · DEF Adryelson (4.903 min) · DEF Leonel Di Plácido (3.778 min) · DEF Fernando Marçal (2.993 min) · MEI Tchê Tchê (4.733 min) · MEI Marlon Freitas (4.354 min) · MEI Carlos Eduardo (3.901 min) · MEI Joao Victor (3.442 min) · MEI Júnior Santos (2.818 min) · ATA Tiquinho Soares (3.972 min)
+GOL Lucas Perri (5.535 min) · DEF Víctor Cuesta (5.338 min) · DEF Adryelson (4.903 min) · DEF Leonel Di Plácido (3.778 min) · DEF Fernando Marçal (2.993 min) · MEI Tchê Tchê (4.733 min) · MEI Marlon Freitas (4.354 min) · MEI Carlos Eduardo (3.901 min) · MEI João Victor (3.442 min) · MEI Júnior Santos (2.818 min) · ATA Tiquinho Soares (3.972 min)
 
 ### 2024
 
@@ -406,7 +408,7 @@ Competições: Brasileirão 20/38 · Paulista 0/19 · Sul-Americana 4/4
 
 Avisos: 37 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Marcelo (1.620 min) · DEF Betão (1.620 min) · DEF Marinho (1.350 min) · MEI Marcelo Mattos (1.350 min) · MEI Roger (1.350 min) · MEI Rafael Moura (1.230 min) · MEI César (990 min) · MEI Magrão (990 min) · MEI Rosinei (990 min) · MEI Carlos Alberto (810 min) · ATA Márcio Amoroso (900 min)
+GOL Marcelo (1.980 min) · DEF Betão (1.980 min) · DEF Marinho (1.710 min) · MEI Marcelo Mattos (1.710 min) · MEI Roger (1.710 min) · MEI Rafael Moura (1.230 min) · MEI César (1.172 min) · MEI Magrão (1.170 min) · MEI Carlos Alberto (1.103 min) · MEI Rosinei (1.054 min) · ATA Márcio Amoroso (1.061 min)
 
 ### 2007 · dados parciais
 
@@ -430,7 +432,7 @@ Competições: Brasileirão 27/38 · Paulista 11/19 · Libertadores 1/8
 
 Avisos: 26 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Júlio César (2.160 min) · DEF Roberto Carlos (3.148 min) · DEF Alessandro (2.549 min) · DEF Chicão (2.403 min) · DEF William (2.048 min) · MEI Elias (3.076 min) · MEI Ralf (2.640 min) · MEI Jucilei (2.601 min) · MEI Bruno Cesario (1.685 min) · ATA Jorge Henrique (2.089 min) · ATA Iarley (1.941 min)
+GOL Júlio César (2.160 min) · DEF Roberto Carlos (3.148 min) · DEF William (2.858 min) · DEF Alessandro (2.549 min) · DEF Chicão (2.403 min) · MEI Elias (3.076 min) · MEI Ralf (2.640 min) · MEI Jucilei (2.601 min) · MEI Bruno César (1.685 min) · ATA Jorge Henrique (2.089 min) · ATA Iarley (1.941 min)
 
 ### 2011 · dados parciais
 
@@ -446,7 +448,7 @@ Competições: Brasileirão 31/38 · Paulista 18/20 · Libertadores 12/14 · Mun
 
 Avisos: 12 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Cassio (3.150 min) · DEF Fábio Santos (4.291 min) · DEF Chicão (3.452 min) · DEF Alessandro (3.152 min) · DEF Leandro Castán (2.413 min) · MEI Ralf (4.500 min) · MEI Paulinho (4.026 min) · MEI Danilo (3.415 min) · MEI Douglas (2.744 min) · ATA Emerson Sheik (2.466 min) · ATA Jorge Henrique (2.146 min)
+GOL Cássio (3.150 min) · DEF Fábio Santos (4.291 min) · DEF Chicão (3.452 min) · DEF Alessandro (3.152 min) · DEF Leandro Castán (2.413 min) · MEI Ralf (4.500 min) · MEI Paulinho (4.026 min) · MEI Danilo (3.415 min) · MEI Douglas (2.744 min) · ATA Emerson Sheik (2.466 min) · ATA Jorge Henrique (2.146 min)
 
 ### 2013 · dados parciais
 
@@ -454,7 +456,7 @@ Competições: Brasileirão 29/38 · Copa do Brasil 1/4 · Paulista 23/23 · Lib
 
 Avisos: 17 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Cassio (2.924 min) · DEF Gil (4.660 min) · DEF Edenilson (3.700 min) · DEF Paulo André (3.495 min) · DEF Fábio Santos (2.718 min) · MEI Ralf (4.276 min) · MEI Danilo (3.047 min) · MEI Guilherme (2.611 min) · ATA Romarinho (3.378 min) · ATA Emerson Sheik (3.306 min) · ATA Paolo Guerrero (2.509 min)
+GOL Cássio (2.924 min) · DEF Gil (4.660 min) · DEF Edenilson (3.700 min) · DEF Paulo André (3.495 min) · DEF Fábio Santos (2.718 min) · MEI Ralf (4.276 min) · MEI Danilo (3.047 min) · MEI Guilherme (2.611 min) · ATA Romarinho (3.378 min) · ATA Emerson Sheik (3.306 min) · ATA Paolo Guerrero (2.509 min)
 
 ### 2014
 
@@ -572,7 +574,7 @@ Competições: Brasileirão 27/38 · Copa do Brasil 0/7
 
 Avisos: Sem o Mineiro: a fonte não tem os jogos do estadual deste ano. · 18 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Fábio (2.340 min) · DEF Egídio (2.156 min) · DEF Dedé (1.980 min) · DEF Bruno Rodrigo (1.958 min) · DEF Ceará (1.665 min) · MEI Éverton (2.037 min) · MEI Nilton (1.950 min) · MEI Ricardo Goulart (1.655 min) · MEI Lucas Silva (1.003 min) · ATA Willian (1.124 min) · ATA Borges (962 min)
+GOL Fábio (2.340 min) · DEF Egídio (2.156 min) · DEF Dedé (1.980 min) · DEF Bruno Rodrigo (1.958 min) · DEF Ceará (1.665 min) · MEI Everton Ribeiro (2.037 min) · MEI Nilton (1.950 min) · MEI Ricardo Goulart (1.655 min) · MEI Lucas Silva (1.003 min) · ATA Willian (1.124 min) · ATA Borges (962 min)
 
 ### 2014 · dados parciais
 
@@ -674,7 +676,7 @@ Competições: Brasileirão 27/38 · Carioca 13/16 · Libertadores 8/8
 
 Avisos: 14 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Bruno (3.420 min) · DEF Léo Moura (3.240 min) · DEF Juan (3.234 min) · DEF Ronaldo Angelim (2.880 min) · DEF Fabio Luciano (1.476 min) · MEI Renato Augusto (2.171 min) · MEI Jailton (1.659 min) · MEI Cristian (1.564 min) · MEI Rômulo (1.513 min) · MEI Paulinho (1.440 min) · ATA Souza (1.289 min)
+GOL Bruno (4.140 min) · DEF Léo Moura (3.960 min) · DEF Juan (3.909 min) · DEF Ronaldo Angelim (3.420 min) · MEI Renato Augusto (2.881 min) · MEI Paulinho (2.129 min) · MEI Irineu (1.779 min) · MEI Renato Abreu (1.710 min) · MEI Jailton (1.659 min) · MEI Cristian (1.564 min) · ATA Souza (2.683 min)
 
 ### 2008 · dados parciais
 
@@ -682,7 +684,7 @@ Competições: Brasileirão 25/38 · Carioca 15/20 · Libertadores 3/8
 
 Avisos: 23 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Bruno (3.510 min) · DEF Ronaldo Angelim (3.346 min) · DEF Léo Moura (3.280 min) · DEF Juan (3.082 min) · DEF Fabio Luciano (2.947 min) · MEI Jailton (2.819 min) · MEI Toró (2.354 min) · MEI Kléber (1.809 min) · MEI Cristian (1.638 min) · ATA Ibson (2.962 min) · ATA Obina (1.807 min)
+GOL Bruno (3.510 min) · DEF Ronaldo Angelim (3.346 min) · DEF Léo Moura (3.280 min) · DEF Juan (3.082 min) · DEF Fábio Luciano (2.947 min) · MEI Jailton (2.819 min) · MEI Toró (2.354 min) · MEI Kléberson (1.809 min) · MEI Cristian (1.638 min) · ATA Ibson (2.962 min) · ATA Obina (1.807 min)
 
 ### 2009 · dados parciais
 
@@ -690,7 +692,7 @@ Competições: Brasileirão 13/38 · Carioca 13/20 · Sul-Americana 1/2
 
 Avisos: 33 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Bruno (2.313 min) · DEF Léo Moura (2.036 min) · DEF Ronaldo Angelim (1.980 min) · DEF Juan (1.462 min) · DEF Fabio Luciano (1.080 min) · MEI Airton (1.780 min) · MEI Everton (1.486 min) · MEI Willians (1.372 min) · MEI Zé Roberto (1.208 min) · MEI Kléber (1.030 min) · ATA Ibson (1.394 min)
+GOL Bruno (2.313 min) · DEF Léo Moura (2.036 min) · DEF Ronaldo Angelim (1.980 min) · DEF Juan (1.462 min) · DEF Fábio Luciano (1.080 min) · MEI Airton (1.780 min) · MEI Everton (1.486 min) · MEI Willians (1.372 min) · MEI Zé Roberto (1.208 min) · MEI Kléberson (1.030 min) · ATA Ibson (1.394 min)
 
 ### 2010 · dados parciais
 
@@ -698,7 +700,7 @@ Competições: Brasileirão 21/38 · Carioca 13/18 · Libertadores 3/10
 
 Avisos: 29 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Bruno (1.620 min) · DEF Léo Moura (2.862 min) · DEF Juan (2.702 min) · DEF Ronaldo Angelim (2.130 min) · DEF David Braz (1.445 min) · MEI Willians (2.465 min) · MEI Kléber (1.838 min) · MEI Toró (1.418 min) · MEI Dejan Petkovic (1.396 min) · MEI Vinícius Pacheco (1.329 min) · ATA Vágner Love (1.319 min)
+GOL Bruno (1.620 min) · DEF Léo Moura (2.862 min) · DEF Juan (2.702 min) · DEF Ronaldo Angelim (2.130 min) · DEF David Braz (1.445 min) · MEI Willians (2.465 min) · MEI Kléberson (1.838 min) · MEI Toró (1.418 min) · MEI Dejan Petkovic (1.396 min) · MEI Vinícius Pacheco (1.329 min) · ATA Vágner Love (1.319 min)
 
 ### 2011 · dados parciais
 
@@ -722,7 +724,7 @@ Competições: Brasileirão 15/38 · Copa do Brasil 5/14 · Carioca 16/16
 
 Avisos: 32 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Felipe (2.610 min) · DEF Léo Moura (2.668 min) · DEF Wallace (2.340 min) · DEF Joao Paulo (2.246 min) · DEF Marcos González (1.401 min) · MEI Elias Da Silva (2.611 min) · MEI Amaral (1.395 min) · MEI Luiz Antônio (1.381 min) · MEI Gabriel (1.354 min) · ATA Hernane (2.587 min) · ATA Rafinha (1.651 min)
+GOL Felipe (2.610 min) · DEF Léo Moura (2.668 min) · DEF Wallace (2.340 min) · DEF João Paulo (2.246 min) · DEF Marcos González (1.401 min) · MEI Elias (2.611 min) · MEI Amaral (1.395 min) · MEI Luiz Antônio (1.381 min) · MEI Gabriel (1.354 min) · ATA Hernane (2.587 min) · ATA Rafinha (1.651 min)
 
 ### 2014 · dados parciais
 
@@ -730,7 +732,7 @@ Competições: Brasileirão 38/38 · Copa do Brasil 6/6 · Carioca 4/18 · Liber
 
 Avisos: 14 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Paulo Victor (3.150 min) · DEF Léo Moura (3.641 min) · DEF Wallace Reis (3.616 min) · DEF João Paulo (2.797 min) · DEF Samir (2.615 min) · MEI Éverton (3.595 min) · MEI Márcio Araújo (3.351 min) · MEI Héctor Canteros (2.484 min) · MEI Victor Cáceres (2.250 min) · MEI Luiz Antonio (1.958 min) · ATA Alecsandro (2.647 min)
+GOL Paulo Victor (3.150 min) · DEF Léo Moura (3.641 min) · DEF Wallace Reis (3.616 min) · DEF João Paulo (2.797 min) · DEF Samir (2.615 min) · MEI Éverton (3.595 min) · MEI Márcio Araújo (3.351 min) · MEI Héctor Canteros (2.484 min) · MEI Victor Cáceres (2.250 min) · MEI Luiz Antônio (1.958 min) · ATA Alecsandro (2.647 min)
 
 ### 2015 · dados parciais
 
@@ -808,8 +810,6 @@ Avisos: Carioca: só 4 jogos na fonte.
 
 GOL Agustín Rossi (5.760 min) · DEF Léo Pereira (5.192 min) · DEF Léo Ortiz (4.201 min) · DEF Alex Sandro (3.040 min) · DEF Guillermo Varela (2.986 min) · MEI Arrascaeta (4.071 min) · MEI Luiz Araújo (3.134 min) · MEI Gonzalo Plata (2.970 min) · MEI Erick Pulgar (2.755 min) · MEI Jorginho (2.472 min) · ATA Bruno Henrique (3.204 min)
 
-⚠ Elias Da Silva (id 158118)
-
 ## Fluminense (FLU) · ano confiável 2016
 
 ### 2007 · dados parciais
@@ -818,7 +818,7 @@ Competições: Brasileirão 27/38 · Carioca 11/11
 
 Avisos: 11 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Fernando Henrique (2.610 min) · DEF Luiz Alberto (2.790 min) · DEF Junior César (2.700 min) · DEF Thiago Silva (2.610 min) · DEF Roger (2.026 min) · DEF Carlinhos (1.876 min) · MEI Arouca (2.753 min) · MEI Romeu (1.709 min) · MEI Fabinho (1.581 min) · ATA Alex Dias (2.028 min) · ATA Thiago Neves (1.954 min)
+GOL Fernando Henrique (2.610 min) · DEF Luiz Alberto (2.790 min) · DEF Júnior César (2.700 min) · DEF Thiago Silva (2.610 min) · DEF Roger (2.026 min) · DEF Carlinhos (1.876 min) · MEI Arouca (2.753 min) · MEI Cícero (1.833 min) · MEI Romeu (1.709 min) · ATA Alex Dias (2.028 min) · ATA Thiago Neves (1.954 min)
 
 ### 2008 · dados parciais
 
@@ -826,7 +826,7 @@ Competições: Brasileirão 28/38 · Carioca 14/18 · Libertadores 6/14
 
 Avisos: 22 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Fernando Henrique (3.240 min) · DEF Luiz Alberto (3.330 min) · DEF Junior César (2.632 min) · DEF Thiago Silva (2.104 min) · DEF Roger (1.468 min) · MEI Arouca (3.346 min) · MEI Darío Conca (3.317 min) · MEI Fabinho (2.119 min) · MEI Ygor (1.714 min) · ATA Washington (3.558 min) · ATA Thiago Neves (1.536 min)
+GOL Fernando Henrique (3.240 min) · DEF Luiz Alberto (3.330 min) · DEF Júnior César (2.632 min) · DEF Thiago Silva (2.104 min) · DEF Roger (1.468 min) · MEI Arouca (3.346 min) · MEI Darío Conca (3.317 min) · MEI Fabinho (2.119 min) · MEI Ygor (1.714 min) · ATA Washington (3.558 min) · ATA Thiago Neves (1.536 min)
 
 ### 2009 · dados parciais
 
@@ -834,7 +834,7 @@ Competições: Brasileirão 13/38 · Carioca 14/17 · Sul-Americana 3/10
 
 Avisos: 35 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Fernando Henrique (1.260 min) · DEF Luiz Alberto (1.800 min) · DEF Edcarlos (1.440 min) · DEF Wellington (1.222 min) · DEF Leandro (941 min) · DEF João Paulo (851 min) · MEI Darío Conca (2.507 min) · MEI Diguinho (1.255 min) · MEI Diogo (1.031 min) · ATA Fred (1.199 min) · ATA Thiago Neves (1.020 min)
+GOL Fernando Henrique (1.260 min) · DEF Luiz Alberto (1.800 min) · DEF Mariano (1.546 min) · DEF Edcarlos (1.440 min) · DEF Wellington (1.222 min) · DEF Leandro (941 min) · MEI Darío Conca (2.507 min) · MEI Diguinho (1.255 min) · MEI Diogo (1.031 min) · ATA Fred (1.199 min) · ATA Thiago Neves (1.020 min)
 
 ### 2010 · dados parciais
 
@@ -866,7 +866,7 @@ Competições: Brasileirão 17/38 · Copa do Brasil 0/2 · Carioca 18/18 · Libe
 
 Avisos: 27 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Diego Cavalieri (2.790 min) · DEF Gum (2.427 min) · DEF Carlinhos (2.378 min) · DEF Leandro (2.313 min) · DEF Bruno Vieira (2.198 min) · DEF Digão (1.800 min) · MEI Edinho (2.750 min) · MEI Wagner (2.623 min) · MEI Jean (2.588 min) · MEI Rhayner (2.193 min) · ATA Rafael Sobis (2.459 min)
+GOL Diego Cavalieri (2.790 min) · DEF Gum (2.427 min) · DEF Carlinhos (2.378 min) · DEF Leandro (2.313 min) · DEF Bruno Vieira (2.198 min) · DEF Digão (1.800 min) · MEI Edinho (2.750 min) · MEI Wagner (2.623 min) · MEI Jean (2.588 min) · MEI Rhayner (2.193 min) · ATA Rafael Sóbis (2.459 min)
 
 ### 2014 · dados parciais
 
@@ -962,7 +962,7 @@ Competições: Brasileirão 22/38 · Gaúcho 16/19 · Libertadores 14/14
 
 Avisos: 19 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Sebastián Saja (2.610 min) · DEF William (2.610 min) · DEF Patrício (1.827 min) · DEF Patricio (1.260 min) · MEI Diego Souza (2.420 min) · MEI Tcheco (2.027 min) · MEI Ramón (1.764 min) · MEI Sandro Goiano (1.753 min) · MEI Carlos Eduardo (1.328 min) · ATA Tuta (1.911 min) · ATA Éverton (1.329 min)
+GOL Sebastián Saja (3.870 min) · DEF William (3.780 min) · DEF Patrício (3.087 min) · DEF Rolando Schiavi (1.765 min) · DEF Teco (1.655 min) · MEI Diego Souza (3.428 min) · MEI Tcheco (3.091 min) · MEI Sandro Goiano (2.327 min) · MEI Carlos Eduardo (2.268 min) · MEI Ramón (2.082 min) · ATA Tuta (2.765 min)
 
 ### 2008 · dados parciais
 
@@ -970,7 +970,7 @@ Competições: Brasileirão 20/38 · Gaúcho 14/16 · Sul-Americana 1/2
 
 Avisos: 21 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Victor (2.340 min) · DEF Paulo Sergio (2.461 min) · DEF Pereira (2.124 min) · DEF Léo (2.123 min) · DEF Réver (1.620 min) · DEF Anderson Pico (1.578 min) · MEI William Magrao (1.880 min) · MEI Rafael Carioca (1.605 min) · MEI Eduardo Costa (1.581 min) · MEI Roger (1.386 min) · ATA Edixon Perea (2.115 min)
+GOL Victor (2.340 min) · DEF Paulo Sérgio (2.461 min) · DEF Pereira (2.124 min) · DEF Léo (2.123 min) · DEF Réver (1.620 min) · DEF Anderson Pico (1.578 min) · MEI William Magrão (1.880 min) · MEI Rafael Carioca (1.605 min) · MEI Eduardo Costa (1.581 min) · MEI Roger (1.386 min) · ATA Edixon Perea (2.115 min)
 
 ### 2009 · dados parciais
 
@@ -978,7 +978,7 @@ Competições: Brasileirão 24/38 · Gaúcho 9/19 · Libertadores 7/12
 
 Avisos: 29 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Victor (2.970 min) · DEF Rafael Marques (2.710 min) · DEF Léo (2.368 min) · DEF Réver (2.191 min) · MEI Tcheco (2.970 min) · MEI Adílson (2.935 min) · MEI Souza (2.846 min) · MEI Fábio Santos (2.159 min) · MEI Túlio Guerreiro (1.679 min) · ATA Maximiliano López (2.176 min) · ATA Jonas (1.595 min)
+GOL Victor (2.970 min) · DEF Rafael Marques (2.710 min) · DEF Léo (2.368 min) · DEF Réver (2.191 min) · MEI Tcheco (2.970 min) · MEI Adílson (2.935 min) · MEI Souza (2.846 min) · MEI Fábio Santos (2.159 min) · MEI Túlio (1.679 min) · ATA Maximiliano López (2.176 min) · ATA Jonas (1.595 min)
 
 ### 2010 · dados parciais
 
@@ -986,7 +986,7 @@ Competições: Brasileirão 22/38 · Gaúcho 13/20 · Sul-Americana 1/2
 
 Avisos: 24 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Victor (3.150 min) · DEF Rafael Marques (2.145 min) · DEF Fábio Santos (1.862 min) · DEF Da Costa Rodrigo (1.505 min) · DEF Edilson (1.385 min) · MEI Adílson (2.183 min) · MEI Douglas (1.976 min) · MEI Ferdinando (1.676 min) · MEI Maylson (1.553 min) · MEI Fabio Rochemback (1.544 min) · ATA Jonas (2.961 min)
+GOL Victor (3.150 min) · DEF Rafael Marques (2.145 min) · DEF Fábio Santos (1.862 min) · DEF Rodrigo (1.505 min) · DEF Edilson (1.385 min) · MEI Adílson (2.183 min) · MEI Douglas (1.976 min) · MEI Ferdinando (1.676 min) · MEI Maylson (1.553 min) · MEI Fábio Rochemback (1.544 min) · ATA Jonas (2.961 min)
 
 ### 2011 · dados parciais
 
@@ -994,7 +994,7 @@ Competições: Brasileirão 27/38 · Gaúcho 8/23 · Libertadores 1/10
 
 Avisos: 35 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Victor (2.880 min) · DEF Mário Fernandes (2.333 min) · DEF Rafael Marques (2.213 min) · DEF Léo (1.358 min) · MEI Douglas (2.952 min) · MEI Fabio Rochemback (2.283 min) · MEI Fernando (1.598 min) · MEI Damián Escudero (1.564 min) · MEI Adílson (1.441 min) · MEI Marquinhos (1.388 min) · ATA André Lima (1.606 min)
+GOL Victor (2.880 min) · DEF Mário Fernandes (2.333 min) · DEF Rafael Marques (2.213 min) · DEF Léo (1.358 min) · MEI Douglas (2.952 min) · MEI Fábio Rochemback (2.283 min) · MEI Fernando (1.598 min) · MEI Damián Escudero (1.564 min) · MEI Adílson (1.441 min) · MEI Marquinhos (1.388 min) · ATA André Lima (1.606 min)
 
 ### 2012 · dados parciais
 
@@ -1088,8 +1088,6 @@ Competições: Brasileirão 38/38 · Copa do Brasil 4/4 · Gaúcho 12/12 · Sul-
 
 GOL Tiago Volpi (4.320 min) · DEF Wagner Leonardo (3.448 min) · DEF Marlon (3.114 min) · DEF Walter Kannemann (2.220 min) · DEF Jemerson (2.199 min) · MEI Dodi (3.471 min) · MEI Edenilson (2.644 min) · MEI Mathías Villasanti (2.538 min) · MEI Cristian Olivera (2.284 min) · MEI Cristian Pavón (2.246 min) · ATA Martin Braithwaite (2.790 min)
 
-⚠ Da Costa Rodrigo (id 84439)
-
 ## Internacional (INT) · ano confiável 2016
 
 ### 2006 · dados parciais
@@ -1098,7 +1096,7 @@ Competições: Brasileirão 18/38 · Mundial 2/2
 
 Avisos: Sem o Gaúcho: a fonte não tem os jogos do estadual deste ano. · 20 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Clemer (900 min) · DEF Índio (1.440 min) · DEF Ceará (1.350 min) · DEF Fabiano Eller (1.350 min) · MEI Edinho (1.350 min) · MEI Wellington (1.170 min) · MEI Adriano Gabiru (1.080 min) · MEI Rubens Cardoso (720 min) · MEI Maycon (540 min) · ATA Iarley (1.530 min) · ATA Fernandão (990 min)
+GOL Clemer (1.080 min) · DEF Ceará (1.530 min) · DEF Índio (1.440 min) · DEF Fabiano Eller (1.350 min) · DEF Emilio Hidalgo (693 min) · MEI Edinho (1.530 min) · MEI Wellington (1.350 min) · MEI Adriano Gabiru (1.094 min) · MEI Rubens Cardoso (837 min) · ATA Iarley (1.702 min) · ATA Fernandão (1.156 min)
 
 ### 2007 · dados parciais
 
@@ -1106,7 +1104,7 @@ Competições: Brasileirão 22/38 · Gaúcho 13/16 · Libertadores 6/6
 
 Avisos: 19 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Clemer (2.160 min) · DEF Índio (2.250 min) · DEF Ceará (1.419 min) · MEI Edinho (1.951 min) · MEI Wellington (1.615 min) · MEI Pinga (1.359 min) · MEI Alex (1.282 min) · MEI Marcão (1.073 min) · MEI Maycon (1.007 min) · MEI Alexandre Pato (900 min) · ATA Iarley (1.704 min)
+GOL Clemer (2.700 min) · DEF Índio (2.250 min) · DEF Ceará (1.869 min) · DEF Emilio Hidalgo (1.202 min) · MEI Edinho (2.491 min) · MEI Wellington (1.885 min) · MEI Alex (1.499 min) · MEI Pinga (1.359 min) · MEI Maycon (1.187 min) · ATA Iarley (2.139 min) · ATA Fernandão (1.248 min)
 
 ### 2008 · dados parciais
 
@@ -1138,7 +1136,7 @@ Competições: Brasileirão 31/38 · Gaúcho 14/21 · Libertadores 3/8
 
 Avisos: 19 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Muriel (2.790 min) · DEF Nei (3.315 min) · DEF Kléber (3.086 min) · DEF Bolívar (2.430 min) · DEF Rodrigo Moledo (1.811 min) · MEI Pablo Guiñazú (3.183 min) · MEI Andrés D'Alessandro (2.891 min) · MEI Oscar (2.487 min) · MEI Andrezinho (1.928 min) · MEI Mario Bolatti (1.910 min) · ATA Leandro Damiao (2.899 min)
+GOL Muriel (2.790 min) · DEF Nei (3.315 min) · DEF Kléber (3.086 min) · DEF Bolívar (2.430 min) · DEF Rodrigo Moledo (1.811 min) · MEI Pablo Guiñazú (3.183 min) · MEI Andrés D'Alessandro (2.891 min) · MEI Oscar (2.487 min) · MEI Andrezinho (1.928 min) · MEI Mario Bolatti (1.910 min) · ATA Leandro Damião (2.899 min)
 
 ### 2012 · dados parciais
 
@@ -1146,7 +1144,7 @@ Competições: Brasileirão 29/38 · Gaúcho 17/21 · Libertadores 5/10
 
 Avisos: 18 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Muriel (4.320 min) · DEF Índio (3.661 min) · DEF Nei (3.256 min) · DEF Rodrigo Moledo (3.017 min) · DEF Fabricio (2.640 min) · DEF Kléber (1.759 min) · MEI Pablo Guiñazú (2.771 min) · MEI Elton (2.513 min) · MEI Andrés D'Alessandro (1.825 min) · ATA Leandro Damiao (2.855 min) · ATA Dagoberto (2.034 min)
+GOL Muriel (4.320 min) · DEF Índio (3.661 min) · DEF Nei (3.256 min) · DEF Rodrigo Moledo (3.017 min) · DEF Fabrício (2.640 min) · DEF Kléber (1.759 min) · MEI Pablo Guiñazú (2.771 min) · MEI Elton (2.513 min) · MEI Andrés D'Alessandro (1.825 min) · ATA Leandro Damião (2.855 min) · ATA Dagoberto (2.034 min)
 
 ### 2013 · dados parciais
 
@@ -1154,7 +1152,7 @@ Competições: Brasileirão 19/38 · Copa do Brasil 1/9
 
 Avisos: Sem o Gaúcho: a fonte não tem os jogos do estadual deste ano. · 27 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Muriel (1.553 min) · DEF Juan (1.395 min) · DEF Gabriel (1.215 min) · DEF Fabricio (1.080 min) · DEF Kléber (942 min) · DEF Índio (807 min) · MEI Andrés D'Alessandro (1.799 min) · MEI Willians (1.585 min) · MEI Otavinho (910 min) · MEI Josimar (659 min) · ATA Leandro Damiao (872 min)
+GOL Muriel (1.553 min) · DEF Juan (1.395 min) · DEF Gabriel (1.215 min) · DEF Fabrício (1.080 min) · DEF Kléber (942 min) · DEF Índio (807 min) · MEI Andrés D'Alessandro (1.799 min) · MEI Willians (1.585 min) · MEI Otavinho (910 min) · ATA Jorge Henrique (1.015 min) · ATA Leandro Damião (872 min)
 
 ### 2014 · dados parciais
 
@@ -1246,7 +1244,7 @@ Competições: Brasileirão 27/38 · Paulista 18/19
 
 Avisos: 12 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Diego Cavalieri (2.880 min) · DEF Dininho (2.959 min) · DEF Gustavo (1.891 min) · MEI Wendel (3.286 min) · MEI Pierre (2.970 min) · MEI Martinez (2.641 min) · MEI Jorge Valdivia (2.507 min) · MEI Makelele (1.609 min) · MEI Caio Paulista (1.478 min) · ATA Leandro (2.629 min) · ATA Edmundo (2.510 min)
+GOL Diego Cavalieri (2.880 min) · DEF Dininho (2.959 min) · DEF Gustavo (1.891 min) · MEI Wendel (3.286 min) · MEI Pierre (2.970 min) · MEI Martinez (2.641 min) · MEI Valdivia (2.507 min) · MEI Makelele (1.609 min) · MEI Caio (1.478 min) · ATA Leandro (2.629 min) · ATA Edmundo (2.510 min)
 
 ### 2008 · dados parciais
 
@@ -1254,7 +1252,7 @@ Competições: Brasileirão 21/38 · Paulista 18/23 · Sul-Americana 0/6
 
 Avisos: 28 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Marcos (2.958 min) · DEF Leandro (3.296 min) · DEF Gustavo (2.918 min) · DEF Elder Granja (2.612 min) · MEI Diego Souza (2.647 min) · MEI Pierre (2.324 min) · MEI Martinez (2.186 min) · MEI Jorge Valdivia (2.104 min) · MEI Léo Lima (1.543 min) · ATA Alexander Pereira (2.997 min) · ATA Kléber (2.173 min)
+GOL Marcos (2.958 min) · DEF Leandro (3.296 min) · DEF Gustavo (2.918 min) · DEF Elder Granja (2.612 min) · MEI Diego Souza (2.647 min) · MEI Pierre (2.324 min) · MEI Martinez (2.186 min) · MEI Valdivia (2.104 min) · MEI Léo Lima (1.543 min) · ATA Alexander Pereira (2.997 min) · ATA Kléber (2.173 min)
 
 ### 2009 · dados parciais
 
@@ -1262,7 +1260,7 @@ Competições: Brasileirão 11/38 · Paulista 13/20 · Libertadores 4/12
 
 Avisos: 42 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Marcos (1.575 min) · DEF Pablo Armero (1.883 min) · DEF Danilo (1.811 min) · DEF Mauricio Ramos (1.522 min) · DEF Marcão (1.034 min) · MEI Cleiton Xavier (2.239 min) · MEI Pierre (1.792 min) · MEI Edmílson (1.085 min) · MEI Fabinho Capixaba (958 min) · ATA Diego Souza (2.017 min) · ATA Keirrison (1.293 min)
+GOL Marcos (1.575 min) · DEF Pablo Armero (1.883 min) · DEF Danilo (1.811 min) · DEF Maurício Ramos (1.522 min) · DEF Wendel (1.123 min) · DEF Marcão (1.034 min) · MEI Cleiton Xavier (2.239 min) · MEI Pierre (1.792 min) · MEI Edmílson (1.085 min) · ATA Diego Souza (2.017 min) · ATA Keirrison (1.293 min)
 
 ### 2010 · dados parciais
 
@@ -1270,7 +1268,7 @@ Competições: Brasileirão 17/38 · Paulista 7/19 · Sul-Americana 3/8
 
 Avisos: 38 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Marcos (1.314 min) · DEF Danilo (1.795 min) · DEF Mauricio Ramos (1.356 min) · DEF Léo (939 min) · DEF Vitor (923 min) · MEI Márcio Araújo (2.157 min) · MEI Edinho (1.710 min) · MEI Pierre (1.378 min) · MEI Marcos Assunçao (1.244 min) · MEI Cleiton Xavier (990 min) · ATA Kléber (1.037 min)
+GOL Marcos (1.314 min) · DEF Danilo (1.795 min) · DEF Maurício Ramos (1.356 min) · DEF Léo (939 min) · DEF Vitor (923 min) · MEI Márcio Araújo (2.157 min) · MEI Edinho (1.710 min) · MEI Pierre (1.378 min) · MEI Marcos Assunção (1.244 min) · MEI Cleiton Xavier (990 min) · ATA Kléber (1.037 min)
 
 ### 2011 · dados parciais
 
@@ -1278,7 +1276,7 @@ Competições: Brasileirão 13/38 · Paulista 12/21 · Sul-Americana 0/2
 
 Avisos: 36 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Deola (1.530 min) · DEF Tinga (1.917 min) · DEF Thiago Heleno (1.530 min) · DEF Danilo (1.080 min) · DEF Gabriel Silva (938 min) · DEF Mauricio Ramos (906 min) · MEI Márcio Araújo (2.157 min) · MEI Marcos Assunçao (1.901 min) · MEI Patrick Hiago (1.119 min) · ATA Luan (1.611 min) · ATA Kléber (1.590 min)
+GOL Deola (1.530 min) · DEF Tinga (1.917 min) · DEF Thiago Heleno (1.530 min) · DEF Danilo (1.080 min) · DEF Gabriel Silva (938 min) · DEF Maurício Ramos (906 min) · MEI Márcio Araújo (2.157 min) · MEI Marcos Assunção (1.901 min) · MEI Patrick Hiago (1.119 min) · ATA Luan (1.611 min) · ATA Kléber (1.590 min)
 
 ### 2012 · dados parciais
 
@@ -1286,7 +1284,7 @@ Competições: Brasileirão 20/38 · Paulista 18/20 · Sul-Americana 1/4
 
 Avisos: 23 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Bruno (1.980 min) · DEF Juninho (2.824 min) · DEF Henrique (2.767 min) · DEF Leandro Amaro (2.037 min) · DEF Mauricio Ramos (1.549 min) · DEF Tinga (1.412 min) · MEI Márcio Araújo (2.640 min) · MEI Marcos Assunçao (2.319 min) · MEI Joao Vitor (2.014 min) · ATA Hernán Barcos (2.606 min) · ATA Maikon (1.757 min)
+GOL Bruno (1.980 min) · DEF Juninho (2.824 min) · DEF Henrique (2.767 min) · DEF Leandro Amaro (2.037 min) · DEF Maurício Ramos (1.549 min) · DEF Tinga (1.412 min) · MEI Márcio Araújo (2.640 min) · MEI Marcos Assunção (2.319 min) · MEI João Vitor (2.014 min) · ATA Hernán Barcos (2.606 min) · ATA Maikon (1.757 min)
 
 ### 2013 · dados parciais
 
@@ -1294,13 +1292,13 @@ Competições: Série B 7/38 · Copa do Brasil 0/2 · Paulista 15/20 · Libertad
 
 Avisos: 45 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Fernando Prass (1.559 min) · DEF Henrique (1.620 min) · DEF Juninho (1.475 min) · DEF Mauricio Ramos (1.326 min) · DEF Ayrton (1.050 min) · DEF Vilson (855 min) · MEI Márcio Araújo (1.678 min) · MEI Wesley (1.362 min) · MEI Charles (680 min) · ATA Leandro (1.151 min) · ATA Vinícius (1.114 min)
+GOL Fernando Prass (1.559 min) · DEF Henrique (1.620 min) · DEF Juninho (1.475 min) · DEF Maurício Ramos (1.326 min) · DEF Ayrton (1.050 min) · DEF Vilson (855 min) · MEI Márcio Araújo (1.678 min) · MEI Wesley (1.362 min) · MEI Charles (680 min) · ATA Leandro (1.151 min) · ATA Vinícius (1.114 min)
 
 ### 2014
 
 Competições: Brasileirão 38/38 · Copa do Brasil 8/8 · Paulista 17/17
 
-GOL Fernando Prass (2.790 min) · DEF Marcelo Oliveira (4.523 min) · DEF Lúcio (4.208 min) · DEF Juninho (3.221 min) · DEF Wendel (2.807 min) · DEF Victor Luis (2.561 min) · MEI Wesley (3.417 min) · MEI Renato (2.804 min) · MEI Jorge Valdívia (2.299 min) · MEI Diogo (2.183 min) · ATA Henrique Dourado (3.318 min)
+GOL Fernando Prass (2.790 min) · DEF Marcelo Oliveira (4.523 min) · DEF Lúcio (4.208 min) · DEF Juninho (3.221 min) · DEF Wendel (2.807 min) · DEF Victor Luis (2.561 min) · MEI Wesley (3.417 min) · MEI Renato (2.804 min) · MEI Valdivia (2.299 min) · MEI Diogo (2.183 min) · ATA Henrique Dourado (3.318 min)
 
 ### 2015
 
@@ -1380,7 +1378,7 @@ Competições: Brasileirão 27/38 · Paulista 17/21 · Libertadores 14/14
 
 Avisos: 15 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Fábio Costa (3.600 min) · DEF Adaílton (2.880 min) · DEF Kléber (2.340 min) · DEF Domingos (1.788 min) · DEF Carlinhos (1.667 min) · DEF Marcelo (1.630 min) · MEI Rodrigo Souto (2.931 min) · MEI Rodrigo Tabata (2.119 min) · MEI Maldonado (2.077 min) · MEI Zé Roberto (1.980 min) · ATA Marcos Aurélio (2.532 min)
+GOL Fábio Costa (4.860 min) · DEF Adaílton (4.050 min) · DEF Kléber (3.544 min) · DEF Marcelo (1.990 min) · DEF Domingos (1.968 min) · MEI Rodrigo Souto (3.951 min) · MEI Maldonado (3.104 min) · MEI Cléber Santana (2.583 min) · MEI Rodrigo Tabata (2.209 min) · MEI Zé Roberto (1.980 min) · ATA Marcos Aurélio (3.589 min)
 
 ### 2008 · dados parciais
 
@@ -1396,7 +1394,7 @@ Competições: Brasileirão 21/38 · Paulista 15/22
 
 Avisos: 24 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Fábio Costa (1.808 min) · DEF Fabão (1.951 min) · DEF Pará (1.852 min) · DEF Fabiano Eller (1.530 min) · DEF Leo (1.413 min) · MEI Rodrigo Souto (2.950 min) · MEI Madson (2.627 min) · MEI Ganso (2.215 min) · MEI Roberto Brum (1.715 min) · ATA Kléber Pereira (2.480 min) · ATA Neymar (1.618 min)
+GOL Fábio Costa (1.808 min) · DEF Fabão (1.951 min) · DEF Pará (1.852 min) · DEF Fabiano Eller (1.530 min) · DEF Léo (1.413 min) · MEI Rodrigo Souto (2.950 min) · MEI Madson (2.627 min) · MEI Ganso (2.215 min) · MEI Roberto Brum (1.715 min) · ATA Kléber Pereira (2.480 min) · ATA Neymar (1.618 min)
 
 ### 2010 · dados parciais
 
@@ -1404,7 +1402,7 @@ Competições: Brasileirão 22/38 · Paulista 14/23 · Sul-Americana 0/2
 
 Avisos: 27 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Felipe (1.710 min) · DEF Durval (2.880 min) · DEF Edu Dracena (2.312 min) · DEF Leo (1.627 min) · MEI Pará (2.465 min) · MEI Marquinhos (1.770 min) · MEI Ganso (1.628 min) · MEI Arouca (1.447 min) · MEI Roberto Brum (1.275 min) · ATA Neymar (2.762 min) · ATA Andre Felipe (1.521 min)
+GOL Felipe (1.710 min) · DEF Durval (2.880 min) · DEF Edu Dracena (2.312 min) · DEF Léo (1.627 min) · MEI Pará (2.465 min) · MEI Arouca (2.165 min) · MEI Marquinhos (1.770 min) · MEI Ganso (1.628 min) · MEI Roberto Brum (1.275 min) · ATA Neymar (2.762 min) · ATA André Felipe (1.521 min)
 
 ### 2011 · dados parciais
 
@@ -1412,7 +1410,7 @@ Competições: Brasileirão 26/38 · Paulista 18/23 · Libertadores 8/14 · Mund
 
 Avisos: 24 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Rafael (4.186 min) · DEF Durval (4.050 min) · DEF Edu Dracena (3.907 min) · DEF Danilo (3.238 min) · DEF Leo (2.850 min) · DEF Pará (2.027 min) · MEI Adriano (2.677 min) · MEI Arouca (2.510 min) · MEI Elano (2.326 min) · MEI Ganso (2.297 min) · ATA Neymar (3.418 min)
+GOL Rafael (4.186 min) · DEF Durval (4.050 min) · DEF Edu Dracena (3.907 min) · DEF Danilo (3.238 min) · DEF Léo (2.850 min) · DEF Pará (2.027 min) · MEI Adriano (2.677 min) · MEI Arouca (2.510 min) · MEI Elano (2.326 min) · MEI Ganso (2.297 min) · ATA Neymar (3.418 min)
 
 ### 2012 · dados parciais
 
@@ -1428,7 +1426,7 @@ Competições: Brasileirão 21/38 · Copa do Brasil 0/8 · Paulista 10/23
 
 Avisos: 38 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Aranha (1.530 min) · DEF Edu Dracena (2.216 min) · DEF Durval (1.744 min) · DEF Gustavo Henrique (1.350 min) · DEF Leo (1.284 min) · DEF Bruno Peres (1.128 min) · MEI Cícero (2.652 min) · MEI Arouca (2.294 min) · MEI Walter Montillo (1.842 min) · MEI Renê Júnior (1.007 min) · ATA Thiago Ribeiro (1.046 min)
+GOL Aranha (1.530 min) · DEF Edu Dracena (2.216 min) · DEF Durval (1.744 min) · DEF Gustavo Henrique (1.350 min) · DEF Léo (1.284 min) · DEF Bruno Peres (1.128 min) · MEI Cícero (2.652 min) · MEI Arouca (2.294 min) · MEI Walter Montillo (1.842 min) · MEI Renê Júnior (1.007 min) · ATA Thiago Ribeiro (1.046 min)
 
 ### 2014
 
@@ -1512,7 +1510,7 @@ Competições: Brasileirão 31/38 · Paulista 19/20 · Libertadores 8/8 · Sul-A
 
 Avisos: 9 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Rogério Ceni (4.590 min) · DEF Miranda (5.020 min) · DEF Andre Dias (3.144 min) · DEF Breno (2.653 min) · MEI Jorge Wágner (3.180 min) · MEI Souza (3.081 min) · MEI Richarlyson (3.031 min) · MEI Hernanes (2.888 min) · MEI Josué (2.790 min) · ATA Leandro (4.044 min) · ATA Aloísio (3.151 min)
+GOL Rogério Ceni (5.310 min) · DEF Miranda (5.020 min) · DEF André Dias (3.433 min) · DEF Alex Silva (3.185 min) · MEI Souza (3.711 min) · MEI Richarlyson (3.391 min) · MEI Jorge Wagner (3.270 min) · MEI Hernanes (2.888 min) · MEI Josué (2.790 min) · ATA Leandro (4.624 min) · ATA Aloísio (3.846 min)
 
 ### 2008 · dados parciais
 
@@ -1520,7 +1518,7 @@ Competições: Brasileirão 26/38 · Paulista 13/21 · Libertadores 2/10 · Sul-
 
 Avisos: 29 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Rogério Ceni (3.690 min) · DEF Andre Dias (3.326 min) · MEI Jorge Wagner (3.388 min) · MEI Miranda (2.757 min) · MEI Hernanes (2.520 min) · MEI Hugo (2.417 min) · MEI Joílson (2.390 min) · MEI Richarlyson (2.119 min) · MEI Zé Luis (1.862 min) · ATA Borges (2.589 min) · ATA Dagoberto (1.915 min)
+GOL Rogério Ceni (3.690 min) · DEF André Dias (3.326 min) · MEI Jorge Wagner (3.388 min) · MEI Miranda (2.757 min) · MEI Hernanes (2.520 min) · MEI Hugo (2.417 min) · MEI Joílson (2.390 min) · MEI Richarlyson (2.119 min) · MEI Zé Luis (1.862 min) · ATA Borges (2.589 min) · ATA Dagoberto (1.915 min)
 
 ### 2009 · dados parciais
 
@@ -1528,7 +1526,7 @@ Competições: Brasileirão 21/38 · Paulista 11/21 · Libertadores 2/8
 
 Avisos: 33 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Rogério Ceni (1.980 min) · DEF Miranda (2.425 min) · DEF Renato Silva (2.063 min) · DEF Andre Dias (1.930 min) · MEI Hernanes (2.414 min) · MEI Jorge Wagner (2.397 min) · MEI Júnior César (2.389 min) · MEI Jean (2.250 min) · MEI Arouca (1.704 min) · ATA Washington (2.415 min) · ATA Dagoberto (1.867 min)
+GOL Rogério Ceni (1.980 min) · DEF Miranda (2.425 min) · DEF Renato Silva (2.063 min) · DEF André Dias (1.930 min) · MEI Hernanes (2.414 min) · MEI Jorge Wagner (2.397 min) · MEI Júnior César (2.389 min) · MEI Jean (2.250 min) · MEI Arouca (1.704 min) · ATA Washington (2.415 min) · ATA Dagoberto (1.867 min)
 
 ### 2010 · dados parciais
 
@@ -1552,7 +1550,7 @@ Competições: Brasileirão 26/38 · Paulista 15/21 · Sul-Americana 5/10
 
 Avisos: 23 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Dênis (2.250 min) · DEF Rhodolfo (3.763 min) · DEF Bruno Cortes (3.741 min) · DEF Paulo Miranda (2.453 min) · DEF Rafael Tolói (2.109 min) · DEF Douglas (1.960 min) · MEI Jadson (3.132 min) · MEI Denilson (3.121 min) · MEI Lucas Moura (3.033 min) · ATA Cicero (2.252 min) · ATA Luis Fabiano (2.061 min)
+GOL Dênis (2.250 min) · DEF Rhodolfo (3.763 min) · DEF Bruno Cortez (3.741 min) · DEF Paulo Miranda (2.453 min) · DEF Rafael Tolói (2.109 min) · DEF Douglas (1.960 min) · MEI Jadson (3.132 min) · MEI Denilson (3.121 min) · MEI Lucas Moura (3.033 min) · ATA Cícero (2.252 min) · ATA Luis Fabiano (2.061 min)
 
 ### 2013 · dados parciais
 
@@ -1644,7 +1642,7 @@ Competições: Brasileirão 19/38 · Carioca 0/11 · Sul-Americana 2/2
 
 Avisos: 30 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Cássio (1.710 min) · DEF Diego (1.620 min) · DEF Fábio Braz (1.350 min) · DEF Jorge Luiz (810 min) · DEF Wagner Diniz (720 min) · DEF Claudemir (630 min) · MEI Andrade (1.530 min) · MEI Ramon (1.530 min) · MEI Ygor (1.530 min) · MEI Morais (1.170 min) · ATA Jean (1.170 min)
+GOL Cássio (1.890 min) · DEF Diego (1.800 min) · DEF Fábio Braz (1.530 min) · DEF Jorge Luiz (900 min) · DEF Claudemir (810 min) · MEI Ygor (1.710 min) · MEI Andrade (1.620 min) · MEI Ramon (1.593 min) · MEI Morais (1.260 min) · MEI Faioli (798 min) · ATA Jean (1.170 min)
 
 ### 2007 · dados parciais
 
@@ -1668,7 +1666,7 @@ Competições: Brasileirão 25/38 · Carioca 14/18
 
 Avisos: 17 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Fernando Prass (3.510 min) · DEF Dedé (2.070 min) · DEF Fágner (1.894 min) · DEF Titi (1.575 min) · DEF Fernando (1.405 min) · DEF Márcio Ferreira (1.170 min) · MEI Rafael Carioca (2.535 min) · MEI Nilton (2.026 min) · MEI Philippe Coutinho (1.606 min) · MEI Souza (1.300 min) · ATA Eder Luis (1.403 min)
+GOL Fernando Prass (3.510 min) · DEF Dedé (2.070 min) · DEF Fágner (1.894 min) · DEF Titi (1.575 min) · DEF Fernando (1.405 min) · MEI Rafael Carioca (2.535 min) · MEI Nilton (2.026 min) · MEI Philippe Coutinho (1.606 min) · MEI Souza (1.300 min) · MEI Zé Roberto (1.292 min) · ATA Eder Luis (1.403 min)
 
 ### 2011 · dados parciais
 
@@ -1676,7 +1674,7 @@ Competições: Brasileirão 21/38 · Carioca 15/17 · Sul-Americana 0/8
 
 Avisos: 27 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Fernando Prass (3.240 min) · DEF Dedé (2.745 min) · DEF Fágner (2.430 min) · DEF Anderson Martins (1.969 min) · MEI Romulo (2.980 min) · MEI Diego Souza (2.043 min) · MEI Felipe (1.903 min) · MEI Eduardo Costa (1.503 min) · MEI Marcio Careca (1.148 min) · ATA Eder Luis (2.561 min) · ATA Alecsandro (1.367 min)
+GOL Fernando Prass (3.240 min) · DEF Dedé (2.745 min) · DEF Fágner (2.430 min) · DEF Anderson Martins (1.969 min) · MEI Rômulo (2.980 min) · MEI Diego Souza (2.043 min) · MEI Felipe (1.903 min) · MEI Eduardo Costa (1.503 min) · MEI Allan (1.171 min) · ATA Eder Luis (2.561 min) · ATA Alecsandro (1.367 min)
 
 ### 2012 · dados parciais
 
@@ -1700,13 +1698,13 @@ Competições: Série B 38/38 · Copa do Brasil 8/8 · Carioca 4/18
 
 Avisos: 14 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Martín Silva (3.060 min) · DEF Diego Renan (3.367 min) · DEF Douglas Silva (2.845 min) · DEF Rodrigo (2.821 min) · DEF Luan (2.813 min) · DEF Marlon (1.916 min) · MEI Douglas (3.906 min) · MEI Pablo Guiñazú (3.060 min) · MEI Fabrício (2.363 min) · ATA Kleber (2.395 min) · ATA Thalles (2.265 min)
+GOL Martín Silva (3.060 min) · DEF Diego Renan (3.367 min) · DEF Douglas Silva (2.845 min) · DEF Rodrigo (2.821 min) · DEF Luan (2.813 min) · DEF Marlon (1.916 min) · MEI Douglas (3.906 min) · MEI Pablo Guiñazú (3.060 min) · MEI Fabrício (2.363 min) · ATA Kléber (2.395 min) · ATA Thalles (2.265 min)
 
 ### 2015
 
 Competições: Brasileirão 38/38 · Copa do Brasil 10/10 · Carioca 19/19
 
-GOL Martín Silva (4.005 min) · DEF Mádson (5.013 min) · DEF Rodrigo (4.952 min) · DEF Luan (3.927 min) · DEF Christiano (3.877 min) · DEF Anderson Salles (2.288 min) · DEF Júlio César (2.110 min) · MEI Sérginho (4.091 min) · MEI Pablo Guiñazú (3.666 min) · MEI Julio dos Santos (3.340 min) · MEI Rafael Silva (2.347 min)
+GOL Martín Silva (4.005 min) · DEF Mádson (5.013 min) · DEF Rodrigo (4.952 min) · DEF Luan (3.927 min) · DEF Christiano (3.877 min) · DEF Anderson Salles (2.288 min) · DEF Júlio César (2.110 min) · MEI Serginho (4.091 min) · MEI Pablo Guiñazú (3.666 min) · MEI Julio dos Santos (3.340 min) · MEI Rafael Silva (2.347 min)
 
 ### 2016 · dados parciais
 
