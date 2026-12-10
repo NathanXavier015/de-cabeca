@@ -1,0 +1,47 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { clubePorSigla } from '../../js/config.js';
+import { coletarAno } from '../../robo/coleta.js';
+
+const ler = (n) => JSON.parse(readFileSync(new URL(`../fixtures/espn/${n}`, import.meta.url), 'utf8'));
+const ev = (id, data, state = 'post') => ({ id, date: `${data}T19:00Z`, competitions: [{ status: { type: { state, completed: state === 'post' } } }] });
+function clienteFalso({ agendas = {}, resumos = {}, falhar = false } = {}) {
+  const pedidos = [];
+  return { pedidos,
+    agenda: async (liga, _id, temporada) => { if (falhar) throw new Error('ESPN falhou: 503 teste'); pedidos.push(`agenda ${liga} ${temporada}`); return agendas[`${liga} ${temporada}`] ?? { events: [] }; },
+    resumo: async (_liga, id) => { pedidos.push(`resumo ${id}`); return resumos[id] ?? null; } };
+}
+const cam = clubePorSigla('CAM');
+
+test('busca resumo só de jogo concluído e ainda não guardado', async () => {
+  const cliente = clienteFalso({ agendas: { 'bra.1 2024': { events: [ev('699610', '2024-09-22'), ev('2', '2024-12-20', 'pre')] } }, resumos: { '699610': ler('sum_699610.json') } });
+  const b = await coletarAno({ cliente, clube: cam, ano: 2024, brutos: null });
+  assert.deepEqual(b.ligas['bra.1'].map((e) => e.id), ['699610', '2']);
+  assert.equal(b.partidas['699610'].titulares, 11);
+  assert.ok(cliente.pedidos.includes('resumo 699610') && !cliente.pedidos.includes('resumo 2'));
+  const de_novo = clienteFalso({ agendas: { 'bra.1 2024': { events: [ev('699610', '2024-09-22')] } } });
+  await coletarAno({ cliente: de_novo, clube: cam, ano: 2024, brutos: b });
+  assert.ok(!de_novo.pedidos.includes('resumo 699610'));
+});
+test('agenda vazia não apaga o que já estava guardado', async () => {
+  const antes = { ano: 2024, ligas: { 'bra.1': [{ id: '699610', data: '2024-09-22', estado: 'post', concluido: true }] }, partidas: { '699610': { id: '699610', liga: 'bra.1', data: '2024-09-22', titulares: 11, jogadores: [] } } };
+  const b = await coletarAno({ cliente: clienteFalso(), clube: cam, ano: 2024, brutos: structuredClone(antes) });
+  assert.deepEqual(b.ligas['bra.1'], antes.ligas['bra.1']);
+  assert.deepEqual(b.partidas, antes.partidas);
+});
+test('continental com temporada deslocada na ESPN', async () => {
+  const cliente = clienteFalso({ agendas: {
+    'conmebol.libertadores 2010': { events: [ev('a', '2011-02-01'), ev('b', '2011-03-01')] },
+    'conmebol.libertadores 2009': { events: [ev('c', '2010-02-10'), ev('d', '2010-05-01')] } } });
+  const b = await coletarAno({ cliente, clube: clubePorSigla('FLA'), ano: 2010, brutos: null });
+  assert.deepEqual(b.ligas['conmebol.libertadores'].map((e) => e.id), ['c', 'd']);
+});
+test('resumo inexistente vira partida sem escalação', async () => {
+  const cliente = clienteFalso({ agendas: { 'bra.1 2024': { events: [ev('x', '2024-05-01')] } } });
+  const b = await coletarAno({ cliente, clube: cam, ano: 2024, brutos: null });
+  assert.deepEqual(b.partidas.x, { id: 'x', liga: 'bra.1', data: '2024-05-01', titulares: 0, jogadores: [] });
+});
+test('erro da ESPN interrompe a coleta', async () => {
+  await assert.rejects(coletarAno({ cliente: clienteFalso({ falhar: true }), clube: cam, ano: 2024, brutos: null }), /ESPN falhou: 503/);
+});
