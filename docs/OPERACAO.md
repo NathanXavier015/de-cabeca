@@ -1,0 +1,39 @@
+# Operação do robô
+
+## Como funciona
+O workflow "Atualizar dados" (`.github/workflows/atualizar-dados.yml`) roda no GitHub Actions toda segunda-feira às 09:17 UTC e, de 15 a 31 de dezembro, todos os dias. Ele executa `node robo/atualizar.js`, que consulta a ESPN, grava os dados brutos em `dados/brutos/`, recalcula `dados/clubes/*.json` e `dados/indice.json`, roda `npm test` e, se algo mudou, faz commit como `github-actions[bot]` e envia ao repositório. Tudo usa só runners gratuitos do GitHub e o `GITHUB_TOKEN` padrão.
+
+Toda execução grava `dados/ultima-execucao.json`, então sempre há um commit novo mesmo sem mudança nos dados.
+
+### Quando uma temporada aparece
+Uma temporada só é publicada quando está encerrada:
+- a partir de 1º de março do ano seguinte, ela é publicada de qualquer jeito;
+- de 15 a 31 de dezembro, ela é publicada assim que nenhum jogo agendado ou em andamento aparecer nos últimos 30 dias (por isso a execução diária nessa época);
+- antes de 15 de dezembro, não é publicada.
+
+Em 1º de março (a execução semanal seguinte) entram as temporadas que ainda faltavam. Temporadas já publicadas nunca desaparecem: se faltarem os dados brutos de uma delas, o robô aborta com erro em vez de removê-la.
+
+## Rodar à mão
+No GitHub: Actions, "Atualizar dados", "Run workflow". O campo "argumentos" é opcional. Exemplos:
+- `--clubes CAM,FLA`
+- `--clubes CAM --desde 2007 --ate 2026`
+- `--sem-coleta` (só recalcula a partir dos brutos, sem consultar a ESPN)
+- `--hoje 2026-12-20` (simula a data)
+
+Localmente: `node robo/atualizar.js [mesmos argumentos]`.
+
+## Quando falha
+Um único erro da ESPN (depois das tentativas automáticas) aborta a execução inteira e nada parcial é gravado. Basta esperar a próxima execução agendada, que tenta de novo, ou rodar à mão. O GitHub envia e-mail quando o workflow falha.
+1. Abra o log da execução em Actions e leia a mensagem de erro.
+2. Se foi instabilidade da ESPN, rode de novo.
+3. Se a ESPN mudou o formato, baixe uma nova amostra, atualize o arquivo de exemplo em `testes/` e ajuste `robo/extrair.js` até os testes passarem.
+
+## Corrigir um nome
+Edite `dados/apelidos.csv` (colunas `id_espn;apelido;outros`; `outros` são nomes aceitos a mais, separados por `|`). Depois rode com `--sem-coleta` ou espere a próxima execução.
+
+## Adicionar um clube
+1. Inclua uma entrada em `CLUBES` (`js/config.js`) e o escudo em `img/`. Exemplos: Bahia, id ESPN `9967`, estadual `bra.camp.baiano` (se o código existir na ESPN); Bragantino, id `6079`, `bra.camp.paulista`.
+2. Rode `--clubes BAH --desde 2006 --ate <ano>` (use a sigla do clube novo).
+
+## Agendamentos desligados
+Em repositórios públicos o GitHub desliga os agendamentos após 60 dias sem atividade. O commit de registro (`dados/ultima-execucao.json`) evita isso. Se acontecer mesmo assim, reative o workflow na aba Actions.
