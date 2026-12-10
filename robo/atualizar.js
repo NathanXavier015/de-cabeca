@@ -1,0 +1,127 @@
+// Linha de comando do robô: coleta da ESPN, publicação dos clubes e do índice.
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { CLUBES, clubePorSigla } from '../js/config.js';
+import { coletarAno } from './coleta.js';
+import { criarCliente } from './espn.js';
+import { lerApelidos, consultarWikidata } from './nomes.js';
+import { publicarClube, montarIndice } from './publicar.js';
+
+const lerJson = (caminho) => (existsSync(caminho) ? JSON.parse(readFileSync(caminho, 'utf8')) : null);
+function gravar(caminho, texto) {
+  mkdirSync(dirname(caminho), { recursive: true });
+  writeFileSync(caminho, texto);
+}
+const anosGuardados = (pasta) => (existsSync(pasta)
+  ? readdirSync(pasta).filter((f) => /^\d{4}\.json$/.test(f)).map((f) => Number(f.slice(0, 4))).sort((a, b) => a - b)
+  : []);
+
+export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikidata = fetch, log = console.log }) {
+  const dados = join(raiz, 'dados');
+
+  // 1. Coleta: só grava os brutos de um clube-ano depois de coletar tudo dele sem erro.
+  for (const sigla of siglas) {
+    const clube = clubePorSigla(sigla);
+    for (const ano of anos) {
+      const caminho = join(dados, 'brutos', sigla, `${ano}.json`);
+      const brutos = await coletarAno({ cliente, clube, ano, brutos: lerJson(caminho) });
+      gravar(caminho, JSON.stringify(brutos) + '\n');
+      log(`${sigla} ${ano}: ${Object.keys(brutos.partidas).length} partidas`);
+    }
+  }
+
+  // 2. Recalcula todos os clubes a partir dos brutos.
+  const apelidos = lerApelidos(existsSync(join(dados, 'apelidos.csv')) ? readFileSync(join(dados, 'apelidos.csv'), 'utf8') : '');
+  const cache = lerJson(join(dados, 'wikidata.json')) ?? {};
+  const entradas = CLUBES.map((clube) => {
+    const atual = lerJson(join(dados, 'clubes', `${clube.sigla}.json`));
+    const publicados = new Set((atual?.temporadas ?? []).map((t) => t.ano));
+    const brutosPorAno = new Map(anosGuardados(join(dados, 'brutos', clube.sigla))
+      .map((ano) => [ano, lerJson(join(dados, 'brutos', clube.sigla, `${ano}.json`))]));
+    return { clube, atual, publicados, brutosPorAno };
+  });
+  const publicar = (wikidata) => entradas.map((e) => ({
+    ...e,
+    novo: publicarClube({ clube: e.clube, brutosPorAno: e.brutosPorAno, hoje, publicados: e.publicados, apelidos, wikidata }),
+  }));
+
+  let resultado = publicar(cache);
+  for (const { clube, publicados, novo } of resultado) {
+    const anosNovos = new Set((novo?.temporadas ?? []).map((t) => t.ano));
+    const perdido = [...publicados].find((a) => !anosNovos.has(a));
+    if (perdido !== undefined) throw new Error(`temporada publicada sem dados brutos: ${clube.sigla} ${perdido}`);
+  }
+
+  // 3. Wikidata: só os ids que ainda não estão no cache; se falhar, segue com o cache.
+  const faltam = [...new Set(resultado.flatMap((r) => (r.novo?.temporadas ?? []).flatMap((t) => t.time.map((v) => v.id))))]
+    .filter((id) => !(id in cache));
+  if (faltam.length > 0) {
+    try {
+      Object.assign(cache, await consultarWikidata(faltam, { buscar: buscarWikidata }));
+      const ordenado = Object.fromEntries(Object.entries(cache).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+      gravar(join(dados, 'wikidata.json'), JSON.stringify(ordenado, null, 1) + '\n');
+      resultado = publicar(cache);
+    } catch (e) {
+      log(`Wikidata indisponível: ${e.message}`);
+    }
+  }
+
+  // 4. Arquivos dos clubes, só quando o conteúdo muda.
+  const alterados = [];
+  const publicadosAgora = [];
+  for (const { clube, novo } of resultado) {
+    if (!novo) continue;
+    publicadosAgora.push(novo);
+    const caminho = join(dados, 'clubes', `${clube.sigla}.json`);
+    const texto = JSON.stringify(novo, null, 1) + '\n';
+    if (existsSync(caminho) && readFileSync(caminho, 'utf8') === texto) continue;
+    gravar(caminho, texto);
+    alterados.push(`dados/clubes/${clube.sigla}.json`);
+  }
+
+  // 5. Índice.
+  const caminhoIndice = join(dados, 'indice.json');
+  if (alterados.length > 0 || !existsSync(caminhoIndice)) {
+    gravar(caminhoIndice, JSON.stringify(montarIndice(publicadosAgora, hoje), null, 1) + '\n');
+    alterados.push('dados/indice.json');
+  }
+
+  // 6. Registro da execução.
+  alterados.sort();
+  gravar(join(dados, 'ultima-execucao.json'), JSON.stringify({ quando: hoje, alterados }, null, 1) + '\n');
+  return { alterados };
+}
+
+export function lerArgumentos(argv, hoje) {
+  const opcoes = { hoje, siglas: CLUBES.map((c) => c.sigla), desde: null, ate: null, semColeta: false };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--sem-coleta') opcoes.semColeta = true;
+    else if (a === '--clubes') opcoes.siglas = (argv[++i] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+    else if (a === '--desde') opcoes.desde = Number(argv[++i]);
+    else if (a === '--ate') opcoes.ate = Number(argv[++i]);
+    else if (a === '--hoje') opcoes.hoje = argv[++i];
+    else throw new Error(`argumento desconhecido: ${a}`);
+  }
+  for (const s of opcoes.siglas) if (!clubePorSigla(s)) throw new Error(`clube desconhecido: ${s}`);
+  const atual = Number(opcoes.hoje.slice(0, 4));
+  const ate = opcoes.ate ?? atual;
+  const desde = opcoes.desde ?? Math.min(ate, atual - 1);
+  const anos = [];
+  if (!opcoes.semColeta) for (let a = desde; a <= ate; a++) anos.push(a);
+  return { siglas: opcoes.siglas, anos, hoje: opcoes.hoje };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  try {
+    const hoje = new Date().toISOString().slice(0, 10);
+    const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
+    const { siglas, anos, hoje: dia } = lerArgumentos(process.argv.slice(2), hoje);
+    const { alterados } = await atualizar({ raiz, cliente: criarCliente(), siglas, anos, hoje: dia });
+    console.log(alterados.length ? `Alterados: ${alterados.join(', ')}` : 'Nada mudou.');
+  } catch (e) {
+    console.error(e.message);
+    process.exitCode = 1;
+  }
+}
