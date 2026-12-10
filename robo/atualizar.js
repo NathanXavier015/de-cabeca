@@ -7,6 +7,7 @@ import { coletarAno } from './coleta.js';
 import { criarCliente } from './espn.js';
 import { lerApelidos, consultarWikidata } from './nomes.js';
 import { publicarClube, montarIndice } from './publicar.js';
+import { lerCorrecoes, idSeparado } from './correcoes.js';
 
 const lerJson = (caminho) => (existsSync(caminho) ? JSON.parse(readFileSync(caminho, 'utf8')) : null);
 function gravar(caminho, texto) {
@@ -34,6 +35,7 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
 
   // 2. Recalcula todos os clubes a partir dos brutos.
   const apelidos = lerApelidos(existsSync(join(dados, 'apelidos.csv')) ? readFileSync(join(dados, 'apelidos.csv'), 'utf8') : '');
+  const correcoes = lerCorrecoes(existsSync(join(dados, 'correcoes-ids.csv')) ? readFileSync(join(dados, 'correcoes-ids.csv'), 'utf8') : '');
   const cache = lerJson(join(dados, 'wikidata.json')) ?? {};
   const entradas = CLUBES.map((clube) => {
     const atual = lerJson(join(dados, 'clubes', `${clube.sigla}.json`));
@@ -44,7 +46,7 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
   });
   const publicar = (wikidata) => entradas.map((e) => ({
     ...e,
-    novo: publicarClube({ clube: e.clube, brutosPorAno: e.brutosPorAno, hoje, publicados: e.publicados, apelidos, wikidata }),
+    novo: publicarClube({ clube: e.clube, brutosPorAno: e.brutosPorAno, hoje, publicados: e.publicados, apelidos, wikidata, correcoes }),
   }));
 
   let resultado = publicar(cache);
@@ -56,7 +58,7 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
 
   // 3. Wikidata: só os ids que ainda não estão no cache; se falhar, segue com o cache.
   const faltam = [...new Set(resultado.flatMap((r) => (r.novo?.temporadas ?? []).flatMap((t) => t.time.map((v) => v.id))))]
-    .filter((id) => !(id in cache));
+    .filter((id) => !(id in cache) && !idSeparado(id));
   if (faltam.length > 0) {
     let obtidos = null;
     try {

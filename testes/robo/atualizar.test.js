@@ -1,7 +1,7 @@
 // testes/robo/atualizar.test.js
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { CLUBES } from '../../js/config.js';
@@ -104,4 +104,18 @@ test('erro de gravação do cache do Wikidata não é engolido', async () => {
   const raiz = mkdtempSync(join(tmpdir(), 'decabeca-'));
   mkdirSync(join(raiz, 'dados/wikidata.json.tmp'), { recursive: true });
   await assert.rejects(rodar(raiz), /EISDIR/);
+});
+test('correções de ids: lê dados/correcoes-ids.csv; id separado não vai ao Wikidata', async () => {
+  const raiz = mkdtempSync(join(tmpdir(), 'decabeca-'));
+  mkdirSync(join(raiz, 'dados'), { recursive: true });
+  writeFileSync(join(raiz, 'dados/correcoes-ids.csv'), 'sigla;ano;id_origem;id_destino\n# teste\nCAM;2024;a2;a2-CAM2024\n');
+  const consultas = [];
+  const buscarWikidata = async (url) => { consultas.push(decodeURIComponent(url)); return wikidataVazio(); };
+  await rodar(raiz, { buscarWikidata });
+  const cam = lerJson(raiz, 'dados/clubes/CAM.json');
+  assert.ok(cam.temporadas[0].time.some((v) => v.id === 'a2-CAM2024'));
+  assert.deepEqual(cam.jogadores['a2-CAM2024'], { nome: 'A2', outros: [] });
+  assert.equal(consultas.length, 1);
+  assert.ok(!consultas[0].includes('a2-CAM2024'));
+  assert.ok(!('a2-CAM2024' in lerJson(raiz, 'dados/wikidata.json')));
 });

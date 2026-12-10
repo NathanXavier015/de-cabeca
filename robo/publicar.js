@@ -2,29 +2,30 @@
 import { anoConfiavel } from './qualidade.js';
 import { montarTemporada, temporadaEncerrada } from './temporada.js';
 import { montarJogadores } from './nomes.js';
+import { aplicarCorrecoes } from './correcoes.js';
 
 // Nome da ESPN de cada jogador: o da partida mais recente em todos os anos guardados.
+// Numa fusão vale o nome que a ESPN dá ao próprio id; o do id fundido só se não houver outro.
 function nomesEspn(brutosPorAno) {
-  const nomes = new Map();
-  const visto = new Map();
+  const proprio = new Map();
+  const fundido = new Map();
+  const ids = new Set();
   for (const brutos of brutosPorAno.values()) {
     for (const p of Object.values(brutos.partidas)) {
       for (const j of p.jogadores) {
-        if (!j.nome) {
-          if (!nomes.has(j.id)) nomes.set(j.id, '');
-          continue;
-        }
-        if (!visto.has(j.id) || p.data >= visto.get(j.id)) {
-          visto.set(j.id, p.data);
-          nomes.set(j.id, j.nome);
-        }
+        ids.add(j.id);
+        if (!j.nome) continue;
+        const alvo = j.origem ? fundido : proprio;
+        if (!alvo.has(j.id) || p.data >= alvo.get(j.id).data) alvo.set(j.id, { data: p.data, nome: j.nome });
       }
     }
   }
-  return nomes;
+  return new Map([...ids].map((id) => [id, (proprio.get(id) ?? fundido.get(id))?.nome ?? '']));
 }
 
-export function publicarClube({ clube, brutosPorAno, hoje, publicados, apelidos, wikidata }) {
+export function publicarClube({ clube, brutosPorAno: originais, hoje, publicados, apelidos, wikidata, correcoes = [] }) {
+  // Ids corrigidos antes de tudo: o time e os nomes da ESPN já saem com os ids certos.
+  const brutosPorAno = new Map([...originais].map(([ano, b]) => [ano, aplicarCorrecoes(clube.sigla, ano, b, correcoes)]));
   const temporadas = [];
   for (const ano of [...brutosPorAno.keys()].sort((a, b) => a - b)) {
     const brutos = brutosPorAno.get(ano);

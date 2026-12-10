@@ -1,9 +1,12 @@
 import { LIGAS, MIN_JOGOS_VALIDOS } from '../js/config.js';
 import { somarMinutos, escolherTime } from './escalacao.js';
 import { avisosDaTemporada } from './qualidade.js';
+import { aplicarCorrecoes } from './correcoes.js';
 
 // Monta a temporada de um clube a partir dos dados brutos; null se não há jogos válidos suficientes.
-export function montarTemporada(clube, ano, brutos) {
+// correcoes: ids da ESPN a fundir ou separar (ver correcoes.js).
+export function montarTemporada(clube, ano, brutosOriginais, correcoes = []) {
+  const brutos = aplicarCorrecoes(clube.sigla, ano, brutosOriginais, correcoes);
   const partidas = Object.values(brutos.partidas);
   const competicoes = [];
   const validas = [];
