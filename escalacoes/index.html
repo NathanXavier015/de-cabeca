@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escalações · De Cabeça</title>
+<meta name="description" content="Escolha um clube e um período e escreva, contra o relógio, os 11 jogadores que mais jogaram em cada temporada.">
+<meta name="theme-color" content="#F7F9F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1310" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../fontes/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/escalacoes.css">
+<!-- O índice e o clube do link baixam junto com a página, sem esperar os módulos. -->
+<link rel="preload" href="../dados/indice.json" as="fetch" crossorigin>
+<script>
+  (function () {
+    var sigla = /(?:^#|&)clube=([A-Za-z]{3})(?:&|$)/.exec(location.hash);
+    if (!sigla) return;
+    var link = document.createElement('link');
+    link.rel = 'preload'; link.as = 'fetch'; link.crossOrigin = 'anonymous';
+    link.href = '../dados/clubes/' + sigla[1].toUpperCase() + '.json';
+    document.head.appendChild(link);
+  })();
+</script>
+<link rel="modulepreload" href="../js/escalacoes/app.js">
+<link rel="modulepreload" href="../js/escalacoes/dados.js">
+<link rel="modulepreload" href="../js/escalacoes/rota.js">
+<link rel="modulepreload" href="../js/escalacoes/ui-escolha.js">
+<link rel="modulepreload" href="../js/config.js">
+<link rel="modulepreload" href="../js/comum/formato.js">
+</head>
+<body>
+<div class="wrap">
+  <header class="topo">
+    <a class="marca" href="./">De Cabeça <small>Escalações</small></a>
+    <nav aria-label="Site"><a href="sobre.html">Sobre os dados</a></nav>
+  </header>
+
+  <main id="app">
+    <p id="erro-dados" role="alert" hidden></p>
+
+    <section id="tela-escolha" aria-labelledby="titulo-escolha">
+      <p class="olho">Jogo 1</p>
+      <h1 id="titulo-escolha">Escalações</h1>
+      <p class="intro">Escreva os 11 jogadores que mais jogaram pelo clube em cada temporada. Um nome certo preenche todas as temporadas em que ele aparece.</p>
+    </section>
+
+    <section id="tela-partida" hidden></section>
+
+    <section id="tela-fim" hidden></section>
+  </main>
+
+  <footer class="rodape">
+    <p>Dados: ESPN · atualizados em <span id="atualizado">—</span></p>
+    <p>Veja também: <a href="https://nathanxavier015.github.io/maiores-do-brasil/">Os maiores do Brasil</a>, o ranking histórico dos clubes.</p>
+  </footer>
+</div>
+<script type="module" src="../js/escalacoes/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+/* Telas do jogo Escalações: escolha (clube e período), partida e fim. Usa os tokens de base.css. */
+
+/* Escolha: clubes */
+.clubes { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; }
+.clube { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px; text-align: left; color: var(--fg); }
+.clube:hover:not(:disabled) { border-color: var(--fg); }
+.clube .escudo { width: 26px; height: 26px; flex: none; object-fit: contain; filter: var(--escudo-halo); }
+.clube-texto { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.clube-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clube small { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.clube[aria-pressed="true"] { border: 2px solid var(--fg); padding: 7px 9px; }
+.clube:disabled { cursor: default; color: var(--muted); background: transparent; }
+.clube:disabled .escudo { opacity: .45; filter: grayscale(1); }
+@media (max-width: 520px) { .clubes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Escolha: período */
+.periodo { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.periodo label { display: inline-flex; align-items: center; gap: 6px; }
+.aviso { margin: 14px 0 0; background: var(--warn-soft); border-left: 4px solid var(--warn); padding: 10px 14px; border-radius: 6px; max-width: 720px; }
+.aviso a { color: var(--warn); font-weight: 600; }
+.nota-clube { margin: 14px 0 0; font-size: 14px; color: var(--muted); background: var(--accent-soft); padding: 8px 12px; border-radius: 6px; max-width: 720px; }
+
+/* Escolha: resumo e botão de começar */
+.comecar { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
+.resumo-escolha { margin: 0; font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+.resumo-detalhe { margin: 2px 0 0; font-size: 14px; }
+#jogar { padding: 11px 22px; font-size: 16px; }
+.regra { margin: 26px 0 0; font-size: 14px; color: var(--muted); max-width: 70ch; border-top: 1px solid var(--line); padding-top: 12px; }
+.regra b { color: var(--fg); font-weight: 600; }
+.regra a { color: var(--muted); }
