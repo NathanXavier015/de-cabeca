@@ -3,11 +3,14 @@
 
 const PARTICULAS = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'di', 'du', 'del', 'della', 'van', 'von', 'la', 'le', 'y']);
 
+const SEM_DECOMPOSICAO = { 'ø': 'o', 'ł': 'l', 'đ': 'd', 'ß': 'ss', 'æ': 'ae', 'œ': 'oe', 'ı': 'i', 'þ': 'th' };
+
 export function normalizar(texto) {
   return String(texto)
+    .toLowerCase()
+    .replace(/[øłđßæœıþ]/g, (c) => SEM_DECOMPOSICAO[c])
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
-    .toLowerCase()
     .replace(/[^a-z0-9]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -25,7 +28,9 @@ export function criarIndiceDeChutes(jogadores, ids) {
   for (const id of ids) {
     const jogador = jogadores[id];
     if (!jogador) continue;
-    for (const nome of [jogador.nome, ...(jogador.outros ?? [])]) {
+    const outros = Array.isArray(jogador.outros) ? jogador.outros : [];
+    for (const nome of [jogador.nome, ...outros]) {
+      if (typeof nome !== 'string') continue;
       const normal = normalizar(nome);
       if (!normal) continue;
       adicionar(exatos, normal.replace(/ /g, ''), id);
@@ -34,7 +39,7 @@ export function criarIndiceDeChutes(jogadores, ids) {
         for (let j = i + 1; j <= partes.length; j++) {
           if (j - i === partes.length) continue; // o nome inteiro já é exato
           const chave = partes.slice(i, j).join(' ');
-          if (chave.length < 3) continue;
+          if (chave.replace(/ /g, '').length < 3) continue;
           if (j - i === 1 && PARTICULAS.has(chave)) continue;
           adicionar(parciais, chave, id);
         }

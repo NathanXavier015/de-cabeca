@@ -55,3 +55,28 @@ test('só jogadores do período escolhido', () => {
   assert.deepEqual(resolverChute(so1, 'igor'), { tipo: 'parcial', ids: ['1'] });
   assert.deepEqual(resolverChute(so1, 'rabello'), { tipo: 'nenhum', ids: [] });
 });
+
+test('letras sem decomposição', () => {
+  assert.equal(normalizar('Søren'), 'soren');
+  assert.equal(normalizar('Łukasz Đorđe Weiß Æ Œ ı Þór'), 'lukasz dorde weiss ae oe i thor');
+});
+test('chute com acento e espaços sobrando', () => {
+  assert.deepEqual(r('  RABÉLLO '), { tipo: 'parcial', ids: ['2'] });
+});
+test('mesmo jogador com duas partes iguais é parcial, não ambíguo', () => {
+  const j = { a: { nome: 'Carlos Alberto', outros: ['Carlos Alberto Torres'] } };
+  assert.deepEqual(resolverChute(criarIndiceDeChutes(j, ['a']), 'carlos'), { tipo: 'parcial', ids: ['a'] });
+});
+test('chave parcial precisa de 3+ letras sem contar espaços', () => {
+  const j = { a: { nome: 'J R Silva', outros: [] } };
+  const i = criarIndiceDeChutes(j, ['a']);
+  assert.deepEqual(resolverChute(i, 'j r'), { tipo: 'nenhum', ids: [] });
+  assert.deepEqual(resolverChute(i, 'silva'), { tipo: 'parcial', ids: ['a'] });
+});
+test('nomes ausentes ou inválidos são ignorados', () => {
+  const j = { a: { nome: undefined, outros: [null, '', 'Zico'] }, b: { nome: 'Zico Neto' }, c: { outros: [42] } };
+  const i = criarIndiceDeChutes(j, ['a', 'b', 'c']);
+  assert.deepEqual(resolverChute(i, 'undefined'), { tipo: 'nenhum', ids: [] });
+  assert.deepEqual(resolverChute(i, 'null'), { tipo: 'nenhum', ids: [] });
+  assert.deepEqual(resolverChute(i, 'zico'), { tipo: 'exato', ids: ['a'] });
+});
