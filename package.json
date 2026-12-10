@@ -1,0 +1,1 @@
+{"name":"de-cabeca","private":true,"type":"module","scripts":{"test":"node --test \"testes/**/*.test.js\"","tela":"node testes/tela/todas.mjs","atualizar":"node robo/atualizar.js"}}
