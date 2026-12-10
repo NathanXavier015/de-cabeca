@@ -11,10 +11,10 @@ export function somarMinutos(partidas) {
     for (const x of p.jogadores) {
       let r = acc.get(x.id);
       if (!r) {
-        r = { id: x.id, nome: x.nome, min: 0, tit: 0, jogos: 0, grupos: new Map(), ordem: [] };
+        r = { id: x.id, nome: x.nome ?? '', min: 0, tit: 0, jogos: 0, grupos: new Map(), ordem: [] };
         acc.set(x.id, r);
       }
-      r.nome = x.nome; // partidas em ordem cronológica: fica a mais recente
+      if (x.nome) r.nome = x.nome; // partidas em ordem cronológica: fica a mais recente não vazia
       r.min += x.sai - x.ent;
       r.jogos += 1;
       if (x.tit) {

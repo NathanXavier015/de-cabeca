@@ -49,6 +49,7 @@ export function extrairPartida(resumo, idTime, liga) {
   const lista = escalacao.roster ?? [];
   partida.titulares = lista.filter((r) => r.starter).length;
   for (const r of lista) {
+    if (!r.athlete?.id) continue;
     if (!r.starter && !r.subbedIn) continue;
     const subs = (r.plays ?? [])
       .filter((p) => p.substitution === true)

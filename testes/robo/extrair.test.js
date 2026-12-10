@@ -72,3 +72,10 @@ test('atleta sem displayName usa fullName; ignora displayName "null"', () => {
   const b = extrairPartida(resumoComAtleta({ id: '1', displayName: 'null', shortName: 'J. Silva' }), '7', 'x');
   assert.equal(b.jogadores[0].nome, 'J. Silva');
 });
+
+test('entrada do elenco sem atleta ou sem id é ignorada, sem lançar erro', () => {
+  const resumo = resumoComAtleta({ id: '5', displayName: 'Ok' });
+  resumo.rosters[0].roster.push({ starter: true }, { athlete: { displayName: 'Sem id' }, starter: true });
+  const p = extrairPartida(resumo, '7', 'x');
+  assert.deepEqual(p.jogadores.map((x) => x.id), ['5']);
+});

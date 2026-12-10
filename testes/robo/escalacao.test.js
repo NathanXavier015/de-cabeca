@@ -46,3 +46,13 @@ test('sem goleiro ou com menos de 10 de linha: null', () => {
   assert.equal(escolherTime(linha), null);
   assert.equal(escolherTime([j('g', 'GOL', 900), ...linha.slice(0, 9)]), null);
 });
+
+test('nome vazio de partida posterior não apaga o nome anterior', () => {
+  const j = (nome) => [{ id: '9', nome, pos: 'CM', tit: true, ent: 0, sai: 90 }];
+  const m = somarMinutos([
+    { id: 'a', data: '2014-05-01', titulares: 11, jogadores: j('Fulano') },
+    { id: 'b', data: '2014-06-01', titulares: 11, jogadores: j('') },
+  ]);
+  assert.equal(m.get('9').nome, 'Fulano');
+  assert.equal(somarMinutos([{ id: 'c', data: '2014-05-01', titulares: 11, jogadores: j('') }]).get('9').nome, '');
+});
