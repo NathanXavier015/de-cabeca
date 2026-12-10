@@ -1,0 +1,65 @@
+// Extração de partidas e eventos a partir das respostas da ESPN.
+
+export function minutoDe(texto) {
+  const m = /^\s*(\d+)/.exec(texto ?? '');
+  return m ? Number(m[1]) : null;
+}
+
+export function grupoDaPosicao(abrev) {
+  if (!abrev || abrev === 'SUB') return null;
+  if (abrev === 'G') return 'GOL';
+  if (['D', 'LB', 'RB', 'LWB', 'RWB', 'SW'].includes(abrev) || abrev.startsWith('CD')) return 'DEF';
+  if (['F', 'ST', 'LW', 'RW', 'SS', 'LF', 'RF'].includes(abrev) || abrev.startsWith('CF')) return 'ATA';
+  return 'MEI';
+}
+
+export function extrairEventos(agenda) {
+  if (!Array.isArray(agenda?.events)) throw new Error('agenda sem lista de jogos');
+  return agenda.events.map((e) => {
+    const tipo = e.competitions?.[0]?.status?.type;
+    return {
+      id: e.id,
+      data: e.date.slice(0, 10),
+      estado: tipo?.state,
+      concluido: tipo?.completed === true,
+    };
+  });
+}
+
+export function extrairPartida(resumo, idTime, liga) {
+  const partida = {
+    id: resumo.header.id,
+    liga,
+    data: resumo.header.competitions[0].date.slice(0, 10),
+    titulares: 0,
+    jogadores: [],
+  };
+  const escalacao = (resumo.rosters ?? []).find((r) => r.team?.id === idTime);
+  if (!escalacao) return partida;
+  const lista = escalacao.roster ?? [];
+  partida.titulares = lista.filter((r) => r.starter).length;
+  for (const r of lista) {
+    if (!r.starter && !r.subbedIn) continue;
+    const subs = (r.plays ?? [])
+      .filter((p) => p.substitution === true)
+      .map((p) => minutoDe(p.clock?.displayValue))
+      .filter((m) => m !== null);
+    let ent, sai;
+    if (r.starter) {
+      ent = 0;
+      sai = r.subbedOut ? (subs[0] ?? 90) : 90;
+    } else {
+      ent = subs[0] ?? 90;
+      sai = r.subbedOut ? (subs[1] ?? 90) : 90;
+    }
+    partida.jogadores.push({
+      id: r.athlete.id,
+      nome: r.athlete.displayName.trim(),
+      pos: r.starter ? r.position?.abbreviation ?? null : null,
+      tit: Boolean(r.starter),
+      ent,
+      sai: Math.max(sai, ent),
+    });
+  }
+  return partida;
+}
