@@ -73,7 +73,7 @@
 
     <section id="nomes">
     <h2>Nomes</h2>
-    <p>O nome exibido segue esta ordem: o apelido da lista do projeto; o nome em português do Wikidata (achado pelo identificador da ESPN), só quando é mais curto que o da ESPN; e, por último, o nome da ESPN. Jogadores antigos às vezes chegam com nome de registro (Fernandão aparece como &ldquo;Fernando Lúcio da Costa&rdquo;), por isso a lista de apelidos dos times anteriores a 2016 foi revisada à mão.</p>
+    <p>O nome exibido segue esta ordem: o apelido da lista do projeto; o nome em português do Wikidata (achado pelo identificador da ESPN), só quando não tem mais palavras que o da ESPN (serve para encurtar nome de registro, nunca para alongar); e, por último, o nome da ESPN. Jogadores antigos às vezes chegam com nome de registro (Fernandão aparece como &ldquo;Fernando Lúcio da Costa&rdquo;), por isso a lista de apelidos dos times anteriores a 2016 foi revisada à mão.</p>
     <p>Ao chutar, maiúsculas, acentos e espaços extras não importam. Vale o nome exibido, um apelido, o nome da ESPN ou uma parte do nome (3 letras ou mais) que identifique um único jogador do período escolhido.</p>
 
     </section>
@@ -85,7 +85,7 @@
 
     <section id="sem-estadual">
     <h3>Sem o estadual</h3>
-    <p>A fonte não tem os jogos do estadual daquele ano, então os minutos deles não entram. Exemplos: Atlético-MG e Cruzeiro sem o Mineiro antes de 2017; o Carioca de 2020, que não existe na fonte (Flamengo, Fluminense, Vasco e Botafogo); o Gaúcho de 2013 do Grêmio.</p>
+    <p>A fonte não tem os jogos do estadual daquele ano, então os minutos deles não entram. Exemplos: Atlético-MG e Cruzeiro sem o Mineiro antes de 2017; o Carioca de 2020, que não existe na fonte (Flamengo, Fluminense, Vasco e Botafogo); por exemplo, o Gaúcho de 2013 (Grêmio e Internacional).</p>
     </section>
 
     <section id="estadual-incompleto">
@@ -95,7 +95,9 @@
 
     <section id="brasileirao-incompleto">
     <h3>Brasileirão incompleto</h3>
-    <p>O Brasileirão (Série A ou B) tem menos jogos do que o esperado, que são 38. Há duas causas: jogo que não foi disputado (o Atlético-MG tem 37 em uma temporada porque o jogo com a Chapecoense nunca aconteceu) e jogo que falta na fonte (o Botafogo de 2015 não tem nenhum dos 38).</p>
+    <p>O selo aparece quando faltam, na fonte, jogos do campeonato nacional do clube naquele ano (Série A ou B; o esperado são 38). Exemplo: o Atlético-MG de 2021 tem 37 de 38.</p>
+    <p>Outro caso é o Botafogo de 2015: o clube jogou a Série B e a fonte não tem nenhum jogo dela, então o selo diz &ldquo;só 0 de 38&rdquo;. Ou seja, o campeonato nacional daquele ano falta por inteiro.</p>
+    <p>Não há selo quando o número menor é esperado: em 2016 o jogo Atlético-MG x Chapecoense não foi disputado, então 37 jogos é o total correto daquela temporada.</p>
     </section>
 
     <section id="jogos-descartados">
@@ -130,9 +132,16 @@
   </main>
 
   <footer class="rodape">
-    <p>Dados: ESPN</p>
+    <p>Dados: ESPN · atualizados em <span id="atualizado">—</span></p>
     <p>Veja também: <a href="https://nathanxavier015.github.io/maiores-do-brasil/">Os maiores do Brasil</a>, o ranking histórico dos clubes.</p>
   </footer>
 </div>
+<script type="module">
+  const dataBrasileira = (iso) => iso.split('-').reverse().join('/');
+  try {
+    const indice = await (await fetch('../dados/indice.json')).json();
+    document.getElementById('atualizado').textContent = dataBrasileira(indice.atualizado_em);
+  } catch { /* sem a data, o travessão fica */ }
+</script>
 </body>
 </html>
