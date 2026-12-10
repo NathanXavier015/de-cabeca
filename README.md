@@ -1,8 +1,46 @@
 # De Cabeça
 
-De Cabeça é um jogo de memória sobre futebol brasileiro: o jogador tenta adivinhar o clube a partir das temporadas e dos jogos que ele disputou, sem ajuda, como num jogo de tabuleiro. Ele roda inteiro no navegador, como página estática no GitHub Pages, e os dados vêm das tabelas públicas da ESPN, atualizadas pelo projeto [Maiores do Brasil](https://github.com/NathanXavier015/maiores-do-brasil).
+Jogos de memória sobre futebol brasileiro, direto no navegador. O primeiro é o **Escalações**: escolha um clube e um período e escreva, contra o relógio, os 11 jogadores que mais jogaram em cada temporada. Um nome certo preenche todas as temporadas em que o jogador aparece.
+
+**Jogue em https://nathanxavier015.github.io/de-cabeca/**
+
+O site é estático (HTML, CSS e JavaScript puros, sem build e sem dependências) e roda no GitHub Pages. O resultado de uma partida pode ser copiado como texto ou salvo como imagem, e o link com `#clube=...&de=...&ate=...` abre o mesmo desafio para outra pessoa.
+
+## Como os dados funcionam
+
+- Os jogos, as escalações e os minutos vêm da interface pública da ESPN, que é gratuita mas **não oficial** e pode mudar.
+- Um robô em Node 22, sem dependências (`robo/`), roda no GitHub Actions toda semana e, de 15 a 31 de dezembro, todo dia. Ele consulta a ESPN, grava os dados brutos em `dados/brutos/`, recalcula `dados/clubes/*.json` e `dados/indice.json`, roda os testes e faz o commit.
+- Uma temporada só entra depois de encerrada e com pelo menos 20 jogos válidos.
+- Como rodar à mão, o que fazer quando a coleta falha e como acrescentar clubes: [docs/OPERACAO.md](docs/OPERACAO.md).
+- De onde vem cada número e quais são as lacunas conhecidas: página "Sobre os dados" do próprio site (`escalacoes/sobre.html`).
+
+## Rodar e testar
+
+Precisa de Node 22 ou mais novo. Nenhum `npm install` é necessário.
+
+```
+npm test         # testes unitários (node:test), inclusive os do robô
+npm run tela     # verificações de tela com Playwright (cada uma imprime "nome: OK")
+npm run atualizar  # roda o robô de dados (consulta a ESPN)
+```
+
+`npm run tela` usa o Playwright, que precisa estar instalado no ambiente. As verificações servem o site por um servidor local e usam dados de teste, nunca os de `dados/`.
+
+Para servir o site localmente, qualquer servidor estático na raiz serve, por exemplo `python3 -m http.server`.
+
+A prévia do link (`img/og.png`) e o ícone do iOS (`apple-touch-icon.png`) são gerados por `node ferramentas/og.mjs`. Depois de publicar, `node ferramentas/conferir-ao-vivo.mjs <url>` confere o site no ar.
+
+## Documentação
 
 - Especificação: [docs/superpowers/specs/2026-12-10-de-cabeca-design.md](docs/superpowers/specs/2026-12-10-de-cabeca-design.md)
 - Plano de implementação: [docs/superpowers/plans/2026-12-10-de-cabeca.md](docs/superpowers/plans/2026-12-10-de-cabeca.md)
+- Operação do robô de dados: [docs/OPERACAO.md](docs/OPERACAO.md)
 
-Documentação completa (como jogar, como atualizar os dados e como rodar os testes) será adicionada ao final da construção.
+## Créditos e licenças
+
+- Jogos, escalações e minutos: ESPN.
+- Nomes em português: Wikidata (licença CC0).
+- Fontes Barlow e Barlow Condensed (Barlow Project Authors): SIL Open Font License; o texto está em [fontes/OFL.txt](fontes/OFL.txt).
+- Escudos e logos pertencem aos respectivos clubes; são os mesmos do projeto irmão [Maiores do Brasil](https://github.com/NathanXavier015/maiores-do-brasil), o ranking histórico dos clubes.
+
+Projeto de fã, sem fins comerciais.
