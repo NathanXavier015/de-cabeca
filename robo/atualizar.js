@@ -1,5 +1,5 @@
 // Linha de comando do robô: coleta da ESPN, publicação dos clubes e do índice.
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CLUBES, clubePorSigla } from '../js/config.js';
@@ -11,7 +11,8 @@ import { publicarClube, montarIndice } from './publicar.js';
 const lerJson = (caminho) => (existsSync(caminho) ? JSON.parse(readFileSync(caminho, 'utf8')) : null);
 function gravar(caminho, texto) {
   mkdirSync(dirname(caminho), { recursive: true });
-  writeFileSync(caminho, texto);
+  writeFileSync(`${caminho}.tmp`, texto);
+  renameSync(`${caminho}.tmp`, caminho);
 }
 const anosGuardados = (pasta) => (existsSync(pasta)
   ? readdirSync(pasta).filter((f) => /^\d{4}\.json$/.test(f)).map((f) => Number(f.slice(0, 4))).sort((a, b) => a - b)
@@ -57,13 +58,17 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
   const faltam = [...new Set(resultado.flatMap((r) => (r.novo?.temporadas ?? []).flatMap((t) => t.time.map((v) => v.id))))]
     .filter((id) => !(id in cache));
   if (faltam.length > 0) {
+    let obtidos = null;
     try {
-      Object.assign(cache, await consultarWikidata(faltam, { buscar: buscarWikidata }));
+      obtidos = await consultarWikidata(faltam, { buscar: buscarWikidata });
+    } catch (e) {
+      log(`Wikidata indisponível: ${e.message}`);
+    }
+    if (obtidos) {
+      Object.assign(cache, obtidos);
       const ordenado = Object.fromEntries(Object.entries(cache).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
       gravar(join(dados, 'wikidata.json'), JSON.stringify(ordenado, null, 1) + '\n');
       resultado = publicar(cache);
-    } catch (e) {
-      log(`Wikidata indisponível: ${e.message}`);
     }
   }
 
@@ -95,19 +100,34 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
 
 export function lerArgumentos(argv, hoje) {
   const opcoes = { hoje, siglas: CLUBES.map((c) => c.sigla), desde: null, ate: null, semColeta: false };
+  const valor = (i, nome) => {
+    const v = argv[i];
+    if (v === undefined || v.startsWith('--')) throw new Error(`falta o valor depois de ${nome}`);
+    return v;
+  };
+  const ano = (i, nome) => {
+    const v = valor(i, nome);
+    if (!/^\d{4}$/.test(v)) throw new Error(`${nome} precisa de um ano com 4 dígitos: ${v}`);
+    return Number(v);
+  };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--sem-coleta') opcoes.semColeta = true;
-    else if (a === '--clubes') opcoes.siglas = (argv[++i] ?? '').split(',').map((s) => s.trim()).filter(Boolean);
-    else if (a === '--desde') opcoes.desde = Number(argv[++i]);
-    else if (a === '--ate') opcoes.ate = Number(argv[++i]);
-    else if (a === '--hoje') opcoes.hoje = argv[++i];
-    else throw new Error(`argumento desconhecido: ${a}`);
+    else if (a === '--clubes') opcoes.siglas = valor(++i, a).split(',').map((s) => s.trim()).filter(Boolean);
+    else if (a === '--desde') opcoes.desde = ano(++i, a);
+    else if (a === '--ate') opcoes.ate = ano(++i, a);
+    else if (a === '--hoje') {
+      opcoes.hoje = valor(++i, a);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(opcoes.hoje) || Number.isNaN(Date.parse(opcoes.hoje))) {
+        throw new Error(`--hoje precisa estar no formato AAAA-MM-DD: ${opcoes.hoje}`);
+      }
+    } else throw new Error(`argumento desconhecido: ${a}`);
   }
   for (const s of opcoes.siglas) if (!clubePorSigla(s)) throw new Error(`clube desconhecido: ${s}`);
   const atual = Number(opcoes.hoje.slice(0, 4));
   const ate = opcoes.ate ?? atual;
   const desde = opcoes.desde ?? Math.min(ate, atual - 1);
+  if (desde > ate) throw new Error(`--desde (${desde}) não pode ser depois de --ate (${ate})`);
   const anos = [];
   if (!opcoes.semColeta) for (let a = desde; a <= ate; a++) anos.push(a);
   return { siglas: opcoes.siglas, anos, hoje: opcoes.hoje };

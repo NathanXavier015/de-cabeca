@@ -1,7 +1,7 @@
 // testes/robo/atualizar.test.js
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { CLUBES } from '../../js/config.js';
@@ -73,4 +73,35 @@ test('argumentos da linha de comando', () => {
   assert.deepEqual(lerArgumentos(['--clubes', 'CAM,FLA', '--desde', '2006', '--ate', '2008', '--hoje', '2009-01-01'], 'x'), { siglas: ['CAM', 'FLA'], anos: [2006, 2007, 2008], hoje: '2009-01-01' });
   assert.deepEqual(lerArgumentos(['--sem-coleta'], '2026-12-10').anos, []);
   assert.throws(() => lerArgumentos(['--clubes', 'XYZ'], '2026-12-10'), /clube desconhecido: XYZ/);
+});
+test('argumentos inválidos dão erro em português', () => {
+  for (const [args, erro] of [
+    [['--clubes'], /falta o valor depois de --clubes/],
+    [['--hoje'], /falta o valor depois de --hoje/],
+    [['--desde', '--ate', '2020'], /falta o valor depois de --desde/],
+    [['--ate'], /falta o valor depois de --ate/],
+    [['--desde', 'abc'], /--desde precisa de um ano/],
+    [['--ate', '20x6'], /--ate precisa de um ano/],
+    [['--hoje', '10/12/2026'], /AAAA-MM-DD/],
+    [['--hoje', '2026-13-45'], /AAAA-MM-DD/],
+    [['--desde', '2010', '--ate', '2009'], /--desde .* não pode ser depois de --ate/],
+  ]) assert.throws(() => lerArgumentos(args, '2026-12-10'), erro, args.join(' '));
+});
+test('ESPN fora do ar deixa o bruto existente idêntico', async () => {
+  const raiz = mkdtempSync(join(tmpdir(), 'decabeca-'));
+  await rodar(raiz);
+  const antes = readFileSync(join(raiz, 'dados/brutos/CAM/2024.json'), 'utf8');
+  await assert.rejects(rodar(raiz, { cliente: clienteFalso({ falhar: true }), hoje: '2024-12-27' }), /ESPN falhou/);
+  assert.equal(readFileSync(join(raiz, 'dados/brutos/CAM/2024.json'), 'utf8'), antes);
+});
+test('segunda execução idêntica não altera nada', async () => {
+  const raiz = mkdtempSync(join(tmpdir(), 'decabeca-'));
+  await rodar(raiz);
+  const { alterados } = await rodar(raiz);
+  assert.deepEqual(alterados, []);
+});
+test('erro de gravação do cache do Wikidata não é engolido', async () => {
+  const raiz = mkdtempSync(join(tmpdir(), 'decabeca-'));
+  mkdirSync(join(raiz, 'dados/wikidata.json.tmp'), { recursive: true });
+  await assert.rejects(rodar(raiz), /EISDIR/);
 });
