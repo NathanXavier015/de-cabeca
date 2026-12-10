@@ -8,6 +8,11 @@ const escapar = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<':
 const oculto = (s) => `<span class="so-leitor">${s}</span>`;
 const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
+const FORMATOS_IMAGEM = { story: 'Story (1080×1920)', post: 'Post (1080×1350)' };
+// O código da imagem (canvas) só é baixado quando o diálogo abre pela primeira vez.
+let moduloImagem = null;
+const imagem = () => (moduloImagem ??= import('./imagem.js').catch((e) => { moduloImagem = null; throw e; }));
+
 const MOTIVOS = { tempo: 'Acabou o tempo', desistiu: 'Você desistiu', completo: 'Completou tudo!' };
 const NOMES_POSICAO = { GOL: 'goleiro', DEF: 'defesa', MEI: 'meio', ATA: 'ataque' };
 
@@ -94,6 +99,73 @@ function gabarito(resultado, clube, nome) {
   }).join('');
 }
 
+// Diálogo "Baixar imagem": prévia no canvas, troca de formato, link de download e Web Share com o arquivo.
+function ligarImagem(raiz, dados) {
+  const dlg = raiz.querySelector('#dialogo-imagem');
+  const canvas = dlg.querySelector('canvas');
+  const baixar = dlg.querySelector('#baixar');
+  const compartilhar = dlg.querySelector('#compartilhar-imagem');
+  const status = dlg.querySelector('.dlg-status');
+  let formato = 'story';
+  let arquivo = null;
+  let url = null;
+  let geracao = 0;
+
+  function limpar() {
+    arquivo = null;
+    if (url) URL.revokeObjectURL(url);
+    url = null;
+    baixar.removeAttribute('href');
+    baixar.removeAttribute('download');
+    baixar.setAttribute('aria-disabled', 'true');
+    compartilhar.hidden = true;
+  }
+
+  async function gerar() {
+    const minha = ++geracao;
+    limpar();
+    status.textContent = 'Gerando imagem…';
+    try {
+      const m = await imagem();
+      await m.desenharResumo(canvas, formato, dados);
+      const novo = await m.arquivoDoCanvas(canvas, dados);
+      if (minha !== geracao) return;
+      arquivo = novo;
+      url = URL.createObjectURL(novo);
+      baixar.href = url;
+      baixar.download = novo.name;
+      baixar.removeAttribute('aria-disabled');
+      compartilhar.hidden = !navigator.canShare?.({ files: [novo] });
+      status.textContent = '';
+    } catch {
+      if (minha === geracao) status.textContent = 'Não foi possível gerar a imagem. Use "Copiar resultado".';
+    }
+  }
+
+  raiz.querySelector('#imagem').addEventListener('click', () => {
+    if (!dlg.open) dlg.showModal();
+    if (!arquivo) gerar();
+  });
+  dlg.querySelector('.dlg-fechar').addEventListener('click', () => dlg.close());
+  for (const b of dlg.querySelectorAll('[data-formato]')) {
+    b.addEventListener('click', () => {
+      if (b.dataset.formato === formato) return;
+      formato = b.dataset.formato;
+      for (const outro of dlg.querySelectorAll('[data-formato]')) outro.setAttribute('aria-pressed', String(outro === b));
+      canvas.setAttribute('aria-label', `Prévia da imagem do resultado (${formato})`);
+      gerar();
+    });
+  }
+  compartilhar.addEventListener('click', async () => {
+    if (!arquivo) return;
+    try {
+      await navigator.share({ files: [arquivo], title: 'De Cabeça · Escalações' });
+    } catch (e) {
+      if (e?.name !== 'AbortError') status.textContent = 'Não deu para compartilhar. Use "Baixar imagem".';
+    }
+  });
+}
+
 /**
  * Monta a tela final dentro de `raiz` (substitui o conteúdo).
  * @param {HTMLElement} raiz
@@ -140,6 +212,7 @@ export function montarFim(raiz, { resultado, analise, clube, recorde, aoJogarDeN
       <div id="caixa-texto"><pre id="texto-compartilhar">${escapar(texto)}</pre></div>
       <div class="acoes">
         <button type="button" id="copiar" class="btn primary">Copiar resultado</button>
+        <button type="button" id="imagem" class="btn" aria-haspopup="dialog">Baixar imagem</button>
         <button type="button" id="jogar-de-novo" class="btn">Jogar de novo</button>
         <button type="button" id="trocar" class="btn">Trocar time ou período</button>
         <p id="copiado" class="copiado" aria-live="polite"></p>
@@ -147,7 +220,18 @@ export function montarFim(raiz, { resultado, analise, clube, recorde, aoJogarDeN
     </div>
     <h2>Gabarito</h2>
     <p class="muted sub">Em vermelho, quem você esqueceu.</p>
-    <div id="gabarito" class="grade-temporadas">${gabarito(resultado, clube, nome)}</div>`;
+    <div id="gabarito" class="grade-temporadas">${gabarito(resultado, clube, nome)}</div>
+    <dialog id="dialogo-imagem" class="dlg" aria-labelledby="titulo-imagem">
+      <div class="dlg-topo"><h2 id="titulo-imagem">Imagem do resultado</h2>
+        <button type="button" class="dlg-fechar" aria-label="Fechar">×</button></div>
+      <div class="seg" role="group" aria-label="Formato da imagem">
+        ${Object.entries(FORMATOS_IMAGEM).map(([k, rotulo]) => `<button type="button" data-formato="${k}" aria-pressed="${k === 'story'}">${rotulo}</button>`).join('')}
+      </div>
+      <div class="dlg-previa"><canvas role="img" aria-label="Prévia da imagem do resultado"></canvas></div>
+      <p class="dlg-status" role="status" aria-live="polite"></p>
+      <button type="button" id="compartilhar-imagem" class="btn primary dlg-principal" hidden>Compartilhar imagem</button>
+      <a id="baixar" class="btn dlg-principal" aria-disabled="true">Baixar imagem</a>
+    </dialog>`;
   raiz.setAttribute('aria-labelledby', 'titulo-fim');
 
   const $ = (seletor) => raiz.querySelector(seletor);
@@ -176,6 +260,7 @@ export function montarFim(raiz, { resultado, analise, clube, recorde, aoJogarDeN
       mostrarParaCopiar();
     }
   });
+  ligarImagem(raiz, { resultado, analise, clube });
   $('#jogar-de-novo').addEventListener('click', () => aoJogarDeNovo());
   $('#trocar').addEventListener('click', () => aoTrocar());
 
