@@ -12,13 +12,16 @@
 <link rel="stylesheet" href="../css/escalacoes.css">
 <!-- O índice e o clube do link baixam junto com a página, sem esperar os módulos. -->
 <link rel="preload" href="../dados/indice.json" as="fetch" crossorigin>
+<!-- SIGLAS repete as siglas de js/config.js (testes/escolha.test.js confere): sigla desconhecida não gera pedido. -->
 <script>
   (function () {
-    var sigla = /(?:^#|&)clube=([A-Za-z]{3})(?:&|$)/.exec(location.hash);
-    if (!sigla) return;
+    var SIGLAS = ['CAM', 'CAP', 'BOT', 'COR', 'CRU', 'FLA', 'FLU', 'GRE', 'INT', 'PAL', 'SAN', 'SAO', 'VAS'];
+    var achado = /(?:^#|&)clube=([A-Za-z]{3})(?:&|$)/.exec(location.hash);
+    var sigla = achado && achado[1].toUpperCase();
+    if (!sigla || SIGLAS.indexOf(sigla) < 0) return;
     var link = document.createElement('link');
     link.rel = 'preload'; link.as = 'fetch'; link.crossOrigin = 'anonymous';
-    link.href = '../dados/clubes/' + sigla[1].toUpperCase() + '.json';
+    link.href = '../dados/clubes/' + sigla + '.json';
     document.head.appendChild(link);
   })();
 </script>

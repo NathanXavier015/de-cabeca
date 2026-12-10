@@ -23,6 +23,31 @@ async function escolher(browser, url) {
   assert.equal(await page.locator('#aviso-periodo a').getAttribute('href'), 'sobre.html#lacunas');
   assert.equal(await page.locator('#resumo-escolha').innerText(), '3 temporadas · 2:15');
   assert.equal(await page.locator('#jogar').isDisabled(), false);
+  // atalho "Mais confiável": selects, contagem de nomes distintos e # (ação do jogador)
+  await page.locator('#atalhos .chip', { hasText: 'Mais confiável · 2017–2018' }).click();
+  assert.deepEqual([await page.locator('#de').inputValue(), await page.locator('#ate').inputValue()], ['2017', '2018']);
+  assert.equal(await page.locator('#atalhos .chip[aria-pressed="true"]').innerText(), 'Mais confiável · 2017–2018');
+  assert.deepEqual([await page.locator('#r-temporadas').innerText(), await page.locator('#r-nomes').innerText(), await page.locator('#r-tempo').innerText()], ['2', '16', '1:30']);
+  assert.equal(await page.locator('#aviso-periodo').isHidden(), true);
+  assert.equal(new URL(page.url()).hash, '#clube=CAM&de=2017&ate=2018');
+  // uma temporada só, parcial: aviso no singular
+  await page.locator('#ate').selectOption('2016');
+  assert.equal(await page.locator('#de').inputValue(), '2016');
+  assert.match(await page.locator('#aviso-periodo').innerText(), /A temporada escolhida tem dados parciais: nela, o time/);
+  assert.equal(await page.locator('#resumo-escolha').innerText(), '1 temporada · 0:45');
+  assert.equal(await page.locator('#atalhos .chip[aria-pressed="true"]').count(), 0);
+  assert.deepEqual(erros, []);
+  await contexto.close();
+}
+
+async function siglaInexistente(browser, url) {
+  const { contexto, page, erros } = await abrir(browser, { width: 1280, height: 900 });
+  const pedidos = [];
+  page.on('request', (r) => pedidos.push(new URL(r.url()).pathname));
+  await page.goto(`${base(url)}escalacoes/#clube=XYZ&de=2016`);
+  await page.waitForLoadState('networkidle');
+  assert.equal(await page.locator('button.clube[aria-pressed="true"]').count(), 0);
+  assert.deepEqual(pedidos.filter((p) => p.startsWith('/dados/clubes/')), []);
   assert.deepEqual(erros, []);
   await contexto.close();
 }
@@ -59,4 +84,4 @@ async function celular(browser, url) {
   await contexto.close();
 }
 
-rodar('escolha', 8781, [escolher, linkCompartilhado, falhaDeDados, celular]);
+rodar('escolha', 8781, [escolher, linkCompartilhado, siglaInexistente, falhaDeDados, celular]);

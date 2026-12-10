@@ -24,14 +24,17 @@ const MARCACAO = (indice) => `
     <div class="periodo">
       <label>De <select id="de"></select></label>
       <label>até <select id="ate"></select></label>
+      <div class="chips" id="atalhos" role="group" aria-label="Atalhos de período"></div>
     </div>
     <p id="aviso-periodo" class="aviso" role="note" hidden></p>
     <p id="nota-clube" class="nota-clube" hidden></p>
   </div>
   <div class="comecar">
-    <div id="resumo-bloco" hidden>
-      <p id="resumo-escolha" class="resumo-escolha"></p>
-      <p class="resumo-detalhe muted">no relógio, ${SEGUNDOS_POR_TEMPORADA} s por temporada</p>
+    <div id="resumo-bloco" class="resumo" hidden>
+      <p id="resumo-escolha" class="so-leitor" aria-live="polite"></p>
+      <div class="stat" aria-hidden="true"><span class="n" id="r-temporadas"></span><span class="muted" id="r-temporadas-rotulo">temporadas</span></div>
+      <div class="stat" aria-hidden="true"><span class="n" id="r-nomes"></span><span class="muted">nomes</span></div>
+      <div class="stat" aria-hidden="true"><span class="n" id="r-tempo"></span><span class="muted">no relógio (${SEGUNDOS_POR_TEMPORADA} s por temporada)</span></div>
     </div>
     <button type="button" id="jogar" class="btn primary" disabled>Começar</button>
   </div>
@@ -40,13 +43,35 @@ const MARCACAO = (indice) => `
     <a href="sobre.html">Sobre os dados</a></p>`;
 
 /** Texto do aviso de lacunas, ou null quando o período não pega temporada parcial antes de ano_confiavel. */
-function textoDoAviso(clube, anoConfiavel, anosEscolhidos) {
-  if (anosEscolhidos[0] >= anoConfiavel) return null;
+export function textoDoAviso(clube, anoConfiavel, anosEscolhidos) {
+  if (!anosEscolhidos.length || anosEscolhidos[0] >= anoConfiavel) return null;
   const comAviso = new Set(clube.temporadas.filter((t) => t.avisos?.length).map((t) => t.ano));
   const parciais = anosEscolhidos.filter((a) => a < anoConfiavel && comAviso.has(a)).length;
   if (!parciais) return null;
-  return `Antes de ${anoConfiavel}, os dados do ${clube.nome} têm lacunas. Das ${anosEscolhidos.length} temporadas escolhidas, `
-    + `${parciais} ${parciais === 1 ? 'tem' : 'têm'} dados parciais: nelas, o time pode não ser exatamente o dos 11 que mais jogaram.`;
+  const m = anosEscolhidos.length;
+  const quantas = m === 1 ? 'A temporada escolhida tem'
+    : `Das ${m} temporadas escolhidas, ${parciais} ${parciais === 1 ? 'tem' : 'têm'}`;
+  return `Antes de ${anoConfiavel}, os dados do ${clube.nome} têm lacunas. ${quantas} dados parciais: `
+    + `${parciais === 1 ? 'nela' : 'nelas'}, o time pode não ser exatamente o dos 11 que mais jogaram.`;
+}
+
+/** Jogadores diferentes (por id) nos times das temporadas escolhidas. */
+export function contarNomes(clube, anosEscolhidos) {
+  const anos = new Set(anosEscolhidos);
+  return new Set(clube.temporadas.filter((t) => anos.has(t.ano)).flatMap((t) => t.time.map((v) => v.id))).size;
+}
+
+/** Atalhos de período: desde ano_confiavel, tudo e os últimos 5 anos (anos em ordem crescente). */
+export function atalhosDoPeriodo(anos, anoConfiavel) {
+  const primeiro = anos[0];
+  const ultimo = anos.at(-1);
+  const confiavel = anos.find((a) => a >= anoConfiavel) ?? ultimo;
+  const cinco = anos.find((a) => a >= ultimo - 4) ?? ultimo;
+  return [
+    { rotulo: `Mais confiável · ${confiavel}–${ultimo}`, de: confiavel, ate: ultimo },
+    { rotulo: `Tudo · ${primeiro}–${ultimo}`, de: primeiro, ate: ultimo },
+    { rotulo: 'Últimos 5 anos', de: cinco, ate: ultimo },
+  ];
 }
 
 /**
@@ -77,7 +102,16 @@ export function montarEscolha(raiz, { indice, inicial, carregarClube, aoJogar })
     const ate = Number(campoAte.value);
     const escolhidos = anos.filter((a) => a >= de && a <= ate);
     const m = escolhidos.length;
-    $('#resumo-escolha').textContent = `${m} ${m === 1 ? 'temporada' : 'temporadas'} · ${formatarTempo(m * SEGUNDOS_POR_TEMPORADA * 1000)}`;
+    const tempo = formatarTempo(m * SEGUNDOS_POR_TEMPORADA * 1000);
+    const rotulo = m === 1 ? 'temporada' : 'temporadas';
+    $('#resumo-escolha').textContent = `${m} ${rotulo} · ${tempo}`;
+    $('#r-temporadas').textContent = String(m);
+    $('#r-temporadas-rotulo').textContent = rotulo;
+    $('#r-nomes').textContent = String(contarNomes(clube, escolhidos));
+    $('#r-tempo').textContent = tempo;
+    for (const chip of raiz.querySelectorAll('#atalhos .chip')) {
+      chip.setAttribute('aria-pressed', String(Number(chip.dataset.de) === de && Number(chip.dataset.ate) === ate));
+    }
     const texto = textoDoAviso(clube, anoConfiavel, escolhidos);
     aviso.hidden = !texto;
     aviso.replaceChildren();
@@ -118,6 +152,8 @@ export function montarEscolha(raiz, { indice, inicial, carregarClube, aoJogar })
     atual = { clube, anos, anoConfiavel: clube.ano_confiavel ?? indice.clubes[sigla].ano_confiavel };
     preencher(campoDe, anos, de);
     preencher(campoAte, anos, ate);
+    $('#atalhos').innerHTML = atalhosDoPeriodo(anos, atual.anoConfiavel).map((a) =>
+      `<button type="button" class="chip" data-de="${a.de}" data-ate="${a.ate}" aria-pressed="false">${a.rotulo}</button>`).join('');
     nota.textContent = clube.nota ?? '';
     nota.hidden = !clube.nota;
     for (const b of raiz.querySelectorAll('button.clube')) b.setAttribute('aria-pressed', String(b.dataset.sigla === sigla));
@@ -137,6 +173,13 @@ export function montarEscolha(raiz, { indice, inicial, carregarClube, aoJogar })
   });
   campoAte.addEventListener('change', () => {
     if (Number(campoAte.value) < Number(campoDe.value)) campoDe.value = campoAte.value;
+    atualizar();
+  });
+  $('#atalhos').addEventListener('click', (e) => {
+    const chip = e.target.closest('button.chip');
+    if (!chip || !atual) return;
+    campoDe.value = chip.dataset.de;
+    campoAte.value = chip.dataset.ate;
     atualizar();
   });
   jogar.addEventListener('click', () => {
