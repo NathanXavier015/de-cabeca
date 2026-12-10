@@ -26,6 +26,16 @@ export function extrairEventos(agenda) {
   });
 }
 
+// Primeiro nome utilizável do atleta; a ESPN às vezes manda "null null" ou nada.
+export function nomeDoAtleta(a) {
+  for (const c of [a?.displayName, a?.fullName, a?.shortName]) {
+    if (typeof c !== 'string') continue;
+    const t = c.trim();
+    if (t && !/^(null|undefined)(\s+(null|undefined))*$/i.test(t)) return t;
+  }
+  return '';
+}
+
 export function extrairPartida(resumo, idTime, liga) {
   const partida = {
     id: resumo.header.id,
@@ -54,7 +64,7 @@ export function extrairPartida(resumo, idTime, liga) {
     }
     partida.jogadores.push({
       id: r.athlete.id,
-      nome: r.athlete.displayName.trim(),
+      nome: nomeDoAtleta(r.athlete),
       pos: r.starter ? r.position?.abbreviation ?? null : null,
       tit: Boolean(r.starter),
       ent,

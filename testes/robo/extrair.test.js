@@ -52,3 +52,23 @@ test('titulares contados por time', () => {
 test('time ausente do resumo: partida sem escalação', () => {
   assert.deepEqual(extrairPartida(ler('sum_699610.json'), '9999', 'bra.1'), { id: '699610', liga: 'bra.1', data: '2024-09-22', titulares: 0, jogadores: [] });
 });
+
+function resumoComAtleta(athlete) {
+  return {
+    header: { id: '1', competitions: [{ date: '2014-05-01T00:00Z' }] },
+    rosters: [{ team: { id: '7' }, roster: [{ athlete, starter: true, position: { abbreviation: 'CM' } }] }],
+  };
+}
+
+test('atleta sem displayName e com shortName "null null": nome vazio, mas conta como titular', () => {
+  const p = extrairPartida(resumoComAtleta({ id: '212080', shortName: 'null null' }), '7', 'bra.copa_do_brazil');
+  assert.equal(p.titulares, 1);
+  assert.deepEqual(p.jogadores, [{ id: '212080', nome: '', pos: 'CM', tit: true, ent: 0, sai: 90 }]);
+});
+
+test('atleta sem displayName usa fullName; ignora displayName "null"', () => {
+  const a = extrairPartida(resumoComAtleta({ id: '1', fullName: '  João da Silva ', shortName: 'null null' }), '7', 'x');
+  assert.equal(a.jogadores[0].nome, 'João da Silva');
+  const b = extrairPartida(resumoComAtleta({ id: '1', displayName: 'null', shortName: 'J. Silva' }), '7', 'x');
+  assert.equal(b.jogadores[0].nome, 'J. Silva');
+});

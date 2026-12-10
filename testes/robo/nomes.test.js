@@ -30,3 +30,12 @@ test('Wikidata em lote; quem não achou fica null', async () => {
   assert.match(decodeURIComponent(pedidos[0].url), /wdt:P3681/);
   assert.equal(pedidos[0].opcoes.headers['User-Agent'], 'robo-escalacoes/1.0');
 });
+test('nome da ESPN vazio: usa Wikidata, senão placeholder; nunca vazio', () => {
+  assert.equal(nomeExibido({ espn: '', wikidata: 'Fulano de Tal' }), 'Fulano de Tal');
+  assert.equal(nomeExibido({ espn: '' }), '');
+  const r = montarJogadores(new Map([['1', ''], ['2', ''], ['3', 'Hulk']]), new Map(), { '1': 'Fulano de Tal', '2': null, '3': null });
+  assert.equal(r['1'].nome, 'Fulano de Tal');
+  assert.equal(r['2'].nome, 'Jogador 2');
+  assert.deepEqual(r['2'].outros, []);
+  assert.ok(Object.values(r).every((j) => j.nome !== ''));
+});

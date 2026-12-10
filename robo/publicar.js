@@ -10,6 +10,10 @@ function nomesEspn(brutosPorAno) {
   for (const brutos of brutosPorAno.values()) {
     for (const p of Object.values(brutos.partidas)) {
       for (const j of p.jogadores) {
+        if (!j.nome) {
+          if (!nomes.has(j.id)) nomes.set(j.id, '');
+          continue;
+        }
         if (!visto.has(j.id) || p.data >= visto.get(j.id)) {
           visto.set(j.id, p.data);
           nomes.set(j.id, j.nome);

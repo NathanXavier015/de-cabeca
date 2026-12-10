@@ -18,6 +18,7 @@ const palavras = (s) => s.trim().split(/\s+/).filter(Boolean).length;
 
 export function nomeExibido({ espn, wikidata = null, apelido = null }) {
   if (apelido) return apelido;
+  if (!espn) return wikidata ?? '';
   if (wikidata && palavras(wikidata) <= palavras(espn)) return wikidata;
   return espn;
 }
@@ -27,7 +28,7 @@ export function montarJogadores(nomesEspn, apelidos, wikidata) {
   for (const [id, espn] of nomesEspn) {
     const ap = apelidos.get(id);
     const wiki = wikidata[id] ?? null;
-    const nome = nomeExibido({ espn, wikidata: wiki, apelido: ap?.apelido ?? null });
+    const nome = nomeExibido({ espn, wikidata: wiki, apelido: ap?.apelido ?? null }) || `Jogador ${id}`;
     const candidatos = [espn, wiki, ...(ap?.outros ?? [])].filter(Boolean);
     jogadores[id] = { nome, outros: [...new Set(candidatos)].filter((n) => n !== nome) };
   }
