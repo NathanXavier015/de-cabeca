@@ -11,7 +11,8 @@
 - Atlético-MG · 2009 · MEI · "Renan" (83930, jul–nov, 633 min) e "Renan Fernandes Garcia" (102158, até jun) nunca jogam juntos; se forem o mesmo, Renan entra no time no lugar de Júnior. Não juntados: o 83930 aparece no Cruzeiro em jul/2007, quando o Renan Garcia jogava no Atlético
 - Fluminense · 2008 · "Gabriel" (107341, meio/lateral) e "Gabriel" (115368, lateral, depois Grêmio e Inter) nunca jogam juntos; se forem o mesmo, Gabriel entra no lugar de Roger. Não juntados
 - Santos · 2010 · "Wesley dos Santos" (145081, 500 min, defensor) e Wesley (106584) nunca jogam juntos; se forem o mesmo, Wesley entra no lugar de Roberto Brum. Não juntados (o nome não bate com o do Wesley)
-- Grêmio 2007 "Lucio" (47380, 1.080 min na Libertadores) e Internacional 2006/2007 "Índio" (Mundial e Libertadores) não têm id equivalente nos outros campeonatos do ano; ficaram como estão (não mudam o time)
+- Grêmio 2007 "Lucio" (47380, 1.080 min na Libertadores) não tem id equivalente nos outros campeonatos do ano; ficou como está (não muda o time)
+- Botafogo · 2009 · ATA · "Reinaldo" 136761 (jul–dez) juntado ao 74836 (Carioca): os dois registros de 2009 são o Reinaldo ex-Flamengo/PSG (Wikidata Q180968, Botafogo em 2009), mas o 74836 de 2006–2008 (Botafogo/Grêmio) é outro jogador, o Reinaldo de Souza. A fusão vale só para 2009; conferir
 - Corinthians 2026 "Matheus Pereira" (216098) e Botafogo 2026 "Lucas Villalba" (176810): mesmo id dos jogadores do Cruzeiro, com jogos nas mesmas datas; separados (216098-COR, 176810-BOT2026) com o nome da ESPN, que provavelmente está errado. Nenhum dos dois entra no time de 2026
 
 ## Atlético-MG (CAM) · ano confiável 2017
@@ -1096,7 +1097,7 @@ Competições: Brasileirão 18/38 · Mundial 2/2
 
 Avisos: Sem o Gaúcho: a fonte não tem os jogos do estadual deste ano. · 20 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Clemer (1.080 min) · DEF Ceará (1.530 min) · DEF Índio (1.440 min) · DEF Fabiano Eller (1.350 min) · DEF Emilio Hidalgo (693 min) · MEI Edinho (1.530 min) · MEI Wellington (1.350 min) · MEI Adriano Gabiru (1.094 min) · MEI Rubens Cardoso (837 min) · ATA Iarley (1.702 min) · ATA Fernandão (1.156 min)
+GOL Clemer (1.080 min) · DEF Índio (1.620 min) · DEF Ceará (1.530 min) · DEF Fabiano Eller (1.350 min) · DEF Emilio Hidalgo (693 min) · MEI Edinho (1.530 min) · MEI Wellington (1.350 min) · MEI Adriano Gabiru (1.094 min) · MEI Rubens Cardoso (837 min) · ATA Iarley (1.702 min) · ATA Fernandão (1.156 min)
 
 ### 2007 · dados parciais
 
@@ -1104,7 +1105,7 @@ Competições: Brasileirão 22/38 · Gaúcho 13/16 · Libertadores 6/6
 
 Avisos: 19 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Clemer (2.700 min) · DEF Índio (2.250 min) · DEF Ceará (1.869 min) · DEF Emilio Hidalgo (1.202 min) · MEI Edinho (2.491 min) · MEI Wellington (1.885 min) · MEI Alex (1.499 min) · MEI Pinga (1.359 min) · MEI Maycon (1.187 min) · ATA Iarley (2.139 min) · ATA Fernandão (1.248 min)
+GOL Clemer (2.700 min) · DEF Índio (2.664 min) · DEF Ceará (1.869 min) · DEF Emilio Hidalgo (1.202 min) · MEI Edinho (2.491 min) · MEI Wellington (1.885 min) · MEI Alex (1.499 min) · MEI Pinga (1.359 min) · MEI Maycon (1.187 min) · ATA Iarley (2.139 min) · ATA Fernandão (1.248 min)
 
 ### 2008 · dados parciais
 

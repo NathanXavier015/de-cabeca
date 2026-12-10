@@ -8,14 +8,20 @@ sigla;ano;id_origem;id_destino
 # --- Separações ---
 # 113878 é o Kléber (Gladiador) no Palmeiras, Cruzeiro e Grêmio; no Flamengo e no Athletico é o Kléberson
 # (jogos no mesmo dia pelo Flamengo e pelo Palmeiras em 2008).
-FLA;*;113878;113878-FLA
-CAP;*;113878;113878-CAP
+FLA;2008;113878;113878-FLA
+FLA;2009;113878;113878-FLA
+FLA;2010;113878;113878-FLA
+FLA;2012;113878;113878-FLA
+CAP;2011;113878;113878-CAP
 # 95558 é o Caio Paulista (nascido em 1998); no Palmeiras 2007 é outro jogador.
 PAL;2007;95558;95558-PAL2007
 # 9312 é o Rivaldo do São Paulo 2011; no Palmeiras 2010-2011 é outro (jogos no mesmo dia).
-PAL;*;9312;9312-PAL
-# 216098 é o Matheus Pereira do Cruzeiro; no Corinthians é outro (16 jogos no mesmo dia em 2026).
-COR;*;216098;216098-COR
+PAL;2010;9312;9312-PAL
+PAL;2011;9312;9312-PAL
+# 216098 é o Matheus Pereira do Cruzeiro; no Corinthians é outro (16 jogos no mesmo dia em 2026;
+# em 2015 ele ainda estava no Sporting).
+COR;2015;216098;216098-COR
+COR;2026;216098;216098-COR
 # 176810 é o zagueiro Lucas Villalba do Cruzeiro; no Botafogo 2026 é um meia-direita (7 jogos no mesmo dia).
 BOT;2026;176810;176810-BOT2026
 
@@ -24,10 +30,11 @@ BOT;*;102499;86901
 INT;*;102499;86901
 BOT;*;85712;99517
 BOT;*;121311;103132
+# Reinaldo: os dois registros do Botafogo 2009 são o Reinaldo ex-Flamengo/PSG (Wikidata Q180968,
+# Botafogo em 2009); o 74836 de 2006-2008 é outro, o Reinaldo de Souza (Botafogo/Grêmio). Ver Dúvidas.
 BOT;2009;136761;74836
 FLU;*;88161;77717
 SAO;*;88161;77717
-FLU;2009;131080;77708
 FLU;*;120779;101283
 CAM;*;120779;101283
 PAL;2009;131187;83015
@@ -102,6 +109,8 @@ INT;2006;92943;77820
 INT;2006;92936;68739
 INT;2006;92935;44435
 INT;2006;93045;77622
+INT;2006;92931;77810
+INT;2006;93573;77810
 # Flamengo 2007, Libertadores
 FLA;2007;96397;86860
 FLA;2007;96383;74879
@@ -160,6 +169,7 @@ INT;2007;47335;97483
 INT;2007;47365;77812
 INT;2007;67897;77827
 INT;2007;96720;108392
+INT;2007;67902;77810
 # Santos 2007, Libertadores
 SAN;2007;68102;75451
 SAN;2007;47222;75458

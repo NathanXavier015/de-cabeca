@@ -2,7 +2,8 @@
 //   node ferramentas/ids-duplicados.mjs [--todos]
 // 1. Por clube-temporada: pares de ids que nunca jogam a mesma partida e cujo nome normalizado
 //    coincide (ou um é parte do outro) — tipo "competição" se um deles só aparece numa competição,
-//    tipo "troca" se os períodos não se cruzam (troca de id no meio do ano). Mostra se a fusão
+//    tipo "troca" se os períodos não se cruzam (troca de id no meio do ano), "juntos nunca" nos
+//    demais casos (mesmas competições e períodos que se cruzam, mas nunca na mesma partida). Mostra se a fusão
 //    mudaria o time. Sem --todos, só temporadas publicadas e só os pares que mudariam o time.
 // 2. Ids presentes em dois clubes com jogos sobrepostos no tempo (mais de 45 dias).
 // As correções já gravadas em dados/correcoes-ids.csv são aplicadas antes.
@@ -65,7 +66,6 @@ for (const sigla of readdirSync(join(dados, 'brutos')).sort()) {
         if (!(norm(A.nome) === norm(B.nome) || contido(ta, tb) || contido(tb, ta))) continue;
         const soUma = A.ligas.size === 1 || B.ligas.size === 1;
         const disjuntos = A.d1 < B.d0 || B.d1 < A.d0;
-        if (!soUma && !disjuntos) continue;
         const fundido = timeDe(partidas, { [B.id]: A.id });
         const antes = new Set(base?.map((v) => (v.id === B.id ? A.id : v.id)));
         const depois = new Set(fundido?.map((v) => v.id));
@@ -75,7 +75,7 @@ for (const sigla of readdirSync(join(dados, 'brutos')).sort()) {
         if (!muda && !todos) continue;
         const nomeDe = (id) => `${info.get(id)?.nome ?? '?'}#${id}`;
         const desc = (e) => `${e.nome}#${e.id} (${e.n}j ${e.min}min ${e.d0}..${e.d1} ${[...e.ligas].join('+')})`;
-        linhas1.push(`${sigla} ${ano} [${disjuntos ? 'troca' : 'competição'}] ${desc(A)} ~ ${desc(B)}`
+        linhas1.push(`${sigla} ${ano} [${disjuntos ? 'troca' : soUma ? 'competição' : 'juntos nunca'}] ${desc(A)} ~ ${desc(B)}`
           + (muda ? ` | muda o time: entra ${entra.map(nomeDe).join(', ') || '-'}; sai ${sai.map(nomeDe).join(', ') || '-'}` : ' | não muda o time'));
       }
     }
