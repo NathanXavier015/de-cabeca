@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sobre os dados · De Cabeça</title>
+<meta name="description" content="De onde vêm os dados do Escalações, como o time de cada temporada é calculado e quais são as lacunas conhecidas.">
+<meta name="theme-color" content="#F7F9F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1310" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../fontes/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topo">
+    <a class="marca" href="./">De Cabeça <small>Escalações</small></a>
+    <nav aria-label="Site"><a href="sobre.html">Sobre os dados</a></nav>
+  </header>
+
+  <main class="texto">
+    <p class="olho">Transparência</p>
+    <h1>Sobre os dados</h1>
+    <p class="intro">Os times do jogo são calculados a partir dos jogos reais, e a fonte tem falhas. Esta página explica de onde vem cada número e o que está faltando. <a href="./">Voltar ao jogo</a>.</p>
+
+    <section id="fonte">
+    <h2>Fonte</h2>
+    <p>Os jogos vêm da interface pública da ESPN, gratuita e sem chave de acesso. Ela <strong>não é oficial</strong>: pode mudar a qualquer momento. Para cada partida, a ESPN publica a escalação, a posição de cada jogador e o minuto das substituições.</p>
+    <p>Contam os jogos oficiais do clube em Série A ou B, Copa do Brasil, Supercopa do Brasil, estaduais (Paulista, Carioca, Mineiro e Gaúcho), Libertadores, Sul-Americana, Recopa, Mundial de Clubes e Copa Intercontinental da FIFA. Anos disponíveis na fonte:</p>
+    <table class="tabela-fonte">
+      <thead><tr><th scope="col">Competição</th><th scope="col">Anos na fonte</th></tr></thead>
+      <tbody>
+        <tr><td>Brasileirão</td><td>2006+</td></tr>
+        <tr><td>Série B</td><td>2008+</td></tr>
+        <tr><td>Copa do Brasil</td><td>2006+</td></tr>
+        <tr><td>Supercopa</td><td>2020+</td></tr>
+        <tr><td>Paulista</td><td>2006+</td></tr>
+        <tr><td>Carioca</td><td>2006+, sem 2020</td></tr>
+        <tr><td>Gaúcho</td><td>2006+</td></tr>
+        <tr><td>Mineiro</td><td>2016+ na fonte; Atlético-MG a partir de 2017</td></tr>
+        <tr><td>Libertadores</td><td>2002+, sem 2015</td></tr>
+        <tr><td>Sul-Americana</td><td>2005+</td></tr>
+        <tr><td>Recopa</td><td>2015+</td></tr>
+        <tr><td>Mundial</td><td>2005+, sem 2024</td></tr>
+        <tr><td>Intercontinental</td><td>2024+</td></tr>
+        <tr><td>Paranaense</td><td>não existe</td></tr>
+      </tbody>
+    </table>
+    <p>A partir de 2016 a cobertura é praticamente completa. Entre 2007 e 2015 o Brasileirão está na fonte, mas parte dos jogos vem com número errado de titulares e os estaduais têm buracos. Antes de 2006 não há nada do Brasileirão.</p>
+
+    </section>
+
+    <section id="regra">
+    <h2>Quem entra no time</h2>
+    <p>Em cada clube e ano, o time é o <strong>goleiro com mais minutos e os 10 jogadores de linha com mais minutos</strong>, somando todos os jogos oficiais do clube naquele ano. O desempate é o número de jogos como titular e, depois, a ordem alfabética do nome.</p>
+    <p>O ano é o da <strong>edição</strong> da competição: o Brasileirão 2020, que terminou em fevereiro de 2021, conta como 2020.</p>
+    <p>Uma temporada só aparece no jogo depois de terminar.</p>
+
+    </section>
+
+    <section id="minutos">
+    <h2>Como os minutos são contados</h2>
+    <p>O titular joga de 0 até o minuto em que saiu (ou 90). O reserva joga do minuto em que entrou até sair (ou 90). Acréscimos contam como o minuto-base: 45'+2' vale 45.</p>
+    <p>Prorrogação, acréscimos além do minuto-base e cartões vermelhos são ignorados: um expulso conta como se tivesse jogado até o fim. É uma simplificação, e ela pode inverter jogadores com minutos muito próximos.</p>
+    <p>Partida em que o número de titulares do clube não é 11, ou que veio sem escalação, fica fora da conta (&ldquo;jogo sem escalação confiável&rdquo;).</p>
+
+    </section>
+
+    <section id="posicoes">
+    <h2>Posições</h2>
+    <p>A posição de cada jogador é a que ele mais ocupou como titular naquele ano, segundo a escalação publicada pela ESPN em cada partida. Ela segue o desenho tático do jogo, não a posição de origem do jogador: um lateral que atuou como ala num 3-5-2 aparece como meio-campista. Por isso alguns nomes vão parecer fora de lugar, como Guilherme Arana no meio-campo em 2024 &mdash; ele de fato jogou muitas partidas por ali.</p>
+
+    </section>
+
+    <section id="nomes">
+    <h2>Nomes</h2>
+    <p>O nome exibido segue esta ordem: o apelido da lista do projeto; o nome em português do Wikidata (achado pelo identificador da ESPN), só quando é mais curto que o da ESPN; e, por último, o nome da ESPN. Jogadores antigos às vezes chegam com nome de registro (Fernandão aparece como &ldquo;Fernando Lúcio da Costa&rdquo;), por isso a lista de apelidos dos times anteriores a 2016 foi revisada à mão.</p>
+    <p>Ao chutar, maiúsculas, acentos e espaços extras não importam. Vale o nome exibido, um apelido, o nome da ESPN ou uma parte do nome (3 letras ou mais) que identifique um único jogador do período escolhido.</p>
+
+    </section>
+
+    <section id="lacunas">
+    <h2>Lacunas conhecidas</h2>
+    <p>Uma temporada com o selo <strong>dados parciais</strong> tem um problema registrado, descrito no próprio selo, e o link do selo leva ao tipo de problema abaixo. Isso quer dizer que o time mostrado pode diferir do que realmente mais jogou.</p>
+    <p>Cada clube tem também um <strong>ano confiável</strong>: o primeiro ano, a partir de 2016, em que a temporada tem o estadual (para quem tem estadual na fonte); para quem não tem, 2016. É o início do período padrão. O do Atlético-MG e o do Cruzeiro é 2017, por causa do Mineiro; os outros 11 clubes começam em 2016. Escolher um início anterior mostra um aviso, mas é permitido.</p>
+
+    <section id="sem-estadual">
+    <h3>Sem o estadual</h3>
+    <p>A fonte não tem os jogos do estadual daquele ano, então os minutos deles não entram. Exemplos: Atlético-MG e Cruzeiro sem o Mineiro antes de 2017; o Carioca de 2020, que não existe na fonte (Flamengo, Fluminense, Vasco e Botafogo); o Gaúcho de 2013 do Grêmio.</p>
+    </section>
+
+    <section id="estadual-incompleto">
+    <h3>Estadual incompleto</h3>
+    <p>O estadual tem menos de 8 jogos do clube na fonte. O caso mais claro é o Mineiro de 2023: o Atlético-MG tem só os 4 jogos de mata-mata, porque a fase de grupos não existe na fonte (conferido). Outros casos aparecem nos selos, como o Carioca de 2025 de alguns clubes.</p>
+    </section>
+
+    <section id="brasileirao-incompleto">
+    <h3>Brasileirão incompleto</h3>
+    <p>O Brasileirão (Série A ou B) tem menos jogos do que o esperado, que são 38. Há duas causas: jogo que não foi disputado (o Atlético-MG tem 37 em uma temporada porque o jogo com a Chapecoense nunca aconteceu) e jogo que falta na fonte (o Botafogo de 2015 não tem nenhum dos 38).</p>
+    </section>
+
+    <section id="jogos-descartados">
+    <h3>Jogos descartados</h3>
+    <p>Jogos que vieram sem escalação ou com número de titulares diferente de 11 ficaram fora da conta. Acontece em vários anos até 2025, mas é bem mais frequente de 2007 a 2015. O selo diz quantos jogos foram deixados de fora na temporada.</p>
+    </section>
+
+    <section id="paranaense">
+    <h3>Athletico-PR e o Paranaense</h3>
+    <p>O Campeonato Paranaense não existe na ESPN. Os minutos do Athletico-PR <strong>nunca</strong> incluem o estadual, em nenhuma temporada. Como isso valeria para todas, não há selo por temporada: o aviso aparece como nota do clube na tela de escolha. Nos testes com times de dados completos, o estadual é de 16% a 26% dos minutos e tirá-lo muda, em média, 1 dos 11 jogadores.</p>
+    </section>
+
+    </section>
+
+    <section id="atualizacao">
+    <h2>Atualização automática</h2>
+    <p>Um robô roda toda semana (todo dia de 15 a 31 de dezembro, para a temporada entrar logo que acaba). Uma temporada é publicada quando o clube não tem mais jogos pendentes no ano, a partir de 15 de dezembro, ou a partir de 1º de março do ano seguinte, em qualquer caso. Publicada, não sai mais.</p>
+    <p>Os jogos já guardados nunca são apagados. Se a ESPN mudar ou parar de responder, o histórico continua no site e só as temporadas novas deixam de entrar.</p>
+
+    </section>
+
+    <section id="creditos">
+    <h2>Créditos</h2>
+    <ul>
+      <li>Jogos, escalações e minutos: ESPN.</li>
+      <li>Nomes em português: Wikidata (licença CC0).</li>
+      <li>Fontes Barlow e Barlow Condensed (Barlow Project Authors): SIL Open Font License (<a href="../fontes/OFL.txt">texto da licença</a>).</li>
+      <li>Escudos: os mesmos do Maiores do Brasil.</li>
+    </ul>
+    <p>Veja também o <a href="https://nathanxavier015.github.io/maiores-do-brasil/">Maiores do Brasil</a>, o ranking histórico dos clubes.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Dados: ESPN</p>
+    <p>Veja também: <a href="https://nathanxavier015.github.io/maiores-do-brasil/">Os maiores do Brasil</a>, o ranking histórico dos clubes.</p>
+  </footer>
+</div>
+</body>
+</html>

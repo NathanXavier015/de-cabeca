@@ -127,3 +127,10 @@ select { border: 1px solid var(--line); background: var(--surface); padding: 7px
 .rodape { margin-top: 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 6px; }
 .rodape p { margin: 0; }
 .rodape a { font-weight: 600; }
+
+/* Tabela simples dentro de .texto (anos por competição) */
+.texto table { border-collapse: collapse; width: 100%; margin: 0 0 14px; font-size: 14px; }
+.texto th, .texto td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.texto th { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-bottom-color: var(--fg); }
+.texto h3 { font-family: var(--display); font-weight: 700; font-size: 18px; text-transform: uppercase; margin: 22px 0 6px; }
+.texto section { scroll-margin-top: 12px; }
