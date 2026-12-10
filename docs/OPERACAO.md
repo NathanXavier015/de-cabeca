@@ -6,12 +6,13 @@ O workflow "Atualizar dados" (`.github/workflows/atualizar-dados.yml`) roda no G
 Toda execução grava `dados/ultima-execucao.json`, então sempre há um commit novo mesmo sem mudança nos dados.
 
 ### Quando uma temporada aparece
-Uma temporada só é publicada quando está encerrada:
-- a partir de 1º de março do ano seguinte, ela é publicada de qualquer jeito;
-- de 15 a 31 de dezembro, ela é publicada assim que nenhum jogo agendado ou em andamento aparecer nos últimos 30 dias (por isso a execução diária nessa época);
-- antes de 15 de dezembro, não é publicada.
+Uma temporada só é publicada se tiver pelo menos 20 jogos válidos (partidas com exatamente 11 titulares) **e** estiver encerrada. O mínimo de 20 jogos vale sempre, inclusive depois de 1º de março.
 
-Em 1º de março (a execução semanal seguinte) entram as temporadas que ainda faltavam. Temporadas já publicadas nunca desaparecem: se faltarem os dados brutos de uma delas, o robô aborta com erro em vez de removê-la.
+"Encerrada" significa:
+- de 15 de dezembro em diante: nenhum evento pendente (agendado ou em andamento) com data de hoje menos 30 dias em diante. Eventos pendentes mais antigos que 30 dias são ignorados. Por isso há execução diária de 15 a 31 de dezembro;
+- ou, em qualquer caso, a partir de 1º de março do ano seguinte. Ela entra na primeira execução do robô em 1º de março ou depois (as semanais caem às segundas-feiras).
+
+Antes de 15 de dezembro a temporada do ano não é publicada. Temporadas já publicadas nunca desaparecem: se faltarem os dados brutos de uma delas, o robô aborta com erro em vez de removê-la.
 
 ## Rodar à mão
 No GitHub: Actions, "Atualizar dados", "Run workflow". O campo "argumentos" é opcional. Exemplos:
@@ -26,7 +27,7 @@ Localmente: `node robo/atualizar.js [mesmos argumentos]`.
 Um único erro da ESPN (depois das tentativas automáticas) aborta a execução inteira e nada parcial é gravado. Basta esperar a próxima execução agendada, que tenta de novo, ou rodar à mão. O GitHub envia e-mail quando o workflow falha.
 1. Abra o log da execução em Actions e leia a mensagem de erro.
 2. Se foi instabilidade da ESPN, rode de novo.
-3. Se a ESPN mudou o formato, baixe uma nova amostra, atualize o arquivo de exemplo em `testes/` e ajuste `robo/extrair.js` até os testes passarem.
+3. Se a ESPN mudou o formato, baixe uma nova amostra, atualize os arquivos de exemplo em `testes/fixtures/espn/` e ajuste `robo/extrair.js` até os testes passarem.
 
 ## Corrigir um nome
 Edite `dados/apelidos.csv` (colunas `id_espn;apelido;outros`; `outros` são nomes aceitos a mais, separados por `|`). Depois rode com `--sem-coleta` ou espere a próxima execução.

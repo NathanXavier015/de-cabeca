@@ -9,6 +9,11 @@ test('robô semanal (e diário no fim do ano) com permissão de escrita', () => 
     assert.ok(y.includes(trecho), trecho);
   assert.ok(y.indexOf('npm test') < y.indexOf('git commit'), 'testes antes do commit');
   assert.ok(!/run:.*\$\{\{\s*inputs/.test(y), 'entrada do usuário não vai direto no shell');
+  for (const linha of y.split('\n').filter((l) => /inputs\./.test(l) && !l.trim().startsWith('#')))
+    assert.match(linha, /^\s+ARGUMENTOS: /, `entrada só em env: ${linha}`);
+  assert.ok(y.includes('set -f'));
+  assert.ok(y.includes('ref: ${{ github.event.repository.default_branch }}'));
+  assert.ok(y.includes('git pull --rebase origin "$RAMO"') && y.includes('git push origin HEAD:"$RAMO"'));
 });
 test('testes em cada envio', () => {
   const y = ler('testes.yml');
