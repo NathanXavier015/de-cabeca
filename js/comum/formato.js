@@ -5,3 +5,20 @@ export function formatarTempo(ms) {
   const segundos = Math.floor(Math.max(ms, 0) / 1000);
   return `${Math.floor(segundos / 60)}:${String(segundos % 60).padStart(2, '0')}`;
 }
+
+/** Minutos com separador de milhar pt-BR: 13500 -> '13.500 min'. */
+export function formatarMinutos(n) {
+  return `${String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')} min`;
+}
+
+/** Anos em faixas: [2016, 2017, 2019] -> '2016–2017 e 2019'; [2010, 2012, 2014] -> '2010, 2012 e 2014'. */
+export function formatarAnos(anos) {
+  const faixas = [];
+  for (const ano of [...anos].sort((a, b) => a - b)) {
+    const ultima = faixas.at(-1);
+    if (ultima && ano === ultima.ate + 1) ultima.ate = ano;
+    else faixas.push({ de: ano, ate: ano });
+  }
+  const textos = faixas.map((f) => (f.de === f.ate ? `${f.de}` : `${f.de}–${f.ate}`));
+  return textos.length > 1 ? `${textos.slice(0, -1).join(', ')} e ${textos.at(-1)}` : (textos[0] ?? '');
+}

@@ -1,4 +1,4 @@
-// Tela de escolha: clube (13 botões com escudo) e período (de/até), com resumo, aviso de lacunas e link de desafio no #.
+// Tela de escolha: clube (13 botões com escudo) e período (de/até), com resumo, aviso de lacunas, recorde pessoal e link de desafio no #.
 import { CLUBES, SEGUNDOS_POR_TEMPORADA } from '../config.js';
 import { formatarTempo } from '../comum/formato.js';
 import { lerHash, escreverHash } from './rota.js';
@@ -37,6 +37,7 @@ const MARCACAO = (indice) => `
       <div class="stat" aria-hidden="true"><span class="n" id="r-tempo"></span><span class="muted">no relógio (${SEGUNDOS_POR_TEMPORADA} s por temporada)</span></div>
     </div>
     <button type="button" id="jogar" class="btn primary" disabled>Começar</button>
+    <p id="recorde-escolha" class="recorde-escolha" hidden></p>
   </div>
   <p class="regra"><b>Como o time é escolhido:</b> o goleiro e os 10 jogadores de linha com mais minutos em jogos oficiais
     pelo clube no ano (Brasileirão ou Série B, Copa do Brasil, estadual e competições continentais). Fonte: ESPN.
@@ -78,9 +79,11 @@ export function atalhosDoPeriodo(anos, anoConfiavel) {
  * Monta a escolha dentro de `raiz` (acrescenta ao que já houver, como o título da tela).
  * @param {HTMLElement} raiz
  * @param {{ indice: Object, inicial: { clube: string|null, de: number|null, ate: number|null },
- *   carregarClube: (sigla: string) => Promise<Object>, aoJogar: (escolha: { clube: Object, de: number, ate: number }) => void }} opcoes
+ *   carregarClube: (sigla: string) => Promise<Object>, aoJogar: (escolha: { clube: Object, de: number, ate: number }) => void,
+ *   recordes?: { ler: (sigla: string, de: number, ate: number) => Object|null } }} opcoes
+ * @returns {{ atualizar: () => void }}  atualizar(): redesenha o resumo e o recorde (ex.: ao voltar do fim de jogo)
  */
-export function montarEscolha(raiz, { indice, inicial, carregarClube, aoJogar }) {
+export function montarEscolha(raiz, { indice, inicial, carregarClube, aoJogar, recordes = null }) {
   const doc = raiz.ownerDocument;
   raiz.insertAdjacentHTML('beforeend', MARCACAO(indice));
   const $ = (seletor) => raiz.querySelector(seletor);
@@ -121,6 +124,10 @@ export function montarEscolha(raiz, { indice, inicial, carregarClube, aoJogar })
       link.textContent = 'Entenda';
       aviso.append(`${texto} `, link);
     }
+    const recorde = recordes?.ler(clube.sigla, de, ate) ?? null;
+    const campoRecorde = $('#recorde-escolha');
+    campoRecorde.textContent = recorde ? `Seu recorde: ${recorde.acertos}/${recorde.total} em ${formatarTempo(recorde.tempoMs)}` : '';
+    campoRecorde.hidden = !recorde;
     if (gravar) history.replaceState(null, '', escreverHash({ clube: clube.sigla, de, ate }));
   }
 
@@ -187,4 +194,6 @@ export function montarEscolha(raiz, { indice, inicial, carregarClube, aoJogar })
   });
 
   if (inicial?.clube && indice.clubes?.[inicial.clube]) escolher(inicial.clube, { de: inicial.de, ate: inicial.ate });
+
+  return { atualizar: () => { if (atual) atualizar(false); } };
 }

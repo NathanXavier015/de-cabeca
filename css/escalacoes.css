@@ -106,3 +106,72 @@
   .marcador .v { font-size: 26px; }
   .desistir { justify-self: end; }
 }
+
+/* Escolha: recorde pessoal no período escolhido */
+.recorde-escolha { margin: 0; font-weight: 600; color: var(--accent); }
+
+/* Fim: placar, percentual, motivo e recorde */
+.placar-fim { display: flex; gap: 10px 36px; align-items: flex-end; flex-wrap: wrap; margin-top: 8px; }
+.placar-fim .grande { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(64px, 11vw, 110px); line-height: .85; font-variant-numeric: tabular-nums; }
+.placar-fim .grande small { font-size: .45em; color: var(--muted); }
+.placar-texto p { margin: 0; }
+.placar-texto .pct { font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1.1; }
+.recorde { font-weight: 600; }
+.recorde:empty { display: none; }
+.recorde.novo { color: var(--accent); }
+
+/* Fim: destaques (filete verde; vermelho quando é coisa esquecida) */
+.destaques { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 22px; }
+.destaque { border-top: 4px solid var(--accent); padding: 10px 2px 4px; min-width: 0; }
+.destaque.ruim { border-color: var(--neg); }
+.destaque p { margin: 0; }
+.destaque .lbl { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.destaque .big { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1.05; margin-top: 4px; overflow-wrap: anywhere; }
+.destaque .ctx { color: var(--muted); font-size: 13.5px; }
+
+/* Fim: gráfico de colunas, posições e esquecidos lado a lado (empilham no celular) */
+.duas { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0 32px; }
+@media (max-width: 860px) { .duas { grid-template-columns: minmax(0, 1fr); } }
+.grafico {
+  list-style: none; margin: 0; padding: 0; display: flex; height: 210px;
+}
+.coluna { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.coluna .trilho {
+  flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--line);
+  background: repeating-linear-gradient(to top, transparent 0, transparent calc(50% - 1px), var(--sunk) calc(50% - 1px), var(--sunk) 50%);
+}
+.coluna .barra { width: min(28px, 70%); background: var(--accent); border-radius: 4px 4px 0 0; }
+.coluna .x { margin-top: 4px; font-family: var(--display); font-weight: 700; font-size: 15px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.coluna .ano { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.grafico.muitas .seculo { display: none; }
+.posicoes { list-style: none; margin: 0; padding: 0; }
+.pos { display: grid; grid-template-columns: 40px minmax(0, 1fr) 56px; gap: 8px; align-items: center; margin: 7px 0; }
+.pos .p { font-weight: 600; font-size: 13px; }
+.pos .trilho { background: var(--sunk); height: 12px; border-radius: 0 4px 4px 0; overflow: hidden; }
+.pos .enche { display: block; background: var(--accent); height: 100%; border-radius: 0 4px 4px 0; }
+.pos .q { font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+.sub { margin: -4px 0 8px; }
+.lista { list-style: none; padding: 0; margin: 0; }
+.lista li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.lista .i { font-family: var(--display); font-weight: 800; font-size: 18px; color: var(--muted); }
+.lista .quem { display: flex; flex-direction: column; min-width: 0; }
+.lista .quem .muted { font-size: 13.5px; }
+.lista .q { font-family: var(--display); font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Fim: curiosidades */
+.curiosidades { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 22px; }
+.curiosidades li { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; }
+
+/* Fim: compartilhar */
+.share { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+@media (max-width: 720px) { .share { grid-template-columns: minmax(0, 1fr); } }
+.share pre, .texto-copiar { margin: 0; font: 14px/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.texto-copiar { width: 100%; resize: vertical; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+.share .acoes { display: flex; flex-direction: column; gap: 8px; min-width: 200px; }
+.copiado { margin: 0; font-size: 13.5px; color: var(--muted); max-width: 26ch; }
+.copiado:empty { display: none; }
+
+/* Fim: gabarito (mesmos cartões da partida; esquecidos em vermelho) */
+.temporada h3.ano { margin: 0; }
+.vaga.errou { background: linear-gradient(90deg, color-mix(in srgb, var(--neg) 12%, transparent), transparent 70%); }
+.vaga.errou .nome { color: var(--neg); font-weight: 400; }
