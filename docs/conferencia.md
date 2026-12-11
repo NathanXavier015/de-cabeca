@@ -329,7 +329,7 @@ GOL Jefferson (3.285 min) · DEF Bolívar (3.060 min) · DEF Júnior César (2.8
 
 Competições: Copa do Brasil 6/6 · Carioca 19/19
 
-Avisos: Brasileirão: só 0 de 38 jogos na fonte.
+Avisos: Sem o campeonato nacional (Série A ou B) na fonte.
 
 GOL Jefferson (1.260 min) · DEF Renan Fonseca (2.025 min) · DEF Thiago Carleto (1.791 min) · DEF Gilberto (1.521 min) · DEF Diego Giaretta (1.437 min) · MEI Willian Arão (1.913 min) · MEI Tomás (1.242 min) · MEI Marcelo Mattos (1.080 min) · MEI Fernandes (1.053 min) · ATA Bill (1.500 min) · ATA Jóbson (1.153 min)
 
