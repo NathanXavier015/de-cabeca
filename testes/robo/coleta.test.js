@@ -42,6 +42,16 @@ test('resumo inexistente vira partida sem escalação', async () => {
   const b = await coletarAno({ cliente, clube: cam, ano: 2024, brutos: null });
   assert.deepEqual(b.partidas.x, { id: 'x', liga: 'bra.1', data: '2024-05-01', titulares: 0, jogadores: [] });
 });
+test('resumo 404 de jogo dos últimos 7 dias não é gravado como definitivo', async () => {
+  const cliente = clienteFalso({ agendas: { 'bra.1 2024': { events: [ev('velho', '2024-12-10'), ev('recente', '2024-12-15')] } } });
+  const b = await coletarAno({ cliente, clube: cam, ano: 2024, brutos: null, hoje: '2024-12-20' });
+  assert.ok(b.partidas.velho);
+  assert.equal(b.partidas.recente, undefined);
+  assert.deepEqual(b.ligas['bra.1'].map((e) => e.id), ['velho', 'recente']);
+  const depois = clienteFalso({ agendas: { 'bra.1 2024': { events: [ev('recente', '2024-12-15')] } }, resumos: { recente: ler('sum_699610.json') } });
+  const c = await coletarAno({ cliente: depois, clube: cam, ano: 2024, brutos: b, hoje: '2024-12-21' });
+  assert.ok(depois.pedidos.includes('resumo recente') && c.partidas.recente);
+});
 test('erro da ESPN interrompe a coleta', async () => {
   await assert.rejects(coletarAno({ cliente: clienteFalso({ falhar: true }), clube: cam, ano: 2024, brutos: null }), /ESPN falhou: 503/);
 });

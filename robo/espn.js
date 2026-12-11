@@ -1,10 +1,12 @@
-// Cliente da ESPN: pausa entre pedidos e novas tentativas em falhas temporárias.
+// Cliente da ESPN: pausa entre pedidos, limite de 30 s por requisição e até 6 tentativas (espera crescente) em falhas temporárias.
 const BASE = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
 
 export function criarCliente({
   buscar = fetch,
   pausaMs = 150,
-  tentativas = 3,
+  tentativas = 6,
+  esperasMs = [2000, 5000, 15000, 30000, 30000],
+  timeoutMs = 30000,
   esperar = (ms) => new Promise((r) => setTimeout(r, ms)),
 } = {}) {
   async function pedir(url, { aceitar404 = false } = {}) {
@@ -13,7 +15,7 @@ export function criarCliente({
       if (pausaMs > 0) await esperar(pausaMs);
       let status = null;
       try {
-        const r = await buscar(url);
+        const r = await buscar(url, { signal: AbortSignal.timeout(timeoutMs) });
         status = r.status;
         if (r.ok) return await r.json();
         if (status === 404 && aceitar404) return null;
@@ -22,7 +24,7 @@ export function criarCliente({
       } catch (e) {
         falha = e.message;
       }
-      if (k < tentativas) await esperar(1000 * k);
+      if (k < tentativas) await esperar(esperasMs[Math.min(k, esperasMs.length) - 1]);
     }
     throw new Error(`ESPN falhou: ${falha} ${url}`);
   }

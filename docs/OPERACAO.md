@@ -19,12 +19,12 @@ No GitHub: Actions, "Atualizar dados", "Run workflow". O campo "argumentos" é o
 - `--clubes CAM,FLA`
 - `--clubes CAM --desde 2007 --ate 2026`
 - `--sem-coleta` (só recalcula a partir dos brutos, sem consultar a ESPN)
-- `--hoje 2026-12-20` (simula a data)
+- `--hoje 2026-12-20` (simula a data; só local, o Actions recusa)
 
 Localmente: `node robo/atualizar.js [mesmos argumentos]`.
 
 ## Quando falha
-Um único erro da ESPN (depois das tentativas automáticas) aborta a execução inteira e nada parcial é gravado. Basta esperar a próxima execução agendada, que tenta de novo, ou rodar à mão. O GitHub envia e-mail quando o workflow falha.
+Um único erro da ESPN (depois das tentativas automáticas) aborta a execução inteira. Localmente, os dados brutos já coletados antes do erro ficam gravados (servem para retomar de onde parou); no Actions nada é commitado. Basta esperar a próxima execução agendada, que tenta de novo, ou rodar à mão. O GitHub envia e-mail quando o workflow falha.
 1. Abra o log da execução em Actions e leia a mensagem de erro.
 2. Se foi instabilidade da ESPN, rode de novo.
 3. Se a ESPN mudou o formato, baixe uma nova amostra, atualize os arquivos de exemplo em `testes/fixtures/espn/` e ajuste `robo/extrair.js` até os testes passarem.
@@ -41,7 +41,8 @@ Numa partida em que os dois ids aparecem juntos, nada é reescrito (seriam jogad
 
 ## Adicionar um clube
 1. Inclua uma entrada em `CLUBES` (`js/config.js`) e o escudo em `img/`. Exemplos: Bahia, id ESPN `9967`, estadual `bra.camp.baiano` (se o código existir na ESPN); Bragantino, id `6079`, `bra.camp.paulista`.
-2. Rode `--clubes BAH --desde 2006 --ate <ano>` (use a sigla do clube novo).
+2. Atualize também `testes/dados.test.js`, que confere os 13 clubes: sem isso, a primeira execução do robô falha no `npm test` do workflow.
+3. Rode `--clubes BAH --desde 2006 --ate <ano>` (use a sigla do clube novo).
 
 ## Agendamentos desligados
 Em repositórios públicos o GitHub desliga os agendamentos após 60 dias sem atividade. O commit de registro (`dados/ultima-execucao.json`) evita isso. Se acontecer mesmo assim, reative o workflow na aba Actions.

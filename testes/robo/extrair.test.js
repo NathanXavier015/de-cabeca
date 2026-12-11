@@ -79,3 +79,17 @@ test('entrada do elenco sem atleta ou sem id é ignorada, sem lançar erro', () 
   const p = extrairPartida(resumo, '7', 'x');
   assert.deepEqual(p.jogadores.map((x) => x.id), ['5']);
 });
+
+test('resumo malformado (sem cabeçalho ou data) não lança erro: partida sem titulares', () => {
+  for (const resumo of [{}, { header: {} }, { header: { id: '5', competitions: [] } }, { header: { id: '5', competitions: [{}] } }]) {
+    const p = extrairPartida(resumo, '7', 'bra.1', { id: '5', data: '2020-03-04' });
+    assert.equal(p.titulares, 0);
+    assert.deepEqual(p.jogadores, []);
+    assert.equal(p.id, '5');
+    assert.equal(p.data, '2020-03-04');
+  }
+});
+test('jogo da agenda sem data é ignorado, sem lançar erro', () => {
+  const agenda = { events: [{ id: '1' }, { id: '2', date: '2024-05-01T19:00Z', competitions: [] }] };
+  assert.deepEqual(extrairEventos(agenda).map((e) => e.id), ['2']);
+});

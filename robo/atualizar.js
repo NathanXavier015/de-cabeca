@@ -27,7 +27,7 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
     const clube = clubePorSigla(sigla);
     for (const ano of anos) {
       const caminho = join(dados, 'brutos', sigla, `${ano}.json`);
-      const brutos = await coletarAno({ cliente, clube, ano, brutos: lerJson(caminho) });
+      const brutos = await coletarAno({ cliente, clube, ano, brutos: lerJson(caminho), hoje });
       gravar(caminho, JSON.stringify(brutos) + '\n');
       log(`${sigla} ${ano}: ${Object.keys(brutos.partidas).length} partidas`);
     }
@@ -119,6 +119,7 @@ export function lerArgumentos(argv, hoje) {
     else if (a === '--desde') opcoes.desde = ano(++i, a);
     else if (a === '--ate') opcoes.ate = ano(++i, a);
     else if (a === '--hoje') {
+      if (process.env.GITHUB_ACTIONS) throw new Error('--hoje só vale em execução local (no GitHub Actions a data é sempre a de hoje)');
       opcoes.hoje = valor(++i, a);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(opcoes.hoje) || Number.isNaN(Date.parse(opcoes.hoje))) {
         throw new Error(`--hoje precisa estar no formato AAAA-MM-DD: ${opcoes.hoje}`);

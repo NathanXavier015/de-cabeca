@@ -119,3 +119,15 @@ test('correções de ids: lê dados/correcoes-ids.csv; id separado não vai ao W
   assert.ok(!consultas[0].includes('a2-CAM2024'));
   assert.ok(!('a2-CAM2024' in lerJson(raiz, 'dados/wikidata.json')));
 });
+test('--hoje é recusado no GitHub Actions, com erro claro', () => {
+  const antes = process.env.GITHUB_ACTIONS;
+  try {
+    process.env.GITHUB_ACTIONS = 'true';
+    assert.throws(() => lerArgumentos(['--hoje', '2026-12-20'], '2026-12-10'), /--hoje só vale em execução local/);
+    assert.deepEqual(lerArgumentos(['--sem-coleta'], '2026-12-10').anos, []);
+    delete process.env.GITHUB_ACTIONS;
+    assert.equal(lerArgumentos(['--hoje', '2026-12-20'], '2026-12-10').hoje, '2026-12-20');
+  } finally {
+    if (antes === undefined) delete process.env.GITHUB_ACTIONS; else process.env.GITHUB_ACTIONS = antes;
+  }
+});

@@ -15,7 +15,7 @@ export function grupoDaPosicao(abrev) {
 
 export function extrairEventos(agenda) {
   if (!Array.isArray(agenda?.events)) throw new Error('agenda sem lista de jogos');
-  return agenda.events.map((e) => {
+  return agenda.events.filter((e) => typeof e?.date === 'string').map((e) => {
     const tipo = e.competitions?.[0]?.status?.type;
     return {
       id: e.id,
@@ -36,15 +36,18 @@ export function nomeDoAtleta(a) {
   return '';
 }
 
-export function extrairPartida(resumo, idTime, liga) {
+// `padrao` ({ id, data }): valores do jogo na agenda, usados quando o resumo vem sem cabeçalho ou sem data.
+export function extrairPartida(resumo, idTime, liga, padrao = {}) {
+  const dataDoResumo = resumo?.header?.competitions?.[0]?.date;
   const partida = {
-    id: resumo.header.id,
+    id: resumo?.header?.id ?? padrao.id ?? null,
     liga,
-    data: resumo.header.competitions[0].date.slice(0, 10),
+    data: typeof dataDoResumo === 'string' ? dataDoResumo.slice(0, 10) : padrao.data ?? null,
     titulares: 0,
     jogadores: [],
   };
-  const escalacao = (resumo.rosters ?? []).find((r) => r.team?.id === idTime);
+  if (partida.id === null || partida.data === null) return partida; // resumo malformado: partida sem escalação
+  const escalacao = (resumo?.rosters ?? []).find((r) => r.team?.id === idTime);
   if (!escalacao) return partida;
   const lista = escalacao.roster ?? [];
   partida.titulares = lista.filter((r) => r.starter).length;

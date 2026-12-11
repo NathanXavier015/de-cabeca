@@ -11,7 +11,12 @@ async function eventosContinental(cliente, liga, clube, ano) {
   return [];
 }
 
-export async function coletarAno({ cliente, clube, ano, brutos }) {
+const DIA = 86400000;
+const diasAntes = (data, n) => new Date(Date.parse(data) - n * DIA).toISOString().slice(0, 10);
+
+// `hoje` (AAAA-MM-DD): um 404 de jogo dos últimos 7 dias pode ser só atraso da ESPN, então não vira definitivo.
+export async function coletarAno({ cliente, clube, ano, brutos, hoje = null }) {
+  const recente = hoje ? diasAntes(hoje, 7) : null;
   const saida = brutos ? structuredClone(brutos) : { ano, ligas: {}, partidas: {} };
   for (const liga of ligasDoClube(clube)) {
     const novos = LIGAS[liga].tipo === 'continental'
@@ -24,8 +29,9 @@ export async function coletarAno({ cliente, clube, ano, brutos }) {
     for (const e of eventos) {
       if (!e.concluido || saida.partidas[e.id]) continue;
       const r = await cliente.resumo(liga, e.id);
+      if (!r && recente && e.data >= recente) continue; // tenta de novo na próxima execução
       saida.partidas[e.id] = r
-        ? extrairPartida(r, clube.espn, liga)
+        ? extrairPartida(r, clube.espn, liga, { id: e.id, data: e.data })
         : { id: e.id, liga, data: e.data, titulares: 0, jogadores: [] };
     }
   }

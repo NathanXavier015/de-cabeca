@@ -38,3 +38,7 @@ test('ano confiável', () => {
   assert.equal(anoConfiavel(cam, [t(2016, ['bra.1']), t(2017, ['bra.1'])]), 2016);
   assert.equal(anoConfiavel(cam, [t(2012, ['bra.1', 'bra.camp.mineiro']), t(2014, ['bra.1'])]), 2014);
 });
+test('sem Série A nem B na fonte: aviso de campeonato nacional ausente', () => {
+  assert.deepEqual(avisosDaTemporada(clubePorSigla('BOT'), 2015, [c('bra.camp.carioca', 12)]).filter((a) => a.tipo === 'brasileirao-incompleto'),
+    [{ tipo: 'brasileirao-incompleto', texto: 'Sem o campeonato nacional (Série A ou B) na fonte.' }]);
+});

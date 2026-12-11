@@ -17,8 +17,10 @@ export function avisosDaTemporada(clube, ano, competicoes) {
   const liga = competicoes.find((x) => x.liga === 'bra.1') ?? competicoes.find((x) => x.liga === 'bra.2');
   const esperado = EXCECOES_BRASILEIRAO[`${clube.sigla}-${ano}`] ?? JOGOS_BRASILEIRAO;
   const jogosLiga = liga?.jogos ?? 0;
-  if (jogosLiga < esperado) {
-    const nome = liga ? LIGAS[liga.liga].nome : 'Brasileirão';
+  if (!liga) {
+    avisos.push({ tipo: 'brasileirao-incompleto', texto: 'Sem o campeonato nacional (Série A ou B) na fonte.' });
+  } else if (jogosLiga < esperado) {
+    const nome = LIGAS[liga.liga].nome;
     avisos.push({ tipo: 'brasileirao-incompleto', texto: `${nome}: só ${jogosLiga} de ${esperado} jogos na fonte.` });
   }
   const descartados = competicoes.reduce((s, x) => s + (x.jogos - x.usados), 0);
