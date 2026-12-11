@@ -55,3 +55,28 @@ test('resumo 404 de jogo dos últimos 7 dias não é gravado como definitivo', a
 test('erro da ESPN interrompe a coleta', async () => {
   await assert.rejects(coletarAno({ cliente: clienteFalso({ falhar: true }), clube: cam, ano: 2024, brutos: null }), /ESPN falhou: 503/);
 });
+test('eventos extras da liga somam à agenda; a agenda vence em id repetido', async () => {
+  const cliente = clienteFalso({ agendas: { 'bra.1 2024': { events: [ev('699610', '2024-09-22')] } }, resumos: { x1: ler('sum_699610.json') } });
+  const extras = [
+    { sigla: 'CAM', ano: 2024, liga: 'bra.1', id: '699610', data: '2024-01-01' }, // repetido: vale a data da agenda
+    { sigla: 'CAM', ano: 2024, liga: 'bra.1', id: 'x1', data: '2024-05-01' },
+    { sigla: 'CAM', ano: 2023, liga: 'bra.1', id: 'outro-ano', data: '2023-05-01' },
+    { sigla: 'FLA', ano: 2024, liga: 'bra.1', id: 'outro-clube', data: '2024-05-01' },
+    { sigla: 'CAM', ano: 2024, liga: 'bra.2', id: 'outra-liga', data: '2024-05-01' },
+  ];
+  const b = await coletarAno({ cliente, clube: cam, ano: 2024, brutos: null, extras });
+  assert.deepEqual(b.ligas['bra.1'], [
+    { id: 'x1', data: '2024-05-01', estado: 'post', concluido: true },
+    { id: '699610', data: '2024-09-22', estado: 'post', concluido: true },
+  ]);
+  assert.ok(b.partidas.x1 && !b.partidas['outro-ano'] && !b.partidas['outro-clube']);
+  assert.deepEqual(b.ligas['bra.2'].map((e) => e.id), ['outra-liga']); // extra de outra liga fica na própria liga
+  assert.equal(cliente.pedidos.filter((p) => p === 'resumo 699610').length, 1);
+});
+test('extra sem resumo recente segue a regra do 404 recente', async () => {
+  const cliente = clienteFalso();
+  const extras = [{ sigla: 'CAM', ano: 2024, liga: 'bra.2', id: 'r', data: '2024-12-18' }];
+  const b = await coletarAno({ cliente, clube: cam, ano: 2024, brutos: null, extras, hoje: '2024-12-20' });
+  assert.equal(b.partidas.r, undefined);
+  assert.deepEqual(b.ligas['bra.2'].map((e) => e.id), ['r']);
+});

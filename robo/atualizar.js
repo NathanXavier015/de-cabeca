@@ -8,6 +8,7 @@ import { criarCliente } from './espn.js';
 import { lerApelidos, consultarWikidata } from './nomes.js';
 import { publicarClube, montarIndice } from './publicar.js';
 import { lerCorrecoes, idSeparado } from './correcoes.js';
+import { lerExtras } from './extras.js';
 
 const lerJson = (caminho) => (existsSync(caminho) ? JSON.parse(readFileSync(caminho, 'utf8')) : null);
 function gravar(caminho, texto) {
@@ -22,12 +23,15 @@ const anosGuardados = (pasta) => (existsSync(pasta)
 export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikidata = fetch, log = console.log }) {
   const dados = join(raiz, 'dados');
 
+  const caminhoExtras = join(dados, 'eventos-extras.csv');
+  const extras = lerExtras(existsSync(caminhoExtras) ? readFileSync(caminhoExtras, 'utf8') : '');
+
   // 1. Coleta: só grava os brutos de um clube-ano depois de coletar tudo dele sem erro.
   for (const sigla of siglas) {
     const clube = clubePorSigla(sigla);
     for (const ano of anos) {
       const caminho = join(dados, 'brutos', sigla, `${ano}.json`);
-      const brutos = await coletarAno({ cliente, clube, ano, brutos: lerJson(caminho), hoje });
+      const brutos = await coletarAno({ cliente, clube, ano, brutos: lerJson(caminho), hoje, extras });
       gravar(caminho, JSON.stringify(brutos) + '\n');
       log(`${sigla} ${ano}: ${Object.keys(brutos.partidas).length} partidas`);
     }
