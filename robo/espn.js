@@ -1,5 +1,6 @@
 // Cliente da ESPN: pausa entre pedidos, limite de 30 s por requisição e até 6 tentativas (espera crescente) em falhas temporárias.
 const BASE = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
+const BASE_ATLETAS = 'https://sports.core.api.espn.com/v2/sports/soccer/athletes';
 
 export function criarCliente({
   buscar = fetch,
@@ -42,6 +43,7 @@ export function criarCliente({
   return {
     agenda: (liga, idTime, temporada) => pedir(`${BASE}/${liga}/teams/${idTime}/schedule?season=${temporada}`),
     placar,
+    atleta: (id) => pedir(`${BASE_ATLETAS}/${encodeURIComponent(id)}?lang=pt`, { aceitar404: true }),
     resumo: (liga, idEvento) => pedir(`${BASE}/${liga}/summary?event=${idEvento}`, { aceitar404: true }),
   };
 }

@@ -9,6 +9,8 @@ import { lerApelidos, consultarWikidata } from './nomes.js';
 import { publicarClube, montarIndice } from './publicar.js';
 import { lerCorrecoes, idSeparado } from './correcoes.js';
 import { lerExtras } from './extras.js';
+import { consultarNascimentos } from './atletas.js';
+import { idsHomonimos } from './homonimos.js';
 
 const lerJson = (caminho) => (existsSync(caminho) ? JSON.parse(readFileSync(caminho, 'utf8')) : null);
 function gravar(caminho, texto) {
@@ -46,6 +48,7 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
   const apelidos = lerApelidos(existsSync(join(dados, 'apelidos.csv')) ? readFileSync(join(dados, 'apelidos.csv'), 'utf8') : '');
   const correcoes = lerCorrecoes(existsSync(join(dados, 'correcoes-ids.csv')) ? readFileSync(join(dados, 'correcoes-ids.csv'), 'utf8') : '');
   const cache = lerJson(join(dados, 'wikidata.json')) ?? {};
+  const nascimentos = lerJson(join(dados, 'atletas.json')) ?? {};
   const entradas = CLUBES.map((clube) => {
     const atual = lerJson(join(dados, 'clubes', `${clube.sigla}.json`));
     const publicados = new Set((atual?.temporadas ?? []).map((t) => t.ano));
@@ -55,7 +58,7 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
   });
   const publicar = (wikidata) => entradas.map((e) => ({
     ...e,
-    novo: publicarClube({ clube: e.clube, brutosPorAno: e.brutosPorAno, hoje, publicados: e.publicados, apelidos, wikidata, correcoes }),
+    novo: publicarClube({ clube: e.clube, brutosPorAno: e.brutosPorAno, hoje, publicados: e.publicados, apelidos, wikidata, correcoes, nascimentos }),
   }));
 
   let resultado = publicar(cache);
@@ -81,6 +84,20 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
       gravar(join(dados, 'wikidata.json'), JSON.stringify(ordenado, null, 1) + '\n');
       resultado = publicar(cache);
     }
+  }
+
+  // 3b. Nascimentos (ESPN): só os ids de homônimos que ainda não estão no cache; se falhar, segue com o cache.
+  // Ids com hífen (separações) não existem na ESPN e ficam sem data. Repete porque uma fusão pode mudar quem é homônimo.
+  for (let volta = 0; volta < 3; volta++) {
+    const faltamNasc = [...new Set(resultado.flatMap((r) => idsHomonimos(r.novo?.jogadores ?? {})))]
+      .filter((id) => !(id in nascimentos) && !idSeparado(id)).sort();
+    if (faltamNasc.length === 0 || typeof cliente?.atleta !== 'function') break;
+    const obtidos = await consultarNascimentos(faltamNasc, cliente, { log });
+    if (Object.keys(obtidos).length === 0) break;
+    Object.assign(nascimentos, obtidos);
+    const ordenado = Object.fromEntries(Object.entries(nascimentos).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+    gravar(join(dados, 'atletas.json'), JSON.stringify(ordenado, null, 1) + '\n');
+    resultado = publicar(cache);
   }
 
   // 4. Arquivos dos clubes, só quando o conteúdo muda.
