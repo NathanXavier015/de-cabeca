@@ -195,4 +195,4 @@
 .dlg-principal[hidden] { display: none; }
 .dlg a[aria-disabled="true"] { opacity: .5; cursor: progress; pointer-events: none; }
 .detalhe { font-size: .78em; font-weight: 400; color: var(--muted); }
-.vaga .nome .detalhe { margin-left: 2px; }
+.vaga .nome .detalhe { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.25; }

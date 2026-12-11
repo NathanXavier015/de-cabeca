@@ -20,7 +20,57 @@ function grupos(jogadores) {
   return new Map([...mapa].filter(([, ids]) => ids.length > 1));
 }
 
-export const idsHomonimos = (jogadores) => [...grupos(jogadores).values()].flat();
+// Ids cujo nascimento vale a pena consultar: mesmo nome normalizado no clube, nunca no mesmo jogo e com uma temporada
+// em comum (só esses pares podem ser a mesma pessoa e mudar um XI). nomes: Map id -> { nome }. Considera todos os
+// participantes dos brutos, não só os do XI. Ids com hífen (separações) não existem na ESPN.
+export function candidatosDeNascimento({ brutosPorAno, nomes }) {
+  const jogos = new Map(), anos = new Map();
+  for (const [ano, brutos] of brutosPorAno) {
+    for (const [chave, p] of Object.entries(brutos.partidas)) {
+      for (const j of p.jogadores) {
+        if (!jogos.has(j.id)) { jogos.set(j.id, new Set()); anos.set(j.id, new Set()); }
+        jogos.get(j.id).add(`${ano}/${chave}`);
+        anos.get(j.id).add(ano);
+      }
+    }
+  }
+  const porNome = new Map();
+  for (const id of jogos.keys()) {
+    const chave = normalizar(nomes.get(id)?.nome ?? '');
+    if (!chave || idSeparado(id)) continue;
+    if (!porNome.has(chave)) porNome.set(chave, []);
+    porNome.get(chave).push(id);
+  }
+  const candidatos = new Set();
+  for (const ids of porNome.values()) {
+    for (let i = 0; i < ids.length; i++) {
+      for (let k = i + 1; k < ids.length; k++) {
+        const [a, b] = [ids[i], ids[k]];
+        if ([...anos.get(a)].some((ano) => anos.get(b).has(ano)) && ![...jogos.get(a)].some((p) => jogos.get(b).has(p))) {
+          candidatos.add(a);
+          candidatos.add(b);
+        }
+      }
+    }
+  }
+  return [...candidatos].sort();
+}
+
+// Nascimento impossível (menos de 15 anos na primeira aparição do id nos brutos do clube) vale como desconhecido.
+export function nascimentosPlausiveis(brutosPorAno, nascimentos) {
+  const primeira = new Map();
+  for (const brutos of brutosPorAno.values()) {
+    for (const p of Object.values(brutos.partidas)) {
+      for (const j of p.jogadores) if (!primeira.has(j.id) || p.data < primeira.get(j.id)) primeira.set(j.id, p.data);
+    }
+  }
+  const resultado = { ...nascimentos };
+  for (const [id, { nascimento }] of Object.entries(nascimentos)) {
+    const data = primeira.get(id);
+    if (nascimento && data && `${Number(nascimento.slice(0, 4)) + 15}${nascimento.slice(4)}` > data) resultado[id] = { nascimento: null };
+  }
+  return resultado;
+}
 
 // nomes: Map id -> { nome }. Devolve correções de fusão { sigla, ano: '*', origem, destino }, em ordem estável.
 // Ids de separação (com hífen) ficam de fora. O CSV vence: um id que o CSV já reescreve só é fundido no destino do CSV.
@@ -93,12 +143,11 @@ export function anotarDetalhes(jogadores, temporadas, nascimentos) {
   };
   for (const ids of grupos(jogadores).values()) {
     const dados = ids.map((id) => ({ id, ...info(id), nascimento: nascimentoDe(nascimentos, id) }));
-    const montar = (d, comAnos) => [d.posicao, d.nascimento && !comAnos ? `nascido em ${d.nascimento.slice(0, 4)}` : null,
-      !d.nascimento || comAnos ? `no clube em ${textoDosAnos(d.anos)}` : null].filter(Boolean).join(', ');
+    // Curto, para caber numa linha do cartão: "defensor, n. 2000" ou "defensor, 2012–2013 no clube".
+    const montar = (d, comAnos) => [d.posicao, d.nascimento ? `n. ${d.nascimento.slice(0, 4)}` : null,
+      !d.nascimento || comAnos ? `${textoDosAnos(d.anos)} no clube` : null].filter(Boolean).join(', ');
     let textos = dados.map((d) => montar(d, false));
-    if (new Set(textos).size < textos.length) {
-      textos = dados.map((d) => (d.nascimento ? `${d.posicao}, nascido em ${d.nascimento.slice(0, 4)}, no clube em ${textoDosAnos(d.anos)}` : montar(d, true)));
-    }
+    if (new Set(textos).size < textos.length) textos = dados.map((d) => montar(d, true));
     dados.forEach((d, i) => { resultado[d.id] = { ...jogadores[d.id], detalhe: textos[i] }; });
   }
   return resultado;

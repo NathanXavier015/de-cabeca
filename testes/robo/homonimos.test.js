@@ -5,10 +5,10 @@ import { mkdirSync, mkdtempSync, readFileSync, existsSync, writeFileSync } from 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { clubePorSigla } from '../../js/config.js';
-import { atualizar } from '../../robo/atualizar.js';
+import { atualizar, conferirTemporadas } from '../../robo/atualizar.js';
 import { consultarNascimentos } from '../../robo/atletas.js';
 import { lerCorrecoes } from '../../robo/correcoes.js';
-import { anotarDetalhes, fusoesAutomaticas, idsHomonimos } from '../../robo/homonimos.js';
+import { anotarDetalhes, candidatosDeNascimento, fusoesAutomaticas, nascimentosPlausiveis } from '../../robo/homonimos.js';
 import { publicarClube } from '../../robo/publicar.js';
 
 const gre = clubePorSigla('GRE');
@@ -79,8 +79,8 @@ test('publicar funde os ids antes de somar os minutos e é determinístico', () 
 });
 test('publicar sem a mesma data não funde e distingue os homônimos com detalhe', () => {
   const c = publicar(brutos({ quemA2: () => 'x', juntos: true }), { x: '1990-05-05', x2: '1991-01-02' });
-  assert.equal(c.jogadores.x.detalhe, 'atacante, nascido em 1990');
-  assert.equal(c.jogadores.x2.detalhe, 'meia, nascido em 1991');
+  assert.equal(c.jogadores.x.detalhe, 'atacante, n. 1990');
+  assert.equal(c.jogadores.x2.detalhe, 'meia, n. 1991');
   assert.equal(c.jogadores.g.detalhe, undefined);
 });
 
@@ -90,8 +90,8 @@ test('detalhe: só homônimos; com data usa o ano de nascimento e a posição ma
   const jogadores = { ...J('a', 'b'), c: { nome: 'Cássio', outros: [] } };
   const temporadas = [T(2021, ['a', 'DEF'], ['c', 'GOL']), T(2023, ['b', 'MEI']), T(2024, ['b', 'MEI'])];
   const r = anotarDetalhes(jogadores, temporadas, nasc({ a: '2000-12-21T08:00Z'.slice(0, 10), b: '1996-05-05' }));
-  assert.equal(r.a.detalhe, 'defensor, nascido em 2000');
-  assert.equal(r.b.detalhe, 'meia, nascido em 1996');
+  assert.equal(r.a.detalhe, 'defensor, n. 2000');
+  assert.equal(r.b.detalhe, 'meia, n. 1996');
   assert.equal(r.c.detalhe, undefined);
   assert.deepEqual(jogadores.a, { nome: 'Matheus Pereira', outros: [] }); // não altera a entrada
 });
@@ -99,32 +99,72 @@ test('detalhe sem data: anos no clube, intervalo se contínuo', () => {
   const jogadores = J('a', 'b', 'c');
   const temporadas = [T(2008, ['a', 'GOL']), T(2009, ['a', 'GOL']), T(2010, ['a', 'GOL']), T(2021, ['b', 'ATA']), T(2012, ['c', 'MEI']), T(2014, ['c', 'MEI'])];
   const r = anotarDetalhes(jogadores, temporadas, {});
-  assert.equal(r.a.detalhe, 'goleiro, no clube em 2008–2010');
-  assert.equal(r.b.detalhe, 'atacante, no clube em 2021');
-  assert.equal(r.c.detalhe, 'meia, no clube em 2012, 2014');
-  assert.equal(anotarDetalhes(J('a', 'b'), [T(2021, ['a', 'DEF']), T(2022, ['b', 'DEF'])], nasc({ a: null, b: null })).a.detalhe, 'defensor, no clube em 2021');
+  assert.equal(r.a.detalhe, 'goleiro, 2008–2010 no clube');
+  assert.equal(r.b.detalhe, 'atacante, 2021 no clube');
+  assert.equal(r.c.detalhe, 'meia, 2012, 2014 no clube');
+  assert.equal(anotarDetalhes(J('a', 'b'), [T(2021, ['a', 'DEF']), T(2022, ['b', 'DEF'])], nasc({ a: null, b: null })).a.detalhe, 'defensor, 2021 no clube');
 });
 test('detalhe: se dois homônimos ficariam iguais, acrescenta os anos no clube', () => {
   const r = anotarDetalhes(J('a', 'b'), [T(2015, ['a', 'DEF']), T(2020, ['b', 'DEF'])], nasc({ a: '1990-01-01', b: '1990-06-06' }));
-  assert.equal(r.a.detalhe, 'defensor, nascido em 1990, no clube em 2015');
-  assert.equal(r.b.detalhe, 'defensor, nascido em 1990, no clube em 2020');
+  assert.equal(r.a.detalhe, 'defensor, n. 1990, 2015 no clube');
+  assert.equal(r.b.detalhe, 'defensor, n. 1990, 2020 no clube');
 });
-test('ids homônimos: nome igual depois de normalizar', () => {
-  const j = { a: { nome: 'Matheus Pereira' }, b: { nome: 'matheus  PEREIRA' }, c: { nome: 'Outro' } };
-  assert.deepEqual(idsHomonimos(j), ['a', 'b']);
+test('detalhe: grupo de três ids com a mesma posição, cada um com o seu texto', () => {
+  const r = anotarDetalhes(J('a', 'b', 'c'), [T(2010, ['a', 'DEF']), T(2011, ['b', 'DEF']), T(2012, ['c', 'DEF'])], nasc({ a: '1983-01-01', b: '1984-01-01', c: null }));
+  assert.deepEqual([r.a.detalhe, r.b.detalhe, r.c.detalhe], ['defensor, n. 1983', 'defensor, n. 1984', 'defensor, 2012 no clube']);
 });
 
-test('consultar nascimentos: data, sem data, 404 e User-Agent da ESPN (sem rede real)', async () => {
+const todos = (b) => new Map([[2007, b]]);
+test('candidatos a consulta: homônimos que nunca jogam juntos e dividem uma temporada, mesmo fora do XI', () => {
+  assert.deepEqual(candidatosDeNascimento({ brutosPorAno: todos(trocaDeId()), nomes }), ['x', 'x2']);
+  assert.deepEqual(candidatosDeNascimento({ brutosPorAno: todos(brutos({ quemA2: () => 'x', juntos: true })), nomes }), []); // jogam juntos
+  assert.deepEqual(candidatosDeNascimento({ brutosPorAno: doisAnos(), nomes: new Map([...nomes, ['x2', { nome: 'Outro' }]]) }), []); // nomes diferentes
+  assert.deepEqual(candidatosDeNascimento({ brutosPorAno: doisAnos(), nomes }), []); // x e x2 em temporadas diferentes: não muda XI
+  const hifen = trocaDeId();
+  for (const p of Object.values(hifen.partidas)) for (const j of p.jogadores) if (j.id === 'x2') j.id = 'x2-GRE';
+  assert.deepEqual(candidatosDeNascimento({ brutosPorAno: todos(hifen), nomes: new Map([...nomes, ['x2-GRE', { nome: 'Patricio' }]]) }), []);
+});
+
+test('nascimento impossível (menos de 15 anos na primeira aparição no clube) vale como desconhecido', () => {
+  const b = todos(trocaDeId()); // primeira partida: 2007-05-01
+  const r = nascimentosPlausiveis(b, nasc({ x: '1993-01-01', x2: '1992-05-01', g: '1991-12-31' }));
+  assert.deepEqual(r, { x: { nascimento: null }, x2: { nascimento: '1992-05-01' }, g: { nascimento: '1991-12-31' } });
+  const dois = publicar(trocaDeId(), { x: '1993-01-01', x2: '1993-01-01' }); // data impossível: não funde
+  assert.equal(dois.temporadas[0].time.find((v) => v.id === 'x').min, 12 * 90);
+  const c = publicar(brutos({ quemA2: () => 'x', juntos: true }), { x: '1993-01-01', x2: '1980-01-01' });
+  assert.equal(c.jogadores.x.detalhe, 'atacante, 2007 no clube');
+  assert.equal(c.jogadores.x2.detalhe, 'meia, n. 1980');
+});
+
+test('consultar nascimentos: data, sem data e 404 (sem rede real)', async () => {
   const pedidos = [];
   const cliente = { atleta: async (id) => { pedidos.push(id); return id === '1' ? { dateOfBirth: '2000-12-21T08:00Z' } : id === '2' ? {} : null; } };
   assert.deepEqual(await consultarNascimentos(['1', '2', '3'], cliente), { 1: { nascimento: '2000-12-21' }, 2: { nascimento: null }, 3: { nascimento: null } });
   assert.deepEqual(pedidos, ['1', '2', '3']);
 });
-test('consultar nascimentos: falha no meio devolve o que já veio e avisa', async () => {
+test('consultar nascimentos: id que falha é pulado e não vai para o cache; o resto segue', async () => {
   const cliente = { atleta: async (id) => { if (id === '2') throw new Error('ESPN falhou: 503'); return { dateOfBirth: '1990-01-01T00:00Z' }; } };
   const avisos = [];
-  assert.deepEqual(await consultarNascimentos(['1', '2', '3'], cliente, { log: (m) => avisos.push(m) }), { 1: { nascimento: '1990-01-01' } });
+  assert.deepEqual(await consultarNascimentos(['1', '2', '3'], cliente, { log: (m) => avisos.push(m) }), { 1: { nascimento: '1990-01-01' }, 3: { nascimento: '1990-01-01' } });
   assert.equal(avisos.length, 1);
+});
+test('consultar nascimentos: para depois de 5 falhas seguidas; um sucesso zera a conta', async () => {
+  const pedidos = [];
+  const ids = ['1', '2', '3', '4', '5', '6', '7', '8'];
+  const sempre = { atleta: async (id) => { pedidos.push(id); throw new Error('ESPN falhou: 503'); } };
+  assert.deepEqual(await consultarNascimentos(ids, sempre), {});
+  assert.deepEqual(pedidos, ['1', '2', '3', '4', '5']);
+  pedidos.length = 0;
+  const alterna = { atleta: async (id) => { pedidos.push(id); if (Number(id) % 5 !== 0) throw new Error('x'); return {}; } };
+  const r = await consultarNascimentos(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11'], alterna);
+  assert.deepEqual(Object.keys(r), ['5', '10']);
+  assert.equal(pedidos.length, 11);
+});
+test('conferir temporadas: aborta se uma temporada publicada sumiu', () => {
+  const clube = { sigla: 'GRE' };
+  assert.throws(() => conferirTemporadas([{ clube, publicados: new Set([2007]), novo: { temporadas: [{ ano: 2008 }] } }]), /temporada publicada sem dados brutos: GRE 2007/);
+  assert.throws(() => conferirTemporadas([{ clube, publicados: new Set([2007]), novo: null }]), /GRE 2007/);
+  conferirTemporadas([{ clube, publicados: new Set([2007]), novo: { temporadas: [{ ano: 2007 }] } }]);
 });
 
 // Integração: brutos já gravados, sem coleta, cliente falso.
@@ -138,7 +178,7 @@ function raizComBrutos(porAno) {
 const lerJson = (raiz, p) => JSON.parse(readFileSync(join(raiz, p), 'utf8'));
 const rodar = (raiz, atleta) => atualizar({ raiz, cliente: { atleta }, siglas: ['GRE'], anos: [], hoje: '2009-03-01', buscarWikidata: wikidataVazio, log: () => {} });
 test('robô: consulta só homônimos fora do cache, grava dados/atletas.json e republica fundido', async () => {
-  const raiz = raizComBrutos(doisAnos());
+  const raiz = raizComBrutos(new Map([[2007, trocaDeId()]]));
   const pedidos = [];
   const atleta = async (id) => { pedidos.push(id); return { dateOfBirth: '1990-05-05T08:00Z' }; };
   await rodar(raiz, atleta);
@@ -149,6 +189,21 @@ test('robô: consulta só homônimos fora do cache, grava dados/atletas.json e r
   await rodar(raiz, atleta); // segunda vez: tudo no cache, mesmo resultado
   assert.equal(pedidos.length, 2);
   assert.deepEqual(lerJson(raiz, 'dados/clubes/GRE.json'), clube);
+});
+test('robô: homônimos em temporadas diferentes não mudam XI e não são consultados', async () => {
+  const raiz = raizComBrutos(doisAnos());
+  const pedidos = [];
+  await rodar(raiz, async (id) => { pedidos.push(id); return {}; });
+  assert.deepEqual(pedidos, []);
+});
+test('robô: teto de consultas por execução; o resto fica para a próxima', async () => {
+  const raiz = raizComBrutos(new Map([[2007, trocaDeId()]]));
+  const pedidos = [];
+  const atleta = async (id) => { pedidos.push(id); return { dateOfBirth: '1990-05-05T08:00Z' }; };
+  await atualizar({ raiz, cliente: { atleta }, siglas: ['GRE'], anos: [], hoje: '2009-03-01', buscarWikidata: wikidataVazio, log: () => {}, maxConsultas: 1 });
+  assert.equal(pedidos.length, 1);
+  await atualizar({ raiz, cliente: { atleta }, siglas: ['GRE'], anos: [], hoje: '2009-03-01', buscarWikidata: wikidataVazio, log: () => {}, maxConsultas: 1 });
+  assert.deepEqual(pedidos.sort(), ['x', 'x2']);
 });
 test('robô: ESPN fora do ar nos atletas segue sem cache novo e sem fundir', async () => {
   const raiz = raizComBrutos(doisAnos());

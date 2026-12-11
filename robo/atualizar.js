@@ -6,11 +6,10 @@ import { CLUBES, clubePorSigla } from '../js/config.js';
 import { coletarAno } from './coleta.js';
 import { criarCliente } from './espn.js';
 import { lerApelidos, consultarWikidata } from './nomes.js';
-import { publicarClube, montarIndice } from './publicar.js';
+import { publicarClube, montarIndice, candidatosDoClube } from './publicar.js';
 import { lerCorrecoes, idSeparado } from './correcoes.js';
 import { lerExtras } from './extras.js';
 import { consultarNascimentos } from './atletas.js';
-import { idsHomonimos } from './homonimos.js';
 
 const lerJson = (caminho) => (existsSync(caminho) ? JSON.parse(readFileSync(caminho, 'utf8')) : null);
 function gravar(caminho, texto) {
@@ -22,7 +21,16 @@ const anosGuardados = (pasta) => (existsSync(pasta)
   ? readdirSync(pasta).filter((f) => /^\d{4}\.json$/.test(f)).map((f) => Number(f.slice(0, 4))).sort((a, b) => a - b)
   : []);
 
-export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikidata = fetch, log = console.log }) {
+// Temporada publicada nunca some: se uma publicação nova não a tem mais, aborta.
+export function conferirTemporadas(resultado) {
+  for (const { clube, publicados, novo } of resultado) {
+    const anosNovos = new Set((novo?.temporadas ?? []).map((t) => t.ano));
+    const perdido = [...publicados].find((a) => !anosNovos.has(a));
+    if (perdido !== undefined) throw new Error(`temporada publicada sem dados brutos: ${clube.sigla} ${perdido}`);
+  }
+}
+
+export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikidata = fetch, maxConsultas = 500, log = console.log }) {
   const dados = join(raiz, 'dados');
 
   const caminhoExtras = join(dados, 'eventos-extras.csv');
@@ -62,11 +70,7 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
   }));
 
   let resultado = publicar(cache);
-  for (const { clube, publicados, novo } of resultado) {
-    const anosNovos = new Set((novo?.temporadas ?? []).map((t) => t.ano));
-    const perdido = [...publicados].find((a) => !anosNovos.has(a));
-    if (perdido !== undefined) throw new Error(`temporada publicada sem dados brutos: ${clube.sigla} ${perdido}`);
-  }
+  conferirTemporadas(resultado);
 
   // 3. Wikidata: só os ids que ainda não estão no cache; se falhar, segue com o cache.
   const faltam = [...new Set(resultado.flatMap((r) => (r.novo?.temporadas ?? []).flatMap((t) => t.time.map((v) => v.id))))]
@@ -86,18 +90,20 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
     }
   }
 
-  // 3b. Nascimentos (ESPN): só os ids de homônimos que ainda não estão no cache; se falhar, segue com o cache.
-  // Ids com hífen (separações) não existem na ESPN e ficam sem data. Repete porque uma fusão pode mudar quem é homônimo.
-  for (let volta = 0; volta < 3; volta++) {
-    const faltamNasc = [...new Set(resultado.flatMap((r) => idsHomonimos(r.novo?.jogadores ?? {})))]
-      .filter((id) => !(id in nascimentos) && !idSeparado(id)).sort();
-    if (faltamNasc.length === 0 || typeof cliente?.atleta !== 'function') break;
+  // 3b. Nascimentos (ESPN): só os ids de homônimos que podem ser a mesma pessoa (mesmo nome, nunca no mesmo jogo, mesma
+  // temporada), mesmo fora do XI, e que ainda não estão no cache; no máximo `maxConsultas` por execução. Se falhar, segue
+  // com o cache. Ids com hífen (separações) não existem na ESPN e ficam sem data.
+  const faltamNasc = [...new Set(entradas.flatMap((e) => candidatosDoClube({ clube: e.clube, brutosPorAno: e.brutosPorAno, apelidos, wikidata: cache, correcoes })))]
+    .filter((id) => !(id in nascimentos)).sort().slice(0, maxConsultas);
+  if (faltamNasc.length > 0 && typeof cliente?.atleta === 'function') {
     const obtidos = await consultarNascimentos(faltamNasc, cliente, { log });
-    if (Object.keys(obtidos).length === 0) break;
-    Object.assign(nascimentos, obtidos);
-    const ordenado = Object.fromEntries(Object.entries(nascimentos).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
-    gravar(join(dados, 'atletas.json'), JSON.stringify(ordenado, null, 1) + '\n');
-    resultado = publicar(cache);
+    if (Object.keys(obtidos).length > 0) {
+      Object.assign(nascimentos, obtidos);
+      const ordenado = Object.fromEntries(Object.entries(nascimentos).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+      gravar(join(dados, 'atletas.json'), JSON.stringify(ordenado, null, 1) + '\n');
+      resultado = publicar(cache);
+      conferirTemporadas(resultado);
+    }
   }
 
   // 4. Arquivos dos clubes, só quando o conteúdo muda.

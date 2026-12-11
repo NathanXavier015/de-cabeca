@@ -81,3 +81,13 @@ test('placar: a falha também fica memorizada (não repete as tentativas na mesm
   await assert.rejects(c.placar('bra.1', 2021), /ESPN falhou: 502/);
   assert.equal(f.urls.length, 6);
 });
+
+test('atleta: URL da ESPN com lang=pt, User-Agent do robô e 404 devolve null', async () => {
+  const cabecalhos = [];
+  const f = falso([resposta(200, { dateOfBirth: '2000-12-21T08:00Z' }), resposta(404)]);
+  const c = criarCliente({ buscar: async (url, o) => { cabecalhos.push(o.headers); return f.buscar(url); }, pausaMs: 0 });
+  assert.deepEqual(await c.atleta('301819'), { dateOfBirth: '2000-12-21T08:00Z' });
+  assert.equal(await c.atleta('1'), null);
+  assert.deepEqual(f.urls, ['https://sports.core.api.espn.com/v2/sports/soccer/athletes/301819?lang=pt', 'https://sports.core.api.espn.com/v2/sports/soccer/athletes/1?lang=pt']);
+  assert.deepEqual(cabecalhos.map((h) => h['User-Agent']), ['robo-escalacoes/1.0', 'robo-escalacoes/1.0']);
+});
