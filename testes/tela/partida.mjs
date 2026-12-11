@@ -32,6 +32,16 @@ async function jogar(browser, url) {
   assert.equal(await page.locator('#recado').innerText(), 'Fred já foi.');
   await chutar(page, 'Pelé');
   assert.equal(await page.locator('#recado').innerText(), '“Pelé” não está em nenhum destes times.');
+  // mensagem idêntica seguida: a região viva é esvaziada e preenchida de novo (senão o leitor de tela não repete)
+  await page.evaluate(() => {
+    window.__recado = [];
+    new MutationObserver(() => window.__recado.push(document.getElementById('recado').textContent))
+      .observe(document.getElementById('recado'), { childList: true, characterData: true, subtree: true });
+  });
+  await chutar(page, 'Pelé');
+  await page.waitForFunction(() => window.__recado.at(-1) === '“Pelé” não está em nenhum destes times.');
+  assert.ok((await page.evaluate(() => window.__recado)).includes(''));
+  assert.equal(await page.locator('#recado').innerText(), '“Pelé” não está em nenhum destes times.');
   page.once('dialog', (d) => d.accept());
   await page.locator('#desistir').click();
   await page.locator('#tela-fim:not([hidden])').waitFor();

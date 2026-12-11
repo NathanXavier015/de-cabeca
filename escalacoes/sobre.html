@@ -146,16 +146,22 @@
   </main>
 
   <footer class="rodape">
-    <p>Dados: ESPN · atualizados em <span id="atualizado">—</span></p>
+    <p>Dados: ESPN · atualizados em <span id="atualizado">—</span><span id="conferido" hidden> · conferido em <span id="conferido-data"></span></span></p>
     <p>Veja também: <a href="https://nathanxavier015.github.io/maiores-do-brasil/">Os maiores do Brasil</a>, o ranking histórico dos clubes.</p>
   </footer>
 </div>
 <script type="module">
+  import { carregarConferencia } from '../js/escalacoes/dados.js';
   const dataBrasileira = (iso) => iso.split('-').reverse().join('/');
   try {
     const indice = await (await fetch('../dados/indice.json')).json();
     document.getElementById('atualizado').textContent = dataBrasileira(indice.atualizado_em);
   } catch { /* sem a data, o travessão fica */ }
+  const conferido = await carregarConferencia();
+  if (conferido) {
+    document.getElementById('conferido-data').textContent = dataBrasileira(conferido);
+    document.getElementById('conferido').hidden = false;
+  }
 </script>
 </body>
 </html>

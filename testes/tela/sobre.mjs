@@ -21,6 +21,8 @@ async function pagina(browser, url) {
   assert.match(creditos, /Barlow/);
   await page.locator('#atualizado').filter({ hasText: /\d/ }).waitFor();
   assert.match(await page.locator('#atualizado').innerText(), /^\d{2}\/\d{2}\/\d{4}$/);
+  await page.locator('#conferido:not([hidden])').waitFor();
+  assert.match(await page.locator('#conferido').innerText(), /conferido em 16\/12\/2026$/);
   assert.deepEqual(erros, []);
   if (pasta) await page.screenshot({ path: join(pasta, 'sobre-desktop.png'), fullPage: true });
   await contexto.close();

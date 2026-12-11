@@ -12,6 +12,16 @@ export function carregarIndice(buscar = fetch, base = '../dados/') {
   return buscarJson(`${base}indice.json`, buscar);
 }
 
+/** Data (AAAA-MM-DD) da última execução do robô (dados/ultima-execucao.json), ou null se não carregar. Nunca lança erro. */
+export async function carregarConferencia(buscar = fetch, base = '../dados/') {
+  try {
+    const { quando } = await buscarJson(`${base}ultima-execucao.json`, buscar);
+    return typeof quando === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(quando) ? quando : null;
+  } catch {
+    return null;
+  }
+}
+
 // Clubes já pedidos, por endereço. Uma falha sai do cache, para a próxima tentativa buscar de novo.
 const clubes = new Map();
 

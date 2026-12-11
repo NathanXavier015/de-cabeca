@@ -1,6 +1,6 @@
 // Escalações: carrega o índice, mostra a data da atualização, monta a escolha a partir do # (link de desafio),
 // leva à partida e, no fim, à tela final com análise e recorde pessoal.
-import { carregarIndice, carregarClube } from './dados.js';
+import { carregarIndice, carregarClube, carregarConferencia } from './dados.js';
 import { lerHash } from './rota.js';
 import { montarEscolha, MENSAGEM_ERRO_DADOS } from './ui-escolha.js';
 import { montarPartida } from './ui-partida.js';
@@ -46,6 +46,14 @@ function jogar({ clube, de, ate }) {
   });
 }
 
+// "conferido em": quando o robô rodou pela última vez (mesmo sem dado novo). Se não carregar, o rodapé fica como está.
+async function mostrarConferencia() {
+  const quando = await carregarConferencia();
+  if (!quando) return;
+  document.getElementById('conferido-data').textContent = dataBrasileira(quando);
+  document.getElementById('conferido').hidden = false;
+}
+
 async function iniciar() {
   let indice;
   try {
@@ -57,12 +65,18 @@ async function iniciar() {
     return;
   }
   document.getElementById('atualizado').textContent = dataBrasileira(indice.atualizado_em);
+  mostrarConferencia();
   escolha = montarEscolha(document.getElementById('tela-escolha'), {
     indice,
     recordes,
     inicial: lerHash(location.hash, indice),
     carregarClube: (sigla) => carregarClube(sigla),
     aoJogar: jogar,
+  });
+  // Link de desafio colado com a página já aberta: vale só na escolha, nunca interrompe uma partida (nem a tela final).
+  addEventListener('hashchange', () => {
+    if (document.getElementById('tela-escolha').hidden) return;
+    escolha.aplicar(lerHash(location.hash, indice));
   });
 }
 

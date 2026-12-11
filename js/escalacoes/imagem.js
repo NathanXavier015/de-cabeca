@@ -33,8 +33,7 @@ export function linhasDoResumo(analise, clube) {
   const { maisLembrada: lembrada, maisEsquecida: esquecida, esquecidoDePeso: peso } = analise;
   const linhas = [];
   if (lembrada) linhas.push(`Mais lembrada: ${lembrada.ano} (${lembrada.acertos}/${totalDo(lembrada.ano)})`);
-  // Todas as temporadas empatadas: a mais esquecida seria a mesma da mais lembrada.
-  if (esquecida && esquecida.ano !== lembrada?.ano) linhas.push(`Mais esquecida: ${esquecida.ano} (${esquecida.acertos}/${totalDo(esquecida.ano)})`);
+  if (esquecida) linhas.push(`Mais esquecida: ${esquecida.ano} (${esquecida.acertos}/${totalDo(esquecida.ano)})`);
   if (peso) linhas.push(`Esquecido de peso: ${clube.jogadores?.[peso.id]?.nome ?? peso.id}`);
   return linhas;
 }

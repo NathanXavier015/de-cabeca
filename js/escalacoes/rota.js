@@ -11,7 +11,7 @@ const limitar = (n, min, max) => Math.min(Math.max(n, min), max);
 
 /**
  * Lê o desafio do #. Parâmetros ruins viram valores válidos: sigla em qualquer caixa, anos fora da faixa
- * presos ao primeiro/último ano, anos invertidos trocados, ano faltando vira ano_confiavel (de) ou o último (ate).
+ * presos ao primeiro/último ano, anos sem dados encaixados no ano existente mais próximo (de: para cima, ate: para baixo), anos invertidos trocados, ano faltando vira ano_confiavel (de) ou o último (ate).
  * @param {string} hash
  * @param {{ clubes: { [sigla: string]: { anos: number[], ano_confiavel: number } } }} indice
  * @returns {{ clube: string|null, de: number|null, ate: number|null }}
@@ -25,8 +25,9 @@ export function lerHash(hash, indice) {
   if (!anos.length) return { ...VAZIO };
   const primeiro = anos[0];
   const ultimo = anos.at(-1);
-  let de = limitar(ano(params.get('de')) ?? indice.clubes[clube].ano_confiavel ?? primeiro, primeiro, ultimo);
-  let ate = limitar(ano(params.get('ate')) ?? ultimo, primeiro, ultimo);
+  // O índice pode ter lacunas (ex.: 2010–11 sem dados): o ano pedido vai para um ano que existe.
+  let de = anos.find((a) => a >= limitar(ano(params.get('de')) ?? indice.clubes[clube].ano_confiavel ?? primeiro, primeiro, ultimo)) ?? ultimo;
+  let ate = anos.findLast((a) => a <= limitar(ano(params.get('ate')) ?? ultimo, primeiro, ultimo)) ?? primeiro;
   if (de > ate) [de, ate] = [ate, de];
   return { clube, de, ate };
 }

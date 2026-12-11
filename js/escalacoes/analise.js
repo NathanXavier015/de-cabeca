@@ -24,8 +24,10 @@ export function analisar(resultado, _clube) {
     const t = temporadas.length > 1 ? maior(porTemporada, melhor) : null;
     return t && { ano: t.ano, acertos: t.acertos };
   };
-  const maisLembrada = extremo((a, b) => a.acertos >= b.acertos);
-  const maisEsquecida = extremo((a, b) => a.acertos <= b.acertos);
+  let maisLembrada = extremo((a, b) => a.acertos >= b.acertos);
+  let maisEsquecida = extremo((a, b) => a.acertos <= b.acertos);
+  // Melhor e pior iguais (todas empatadas, inclusive 0 em tudo): não há mais lembrada nem mais esquecida.
+  if (maisLembrada && maisLembrada.acertos === maisEsquecida.acertos) maisLembrada = maisEsquecida = null;
 
   const porPosicao = Object.fromEntries(POSICOES.map((p) => [p, { acertos: 0, total: 0 }]));
   const jogadores = new Map(); // id -> { id, anos, min, acertou, minPorAno }

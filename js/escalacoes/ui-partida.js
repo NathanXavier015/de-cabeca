@@ -114,9 +114,19 @@ export function montarPartida(raiz, { partida, clube, aoTerminar, agendar = (fn)
     placar.textContent = `${partida.acertos()} / ${partida.total}`;
   }
 
+  // Região viva: texto igual ao que já está lá não seria anunciado de novo, então limpa e preenche no quadro seguinte.
+  let ultimoAviso = 0;
   function avisar(texto, tipo) {
-    recado.textContent = texto;
+    const este = ++ultimoAviso;
     recado.dataset.tipo = tipo;
+    if (recado.textContent !== texto) {
+      recado.textContent = texto;
+      return;
+    }
+    recado.textContent = '';
+    doc.defaultView.requestAnimationFrame(() => {
+      if (este === ultimoAviso) recado.textContent = texto;
+    });
   }
 
   $('#form-chute').addEventListener('submit', (e) => {

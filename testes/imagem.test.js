@@ -14,6 +14,11 @@ test('linhas de destaque da imagem', () => {
   const tudo = jogoPadrao(2018, 2018, ['Victor', 'Leonardo Silva', 'Emerson', 'Iago Maidana', 'Fábio Santos', 'Elias', 'Cazares', 'Adilson', 'Luan', 'Ricardo Oliveira', 'Otero']);
   assert.deepEqual(linhasDoResumo(analisar(tudo.resultado, tudo.clube), tudo.clube), []);
 });
+test('sem acertos em nenhuma temporada: sem linhas de mais lembrada/esquecida', () => {
+  const nada = jogoPadrao(2016, 2018, []);
+  const linhas = linhasDoResumo(analisar(nada.resultado, nada.clube), nada.clube);
+  assert.ok(linhas.every((l) => !/^Mais (lembrada|esquecida)/.test(l)));
+});
 test('nome do arquivo', () => {
   assert.equal(nomeDoArquivo({ sigla: 'CAM', de: 2016, ate: 2018 }), 'de-cabeca-escalacoes-CAM-2016-2018.png');
 });

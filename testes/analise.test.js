@@ -26,3 +26,15 @@ test('uma temporada só e tudo acertado', () => {
   const a = analisar(resultado, clube);
   assert.deepEqual([a.maisLembrada, a.maisEsquecida, a.esquecidoDePeso, a.esquecidos, a.curiosidades.maiorReformulacao], [null, null, null, [], null]);
 });
+test('melhor e pior temporada iguais: nem mais lembrada nem mais esquecida', () => {
+  const nada = jogoPadrao(2016, 2018, []);               // 0 de 11 em todas
+  const a0 = analisar(nada.resultado, nada.clube);
+  assert.deepEqual([a0.maisLembrada, a0.maisEsquecida], [null, null]);
+  const { clube, resultado } = jogoPadrao();
+  for (const t of resultado.temporadas) t.vagas.forEach((v, i) => { v.acertou = i < 4; }); // 4 de 11 em todas
+  const a4 = analisar(resultado, clube);
+  assert.deepEqual([a4.maisLembrada, a4.maisEsquecida], [null, null]);
+  resultado.temporadas[2].vagas[5].acertou = true;        // agora 2018 é a melhor
+  const a5 = analisar(resultado, clube);
+  assert.deepEqual([a5.maisLembrada, a5.maisEsquecida], [{ ano: 2018, acertos: 5 }, { ano: 2017, acertos: 4 }]);
+});

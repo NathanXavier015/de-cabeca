@@ -81,7 +81,8 @@ export function atalhosDoPeriodo(anos, anoConfiavel) {
  * @param {{ indice: Object, inicial: { clube: string|null, de: number|null, ate: number|null },
  *   carregarClube: (sigla: string) => Promise<Object>, aoJogar: (escolha: { clube: Object, de: number, ate: number }) => void,
  *   recordes?: { ler: (sigla: string, de: number, ate: number) => Object|null } }} opcoes
- * @returns {{ atualizar: () => void }}  atualizar(): redesenha o resumo e o recorde (ex.: ao voltar do fim de jogo)
+ * @returns {{ atualizar: () => void, aplicar: (desafio: { clube: string|null, de: number|null, ate: number|null }) => void }}
+ *   atualizar(): redesenha o resumo e o recorde (ex.: ao voltar do fim de jogo); aplicar(): escolhe clube e período vindos do #
  */
 export function montarEscolha(raiz, { indice, inicial, carregarClube, aoJogar, recordes = null }) {
   const doc = raiz.ownerDocument;
@@ -106,6 +107,7 @@ export function montarEscolha(raiz, { indice, inicial, carregarClube, aoJogar, r
     const escolhidos = anos.filter((a) => a >= de && a <= ate);
     const m = escolhidos.length;
     const tempo = formatarTempo(m * SEGUNDOS_POR_TEMPORADA * 1000);
+    jogar.disabled = m === 0;
     const rotulo = m === 1 ? 'temporada' : 'temporadas';
     $('#resumo-escolha').textContent = `${m} ${rotulo} · ${tempo}`;
     $('#r-temporadas').textContent = String(m);
@@ -131,7 +133,9 @@ export function montarEscolha(raiz, { indice, inicial, carregarClube, aoJogar, r
     if (gravar) history.replaceState(null, '', escreverHash({ clube: clube.sigla, de, ate }));
   }
 
-  function preencher(campo, anos, valor) {
+  // Valor fora das opções vira o ano existente mais próximo (o primeiro, em caso de empate).
+  function preencher(campo, anos, pedido) {
+    const valor = anos.reduce((melhor, a) => (Math.abs(a - pedido) < Math.abs(melhor - pedido) ? a : melhor), anos[0]);
     campo.replaceChildren(...anos.map((a) => new Option(String(a), String(a), false, a === valor)));
     campo.value = String(valor);
   }
@@ -166,7 +170,6 @@ export function montarEscolha(raiz, { indice, inicial, carregarClube, aoJogar, r
     for (const b of raiz.querySelectorAll('button.clube')) b.setAttribute('aria-pressed', String(b.dataset.sigla === sigla));
     $('#periodo').hidden = false;
     $('#resumo-bloco').hidden = false;
-    jogar.disabled = false;
     atualizar(!periodo);
   }
 
@@ -195,5 +198,11 @@ export function montarEscolha(raiz, { indice, inicial, carregarClube, aoJogar, r
 
   if (inicial?.clube && indice.clubes?.[inicial.clube]) escolher(inicial.clube, { de: inicial.de, ate: inicial.ate });
 
-  return { atualizar: () => { if (atual) atualizar(false); } };
+  return {
+    atualizar: () => { if (atual) atualizar(false); },
+    // Aplica um desafio vindo do # (ex.: link colado com a página já aberta); clube desconhecido é ignorado.
+    aplicar: ({ clube, de, ate }) => {
+      if (clube && indice.clubes?.[clube]) escolher(clube, { de, ate });
+    },
+  };
 }

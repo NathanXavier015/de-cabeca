@@ -15,6 +15,7 @@ const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 // /dados/ nunca vem da pasta dados/ (que muda a cada coleta): só o índice e o clube de teste (testes/apoio/clube.js).
 const DADOS_DE_TESTE = {
   '/dados/indice.json': () => JSON.stringify(indiceDeTeste()),
+  '/dados/ultima-execucao.json': () => JSON.stringify({ quando: '2026-12-16', alterados: [] }),
   '/dados/clubes/CAM.json': () => JSON.stringify(clubeDeTeste()),
 };
 
