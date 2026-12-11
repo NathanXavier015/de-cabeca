@@ -22,7 +22,7 @@
    ],
    "time": [
     {
-     "id": "82399",
+     "id": "158382",
      "pos": "GOL",
      "min": 1980,
      "tit": 22,
@@ -128,7 +128,7 @@
    ],
    "time": [
     {
-     "id": "82399",
+     "id": "158382",
      "pos": "GOL",
      "min": 2160,
      "tit": 24,
@@ -234,14 +234,14 @@
    ],
    "time": [
     {
-     "id": "82399",
+     "id": "158382",
      "pos": "GOL",
      "min": 2046,
      "tit": 23,
      "jogos": 23
     },
     {
-     "id": "103787",
+     "id": "199014",
      "pos": "DEF",
      "min": 1473,
      "tit": 17,
@@ -334,14 +334,14 @@
    ],
    "time": [
     {
-     "id": "82399",
+     "id": "158382",
      "pos": "GOL",
      "min": 2700,
      "tit": 30,
      "jogos": 30
     },
     {
-     "id": "103787",
+     "id": "199014",
      "pos": "DEF",
      "min": 1687,
      "tit": 19,
@@ -440,14 +440,14 @@
    ],
    "time": [
     {
-     "id": "82399",
+     "id": "158382",
      "pos": "GOL",
      "min": 2340,
      "tit": 26,
      "jogos": 26
     },
     {
-     "id": "74881",
+     "id": "199009",
      "pos": "DEF",
      "min": 2156,
      "tit": 25,
@@ -475,7 +475,7 @@
      "jogos": 20
     },
     {
-     "id": "99021",
+     "id": "199017",
      "pos": "MEI",
      "min": 2037,
      "tit": 26,
@@ -1831,10 +1831,6 @@
    "nome": "Gilberto Melo",
    "outros": []
   },
-  "74881": {
-   "nome": "Egídio",
-   "outros": []
-  },
   "75159": {
    "nome": "Roger",
    "outros": []
@@ -1877,10 +1873,6 @@
    "nome": "Thiago Heleno",
    "outros": []
   },
-  "82399": {
-   "nome": "Fábio",
-   "outros": []
-  },
   "82401": {
    "nome": "Jonathan",
    "outros": []
@@ -1889,7 +1881,8 @@
    "nome": "Fabrício",
    "outros": [
     "Fabricio Eduardo Souza"
-   ]
+   ],
+   "detalhe": "meia, nascido em 1982"
   },
   "93542": {
    "nome": "Ceará",
@@ -1922,13 +1915,6 @@
   "98988": {
    "nome": "Guilherme",
    "outros": []
-  },
-  "99021": {
-   "nome": "Everton Ribeiro",
-   "outros": [
-    "Éverton",
-    "Éverton Ribeiro"
-   ]
   },
   "99025": {
    "nome": "Ramires",
@@ -1966,10 +1952,6 @@
    "nome": "Fernandinho",
    "outros": []
   },
-  "103787": {
-   "nome": "Léo",
-   "outros": []
-  },
   "105656": {
    "nome": "Mauricio Victorino",
    "outros": []
@@ -1988,7 +1970,8 @@
   },
   "119170": {
    "nome": "Willian",
-   "outros": []
+   "outros": [],
+   "detalhe": "meia, nascido em 1986"
   },
   "119171": {
    "nome": "Wallyson",
@@ -2096,7 +2079,8 @@
   },
   "186589": {
    "nome": "Willian",
-   "outros": []
+   "outros": [],
+   "detalhe": "meia, nascido em 1993"
   },
   "187032": {
    "nome": "Diogo Barbosa",
@@ -2116,7 +2100,8 @@
   },
   "196872": {
    "nome": "Fabrício",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, nascido em 1987"
   },
   "198968": {
    "nome": "Manoel",
@@ -2170,7 +2155,8 @@
   },
   "216098": {
    "nome": "Matheus Pereira",
-   "outros": []
+   "outros": [],
+   "detalhe": "meia, nascido em 1996"
   },
   "219005": {
    "nome": "David",
@@ -2258,7 +2244,8 @@
   },
   "301819": {
    "nome": "Matheus Pereira",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, nascido em 2000"
   },
   "314829": {
    "nome": "Geovane Jesus",

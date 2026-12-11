@@ -184,7 +184,7 @@
      "jogos": 38
     },
     {
-     "id": "97417",
+     "id": "77830",
      "pos": "MEI",
      "min": 3270,
      "tit": 36,
@@ -823,7 +823,7 @@
      "jogos": 28
     },
     {
-     "id": "94746",
+     "id": "175902",
      "pos": "MEI",
      "min": 2464,
      "tit": 28,
@@ -837,7 +837,7 @@
      "jogos": 36
     },
     {
-     "id": "158892",
+     "id": "196864",
      "pos": "MEI",
      "min": 2197,
      "tit": 24,
@@ -958,14 +958,14 @@
      "jogos": 52
     },
     {
-     "id": "141626",
+     "id": "125520",
      "pos": "MEI",
      "min": 3164,
      "tit": 33,
      "jogos": 59
     },
     {
-     "id": "73264",
+     "id": "75547",
      "pos": "MEI",
      "min": 2948,
      "tit": 32,
@@ -979,7 +979,7 @@
      "jogos": 39
     },
     {
-     "id": "18599",
+     "id": "43021",
      "pos": "ATA",
      "min": 3237,
      "tit": 36,
@@ -1095,7 +1095,7 @@
      "jogos": 59
     },
     {
-     "id": "18599",
+     "id": "43021",
      "pos": "ATA",
      "min": 2711,
      "tit": 31,
@@ -2217,10 +2217,6 @@
    "nome": "Mineiro",
    "outros": []
   },
-  "18599": {
-   "nome": "Luis Fabiano",
-   "outros": []
-  },
   "30901": {
    "nome": "Daniel Alves",
    "outros": [
@@ -2257,10 +2253,6 @@
   },
   "71137": {
    "nome": "Diego Lugano",
-   "outros": []
-  },
-  "73264": {
-   "nome": "Denílson",
    "outros": []
   },
   "74829": {
@@ -2313,7 +2305,8 @@
   },
   "75544": {
    "nome": "Souza",
-   "outros": []
+   "outros": [],
+   "detalhe": "meia, nascido em 1979"
   },
   "75547": {
    "nome": "Denilson",
@@ -2355,7 +2348,8 @@
   },
   "79692": {
    "nome": "Aloísio",
-   "outros": []
+   "outros": [],
+   "detalhe": "atacante, nascido em 1975"
   },
   "83168": {
    "nome": "André Dias",
@@ -2391,13 +2385,8 @@
   },
   "94549": {
    "nome": "Aloísio",
-   "outros": []
-  },
-  "94746": {
-   "nome": "Ganso",
-   "outros": [
-    "Paulo Henrique Ganso"
-   ]
+   "outros": [],
+   "detalhe": "atacante, nascido em 1988"
   },
   "95558": {
    "nome": "Caio Paulista",
@@ -2406,12 +2395,6 @@
   "96521": {
    "nome": "Alex Silva",
    "outros": []
-  },
-  "97417": {
-   "nome": "Jorge Wagner",
-   "outros": [
-    "Jorge Wágner"
-   ]
   },
   "98428": {
    "nome": "Alan Kardec",
@@ -2423,7 +2406,8 @@
   },
   "102319": {
    "nome": "Maicon",
-   "outros": []
+   "outros": [],
+   "detalhe": "meia, nascido em 1985"
   },
   "109909": {
    "nome": "Lucas Pratto",
@@ -2459,7 +2443,8 @@
   },
   "124025": {
    "nome": "Maicon",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, nascido em 1988"
   },
   "125520": {
    "nome": "Osvaldo",
@@ -2499,10 +2484,6 @@
    "nome": "Jucilei",
    "outros": []
   },
-  "141626": {
-   "nome": "Osvaldo",
-   "outros": []
-  },
   "144079": {
    "nome": "Paulo Miranda",
    "outros": []
@@ -2513,7 +2494,8 @@
   },
   "148973": {
    "nome": "Souza",
-   "outros": []
+   "outros": [],
+   "detalhe": "meia, nascido em 1989"
   },
   "150717": {
    "nome": "Hernanes",
@@ -2524,10 +2506,6 @@
    "outros": [
     "Bruno Cortes"
    ]
-  },
-  "158892": {
-   "nome": "Rodrigo Caio",
-   "outros": []
   },
   "160085": {
    "nome": "Miranda",

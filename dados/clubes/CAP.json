@@ -261,7 +261,7 @@
      "jogos": 11
     },
     {
-     "id": "158217",
+     "id": "139701",
      "pos": "MEI",
      "min": 1867,
      "tit": 21,
@@ -1617,7 +1617,8 @@
   },
   "75022": {
    "nome": "Marcinho",
-   "outros": []
+   "outros": [],
+   "detalhe": "atacante, no clube em 2011"
   },
   "75475": {
    "nome": "Cléber Santana",
@@ -1659,7 +1660,8 @@
   },
   "84334": {
    "nome": "Madson",
-   "outros": []
+   "outros": [],
+   "detalhe": "meia, nascido em 1986"
   },
   "85579": {
    "nome": "Marcos Aurélio",
@@ -1775,10 +1777,6 @@
    "nome": "Santos",
    "outros": []
   },
-  "158217": {
-   "nome": "Deivid",
-   "outros": []
-  },
   "160087": {
    "nome": "Sueliton",
    "outros": [
@@ -1799,11 +1797,13 @@
   },
   "169078": {
    "nome": "Mádson",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, nascido em 1992"
   },
   "174976": {
    "nome": "Léo",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, nascido em 1991"
   },
   "178486": {
    "nome": "Fernandinho",
@@ -1883,7 +1883,8 @@
   },
   "200660": {
    "nome": "Léo",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, nascido em 1996"
   },
   "200775": {
    "nome": "Vitor Bueno",
@@ -1939,7 +1940,8 @@
   },
   "233363": {
    "nome": "Marcinho",
-   "outros": []
+   "outros": [],
+   "detalhe": "meia, nascido em 1996"
   },
   "236314": {
    "nome": "Rony",

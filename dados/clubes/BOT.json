@@ -791,7 +791,7 @@
      "jogos": 37
     },
     {
-     "id": "85986",
+     "id": "47364",
      "pos": "DEF",
      "min": 3060,
      "tit": 34,
@@ -812,7 +812,7 @@
      "jogos": 29
     },
     {
-     "id": "198754",
+     "id": "130231",
      "pos": "DEF",
      "min": 1994,
      "tit": 22,
@@ -2102,11 +2102,13 @@
   },
   "74801": {
    "nome": "Júlio César",
-   "outros": []
+   "outros": [],
+   "detalhe": "goleiro, nascido em 1986"
   },
   "74815": {
    "nome": "Juninho",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, nascido em 1982"
   },
   "74820": {
    "nome": "Zé Roberto",
@@ -2172,7 +2174,8 @@
   },
   "82402": {
    "nome": "Júlio César",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, nascido em 1982"
   },
   "83928": {
    "nome": "Diego Cavalieri",
@@ -2182,12 +2185,6 @@
    "nome": "Alex",
    "outros": [
     "Aléx"
-   ]
-  },
-  "85986": {
-   "nome": "Bolívar",
-   "outros": [
-    "Fabian Guedes Bolivar"
    ]
   },
   "86901": {
@@ -2273,7 +2270,8 @@
   },
   "114331": {
    "nome": "Juninho",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, no clube em 2009"
   },
   "115080": {
    "nome": "Renato Silva",
@@ -2297,6 +2295,10 @@
   },
   "125564": {
    "nome": "Thiaguinho",
+   "outros": []
+  },
+  "130231": {
+   "nome": "Edilson",
    "outros": []
   },
   "130674": {
@@ -2379,11 +2381,13 @@
   },
   "171652": {
    "nome": "Vitinho",
-   "outros": []
+   "outros": [],
+   "detalhe": "atacante, nascido em 1993"
   },
   "171993": {
    "nome": "Gabriel",
-   "outros": []
+   "outros": [],
+   "detalhe": "meia, nascido em 1992"
   },
   "173351": {
    "nome": "Jádson",
@@ -2471,10 +2475,6 @@
    "nome": "Luís Ricardo",
    "outros": []
   },
-  "198754": {
-   "nome": "Edilson",
-   "outros": []
-  },
   "198757": {
    "nome": "Dankler",
    "outros": []
@@ -2527,7 +2527,8 @@
   },
   "203710": {
    "nome": "Gabriel",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, nascido em 1995"
   },
   "203821": {
    "nome": "Rodrigo Pimpão",
@@ -2655,7 +2656,8 @@
   },
   "268700": {
    "nome": "Vitinho",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, nascido em 1999"
   },
   "269843": {
    "nome": "Júnior Santos",

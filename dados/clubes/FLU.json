@@ -144,18 +144,18 @@
      "jogos": 37
     },
     {
+     "id": "74928",
+     "pos": "DEF",
+     "min": 2914,
+     "tit": 33,
+     "jogos": 33
+    },
+    {
      "id": "94341",
      "pos": "DEF",
      "min": 2632,
      "tit": 29,
      "jogos": 31
-    },
-    {
-     "id": "74928",
-     "pos": "DEF",
-     "min": 2104,
-     "tit": 24,
-     "jogos": 24
     },
     {
      "id": "74918",
@@ -354,7 +354,7 @@
      "jogos": 31
     },
     {
-     "id": "75241",
+     "id": "198885",
      "pos": "DEF",
      "min": 2594,
      "tit": 30,
@@ -462,7 +462,7 @@
      "jogos": 32
     },
     {
-     "id": "155521",
+     "id": "198885",
      "pos": "DEF",
      "min": 2240,
      "tit": 25,
@@ -577,7 +577,7 @@
      "jogos": 42
     },
     {
-     "id": "155521",
+     "id": "198885",
      "pos": "DEF",
      "min": 3124,
      "tit": 34,
@@ -677,7 +677,7 @@
      "jogos": 31
     },
     {
-     "id": "155521",
+     "id": "198885",
      "pos": "DEF",
      "min": 2427,
      "tit": 28,
@@ -819,14 +819,14 @@
      "jogos": 31
     },
     {
-     "id": "197209",
+     "id": "113882",
      "pos": "MEI",
      "min": 3845,
      "tit": 44,
      "jogos": 45
     },
     {
-     "id": "183277",
+     "id": "121774",
      "pos": "MEI",
      "min": 3764,
      "tit": 42,
@@ -840,7 +840,7 @@
      "jogos": 37
     },
     {
-     "id": "160936",
+     "id": "77839",
      "pos": "MEI",
      "min": 2339,
      "tit": 29,
@@ -920,7 +920,7 @@
      "jogos": 34
     },
     {
-     "id": "183277",
+     "id": "121774",
      "pos": "MEI",
      "min": 3911,
      "tit": 44,
@@ -2047,7 +2047,7 @@
      "jogos": 48
     },
     {
-     "id": "96254",
+     "id": "74928",
      "pos": "DEF",
      "min": 3955,
      "tit": 45,
@@ -2156,13 +2156,10 @@
    "nome": "Pierre",
    "outros": []
   },
-  "75241": {
-   "nome": "Gum",
-   "outros": []
-  },
   "75456": {
    "nome": "Carlinhos",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, nascido em 1987"
   },
   "75461": {
    "nome": "Matheus Ferraz",
@@ -2210,7 +2207,8 @@
   },
   "82402": {
    "nome": "Júlio César",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, nascido em 1982"
   },
   "83928": {
    "nome": "Diego Cavalieri",
@@ -2224,7 +2222,8 @@
    "nome": "Carlinhos",
    "outros": [
     "Carlos Henrique Carneiro Marinho"
-   ]
+   ],
+   "detalhe": "defensor, nascido em 1983"
   },
   "94340": {
    "nome": "Luiz Alberto",
@@ -2238,10 +2237,6 @@
   },
   "95558": {
    "nome": "Caio Paulista",
-   "outros": []
-  },
-  "96254": {
-   "nome": "Thiago Silva",
    "outros": []
   },
   "96473": {
@@ -2259,7 +2254,8 @@
    "nome": "Carlinhos",
    "outros": [
     "Carlos César Matheus"
-   ]
+   ],
+   "detalhe": "defensor, nascido em 1984"
   },
   "100664": {
    "nome": "Thiago Neves",
@@ -2299,7 +2295,8 @@
   },
   "123995": {
    "nome": "Júlio César",
-   "outros": []
+   "outros": [],
+   "detalhe": "goleiro, nascido em 1986"
   },
   "130932": {
    "nome": "Souza",
@@ -2307,7 +2304,8 @@
   },
   "131050": {
    "nome": "Leandro",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, no clube em 2009"
   },
   "131051": {
    "nome": "Diguinho",
@@ -2315,7 +2313,8 @@
   },
   "134639": {
    "nome": "Leandro",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, nascido em 1981"
   },
   "134836": {
    "nome": "Rhayner",
@@ -2327,10 +2326,6 @@
   },
   "155441": {
    "nome": "Wellington Silva",
-   "outros": []
-  },
-  "155521": {
-   "nome": "Gum",
    "outros": []
   },
   "156799": {
@@ -2357,10 +2352,6 @@
    "nome": "Junior Sornoza",
    "outros": []
   },
-  "160936": {
-   "nome": "Rafael Sóbis",
-   "outros": []
-  },
   "165749": {
    "nome": "Germán Cano",
    "outros": []
@@ -2385,10 +2376,6 @@
    "nome": "Ganso",
    "outros": []
   },
-  "183277": {
-   "nome": "Jean",
-   "outros": []
-  },
   "187032": {
    "nome": "Diogo Barbosa",
    "outros": []
@@ -2403,10 +2390,6 @@
   },
   "191997": {
    "nome": "Marcos Felipe",
-   "outros": []
-  },
-  "197209": {
-   "nome": "Darío Conca",
    "outros": []
   },
   "197533": {

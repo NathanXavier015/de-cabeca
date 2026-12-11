@@ -574,7 +574,7 @@
    ],
    "time": [
     {
-     "id": "94541",
+     "id": "108347",
      "pos": "GOL",
      "min": 3150,
      "tit": 35,
@@ -688,14 +688,14 @@
    ],
    "time": [
     {
-     "id": "94541",
+     "id": "108347",
      "pos": "GOL",
      "min": 2924,
      "tit": 34,
      "jogos": 34
     },
     {
-     "id": "94863",
+     "id": "165893",
      "pos": "DEF",
      "min": 4660,
      "tit": 52,
@@ -2120,7 +2120,8 @@
   },
   "75126": {
    "nome": "Felipe",
-   "outros": []
+   "outros": [],
+   "detalhe": "goleiro, nascido em 1984"
   },
   "75144": {
    "nome": "Marcelo",
@@ -2128,7 +2129,8 @@
   },
   "75145": {
    "nome": "Júlio César",
-   "outros": []
+   "outros": [],
+   "detalhe": "goleiro, nascido em 1984"
   },
   "75146": {
    "nome": "Betão",
@@ -2216,21 +2218,11 @@
    "nome": "Fábio Ferreira",
    "outros": []
   },
-  "94541": {
-   "nome": "Cássio",
-   "outros": [
-    "Cassio"
-   ]
-  },
   "94544": {
    "nome": "William",
    "outros": [
     "William Machado"
    ]
-  },
-  "94863": {
-   "nome": "Gil",
-   "outros": []
   },
   "99134": {
    "nome": "Leandro Castán",
@@ -2262,7 +2254,8 @@
   },
   "107189": {
    "nome": "Júlio César",
-   "outros": []
+   "outros": [],
+   "detalhe": "goleiro, nascido em 1987"
   },
   "107222": {
    "nome": "Douglas",
@@ -2352,7 +2345,8 @@
   },
   "155204": {
    "nome": "Guilherme",
-   "outros": []
+   "outros": [],
+   "detalhe": "meia, nascido em 1991"
   },
   "156135": {
    "nome": "Liedson",
@@ -2408,7 +2402,8 @@
   },
   "196825": {
    "nome": "Guilherme",
-   "outros": []
+   "outros": [],
+   "detalhe": "meia, nascido em 1988"
   },
   "196840": {
    "nome": "Rodriguinho",
@@ -2418,7 +2413,8 @@
    "nome": "Felipe",
    "outros": [
     "Felipe Augusto de Almeida Monteiro"
-   ]
+   ],
+   "detalhe": "defensor, nascido em 1989"
   },
   "198389": {
    "nome": "Clayson",

@@ -934,7 +934,7 @@
      "jogos": 32
     },
     {
-     "id": "151575",
+     "id": "106584",
      "pos": "MEI",
      "min": 3417,
      "tit": 41,
@@ -948,7 +948,7 @@
      "jogos": 32
     },
     {
-     "id": "129515",
+     "id": "69878",
      "pos": "MEI",
      "min": 2299,
      "tit": 27,
@@ -2301,7 +2301,8 @@
   },
   "77760": {
    "nome": "Juninho",
-   "outros": []
+   "outros": [],
+   "detalhe": "meia, no clube em 2006"
   },
   "77761": {
    "nome": "Alceu",
@@ -2371,7 +2372,8 @@
   },
   "96528": {
    "nome": "Leandro",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, nascido em 1979"
   },
   "96531": {
    "nome": "Martinez",
@@ -2431,7 +2433,8 @@
   },
   "107167": {
    "nome": "Leandro",
-   "outros": []
+   "outros": [],
+   "detalhe": "atacante, nascido em 1992"
   },
   "108392": {
    "nome": "Luiz Adriano",
@@ -2453,7 +2456,8 @@
   },
   "114761": {
    "nome": "Luan",
-   "outros": []
+   "outros": [],
+   "detalhe": "atacante, nascido em 1988"
   },
   "115191": {
    "nome": "Diego Souza",
@@ -2491,13 +2495,6 @@
    "nome": "Robinho",
    "outros": []
   },
-  "129515": {
-   "nome": "Valdivia",
-   "outros": [
-    "Jorge Valdívia",
-    "Jorge Valdivia"
-   ]
-  },
   "130742": {
    "nome": "Danilo",
    "outros": []
@@ -2530,15 +2527,13 @@
   },
   "151557": {
    "nome": "Juninho",
-   "outros": []
-  },
-  "151575": {
-   "nome": "Wesley",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, nascido em 1990, no clube em 2012–2013"
   },
   "158275": {
    "nome": "Luan",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, nascido em 1993"
   },
   "167195": {
    "nome": "Miguel Borja",
@@ -2614,7 +2609,8 @@
   },
   "198471": {
    "nome": "Juninho",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, nascido em 1990, no clube em 2014"
   },
   "198477": {
    "nome": "Ayrton",

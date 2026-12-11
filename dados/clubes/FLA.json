@@ -388,7 +388,7 @@
      "jogos": 21
     },
     {
-     "id": "127099",
+     "id": "199045",
      "pos": "MEI",
      "min": 1486,
      "tit": 16,
@@ -913,7 +913,7 @@
      "jogos": 42
     },
     {
-     "id": "167605",
+     "id": "186447",
      "pos": "DEF",
      "min": 2797,
      "tit": 30,
@@ -955,7 +955,7 @@
      "jogos": 27
     },
     {
-     "id": "199050",
+     "id": "22294",
      "pos": "MEI",
      "min": 1958,
      "tit": 24,
@@ -2291,7 +2291,8 @@
   },
   "69155": {
    "nome": "Rafinha",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, nascido em 1985"
   },
   "74820": {
    "nome": "Zé Roberto",
@@ -2453,10 +2454,6 @@
    "nome": "Pará",
    "outros": []
   },
-  "127099": {
-   "nome": "Everton",
-   "outros": []
-  },
   "130501": {
    "nome": "Welinton",
    "outros": [
@@ -2503,10 +2500,6 @@
   },
   "166874": {
    "nome": "Hernane",
-   "outros": []
-  },
-  "167605": {
-   "nome": "João Paulo",
    "outros": []
   },
   "168981": {
@@ -2567,7 +2560,8 @@
   },
   "186449": {
    "nome": "Rafinha",
-   "outros": []
+   "outros": [],
+   "detalhe": "atacante, nascido em 1993"
   },
   "186923": {
    "nome": "Rafael Vaz",
@@ -2606,12 +2600,6 @@
   "199045": {
    "nome": "Éverton",
    "outros": []
-  },
-  "199050": {
-   "nome": "Luiz Antônio",
-   "outros": [
-    "Luiz Antonio"
-   ]
   },
   "199059": {
    "nome": "Samir",
