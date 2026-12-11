@@ -126,3 +126,18 @@ test('--hoje é recusado no GitHub Actions, com erro claro', () => {
   assert.deepEqual(lerArgumentos(['--sem-coleta'], '2026-12-10', ci).anos, []);
   assert.equal(lerArgumentos(['--hoje', '2026-12-20'], '2026-12-10', {}).hoje, '2026-12-20');
 });
+test('idsVizinhos: o placar não traz de novo um jogo já guardado em ANO-1 ou ANO+1 do clube', async () => {
+  const raiz = mkdtempSync(join(tmpdir(), 'decabeca-'));
+  const guardar = (ano, id) => {
+    mkdirSync(join(raiz, 'dados/brutos/CAM'), { recursive: true });
+    writeFileSync(join(raiz, `dados/brutos/CAM/${ano}.json`), JSON.stringify({ ano, ligas: { 'conmebol.libertadores': [{ id, data: `${ano}-01-10`, estado: 'post', concluido: true }] }, partidas: {} }));
+  };
+  guardar(2025, 'jan-seguinte');
+  guardar(2023, 'dez-anterior');
+  const evp = (id, data) => ({ id, date: `${data}T19:00Z`, season: { year: 2024 }, competitions: [{ status: { type: { state: 'post', completed: true } }, competitors: [{ team: { id: '7632' } }] }] });
+  const cliente = { ...clienteFalso(), placar: async (liga, ano) => ({ events: liga === 'bra.1' && ano === 2024 ? [evp('jan-seguinte', '2024-06-01'), evp('dez-anterior', '2024-06-02'), evp('novo', '2024-06-03')] : [] }) };
+  await rodar(raiz, { cliente });
+  const ids = Object.values(lerJson(raiz, 'dados/brutos/CAM/2024.json').ligas).flat().map((e) => e.id);
+  assert.ok(ids.includes('novo'));
+  assert.ok(!ids.includes('jan-seguinte') && !ids.includes('dez-anterior'));
+});

@@ -36,7 +36,7 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
         const vizinho = lerJson(join(dados, 'brutos', sigla, `${v}.json`));
         for (const eventos of Object.values(vizinho?.ligas ?? {})) for (const e of eventos) idsVizinhos.add(e.id);
       }
-      const brutos = await coletarAno({ cliente, clube, ano, brutos: lerJson(caminho), hoje, extras, idsVizinhos });
+      const brutos = await coletarAno({ cliente, clube, ano, brutos: lerJson(caminho), hoje, extras, idsVizinhos, log });
       gravar(caminho, JSON.stringify(brutos) + '\n');
       log(`${sigla} ${ano}: ${Object.keys(brutos.partidas).length} partidas`);
     }

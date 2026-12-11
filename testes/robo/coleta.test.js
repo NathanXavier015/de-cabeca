@@ -145,3 +145,37 @@ test('cliente sem placar funciona', async () => {
   const b = await coletarAno({ cliente, clube: cam, ano: 2024, brutos: null });
   assert.deepEqual(b.ligas['bra.1'].map((e) => e.id), ['a']);
 });
+test('evento guardado como pré-jogo e que só o placar traz é atualizado na semana seguinte', async () => {
+  const antes = { ano: 2024, ligas: { 'bra.1': [{ id: 'p', data: '2024-06-01', estado: 'pre', concluido: false }] }, partidas: {} };
+  const cliente = clienteComPlacar({ placares: { 'bra.1 2024': placar(evp('p', '2024-06-01', 2024)) }, resumos: { p: ler('sum_699610.json') } });
+  const b = await coletarAno({ cliente, clube: cam, ano: 2024, brutos: antes });
+  assert.deepEqual(b.ligas['bra.1'], [{ id: 'p', data: '2024-06-01', estado: 'post', concluido: true }]);
+  assert.ok(cliente.pedidos.includes('resumo p') && b.partidas.p);
+});
+test('o placar não atualiza id que está em idsVizinhos nem o que veio da agenda', async () => {
+  const antes = { ano: 2024, ligas: { 'bra.1': [{ id: 'viz', data: '2024-06-01', estado: 'pre', concluido: false }] }, partidas: {} };
+  const cliente = clienteComPlacar({ agendas: { 'bra.1 2024': { events: [ev('a', '2024-05-01', 'pre')] } },
+    placares: { 'bra.1 2024': placar(evp('viz', '2024-06-01', 2024), evp('a', '2024-05-01', 2024)) } });
+  const b = await coletarAno({ cliente, clube: cam, ano: 2024, brutos: antes, idsVizinhos: new Set(['viz']) });
+  assert.deepEqual(b.ligas['bra.1'].map((e) => [e.id, e.estado]), [['a', 'pre'], ['viz', 'pre']]);
+});
+test('falha do placar vira lista vazia, é registrada e nada é apagado', async () => {
+  const cliente = clienteComPlacar({ agendas: { 'bra.1 2024': { events: [ev('a', '2024-05-01')] } } });
+  cliente.placar = async () => { throw new Error('ESPN falhou: 502 teste'); };
+  const logs = [];
+  const antes = { ano: 2024, ligas: { 'bra.1': [{ id: 'g', data: '2024-04-01', estado: 'post', concluido: true }] }, partidas: { g: { id: 'g', liga: 'bra.1', data: '2024-04-01', titulares: 11, jogadores: [] } } };
+  const b = await coletarAno({ cliente, clube: cam, ano: 2024, brutos: antes, log: (m) => logs.push(m) });
+  assert.deepEqual(b.ligas['bra.1'].map((e) => e.id), ['g', 'a']);
+  assert.ok(logs.some((m) => /placar/.test(m) && /502/.test(m)));
+});
+test('extras x placar: o placar, mais fresco, vale em id repetido', async () => {
+  const cliente = clienteComPlacar({ placares: { 'bra.1 2024': placar(evp('x', '2024-05-02', 2024, ['7632', '9'], 'pre')) } });
+  const extras = [{ sigla: 'CAM', ano: 2024, liga: 'bra.1', id: 'x', data: '2024-05-01' }];
+  const b = await coletarAno({ cliente, clube: cam, ano: 2024, brutos: null, extras });
+  assert.deepEqual(b.ligas['bra.1'], [{ id: 'x', data: '2024-05-02', estado: 'pre', concluido: false }]);
+});
+test('sem hoje, não consulta o placar de ANO+1', async () => {
+  const cliente = clienteComPlacar();
+  await coletarAno({ cliente, clube: cam, ano: 2024, brutos: null });
+  assert.ok(cliente.pedidos.includes('placar bra.1 2024') && !cliente.pedidos.includes('placar bra.1 2025'));
+});

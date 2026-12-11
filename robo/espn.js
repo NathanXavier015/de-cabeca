@@ -29,9 +29,19 @@ export function criarCliente({
     throw new Error(`ESPN falhou: ${falha} ${url}`);
   }
 
+  // O placar anual é pedido por vários clubes e anos na mesma execução: guarda a promessa (inclusive a falha) por liga e ano.
+  const placares = new Map();
+  const placar = (liga, ano) => {
+    const chave = `${liga} ${ano}`;
+    if (!placares.has(chave)) {
+      placares.set(chave, pedir(`${BASE}/${liga}/scoreboard?dates=${ano}&limit=1000`, { aceitar404: true }).then((r) => r ?? { events: [] }));
+    }
+    return placares.get(chave);
+  };
+
   return {
     agenda: (liga, idTime, temporada) => pedir(`${BASE}/${liga}/teams/${idTime}/schedule?season=${temporada}`),
-    placar: async (liga, ano) => (await pedir(`${BASE}/${liga}/scoreboard?dates=${ano}&limit=1000`, { aceitar404: true })) ?? { events: [] },
+    placar,
     resumo: (liga, idEvento) => pedir(`${BASE}/${liga}/summary?event=${idEvento}`, { aceitar404: true }),
   };
 }

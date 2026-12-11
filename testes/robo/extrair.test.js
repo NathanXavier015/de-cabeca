@@ -93,3 +93,7 @@ test('jogo da agenda sem data é ignorado, sem lançar erro', () => {
   const agenda = { events: [{ id: '1' }, { id: '2', date: '2024-05-01T19:00Z', competitions: [] }] };
   assert.deepEqual(extrairEventos(agenda).map((e) => e.id), ['2']);
 });
+test('jogo da agenda sem status na competição usa o status do próprio evento', () => {
+  const agenda = { events: [{ id: '1', date: '2024-05-01T19:00Z', status: { type: { state: 'post', completed: true } }, competitions: [{}] }] };
+  assert.deepEqual(extrairEventos(agenda), [{ id: '1', data: '2024-05-01', estado: 'post', concluido: true }]);
+});
