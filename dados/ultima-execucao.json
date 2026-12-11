@@ -2,6 +2,8 @@
  "quando": "2026-12-11",
  "alterados": [
   "dados/clubes/INT.json",
+  "dados/clubes/PAL.json",
+  "dados/clubes/SAO.json",
   "dados/indice.json"
  ]
 }

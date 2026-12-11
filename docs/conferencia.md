@@ -14,7 +14,7 @@
 - Grêmio 2007 "Lucio" (47380, 1.080 min na Libertadores) não tem id equivalente nos outros campeonatos do ano; ficou como está (não muda o time)
 - Botafogo · 2009 · ATA · "Reinaldo" 136761 (jul–dez) juntado ao 74836 (Carioca): os dois registros de 2009 são o Reinaldo ex-Flamengo/PSG (Wikidata Q180968, Botafogo em 2009), mas o 74836 de 2006–2008 (Botafogo/Grêmio) é outro jogador, o Reinaldo de Souza. A fusão vale só para 2009; conferir
 - Corinthians 2026 "Matheus Pereira" (216098) e Botafogo 2026 "Lucas Villalba" (176810): mesmo id dos jogadores do Cruzeiro, com jogos nas mesmas datas; separados (216098-COR, 176810-BOT2026) com o nome da ESPN, que provavelmente está errado. Nenhum dos dois entra no time de 2026
-- Libertadores 2006 (Palmeiras, Internacional e São Paulo, jogos recuperados pelo placar anual da liga) · o feed traz ids próprios (47xxx, 67xxx); 15 ids foram juntados aos do Brasileirão (mesmo nome, mesma data de nascimento na ESPN, nunca juntos na partida; critério e destinos como na Libertadores 2007). O "Thiago" do São Paulo (67906, nascido em 1986) não foi juntado ao Thiago Cardoso (75549, nascido em 1991): são pessoas diferentes; ele fica fora do time porque o id não tem equivalente nos outros campeonatos
+- Libertadores 2006 (Palmeiras, Internacional e São Paulo, jogos recuperados pelo placar anual da liga) · o feed traz ids próprios (47xxx, 67xxx); 20 ids foram juntados ao id usado nos outros anos do clube (mesmo nome, mesma data de nascimento na ESPN, nunca no mesmo jogo; critério como na Libertadores 2007; o Bolívar fica com o 47364, de longo prazo). O "Thiago" do São Paulo (67906, nascido em 1986) não foi juntado ao Thiago Cardoso (75549, nascido em 1991): são pessoas diferentes; ele fica fora do time porque o id não tem equivalente nos outros campeonatos
 - Palmeiras e São Paulo · 2006 · passaram a ter temporada publicada (antes faltavam jogos da Libertadores); conferir os dois times
 
 ## Atlético-MG (CAM) · ano confiável 2017
@@ -1235,7 +1235,7 @@ Competições: Brasileirão 18/38 · Paulista 0/19 · Libertadores 10/10
 
 Avisos: 39 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Diego Cavalieri (1.260 min) · DEF Nen (1.350 min) · DEF Paulo Baier (1.260 min) · MEI Marcinho Guerreiro (1.800 min) · MEI Marcinho (1.354 min) · MEI Juninho (1.260 min) · MEI Francis (1.170 min) · MEI Alceu (1.080 min) · MEI Wendel (1.080 min) · ATA Edmundo (1.350 min) · ATA Enílton (1.080 min)
+GOL Diego Cavalieri (1.260 min) · DEF Paulo Baier (2.073 min) · DEF Nen (1.350 min) · MEI Marcinho Guerreiro (1.800 min) · MEI Marcinho (1.354 min) · MEI Juninho (1.260 min) · MEI Francis (1.170 min) · MEI Alceu (1.080 min) · MEI Wendel (1.080 min) · ATA Edmundo (2.045 min) · ATA Enílton (1.080 min)
 
 ### 2007 · dados parciais
 
@@ -1509,7 +1509,7 @@ Competições: Brasileirão 19/38 · Paulista 0/19 · Libertadores 14/14
 
 Avisos: 38 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Rogério Ceni (1.350 min) · DEF Fabao (2.366 min) · DEF Edcarlos (1.408 min) · DEF Junior (1.101 min) · DEF Diego Lugano (1.080 min) · MEI Souza (2.520 min) · MEI Josué (2.508 min) · MEI Mineiro (2.430 min) · MEI Danilo (2.333 min) · ATA Aloísio (1.509 min) · ATA Leandro (1.260 min)
+GOL Rogério Ceni (2.520 min) · DEF Fabao (2.366 min) · DEF Júnior (2.181 min) · DEF Edcarlos (1.408 min) · DEF Diego Lugano (1.080 min) · MEI Souza (2.520 min) · MEI Josué (2.508 min) · MEI Mineiro (2.430 min) · MEI Danilo (2.333 min) · ATA Leandro (1.765 min) · ATA Aloísio (1.509 min)
 
 ### 2007 · dados parciais
 
