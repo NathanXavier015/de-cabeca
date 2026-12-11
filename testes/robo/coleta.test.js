@@ -141,6 +141,7 @@ test('id já presente nos brutos do ano vizinho não entra', async () => {
 });
 test('cliente sem placar funciona', async () => {
   const cliente = clienteFalso({ agendas: { 'bra.1 2024': { events: [ev('a', '2024-05-01')] } } });
+  delete cliente.placar;
   const b = await coletarAno({ cliente, clube: cam, ano: 2024, brutos: null });
   assert.deepEqual(b.ligas['bra.1'].map((e) => e.id), ['a']);
 });
