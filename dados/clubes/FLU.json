@@ -137,6 +137,13 @@
      "jogos": 36
     },
     {
+     "id": "94341",
+     "pos": "DEF",
+     "min": 3330,
+     "tit": 37,
+     "jogos": 39
+    },
+    {
      "id": "94340",
      "pos": "DEF",
      "min": 3330,
@@ -151,18 +158,11 @@
      "jogos": 33
     },
     {
-     "id": "94341",
+     "id": "107341",
      "pos": "DEF",
-     "min": 2632,
-     "tit": 29,
-     "jogos": 31
-    },
-    {
-     "id": "74918",
-     "pos": "DEF",
-     "min": 1468,
-     "tit": 16,
-     "jogos": 22
+     "min": 1493,
+     "tit": 18,
+     "jogos": 18
     },
     {
      "id": "74934",
@@ -2159,7 +2159,7 @@
   "75456": {
    "nome": "Carlinhos",
    "outros": [],
-   "detalhe": "defensor, nascido em 1987"
+   "detalhe": "defensor, n. 1987"
   },
   "75461": {
    "nome": "Matheus Ferraz",
@@ -2208,7 +2208,7 @@
   "82402": {
    "nome": "Júlio César",
    "outros": [],
-   "detalhe": "defensor, nascido em 1982"
+   "detalhe": "defensor, n. 1982"
   },
   "83928": {
    "nome": "Diego Cavalieri",
@@ -2223,7 +2223,7 @@
    "outros": [
     "Carlos Henrique Carneiro Marinho"
    ],
-   "detalhe": "defensor, nascido em 1983"
+   "detalhe": "defensor, n. 1983"
   },
   "94340": {
    "nome": "Luiz Alberto",
@@ -2255,7 +2255,7 @@
    "outros": [
     "Carlos César Matheus"
    ],
-   "detalhe": "defensor, nascido em 1984"
+   "detalhe": "defensor, n. 1984"
   },
   "100664": {
    "nome": "Thiago Neves",
@@ -2267,6 +2267,10 @@
   },
   "101731": {
    "nome": "Muriel",
+   "outros": []
+  },
+  "107341": {
+   "nome": "Gabriel",
    "outros": []
   },
   "113882": {
@@ -2296,7 +2300,7 @@
   "123995": {
    "nome": "Júlio César",
    "outros": [],
-   "detalhe": "goleiro, nascido em 1986"
+   "detalhe": "goleiro, n. 1986"
   },
   "130932": {
    "nome": "Souza",
@@ -2305,7 +2309,7 @@
   "131050": {
    "nome": "Leandro",
    "outros": [],
-   "detalhe": "defensor, no clube em 2009"
+   "detalhe": "defensor, 2009 no clube"
   },
   "131051": {
    "nome": "Diguinho",
@@ -2314,7 +2318,7 @@
   "134639": {
    "nome": "Leandro",
    "outros": [],
-   "detalhe": "defensor, nascido em 1981"
+   "detalhe": "defensor, n. 1981"
   },
   "134836": {
    "nome": "Rhayner",

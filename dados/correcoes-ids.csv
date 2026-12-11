@@ -248,3 +248,15 @@ SAO;2006;77061;79692
 SAO;2006;2761;75534
 SAO;2006;3076;75999
 SAO;2006;48438;74951
+
+# --- Revisão dos homônimos (nascimento na ESPN): mesma pessoa, mas a data da ESPN diverge ou falta ---
+# Juninho do Palmeiras: 151557 (2012-2013) e 198471 (2014), datas 1990-01-10 e 1990-01-11 (1 dia de diferença), nunca no mesmo jogo.
+PAL;*;198471;151557
+# Douglas do Grêmio: 107222 (2010-2012) e 175325 (2015-2018), datas 1982-01-18 e 1982-02-18 (1 mês de diferença); 175325 tem mais jogos no clube.
+GRE;*;107222;175325
+# Réver do Grêmio: 75316 (1985) e 130279 (sem data) dividem 2009 e nunca jogam juntos; 48 jogos cada, fica o que tem data (75316).
+GRE;*;130279;75316
+# Souza do Vasco: 148973 (1,88 m, zagueiro em 2025, só 2024-2025) não é o Souza meia 117855 (1,75 m, 2008-2010), embora a ESPN
+# dê a mesma data de nascimento aos dois. Sem estes ids separados a fusão automática os juntaria.
+VAS;2024;148973;148973-VAS
+VAS;2025;148973;148973-VAS

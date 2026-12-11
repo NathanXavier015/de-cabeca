@@ -284,6 +284,13 @@
      "jogos": 31
     },
     {
+     "id": "75524",
+     "pos": "MEI",
+     "min": 2550,
+     "tit": 29,
+     "jogos": 31
+    },
+    {
      "id": "150717",
      "pos": "MEI",
      "min": 2520,
@@ -310,13 +317,6 @@
      "min": 2119,
      "tit": 22,
      "jogos": 29
-    },
-    {
-     "id": "75524",
-     "pos": "MEI",
-     "min": 1862,
-     "tit": 22,
-     "jogos": 23
     },
     {
      "id": "94229",
@@ -2306,7 +2306,7 @@
   "75544": {
    "nome": "Souza",
    "outros": [],
-   "detalhe": "meia, nascido em 1979"
+   "detalhe": "meia, n. 1979"
   },
   "75547": {
    "nome": "Denilson",
@@ -2349,7 +2349,7 @@
   "79692": {
    "nome": "Aloísio",
    "outros": [],
-   "detalhe": "atacante, nascido em 1975"
+   "detalhe": "atacante, n. 1975"
   },
   "83168": {
    "nome": "André Dias",
@@ -2386,7 +2386,7 @@
   "94549": {
    "nome": "Aloísio",
    "outros": [],
-   "detalhe": "atacante, nascido em 1988"
+   "detalhe": "atacante, n. 1988"
   },
   "95558": {
    "nome": "Caio Paulista",
@@ -2407,7 +2407,7 @@
   "102319": {
    "nome": "Maicon",
    "outros": [],
-   "detalhe": "meia, nascido em 1985"
+   "detalhe": "meia, n. 1985"
   },
   "109909": {
    "nome": "Lucas Pratto",
@@ -2444,7 +2444,7 @@
   "124025": {
    "nome": "Maicon",
    "outros": [],
-   "detalhe": "defensor, nascido em 1988"
+   "detalhe": "defensor, n. 1988"
   },
   "125520": {
    "nome": "Osvaldo",
@@ -2495,7 +2495,7 @@
   "148973": {
    "nome": "Souza",
    "outros": [],
-   "detalhe": "meia, nascido em 1989"
+   "detalhe": "meia, n. 1989"
   },
   "150717": {
    "nome": "Hernanes",

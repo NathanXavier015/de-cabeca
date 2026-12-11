@@ -251,6 +251,13 @@
      "jogos": 33
     },
     {
+     "id": "75316",
+     "pos": "DEF",
+     "min": 2821,
+     "tit": 32,
+     "jogos": 32
+    },
+    {
      "id": "74812",
      "pos": "DEF",
      "min": 2710,
@@ -263,13 +270,6 @@
      "min": 2368,
      "tit": 27,
      "jogos": 29
-    },
-    {
-     "id": "130279",
-     "pos": "DEF",
-     "min": 2191,
-     "tit": 25,
-     "jogos": 25
     },
     {
      "id": "79953",
@@ -394,7 +394,7 @@
      "jogos": 29
     },
     {
-     "id": "107222",
+     "id": "175325",
      "pos": "MEI",
      "min": 1976,
      "tit": 23,
@@ -488,7 +488,7 @@
      "jogos": 18
     },
     {
-     "id": "107222",
+     "id": "175325",
      "pos": "MEI",
      "min": 2952,
      "tit": 34,
@@ -741,9 +741,9 @@
     {
      "id": "113878",
      "pos": "ATA",
-     "min": 1378,
+     "min": 1436,
      "tit": 16,
-     "jogos": 20
+     "jogos": 22
     },
     {
      "id": "169773",
@@ -2154,8 +2154,7 @@
   },
   "75316": {
    "nome": "Réver",
-   "outros": [],
-   "detalhe": "defensor, nascido em 1985"
+   "outros": []
   },
   "76345": {
    "nome": "Damián Escudero",
@@ -2237,7 +2236,7 @@
   "96814": {
    "nome": "Léo",
    "outros": [],
-   "detalhe": "defensor, nascido em 1993"
+   "detalhe": "defensor, 2011 no clube"
   },
   "99027": {
    "nome": "Marcelo Moreno",
@@ -2258,7 +2257,7 @@
   "103787": {
    "nome": "Léo",
    "outros": [],
-   "detalhe": "defensor, nascido em 1988"
+   "detalhe": "defensor, n. 1988"
   },
   "105781": {
    "nome": "Giuliano",
@@ -2271,11 +2270,6 @@
   "106822": {
    "nome": "Maximiliano López",
    "outros": []
-  },
-  "107222": {
-   "nome": "Douglas",
-   "outros": [],
-   "detalhe": "meia, nascido em 1982, no clube em 2010–2011"
   },
   "108103": {
    "nome": "Lucas Silva",
@@ -2320,7 +2314,7 @@
   "117855": {
    "nome": "Souza",
    "outros": [],
-   "detalhe": "meia, nascido em 1989"
+   "detalhe": "meia, n. 1989"
   },
   "118081": {
    "nome": "Werley",
@@ -2354,15 +2348,10 @@
    "nome": "Pará",
    "outros": []
   },
-  "130279": {
-   "nome": "Réver",
-   "outros": [],
-   "detalhe": "defensor, no clube em 2009"
-  },
   "130932": {
    "nome": "Souza",
    "outros": [],
-   "detalhe": "meia, nascido em 1979"
+   "detalhe": "meia, n. 1979"
   },
   "131133": {
    "nome": "Victor Ferraz",
@@ -2438,8 +2427,7 @@
   },
   "175325": {
    "nome": "Douglas",
-   "outros": [],
-   "detalhe": "meia, nascido em 1982, no clube em 2015–2016"
+   "outros": []
   },
   "178349": {
    "nome": "Dudu",
@@ -2568,7 +2556,7 @@
   "256909": {
    "nome": "Pepê",
    "outros": [],
-   "detalhe": "meia, nascido em 1997"
+   "detalhe": "meia, n. 1997"
   },
   "260949": {
    "nome": "Jean Pyerre",
@@ -2589,7 +2577,7 @@
   "269911": {
    "nome": "Pepê",
    "outros": [],
-   "detalhe": "meia, nascido em 1998"
+   "detalhe": "meia, n. 1998"
   },
   "286201": {
    "nome": "Wagner Leonardo",

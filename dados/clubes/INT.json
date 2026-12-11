@@ -65,9 +65,9 @@
     {
      "id": "77823",
      "pos": "MEI",
-     "min": 1530,
-     "tit": 17,
-     "jogos": 17
+     "min": 2482,
+     "tit": 28,
+     "jogos": 28
     },
     {
      "id": "77822",
@@ -2292,7 +2292,7 @@
   "77822": {
    "nome": "Fabinho",
    "outros": [],
-   "detalhe": "meia, nascido em 1976"
+   "detalhe": "meia, n. 1976"
   },
   "77823": {
    "nome": "Edinho",
@@ -2359,7 +2359,7 @@
    "outros": [
     "Marcos Alberto Skavinski"
    ],
-   "detalhe": "meia, nascido em 1975"
+   "detalhe": "meia, n. 1975"
   },
   "101731": {
    "nome": "Muriel",
@@ -2378,12 +2378,12 @@
   "113818": {
    "nome": "Fabinho",
    "outros": [],
-   "detalhe": "meia, nascido em 1986"
+   "detalhe": "meia, n. 1986"
   },
   "115368": {
    "nome": "Gabriel",
    "outros": [],
-   "detalhe": "defensor, nascido em 1981"
+   "detalhe": "defensor, n. 1981"
   },
   "120209": {
    "nome": "Taison",
@@ -2466,12 +2466,12 @@
   "171652": {
    "nome": "Vitinho",
    "outros": [],
-   "detalhe": "atacante, nascido em 1993"
+   "detalhe": "atacante, n. 1993"
   },
   "171993": {
    "nome": "Gabriel",
    "outros": [],
-   "detalhe": "meia, nascido em 1992"
+   "detalhe": "meia, n. 1992"
   },
   "173588": {
    "nome": "René",
@@ -2548,7 +2548,7 @@
    "outros": [
     "Marcao"
    ],
-   "detalhe": "meia, nascido em 1995"
+   "detalhe": "meia, n. 1995"
   },
   "199016": {
    "nome": "Nílton",
@@ -2635,7 +2635,7 @@
   "287903": {
    "nome": "Vitinho",
    "outros": [],
-   "detalhe": "meia, nascido em 1999"
+   "detalhe": "meia, n. 1999"
   },
   "288887": {
    "nome": "Wesley",

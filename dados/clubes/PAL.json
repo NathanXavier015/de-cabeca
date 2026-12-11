@@ -77,14 +77,14 @@
      "jogos": 13
     },
     {
-     "id": "77761",
+     "id": "83015",
      "pos": "MEI",
-     "min": 1080,
-     "tit": 12,
-     "jogos": 12
+     "min": 1158,
+     "tit": 13,
+     "jogos": 13
     },
     {
-     "id": "83015",
+     "id": "77761",
      "pos": "MEI",
      "min": 1080,
      "tit": 12,
@@ -913,7 +913,7 @@
      "jogos": 47
     },
     {
-     "id": "198471",
+     "id": "151557",
      "pos": "DEF",
      "min": 3221,
      "tit": 38,
@@ -2302,7 +2302,7 @@
   "77760": {
    "nome": "Juninho",
    "outros": [],
-   "detalhe": "meia, no clube em 2006"
+   "detalhe": "meia, 2006 no clube"
   },
   "77761": {
    "nome": "Alceu",
@@ -2373,7 +2373,7 @@
   "96528": {
    "nome": "Leandro",
    "outros": [],
-   "detalhe": "defensor, nascido em 1979"
+   "detalhe": "defensor, n. 1979"
   },
   "96531": {
    "nome": "Martinez",
@@ -2434,7 +2434,7 @@
   "107167": {
    "nome": "Leandro",
    "outros": [],
-   "detalhe": "atacante, nascido em 1992"
+   "detalhe": "atacante, n. 1992"
   },
   "108392": {
    "nome": "Luiz Adriano",
@@ -2457,7 +2457,7 @@
   "114761": {
    "nome": "Luan",
    "outros": [],
-   "detalhe": "atacante, nascido em 1988"
+   "detalhe": "atacante, n. 1988"
   },
   "115191": {
    "nome": "Diego Souza",
@@ -2528,12 +2528,12 @@
   "151557": {
    "nome": "Juninho",
    "outros": [],
-   "detalhe": "defensor, nascido em 1990, no clube em 2012–2013"
+   "detalhe": "defensor, n. 1990"
   },
   "158275": {
    "nome": "Luan",
    "outros": [],
-   "detalhe": "defensor, nascido em 1993"
+   "detalhe": "defensor, n. 1993"
   },
   "167195": {
    "nome": "Miguel Borja",
@@ -2606,11 +2606,6 @@
   "198302": {
    "nome": "Tchê Tchê",
    "outros": []
-  },
-  "198471": {
-   "nome": "Juninho",
-   "outros": [],
-   "detalhe": "defensor, nascido em 1990, no clube em 2014"
   },
   "198477": {
    "nome": "Ayrton",
