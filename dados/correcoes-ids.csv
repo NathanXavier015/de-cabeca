@@ -260,3 +260,7 @@ GRE;*;130279;75316
 # dê a mesma data de nascimento aos dois. Sem estes ids separados a fusão automática os juntaria.
 VAS;2024;148973;148973-VAS
 VAS;2025;148973;148973-VAS
+# Thiago Ribeiro do Santos: 75549 (SAN 2013) e 43901 (SAN 2014-2017, nascido em 1986-02-24) são a mesma pessoa. A ESPN rotula o 75549 como
+# "Thiago Cardoso", zagueiro nascido em 1991, mas ele joga de atacante no São Paulo 2006-2007 (aos 14 anos pela data), no Cruzeiro 2008-2011 e
+# no Santos 2013, onde nunca aparece junto do 43901. Fica o id com mais jogos no Santos (43901).
+SAN;*;75549;43901

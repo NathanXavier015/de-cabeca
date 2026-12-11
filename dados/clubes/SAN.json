@@ -746,7 +746,7 @@
      "jogos": 14
     },
     {
-     "id": "75549",
+     "id": "43901",
      "pos": "ATA",
      "min": 1046,
      "tit": 12,
@@ -2059,8 +2059,7 @@
   },
   "43901": {
    "nome": "Thiago Ribeiro",
-   "outros": [],
-   "detalhe": "meia, n. 1986"
+   "outros": []
   },
   "50954": {
    "nome": "Elano",
@@ -2107,13 +2106,6 @@
   "75475": {
    "nome": "Cléber Santana",
    "outros": []
-  },
-  "75549": {
-   "nome": "Thiago Ribeiro",
-   "outros": [
-    "Thiago Cardoso"
-   ],
-   "detalhe": "atacante, n. 1991"
   },
   "76452": {
    "nome": "Fabiano Eller",
