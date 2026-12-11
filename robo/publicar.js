@@ -27,10 +27,10 @@ function nomesEspn(brutosPorAno) {
 // Ids corrigidos antes de tudo: o time e os nomes da ESPN já saem com os ids certos. Primeiro o CSV; depois as
 // fusões automáticas (mesmo nome e nascimento, nunca no mesmo jogo), que só olham o que o CSV deixou.
 // `nascimentos` devolvido já descarta as datas impossíveis (serve também para o detalhe).
-export function prepararBrutos({ clube, brutosPorAno: originais, apelidos, wikidata, correcoes = [], nascimentos = {} }) {
+export function prepararBrutos({ clube, brutosPorAno: originais, apelidos, wikidata, correcoes = [], nascimentos = {}, primeiras = new Map() }) {
   let brutosPorAno = new Map([...originais].map(([ano, b]) => [ano, aplicarCorrecoes(clube.sigla, ano, b, correcoes)]));
   const nomes = new Map(Object.entries(montarJogadores(nomesEspn(brutosPorAno), apelidos, wikidata)));
-  const plausiveis = nascimentosPlausiveis(brutosPorAno, nascimentos);
+  const plausiveis = nascimentosPlausiveis(brutosPorAno, nascimentos, primeiras);
   const fusoes = fusoesAutomaticas({ sigla: clube.sigla, brutosPorAno, nomes, nascimentos: plausiveis, correcoes });
   if (fusoes.length > 0) brutosPorAno = new Map([...brutosPorAno].map(([ano, b]) => [ano, aplicarCorrecoes(clube.sigla, ano, b, fusoes)]));
   return { brutosPorAno, fusoes, nascimentos: plausiveis, nomes };
@@ -42,8 +42,8 @@ export function candidatosDoClube({ clube, brutosPorAno, apelidos, wikidata, cor
   return candidatosDeNascimento({ brutosPorAno: corrigidos, nomes });
 }
 
-export function publicarClube({ clube, brutosPorAno: originais, hoje, publicados, apelidos, wikidata, correcoes = [], nascimentos = {} }) {
-  const { brutosPorAno, nascimentos: plausiveis } = prepararBrutos({ clube, brutosPorAno: originais, apelidos, wikidata, correcoes, nascimentos });
+export function publicarClube({ clube, brutosPorAno: originais, hoje, publicados, apelidos, wikidata, correcoes = [], nascimentos = {}, primeiras = new Map() }) {
+  const { brutosPorAno, nascimentos: plausiveis } = prepararBrutos({ clube, brutosPorAno: originais, apelidos, wikidata, correcoes, nascimentos, primeiras });
   const temporadas = [];
   for (const ano of [...brutosPorAno.keys()].sort((a, b) => a - b)) {
     const brutos = brutosPorAno.get(ano);

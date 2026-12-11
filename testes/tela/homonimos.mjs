@@ -56,12 +56,14 @@ async function detalheInteiro(browser, url) {
     await inteiro('.vaga.acertou .nome');
     await inteiro('.vaga.acertou .nome small.detalhe');
     assert.equal(await page.locator('.vaga.acertou .nome small.detalhe').first().evaluate((n) => getComputedStyle(n).display), 'block'); // linha própria
+    assert.equal(await page.locator('.vaga.acertou .nome').first().evaluate((n) => n.textContent), 'Matheus Pereira defensor, n. 2000'); // com espaço entre os dois
     assert.equal(await page.locator('.vaga.acertou .nome').first().evaluate((n) => n.firstChild.textContent), 'Matheus Pereira');
     page.once('dialog', (d) => d.accept());
     await page.locator('#desistir').click();
     await page.locator('#tela-fim:not([hidden])').waitFor();
     await inteiro('#gabarito .vaga[data-id="112"] .nome');
     await inteiro('#gabarito .vaga[data-id="112"] .nome small.detalhe');
+    assert.equal(await page.locator('#gabarito .vaga[data-id="112"] .nome').evaluate((n) => n.textContent), 'Matheus Pereira defensor, n. 2000');
     assert.deepEqual(erros, []);
     await contexto.close();
   }

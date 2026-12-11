@@ -62,7 +62,7 @@ function porPosicao(analise) {
 }
 
 // Homônimo no clube: posição e nascimento (ou anos no clube) logo depois do nome.
-const detalheHtml = (clube, id) => (clube.jogadores?.[id]?.detalhe ? `<small class="detalhe">${escapar(clube.jogadores[id].detalhe)}</small>` : '');
+const detalheHtml = (clube, id) => (clube.jogadores?.[id]?.detalhe ? ` <small class="detalhe">${escapar(clube.jogadores[id].detalhe)}</small>` : '');
 
 function esquecidos(analise, resultado, nome, clube) {
   const posicao = new Map();

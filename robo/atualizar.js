@@ -10,6 +10,7 @@ import { publicarClube, montarIndice, candidatosDoClube } from './publicar.js';
 import { lerCorrecoes, idSeparado } from './correcoes.js';
 import { lerExtras } from './extras.js';
 import { consultarNascimentos } from './atletas.js';
+import { idsHomonimos, primeirasAparicoes } from './homonimos.js';
 
 const lerJson = (caminho) => (existsSync(caminho) ? JSON.parse(readFileSync(caminho, 'utf8')) : null);
 function gravar(caminho, texto) {
@@ -64,9 +65,11 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
       .map((ano) => [ano, lerJson(join(dados, 'brutos', clube.sigla, `${ano}.json`))]));
     return { clube, atual, publicados, brutosPorAno };
   });
+  // Primeira aparição de cada id em qualquer clube: uma data de nascimento que o põe em campo aos 14 anos é descartada.
+  const primeiras = primeirasAparicoes(entradas.map((e) => e.brutosPorAno));
   const publicar = (wikidata) => entradas.map((e) => ({
     ...e,
-    novo: publicarClube({ clube: e.clube, brutosPorAno: e.brutosPorAno, hoje, publicados: e.publicados, apelidos, wikidata, correcoes, nascimentos }),
+    novo: publicarClube({ clube: e.clube, brutosPorAno: e.brutosPorAno, hoje, publicados: e.publicados, apelidos, wikidata, correcoes, nascimentos, primeiras }),
   }));
 
   let resultado = publicar(cache);
@@ -90,20 +93,26 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
     }
   }
 
-  // 3b. Nascimentos (ESPN): só os ids de homônimos que podem ser a mesma pessoa (mesmo nome, nunca no mesmo jogo, mesma
-  // temporada), mesmo fora do XI, e que ainda não estão no cache; no máximo `maxConsultas` por execução. Se falhar, segue
-  // com o cache. Ids com hífen (separações) não existem na ESPN e ficam sem data.
-  const faltamNasc = [...new Set(entradas.flatMap((e) => candidatosDoClube({ clube: e.clube, brutosPorAno: e.brutosPorAno, apelidos, wikidata: cache, correcoes })))]
-    .filter((id) => !(id in nascimentos)).sort().slice(0, maxConsultas);
-  if (faltamNasc.length > 0 && typeof cliente?.atleta === 'function') {
+  // 3b. Nascimentos (ESPN), só os que ainda não estão no cache e no máximo `maxConsultas` por execução (o resto fica para
+  // a próxima); se a ESPN falhar, segue com o cache. Consulta a união de: (a) pares de homônimos que podem ser a mesma
+  // pessoa (mesmo nome, nunca no mesmo jogo, mesma temporada), mesmo fora do XI; (b) homônimos entre os jogadores
+  // publicados (as fusões e os detalhes dependem das datas). Ids com hífen (separações) não existem na ESPN.
+  // Repete porque uma fusão pode mudar quem ainda é homônimo publicado.
+  let restante = maxConsultas;
+  for (let volta = 0; volta < 3 && restante > 0 && typeof cliente?.atleta === 'function'; volta++) {
+    const candidatos = entradas.flatMap((e) => candidatosDoClube({ clube: e.clube, brutosPorAno: e.brutosPorAno, apelidos, wikidata: cache, correcoes }));
+    const publicadosHomonimos = resultado.flatMap((r) => idsHomonimos(r.novo?.jogadores ?? {}));
+    const faltamNasc = [...new Set([...candidatos, ...publicadosHomonimos])]
+      .filter((id) => !(id in nascimentos) && !idSeparado(id)).sort().slice(0, restante);
+    if (faltamNasc.length === 0) break;
     const obtidos = await consultarNascimentos(faltamNasc, cliente, { log });
-    if (Object.keys(obtidos).length > 0) {
-      Object.assign(nascimentos, obtidos);
-      const ordenado = Object.fromEntries(Object.entries(nascimentos).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
-      gravar(join(dados, 'atletas.json'), JSON.stringify(ordenado, null, 1) + '\n');
-      resultado = publicar(cache);
-      conferirTemporadas(resultado);
-    }
+    restante -= faltamNasc.length;
+    if (Object.keys(obtidos).length === 0) break;
+    Object.assign(nascimentos, obtidos);
+    const ordenado = Object.fromEntries(Object.entries(nascimentos).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+    gravar(join(dados, 'atletas.json'), JSON.stringify(ordenado, null, 1) + '\n');
+    resultado = publicar(cache);
+    conferirTemporadas(resultado);
   }
 
   // 4. Arquivos dos clubes, só quando o conteúdo muda.

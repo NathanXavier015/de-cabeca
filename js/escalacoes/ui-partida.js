@@ -105,7 +105,7 @@ export function montarPartida(raiz, { partida, clube, aoTerminar, agendar = (fn)
           const small = doc.createElement('small');
           small.className = 'detalhe';
           small.textContent = detalhe;
-          span.append(small);
+          span.append(' ', small);
         }
         vaga.replaceChildren(span);
         vaga.classList.add('acertou', 'nova');

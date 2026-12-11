@@ -8,7 +8,7 @@ import { clubePorSigla } from '../../js/config.js';
 import { atualizar, conferirTemporadas } from '../../robo/atualizar.js';
 import { consultarNascimentos } from '../../robo/atletas.js';
 import { lerCorrecoes } from '../../robo/correcoes.js';
-import { anotarDetalhes, candidatosDeNascimento, fusoesAutomaticas, nascimentosPlausiveis } from '../../robo/homonimos.js';
+import { anotarDetalhes, candidatosDeNascimento, fusoesAutomaticas, idsHomonimos, nascimentosPlausiveis, primeirasAparicoes } from '../../robo/homonimos.js';
 import { publicarClube } from '../../robo/publicar.js';
 
 const gre = clubePorSigla('GRE');
@@ -114,6 +114,11 @@ test('detalhe: grupo de três ids com a mesma posição, cada um com o seu texto
   assert.deepEqual([r.a.detalhe, r.b.detalhe, r.c.detalhe], ['defensor, n. 1983', 'defensor, n. 1984', 'defensor, 2012 no clube']);
 });
 
+test('ids homônimos: nome igual depois de normalizar', () => {
+  const j = { a: { nome: 'Matheus Pereira' }, b: { nome: 'matheus  PEREIRA' }, c: { nome: 'Outro' } };
+  assert.deepEqual(idsHomonimos(j), ['a', 'b']);
+});
+
 const todos = (b) => new Map([[2007, b]]);
 test('candidatos a consulta: homônimos que nunca jogam juntos e dividem uma temporada, mesmo fora do XI', () => {
   assert.deepEqual(candidatosDeNascimento({ brutosPorAno: todos(trocaDeId()), nomes }), ['x', 'x2']);
@@ -134,6 +139,32 @@ test('nascimento impossível (menos de 15 anos na primeira aparição no clube) 
   const c = publicar(brutos({ quemA2: () => 'x', juntos: true }), { x: '1993-01-01', x2: '1980-01-01' });
   assert.equal(c.jogadores.x.detalhe, 'atacante, 2007 no clube');
   assert.equal(c.jogadores.x2.detalhe, 'meia, n. 1980');
+});
+
+test('nascimento impossível também pela primeira aparição em qualquer clube (id compartilhado entre brutos)', () => {
+  const b = todos(trocaDeId()); // neste clube o id x só aparece em 2007
+  const outro = new Map([[2006, { ano: 2006, ligas: {}, partidas: { z: { id: 'z', data: '2006-03-01', jogadores: [{ id: 'x' }] } } }]]);
+  const primeiras = primeirasAparicoes([b, outro]);
+  assert.equal(primeiras.get('x'), '2006-03-01');
+  assert.equal(nascimentosPlausiveis(b, nasc({ x: '1991-08-04' }), primeiras).x.nascimento, null); // 14 anos em 2006
+  assert.equal(nascimentosPlausiveis(b, nasc({ x: '1991-08-04' })).x.nascimento, '1991-08-04'); // sem os outros clubes, parecia ok
+  const c = publicarClube({ clube: gre, brutosPorAno: b, hoje: '2008-03-01', publicados: new Set(), apelidos: new Map(), wikidata: {}, nascimentos: nasc({ x: '1991-08-04' }), primeiras });
+  assert.ok(c.temporadas.length === 1);
+});
+test('fusão de três ids: as duas origens também não podem ter jogado juntas', () => {
+  // a: 10 jogos, b: 6, c: 5; b e c dividem o jogo e1 (então c não entra) e nenhum dos dois joga com a
+  const b = { ano: 2007, ligas: {}, partidas: {} };
+  const jog = (id) => ({ id, nome: 'Patricio' });
+  for (let i = 0; i < 10; i++) b.partidas[`a${i}`] = { jogadores: [jog('a')] };
+  for (let i = 0; i < 6; i++) b.partidas[`b${i}`] = { jogadores: [jog('b')] };
+  for (let i = 0; i < 5; i++) b.partidas[`c${i}`] = { jogadores: [jog('c')] };
+  b.partidas.b0.jogadores.push(jog('c'));
+  const n = new Map([['a', { nome: 'Patricio' }], ['b', { nome: 'Patricio' }], ['c', { nome: 'Patricio' }]]);
+  const f = fusoesAutomaticas({ sigla: 'GRE', brutosPorAno: new Map([[2007, b]]), nomes: n, nascimentos: nasc({ a: '1990-01-01', b: '1990-01-01', c: '1990-01-01' }), correcoes: [] });
+  assert.deepEqual(f, [{ sigla: 'GRE', ano: '*', origem: 'b', destino: 'a' }]);
+  delete b.partidas.b0.jogadores[1]; b.partidas.b0.jogadores.length = 1; // sem o jogo comum, os três viram um
+  assert.deepEqual(fusoesAutomaticas({ sigla: 'GRE', brutosPorAno: new Map([[2007, b]]), nomes: n, nascimentos: nasc({ a: '1990-01-01', b: '1990-01-01', c: '1990-01-01' }), correcoes: [] })
+    .map((x) => `${x.origem}>${x.destino}`), ['b>a', 'c>a']);
 });
 
 test('consultar nascimentos: data, sem data e 404 (sem rede real)', async () => {
@@ -190,11 +221,21 @@ test('robô: consulta só homônimos fora do cache, grava dados/atletas.json e r
   assert.equal(pedidos.length, 2);
   assert.deepEqual(lerJson(raiz, 'dados/clubes/GRE.json'), clube);
 });
-test('robô: homônimos em temporadas diferentes não mudam XI e não são consultados', async () => {
+test('robô: também consulta e funde homônimos publicados em temporadas diferentes; do zero e com cache dá o mesmo', async () => {
+  const nascDe = { x: '1990-05-05T08:00Z', x2: '1990-05-05T08:00Z' };
   const raiz = raizComBrutos(doisAnos());
   const pedidos = [];
-  await rodar(raiz, async (id) => { pedidos.push(id); return {}; });
-  assert.deepEqual(pedidos, []);
+  await rodar(raiz, async (id) => { pedidos.push(id); return { dateOfBirth: nascDe[id] }; });
+  assert.deepEqual(pedidos.sort(), ['x', 'x2']);
+  const clube = lerJson(raiz, 'dados/clubes/GRE.json');
+  assert.ok(clube.temporadas.every((t) => t.time.some((v) => v.id === 'x') && !t.time.some((v) => v.id === 'x2')));
+  assert.ok(Object.values(clube.jogadores).every((j) => j.detalhe === undefined)); // fundidos: não são mais homônimos
+  // reconstruir do zero (cache vazio, cliente falso) dá o mesmo clube que uma execução com o cache pronto
+  const outra = raizComBrutos(doisAnos());
+  mkdirSync(join(outra, 'dados'), { recursive: true });
+  writeFileSync(join(outra, 'dados/atletas.json'), readFileSync(join(raiz, 'dados/atletas.json')));
+  await rodar(outra, async () => { throw new Error('não deveria consultar'); });
+  assert.deepEqual(lerJson(outra, 'dados/clubes/GRE.json'), clube);
 });
 test('robô: teto de consultas por execução; o resto fica para a próxima', async () => {
   const raiz = raizComBrutos(new Map([[2007, trocaDeId()]]));

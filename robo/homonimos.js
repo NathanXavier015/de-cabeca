@@ -20,6 +20,9 @@ function grupos(jogadores) {
   return new Map([...mapa].filter(([, ids]) => ids.length > 1));
 }
 
+// Ids que ainda têm homônimo entre os jogadores publicados do clube (nome normalizado repetido).
+export const idsHomonimos = (jogadores) => [...grupos(jogadores).values()].flat();
+
 // Ids cujo nascimento vale a pena consultar: mesmo nome normalizado no clube, nunca no mesmo jogo e com uma temporada
 // em comum (só esses pares podem ser a mesma pessoa e mudar um XI). nomes: Map id -> { nome }. Considera todos os
 // participantes dos brutos, não só os do XI. Ids com hífen (separações) não existem na ESPN.
@@ -56,18 +59,27 @@ export function candidatosDeNascimento({ brutosPorAno, nomes }) {
   return [...candidatos].sort();
 }
 
-// Nascimento impossível (menos de 15 anos na primeira aparição do id nos brutos do clube) vale como desconhecido.
-export function nascimentosPlausiveis(brutosPorAno, nascimentos) {
+// Data da primeira aparição de cada id (id -> 'AAAA-MM-DD') em uma lista de mapas ano -> brutos (um por clube).
+export function primeirasAparicoes(listaDeBrutosPorAno) {
   const primeira = new Map();
-  for (const brutos of brutosPorAno.values()) {
-    for (const p of Object.values(brutos.partidas)) {
-      for (const j of p.jogadores) if (!primeira.has(j.id) || p.data < primeira.get(j.id)) primeira.set(j.id, p.data);
+  for (const brutosPorAno of listaDeBrutosPorAno) {
+    for (const brutos of brutosPorAno.values()) {
+      for (const p of Object.values(brutos.partidas)) {
+        for (const j of p.jogadores) if (!primeira.has(j.id) || p.data < primeira.get(j.id)) primeira.set(j.id, p.data);
+      }
     }
   }
+  return primeira;
+}
+
+// Nascimento impossível (menos de 15 anos na primeira aparição do id, neste clube ou em qualquer outro, se `primeiras`
+// vier com os brutos de todos) vale como desconhecido.
+export function nascimentosPlausiveis(brutosPorAno, nascimentos, primeiras = new Map()) {
+  const locais = primeirasAparicoes([brutosPorAno]);
   const resultado = { ...nascimentos };
   for (const [id, { nascimento }] of Object.entries(nascimentos)) {
-    const data = primeira.get(id);
-    if (nascimento && data && `${Number(nascimento.slice(0, 4)) + 15}${nascimento.slice(4)}` > data) resultado[id] = { nascimento: null };
+    const datas = [locais.get(id), primeiras.get(id)].filter(Boolean).sort();
+    if (nascimento && datas.length && `${Number(nascimento.slice(0, 4)) + 15}${nascimento.slice(4)}` > datas[0]) resultado[id] = { nascimento: null };
   }
   return resultado;
 }
