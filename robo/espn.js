@@ -15,7 +15,7 @@ export function criarCliente({
       if (pausaMs > 0) await esperar(pausaMs);
       let status = null;
       try {
-        const r = await buscar(url, { signal: AbortSignal.timeout(timeoutMs) });
+        const r = await buscar(url, { signal: AbortSignal.timeout(timeoutMs), headers: { 'User-Agent': 'robo-escalacoes/1.0' } });
         status = r.status;
         if (r.ok) return await r.json();
         if (status === 404 && aceitar404) return null;
@@ -31,6 +31,7 @@ export function criarCliente({
 
   return {
     agenda: (liga, idTime, temporada) => pedir(`${BASE}/${liga}/teams/${idTime}/schedule?season=${temporada}`),
+    placar: async (liga, ano) => (await pedir(`${BASE}/${liga}/scoreboard?dates=${ano}&limit=1000`, { aceitar404: true })) ?? { events: [] },
     resumo: (liga, idEvento) => pedir(`${BASE}/${liga}/summary?event=${idEvento}`, { aceitar404: true }),
   };
 }

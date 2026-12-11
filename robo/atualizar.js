@@ -31,7 +31,12 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
     const clube = clubePorSigla(sigla);
     for (const ano of anos) {
       const caminho = join(dados, 'brutos', sigla, `${ano}.json`);
-      const brutos = await coletarAno({ cliente, clube, ano, brutos: lerJson(caminho), hoje, extras });
+      const idsVizinhos = new Set();
+      for (const v of [ano - 1, ano + 1]) {
+        const vizinho = lerJson(join(dados, 'brutos', sigla, `${v}.json`));
+        for (const eventos of Object.values(vizinho?.ligas ?? {})) for (const e of eventos) idsVizinhos.add(e.id);
+      }
+      const brutos = await coletarAno({ cliente, clube, ano, brutos: lerJson(caminho), hoje, extras, idsVizinhos });
       gravar(caminho, JSON.stringify(brutos) + '\n');
       log(`${sigla} ${ano}: ${Object.keys(brutos.partidas).length} partidas`);
     }

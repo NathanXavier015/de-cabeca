@@ -22,6 +22,7 @@ function clienteFalso({ jogos = 22, semResumo = 2, pendente = null, falhar = fal
       if (pendente) events.push({ id: 'pend', date: `${pendente}T19:00Z`, competitions: [estado('pre')] });
       return { events };
     },
+    placar: async () => ({ events: [] }),
     resumo: async (_liga, id) => (Number(id.slice(1)) < jogos - semResumo ? resumoFalso(id, datas[Number(id.slice(1))]) : null),
   };
 }

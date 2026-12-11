@@ -13,17 +13,28 @@ export function grupoDaPosicao(abrev) {
   return 'MEI';
 }
 
+function eventoBasico(e) {
+  const tipo = e.competitions?.[0]?.status?.type ?? e.status?.type;
+  return {
+    id: e.id,
+    data: e.date.slice(0, 10),
+    estado: tipo?.state,
+    concluido: tipo?.completed === true,
+  };
+}
+
 export function extrairEventos(agenda) {
   if (!Array.isArray(agenda?.events)) throw new Error('agenda sem lista de jogos');
-  return agenda.events.filter((e) => typeof e?.date === 'string').map((e) => {
-    const tipo = e.competitions?.[0]?.status?.type;
-    return {
-      id: e.id,
-      data: e.date.slice(0, 10),
-      estado: tipo?.state,
-      concluido: tipo?.completed === true,
-    };
-  });
+  return agenda.events.filter((e) => typeof e?.date === 'string').map(eventoBasico);
+}
+
+// Eventos do placar anual da liga em que o time (id da ESPN) joga; `temporada` é o season.year do evento.
+export function extrairEventosPlacar(placar, idTime) {
+  if (!Array.isArray(placar?.events)) return [];
+  return placar.events
+    .filter((e) => typeof e?.date === 'string'
+      && (e.competitions?.[0]?.competitors ?? []).some((c) => String(c?.team?.id) === String(idTime)))
+    .map((e) => ({ ...eventoBasico(e), temporada: e.season?.year ?? null }));
 }
 
 // Primeiro nome utilizável do atleta; a ESPN às vezes manda "null null" ou nada.

@@ -53,3 +53,16 @@ test('erro de rede conta como tentativa', async () => {
   assert.deepEqual(await c.agenda('bra.1', '7632', 2024), { events: [] });
   assert.equal(f.urls.length, 2);
 });
+test('URL do placar anual e 404 vira lista vazia', async () => {
+  const f = falso([resposta(200, { events: [1] }), resposta(404)]);
+  const c = criarCliente({ buscar: f.buscar, pausaMs: 0 });
+  assert.deepEqual(await c.placar('bra.1', 2021), { events: [1] });
+  assert.deepEqual(await c.placar('bra.1', 2022), { events: [] });
+  assert.equal(f.urls[0], 'https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard?dates=2021&limit=1000');
+});
+test('envia o User-Agent do robô', async () => {
+  const cab = [];
+  const c = criarCliente({ buscar: async (_u, o) => { cab.push(o?.headers); return resposta(200, {}); }, pausaMs: 0 });
+  await c.placar('bra.1', 2021);
+  assert.equal(cab[0]['User-Agent'], 'robo-escalacoes/1.0');
+});
