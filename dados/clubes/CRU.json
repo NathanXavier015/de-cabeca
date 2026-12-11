@@ -1510,17 +1510,17 @@
     {
      "liga": "bra.camp.mineiro",
      "nome": "Mineiro",
-     "jogos": 2,
-     "usados": 2
+     "jogos": 10,
+     "usados": 10
     }
    ],
    "time": [
     {
      "id": "134307",
      "pos": "GOL",
-     "min": 3870,
-     "tit": 43,
-     "jogos": 43
+     "min": 4590,
+     "tit": 51,
+     "jogos": 51
     },
     {
      "id": "229121",
@@ -1539,66 +1539,61 @@
     {
      "id": "212077",
      "pos": "DEF",
-     "min": 3051,
-     "tit": 36,
-     "jogos": 38
-    },
-    {
-     "id": "203887",
-     "pos": "DEF",
-     "min": 2114,
-     "tit": 24,
-     "jogos": 26
+     "min": 3231,
+     "tit": 38,
+     "jogos": 40
     },
     {
      "id": "233888",
      "pos": "DEF",
-     "min": 1873,
-     "tit": 21,
-     "jogos": 22
+     "min": 2593,
+     "tit": 29,
+     "jogos": 30
+    },
+    {
+     "id": "203887",
+     "pos": "DEF",
+     "min": 2225,
+     "tit": 26,
+     "jogos": 28
     },
     {
      "id": "240051",
      "pos": "MEI",
-     "min": 2552,
+     "min": 2626,
      "tit": 25,
-     "jogos": 40
+     "jogos": 43
     },
     {
      "id": "229019",
      "pos": "MEI",
-     "min": 2232,
-     "tit": 27,
-     "jogos": 36
-    },
-    {
-     "id": "288887",
-     "pos": "MEI",
-     "min": 2162,
-     "tit": 27,
-     "jogos": 35
-    },
-    {
-     "id": "202371",
-     "pos": "MEI",
-     "min": 1770,
-     "tit": 21,
-     "jogos": 25
+     "min": 2389,
+     "tit": 28,
+     "jogos": 40
     },
     {
      "id": "227737",
      "pos": "ATA",
-     "min": 3306,
-     "tit": 35,
-     "jogos": 41
+     "min": 4017,
+     "tit": 43,
+     "jogos": 49
+    },
+    {
+     "id": "288887",
+     "pos": "ATA",
+     "min": 2637,
+     "tit": 32,
+     "jogos": 42
+    },
+    {
+     "id": "199679",
+     "pos": "ATA",
+     "min": 1990,
+     "tit": 24,
+     "jogos": 32
     }
    ],
-   "avisos": [
-    {
-     "tipo": "estadual-incompleto",
-     "texto": "Mineiro: só 2 jogos na fonte."
-    }
-   ]
+   "avisos": []
   },
   {
    "ano": 2024,
@@ -2145,16 +2140,16 @@
     "Éverton Ribeiro"
    ]
   },
+  "199679": {
+   "nome": "Gilberto",
+   "outros": []
+  },
   "201681": {
    "nome": "Ezequiel",
    "outros": []
   },
   "201807": {
    "nome": "Ramon Menezes",
-   "outros": []
-  },
-  "202371": {
-   "nome": "Matheus Jussa",
    "outros": []
   },
   "203715": {

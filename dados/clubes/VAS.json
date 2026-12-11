@@ -1942,8 +1942,8 @@
     {
      "liga": "bra.camp.carioca",
      "nome": "Carioca",
-     "jogos": 2,
-     "usados": 2
+     "jogos": 13,
+     "usados": 13
     },
     {
      "liga": "conmebol.sudamericana",
@@ -1956,51 +1956,58 @@
     {
      "id": "205464",
      "pos": "GOL",
-     "min": 5220,
-     "tit": 58,
-     "jogos": 58
+     "min": 5940,
+     "tit": 66,
+     "jogos": 66
     },
     {
      "id": "234842",
      "pos": "DEF",
-     "min": 4394,
-     "tit": 50,
-     "jogos": 50
+     "min": 4979,
+     "tit": 57,
+     "jogos": 58
     },
     {
      "id": "287862",
      "pos": "DEF",
-     "min": 4010,
-     "tit": 46,
-     "jogos": 47
+     "min": 4661,
+     "tit": 53,
+     "jogos": 55
     },
     {
      "id": "287946",
      "pos": "DEF",
-     "min": 2786,
-     "tit": 31,
-     "jogos": 31
+     "min": 3416,
+     "tit": 38,
+     "jogos": 38
     },
     {
      "id": "312657",
      "pos": "DEF",
-     "min": 2549,
-     "tit": 30,
-     "jogos": 33
+     "min": 2813,
+     "tit": 33,
+     "jogos": 37
     },
     {
      "id": "357719",
      "pos": "MEI",
-     "min": 4505,
-     "tit": 51,
-     "jogos": 56
+     "min": 4585,
+     "tit": 52,
+     "jogos": 57
     },
     {
      "id": "269924",
      "pos": "MEI",
-     "min": 4038,
-     "tit": 45,
-     "jogos": 52
+     "min": 4570,
+     "tit": 51,
+     "jogos": 61
+    },
+    {
+     "id": "130372",
+     "pos": "MEI",
+     "min": 4318,
+     "tit": 55,
+     "jogos": 56
     },
     {
      "id": "323815",
@@ -2010,33 +2017,21 @@
      "jogos": 56
     },
     {
-     "id": "130372",
-     "pos": "MEI",
-     "min": 3889,
-     "tit": 49,
-     "jogos": 50
-    },
-    {
      "id": "198302",
      "pos": "MEI",
-     "min": 2829,
-     "tit": 34,
-     "jogos": 42
+     "min": 3428,
+     "tit": 41,
+     "jogos": 50
     },
     {
      "id": "176895",
      "pos": "ATA",
-     "min": 3994,
-     "tit": 45,
-     "jogos": 57
+     "min": 4712,
+     "tit": 53,
+     "jogos": 65
     }
    ],
-   "avisos": [
-    {
-     "tipo": "estadual-incompleto",
-     "texto": "Carioca: só 2 jogos na fonte."
-    }
-   ]
+   "avisos": []
   }
  ],
  "jogadores": {

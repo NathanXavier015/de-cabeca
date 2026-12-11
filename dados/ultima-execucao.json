@@ -1,4 +1,7 @@
 {
  "quando": "2026-12-11",
- "alterados": []
+ "alterados": [
+  "dados/clubes/INT.json",
+  "dados/indice.json"
+ ]
 }

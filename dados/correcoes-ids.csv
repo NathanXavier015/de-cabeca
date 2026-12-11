@@ -221,3 +221,25 @@ CAM;2013;86473;125506
 CAM;2013;196818;181648
 CAM;2013;196823;77574
 CAM;2013;196822;77757
+# Libertadores 2006 (jogos recuperados pelo placar anual da liga): o feed traz ids próprios (47xxx, 67xxx),
+# como na Libertadores 2007. Mesmo nome, mesmo clube e mesma data de nascimento na ESPN, nunca juntos na partida.
+# Destino: o id do Brasileirão, como nas linhas de 2007. Thiago (67906, nascido em 1986) não é o Thiago Cardoso
+# (75549, nascido em 1991), por isso não foi fundido.
+# Palmeiras 2006, Libertadores
+PAL;2006;47383;75303
+PAL;2006;47384;75308
+PAL;2006;47381;75306
+PAL;2006;47448;75312
+# Internacional 2006, Libertadores
+INT;2006;47192;77820
+INT;2006;47437;77822
+INT;2006;47357;77832
+INT;2006;47364;77814
+INT;2006;47368;77803
+INT;2006;67013;77622
+# São Paulo 2006, Libertadores
+SAO;2006;47487;75542
+SAO;2006;47473;75539
+SAO;2006;47493;75544
+SAO;2006;47491;75535
+SAO;2006;77061;79692

@@ -1969,6 +1969,12 @@
      "usados": 1
     },
     {
+     "liga": "bra.camp.carioca",
+     "nome": "Carioca",
+     "jogos": 11,
+     "usados": 11
+    },
+    {
      "liga": "conmebol.libertadores",
      "nome": "Libertadores",
      "jogos": 8,
@@ -1991,87 +1997,82 @@
     {
      "id": "233241",
      "pos": "GOL",
-     "min": 3060,
-     "tit": 34,
-     "jogos": 34
+     "min": 3420,
+     "tit": 38,
+     "jogos": 38
     },
     {
      "id": "268700",
      "pos": "DEF",
-     "min": 4298,
-     "tit": 49,
-     "jogos": 56
+     "min": 4546,
+     "tit": 52,
+     "jogos": 60
     },
     {
      "id": "222631",
      "pos": "DEF",
-     "min": 3713,
-     "tit": 42,
-     "jogos": 42
+     "min": 3983,
+     "tit": 45,
+     "jogos": 45
     },
     {
      "id": "199734",
      "pos": "DEF",
-     "min": 3335,
-     "tit": 42,
-     "jogos": 48
+     "min": 3528,
+     "tit": 45,
+     "jogos": 51
     },
     {
      "id": "336855",
      "pos": "DEF",
-     "min": 2221,
-     "tit": 24,
-     "jogos": 27
+     "min": 2397,
+     "tit": 26,
+     "jogos": 29
+    },
+    {
+     "id": "334756",
+     "pos": "DEF",
+     "min": 2316,
+     "tit": 22,
+     "jogos": 47
     },
     {
      "id": "234016",
      "pos": "MEI",
-     "min": 4533,
-     "tit": 52,
-     "jogos": 54
-    },
-    {
-     "id": "236596",
-     "pos": "MEI",
-     "min": 3197,
-     "tit": 37,
-     "jogos": 47
+     "min": 4890,
+     "tit": 56,
+     "jogos": 58
     },
     {
      "id": "177219",
      "pos": "MEI",
-     "min": 3101,
-     "tit": 38,
-     "jogos": 44
+     "min": 3458,
+     "tit": 42,
+     "jogos": 48
     },
     {
-     "id": "235893",
+     "id": "236596",
      "pos": "MEI",
-     "min": 2028,
-     "tit": 23,
-     "jogos": 24
+     "min": 3215,
+     "tit": 38,
+     "jogos": 48
     },
     {
      "id": "357362",
      "pos": "MEI",
-     "min": 2028,
-     "tit": 21,
-     "jogos": 36
+     "min": 2810,
+     "tit": 29,
+     "jogos": 46
     },
     {
-     "id": "287869",
-     "pos": "ATA",
-     "min": 1978,
-     "tit": 22,
-     "jogos": 23
+     "id": "235893",
+     "pos": "MEI",
+     "min": 2318,
+     "tit": 27,
+     "jogos": 28
     }
    ],
-   "avisos": [
-    {
-     "tipo": "sem-estadual",
-     "texto": "Sem o Carioca: a fonte não tem os jogos do estadual deste ano."
-    }
-   ]
+   "avisos": []
   }
  ],
  "jogadores": {
@@ -2660,10 +2661,6 @@
    "nome": "Júnior Santos",
    "outros": []
   },
-  "287869": {
-   "nome": "Igor Jesus",
-   "outros": []
-  },
   "288791": {
    "nome": "Rafael Navarro",
    "outros": []
@@ -2697,6 +2694,10 @@
    "outros": [
     "Erison Danilo de Souza"
    ]
+  },
+  "334756": {
+   "nome": "Cuiabano",
+   "outros": []
   },
   "336855": {
    "nome": "David Loiola",
