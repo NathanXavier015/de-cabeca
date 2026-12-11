@@ -70,7 +70,7 @@ test('Wikidata fora do ar não impede a publicação', async () => {
 });
 test('argumentos da linha de comando', () => {
   assert.deepEqual(lerArgumentos([], '2026-12-10'), { siglas: CLUBES.map((c) => c.sigla), anos: [2025, 2026], hoje: '2026-12-10' });
-  assert.deepEqual(lerArgumentos(['--clubes', 'CAM,FLA', '--desde', '2006', '--ate', '2008', '--hoje', '2009-01-01'], 'x'), { siglas: ['CAM', 'FLA'], anos: [2006, 2007, 2008], hoje: '2009-01-01' });
+  assert.deepEqual(lerArgumentos(['--clubes', 'CAM,FLA', '--desde', '2006', '--ate', '2008', '--hoje', '2009-01-01'], 'x', {}), { siglas: ['CAM', 'FLA'], anos: [2006, 2007, 2008], hoje: '2009-01-01' });
   assert.deepEqual(lerArgumentos(['--sem-coleta'], '2026-12-10').anos, []);
   assert.throws(() => lerArgumentos(['--clubes', 'XYZ'], '2026-12-10'), /clube desconhecido: XYZ/);
 });
@@ -85,7 +85,7 @@ test('argumentos inválidos dão erro em português', () => {
     [['--hoje', '10/12/2026'], /AAAA-MM-DD/],
     [['--hoje', '2026-13-45'], /AAAA-MM-DD/],
     [['--desde', '2010', '--ate', '2009'], /--desde .* não pode ser depois de --ate/],
-  ]) assert.throws(() => lerArgumentos(args, '2026-12-10'), erro, args.join(' '));
+  ]) assert.throws(() => lerArgumentos(args, '2026-12-10', {}), erro, args.join(' '));
 });
 test('ESPN fora do ar deixa o bruto existente idêntico', async () => {
   const raiz = mkdtempSync(join(tmpdir(), 'decabeca-'));
@@ -120,14 +120,8 @@ test('correções de ids: lê dados/correcoes-ids.csv; id separado não vai ao W
   assert.ok(!('a2-CAM2024' in lerJson(raiz, 'dados/wikidata.json')));
 });
 test('--hoje é recusado no GitHub Actions, com erro claro', () => {
-  const antes = process.env.GITHUB_ACTIONS;
-  try {
-    process.env.GITHUB_ACTIONS = 'true';
-    assert.throws(() => lerArgumentos(['--hoje', '2026-12-20'], '2026-12-10'), /--hoje só vale em execução local/);
-    assert.deepEqual(lerArgumentos(['--sem-coleta'], '2026-12-10').anos, []);
-    delete process.env.GITHUB_ACTIONS;
-    assert.equal(lerArgumentos(['--hoje', '2026-12-20'], '2026-12-10').hoje, '2026-12-20');
-  } finally {
-    if (antes === undefined) delete process.env.GITHUB_ACTIONS; else process.env.GITHUB_ACTIONS = antes;
-  }
+  const ci = { GITHUB_ACTIONS: 'true' };
+  assert.throws(() => lerArgumentos(['--hoje', '2026-12-20'], '2026-12-10', ci), /--hoje só vale em execução local/);
+  assert.deepEqual(lerArgumentos(['--sem-coleta'], '2026-12-10', ci).anos, []);
+  assert.equal(lerArgumentos(['--hoje', '2026-12-20'], '2026-12-10', {}).hoje, '2026-12-20');
 });

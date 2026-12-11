@@ -104,7 +104,7 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
   return { alterados };
 }
 
-export function lerArgumentos(argv, hoje) {
+export function lerArgumentos(argv, hoje, ambiente = process.env) {
   const opcoes = { hoje, siglas: CLUBES.map((c) => c.sigla), desde: null, ate: null, semColeta: false };
   const valor = (i, nome) => {
     const v = argv[i];
@@ -123,7 +123,7 @@ export function lerArgumentos(argv, hoje) {
     else if (a === '--desde') opcoes.desde = ano(++i, a);
     else if (a === '--ate') opcoes.ate = ano(++i, a);
     else if (a === '--hoje') {
-      if (process.env.GITHUB_ACTIONS) throw new Error('--hoje só vale em execução local (no GitHub Actions a data é sempre a de hoje)');
+      if (ambiente.GITHUB_ACTIONS) throw new Error('--hoje só vale em execução local (no GitHub Actions a data é sempre a de hoje)');
       opcoes.hoje = valor(++i, a);
       if (!/^\d{4}-\d{2}-\d{2}$/.test(opcoes.hoje) || Number.isNaN(Date.parse(opcoes.hoje))) {
         throw new Error(`--hoje precisa estar no formato AAAA-MM-DD: ${opcoes.hoje}`);
