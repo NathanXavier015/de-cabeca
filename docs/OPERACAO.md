@@ -39,7 +39,13 @@ A ESPN às vezes registra o mesmo jogador com dois ids (feeds de Libertadores 20
 
 Numa partida em que os dois ids aparecem juntos, nada é reescrito (seriam jogadores diferentes). Para achar candidatos, rode `node ferramentas/ids-duplicados.mjs` (`--todos` mostra também os pares que não mudam o time e as temporadas não publicadas) e confira cada um antes de incluir. Depois rode com `--sem-coleta` e regenere o relatório de conferência.
 
-## Jogos que faltam na agenda da ESPN
+## De onde vêm os jogos de um clube
+Os jogos de cada clube, liga e ano vêm de três fontes, somadas na coleta (a agenda vence em id repetido; o resto do fluxo é igual: resumo, titulares, regra do 404 recente):
+1. **Agenda do clube** (`teams/<id>/schedule`).
+2. **Placar anual da liga** (`<liga>/scoreboard?dates=AAAA&limit=1000`), que completa a agenda quando ela omite jogos (caso: Carioca 2025, Mineiro 2023 e Libertadores 2006). Entram só os eventos em que o time do clube aparece (pelo id ESPN, nunca pelo nome). Nas ligas nacionais e estaduais vale o `season.year` do evento (consulta `dates=ANO` e `dates=ANO+1`, este só se não passar do ano de hoje); nas continentais vale o ano da data do evento (consulta só `dates=ANO`). Um id já guardado nos brutos do ano anterior ou do seguinte do mesmo clube não entra de novo. Custo: cerca de 2 a 3 requisições por liga e ano coletado.
+3. **Jogos extras** (`dados/eventos-extras.csv`), para o que nem o placar anual traz (veja abaixo).
+
+### Jogos extras
 Às vezes a agenda do clube na ESPN (`teams/<id>/schedule`) não lista uma competição inteira (caso: Série B 2015 do Botafogo), embora o placar diário da liga e os resumos dos jogos existam. Esses jogos entram por `dados/eventos-extras.csv` (colunas `sigla;ano;liga;id;data`, data `AAAA-MM-DD`; linhas com `#` são comentários; uma linha inválida aborta o robô informando o número da linha). Na coleta, os extras do clube, ano e liga somam-se à agenda; se o mesmo id vier nos dois, vale a agenda. O resto do fluxo é igual (resumo, titulares, regra do 404 recente).
 
 Para achar as linhas, rode `node ferramentas/buscar-eventos.mjs SIGLA LIGA DE ATE`, por exemplo `node ferramentas/buscar-eventos.mjs BOT bra.2 2015-04-01 2015-12-31`. Ela varre o placar da liga dia a dia, fica só com os jogos do time (pelo id ESPN do clube) e imprime as linhas CSV; confira a contagem (a Série B tem 38 jogos) e cole em `dados/eventos-extras.csv`. Depois rode `node robo/atualizar.js --clubes BOT --desde 2015 --ate 2015` e regenere o relatório de conferência.

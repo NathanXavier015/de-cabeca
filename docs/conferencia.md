@@ -14,6 +14,8 @@
 - Grêmio 2007 "Lucio" (47380, 1.080 min na Libertadores) não tem id equivalente nos outros campeonatos do ano; ficou como está (não muda o time)
 - Botafogo · 2009 · ATA · "Reinaldo" 136761 (jul–dez) juntado ao 74836 (Carioca): os dois registros de 2009 são o Reinaldo ex-Flamengo/PSG (Wikidata Q180968, Botafogo em 2009), mas o 74836 de 2006–2008 (Botafogo/Grêmio) é outro jogador, o Reinaldo de Souza. A fusão vale só para 2009; conferir
 - Corinthians 2026 "Matheus Pereira" (216098) e Botafogo 2026 "Lucas Villalba" (176810): mesmo id dos jogadores do Cruzeiro, com jogos nas mesmas datas; separados (216098-COR, 176810-BOT2026) com o nome da ESPN, que provavelmente está errado. Nenhum dos dois entra no time de 2026
+- Libertadores 2006 (Palmeiras, Internacional e São Paulo, jogos recuperados pelo placar anual da liga) · o feed traz ids próprios (47xxx, 67xxx); 15 ids foram juntados aos do Brasileirão (mesmo nome, mesma data de nascimento na ESPN, nunca juntos na partida; critério e destinos como na Libertadores 2007). O "Thiago" do São Paulo (67906, nascido em 1986) não foi juntado ao Thiago Cardoso (75549, nascido em 1991): são pessoas diferentes; ele fica fora do time porque o id não tem equivalente nos outros campeonatos
+- Palmeiras e São Paulo · 2006 · passaram a ter temporada publicada (antes faltavam jogos da Libertadores); conferir os dois times
 
 ## Atlético-MG (CAM) · ano confiável 2017
 
@@ -121,13 +123,11 @@ Competições: Brasileirão 38/38 · Copa do Brasil 4/4 · Supercopa 1/1 · Mine
 
 GOL Éverson (5.220 min) · DEF Júnior Alonso (3.625 min) · DEF Guilherme Arana (3.619 min) · DEF Nathan Silva (3.485 min) · DEF Mariano (3.149 min) · MEI Allan (4.406 min) · MEI Ignacio Fernández (3.841 min) · MEI Jair (3.497 min) · MEI Matías Zaracho (2.934 min) · MEI Ademir (2.923 min) · ATA Hulk (3.852 min)
 
-### 2023 · dados parciais
+### 2023
 
-Competições: Brasileirão 38/38 · Copa do Brasil 4/4 · Mineiro 4/4 · Libertadores 12/12
+Competições: Brasileirão 38/38 · Copa do Brasil 4/4 · Mineiro 12/12 · Libertadores 12/12
 
-Avisos: Mineiro: só 4 jogos na fonte.
-
-GOL Éverson (5.040 min) · DEF Jemerson (3.959 min) · DEF Mauricio Lemos (3.239 min) · DEF Guilherme Arana (2.681 min) · DEF Renzo Saravia (2.438 min) · MEI Otávio (3.131 min) · MEI Matías Zaracho (3.089 min) · MEI Cristian Pavón (2.898 min) · MEI Rodrigo Battaglia (2.683 min) · ATA Hulk (4.465 min) · ATA Paulinho (4.414 min)
+GOL Éverson (5.760 min) · DEF Jemerson (4.297 min) · DEF Mauricio Lemos (3.320 min) · DEF Guilherme Arana (2.681 min) · DEF Mariano (2.640 min) · MEI Otávio (3.539 min) · MEI Matías Zaracho (3.116 min) · MEI Cristian Pavón (3.035 min) · MEI Rodrigo Battaglia (2.683 min) · ATA Hulk (4.942 min) · ATA Paulinho (4.764 min)
 
 ### 2024
 
@@ -391,23 +391,21 @@ Competições: Brasileirão 38/38 · Copa do Brasil 4/4 · Carioca 15/15 · Libe
 
 GOL John Victor (4.529 min) · DEF Bastos (4.548 min) · DEF Alexander Barboza (4.206 min) · DEF Lucas Halter (3.185 min) · MEI Marlon Freitas (4.840 min) · MEI Luiz Henrique (3.885 min) · MEI Jefferson Savarino (3.772 min) · MEI Gregore (3.674 min) · MEI Tchê Tchê (2.985 min) · ATA Júnior Santos (3.206 min) · ATA Tiquinho Soares (2.737 min)
 
-### 2025 · dados parciais
+### 2025
 
-Competições: Brasileirão 38/38 · Copa do Brasil 6/6 · Supercopa 1/1 · Libertadores 8/8 · Recopa 2/2 · Mundial 4/4
+Competições: Brasileirão 38/38 · Copa do Brasil 6/6 · Supercopa 1/1 · Carioca 11/11 · Libertadores 8/8 · Recopa 2/2 · Mundial 4/4
 
-Avisos: Sem o Carioca: a fonte não tem os jogos do estadual deste ano.
-
-GOL John Victor (3.060 min) · DEF Vitinho (4.298 min) · DEF Alexander Barboza (3.713 min) · DEF Alex Telles (3.335 min) · DEF David Loiola (2.221 min) · MEI Marlon Freitas (4.533 min) · MEI Artur (3.197 min) · MEI Jefferson Savarino (3.101 min) · MEI Gregore (2.028 min) · MEI Newton (2.028 min) · ATA Igor Jesus (1.978 min)
+GOL John Victor (3.420 min) · DEF Vitinho (4.546 min) · DEF Alexander Barboza (3.983 min) · DEF Alex Telles (3.528 min) · DEF David Loiola (2.397 min) · DEF Cuiabano (2.316 min) · MEI Marlon Freitas (4.890 min) · MEI Jefferson Savarino (3.458 min) · MEI Artur (3.215 min) · MEI Newton (2.810 min) · MEI Gregore (2.318 min)
 
 ## Corinthians (COR) · ano confiável 2016
 
 ### 2006 · dados parciais
 
-Competições: Brasileirão 20/38 · Paulista 0/19 · Sul-Americana 4/4
+Competições: Brasileirão 20/38 · Paulista 0/19 · Libertadores 8/8 · Sul-Americana 4/4
 
 Avisos: 37 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Marcelo (1.980 min) · DEF Betão (1.980 min) · DEF Marinho (1.710 min) · MEI Marcelo Mattos (1.710 min) · MEI Roger (1.710 min) · MEI Rafael Moura (1.230 min) · MEI César (1.172 min) · MEI Magrão (1.170 min) · MEI Carlos Alberto (1.103 min) · MEI Rosinei (1.054 min) · ATA Márcio Amoroso (1.061 min)
+GOL Marcelo (2.250 min) · DEF Betão (2.700 min) · DEF Marinho (1.710 min) · MEI Marcelo Mattos (2.314 min) · MEI Roger (1.901 min) · MEI Carlos Alberto (1.539 min) · MEI Rafael Moura (1.230 min) · MEI César (1.172 min) · MEI Magrão (1.170 min) · MEI Rosinei (1.113 min) · ATA Márcio Amoroso (1.061 min)
 
 ### 2007 · dados parciais
 
@@ -639,13 +637,11 @@ Competições: Série B 38/38 · Copa do Brasil 6/6 · Mineiro 14/14
 
 GOL Rafael (4.860 min) · DEF Lucas Oliveira (4.307 min) · DEF Eduardo Brock (4.017 min) · DEF Zé Ivaldo (2.702 min) · MEI Willian (3.199 min) · MEI Machado (2.763 min) · MEI Matheus Bidu (2.756 min) · MEI Neto Moura (2.304 min) · MEI Geovane Jesus (2.018 min) · ATA Edu (3.198 min) · ATA Daniel Júnior (2.001 min)
 
-### 2023 · dados parciais
+### 2023
 
-Competições: Brasileirão 38/38 · Copa do Brasil 4/4 · Mineiro 2/2
+Competições: Brasileirão 38/38 · Copa do Brasil 4/4 · Mineiro 10/10
 
-Avisos: Mineiro: só 2 jogos na fonte.
-
-GOL Rafael (3.870 min) · DEF Marlon (3.638 min) · DEF Luciano Castan (3.574 min) · DEF William (3.051 min) · DEF Neris (2.114 min) · DEF Lucas Oliveira (1.873 min) · MEI Machado (2.552 min) · MEI Mateus Vital (2.232 min) · MEI Wesley (2.162 min) · MEI Matheus Jussa (1.770 min) · ATA Bruno Rodrigues (3.306 min)
+GOL Rafael (4.590 min) · DEF Marlon (3.638 min) · DEF Luciano Castan (3.574 min) · DEF William (3.231 min) · DEF Lucas Oliveira (2.593 min) · DEF Neris (2.225 min) · MEI Machado (2.626 min) · MEI Mateus Vital (2.389 min) · ATA Bruno Rodrigues (4.017 min) · ATA Wesley (2.637 min) · ATA Gilberto (1.990 min)
 
 ### 2024
 
@@ -801,13 +797,11 @@ Competições: Brasileirão 38/38 · Copa do Brasil 10/10 · Carioca 15/15 · Li
 
 GOL Agustín Rossi (5.490 min) · DEF Fabrício Bruno (4.600 min) · DEF Léo Pereira (4.426 min) · DEF Ayrton Lucas (4.217 min) · DEF Wesley (3.433 min) · DEF Guillermo Varela (3.027 min) · MEI Gerson (4.463 min) · MEI Bruno Henrique (3.536 min) · MEI Erick Pulgar (3.515 min) · MEI Arrascaeta (3.245 min) · ATA Pedro (3.366 min)
 
-### 2025 · dados parciais
+### 2025
 
-Competições: Brasileirão 38/38 · Copa do Brasil 4/4 · Supercopa 1/1 · Carioca 4/4 · Libertadores 13/13 · Mundial 4/4 · Intercontinental 3/3
+Competições: Brasileirão 38/38 · Copa do Brasil 4/4 · Supercopa 1/1 · Carioca 15/15 · Libertadores 13/13 · Mundial 4/4 · Intercontinental 3/3
 
-Avisos: Carioca: só 4 jogos na fonte.
-
-GOL Agustín Rossi (5.760 min) · DEF Léo Pereira (5.192 min) · DEF Léo Ortiz (4.201 min) · DEF Alex Sandro (3.040 min) · DEF Guillermo Varela (2.986 min) · MEI Arrascaeta (4.071 min) · MEI Luiz Araújo (3.134 min) · MEI Gonzalo Plata (2.970 min) · MEI Erick Pulgar (2.755 min) · MEI Jorginho (2.472 min) · ATA Bruno Henrique (3.204 min)
+GOL Agustín Rossi (6.120 min) · DEF Léo Pereira (5.552 min) · DEF Léo Ortiz (4.573 min) · DEF Guillermo Varela (3.332 min) · DEF Alex Sandro (3.108 min) · DEF Danilo (2.688 min) · MEI Arrascaeta (4.466 min) · MEI Luiz Araújo (3.444 min) · MEI Gonzalo Plata (3.288 min) · MEI Erick Pulgar (3.106 min) · ATA Bruno Henrique (3.573 min)
 
 ## Fluminense (FLU) · ano confiável 2016
 
@@ -945,13 +939,11 @@ Competições: Brasileirão 38/38 · Copa do Brasil 4/4 · Carioca 13/13 · Libe
 
 GOL Fábio (5.310 min) · DEF Samuel Xavier (3.535 min) · DEF Thiago Santos (3.240 min) · DEF Diogo Barbosa (2.733 min) · MEI Martinelli (4.511 min) · MEI Jhon Arias (4.387 min) · MEI Ganso (3.646 min) · MEI Lima (3.035 min) · MEI André (2.273 min) · MEI Keno (2.190 min) · ATA Germán Cano (2.776 min)
 
-### 2025 · dados parciais
+### 2025
 
-Competições: Brasileirão 38/38 · Copa do Brasil 10/10 · Carioca 4/4 · Sul-Americana 10/10 · Mundial 6/6
+Competições: Brasileirão 38/38 · Copa do Brasil 10/10 · Carioca 15/15 · Sul-Americana 10/10 · Mundial 6/6
 
-Avisos: Carioca: só 4 jogos na fonte.
-
-GOL Fábio (5.940 min) · DEF Juan Freytes (4.995 min) · DEF Samuel Xavier (3.868 min) · DEF René (3.844 min) · DEF Thiago Silva (3.658 min) · MEI Martinelli (4.570 min) · MEI Hércules (3.776 min) · MEI Kevin Serna (3.762 min) · MEI Agustín Canobbio (3.490 min) · MEI Jhon Arias (2.578 min) · ATA Everaldo (2.967 min)
+GOL Fábio (6.660 min) · DEF Juan Freytes (5.490 min) · DEF Samuel Xavier (4.245 min) · DEF René (4.005 min) · DEF Thiago Silva (3.955 min) · MEI Martinelli (5.055 min) · MEI Hércules (4.342 min) · MEI Kevin Serna (4.037 min) · MEI Agustín Canobbio (4.036 min) · MEI Jhon Arias (3.118 min) · ATA Germán Cano (2.996 min)
 
 ## Grêmio (GRE) · ano confiável 2016
 
@@ -1091,11 +1083,11 @@ GOL Tiago Volpi (4.320 min) · DEF Wagner Leonardo (3.448 min) · DEF Marlon (3.
 
 ### 2006 · dados parciais
 
-Competições: Brasileirão 18/38 · Mundial 2/2
+Competições: Brasileirão 18/38 · Libertadores 14/14 · Mundial 2/2
 
 Avisos: Sem o Gaúcho: a fonte não tem os jogos do estadual deste ano. · 20 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Clemer (1.080 min) · DEF Índio (1.620 min) · DEF Ceará (1.530 min) · DEF Fabiano Eller (1.350 min) · DEF Emilio Hidalgo (693 min) · MEI Edinho (1.530 min) · MEI Wellington (1.350 min) · MEI Adriano Gabiru (1.094 min) · MEI Rubens Cardoso (837 min) · ATA Iarley (1.702 min) · ATA Fernandão (1.156 min)
+GOL Clemer (2.250 min) · DEF Fabiano Eller (2.610 min) · DEF Índio (1.620 min) · DEF Ceará (1.530 min) · DEF Bolívar (1.350 min) · MEI Edinho (1.530 min) · MEI Fabinho (1.440 min) · MEI Adriano Gabiru (1.423 min) · MEI Wellington (1.350 min) · ATA Fernandão (2.304 min) · ATA Iarley (1.702 min)
 
 ### 2007 · dados parciais
 
@@ -1236,6 +1228,14 @@ Competições: Brasileirão 38/38 · Copa do Brasil 4/4 · Gaúcho 12/12 · Libe
 GOL Anthoni (3.330 min) · DEF Vitão (4.611 min) · DEF Brian Aguirre (4.479 min) · DEF Alexander Bernabei (4.416 min) · DEF Victor Gabriel (2.584 min) · MEI Alan Patrick (4.203 min) · MEI Thiago Maia (3.009 min) · MEI Wesley (2.679 min) · MEI Vitinho (2.679 min) · MEI Bruno Henrique (2.342 min) · ATA Rafael Borré (2.855 min)
 
 ## Palmeiras (PAL) · ano confiável 2016
+
+### 2006 · dados parciais
+
+Competições: Brasileirão 18/38 · Paulista 0/19 · Libertadores 10/10
+
+Avisos: 39 jogos sem escalação confiável ficaram fora da conta.
+
+GOL Diego Cavalieri (1.260 min) · DEF Nen (1.350 min) · DEF Paulo Baier (1.260 min) · MEI Marcinho Guerreiro (1.800 min) · MEI Marcinho (1.354 min) · MEI Juninho (1.260 min) · MEI Francis (1.170 min) · MEI Alceu (1.080 min) · MEI Wendel (1.080 min) · ATA Edmundo (1.350 min) · ATA Enílton (1.080 min)
 
 ### 2007 · dados parciais
 
@@ -1503,6 +1503,14 @@ GOL Gabriel Brazão (4.748 min) · DEF Zé Ivaldo (2.943 min) · DEF Gonzalo Esc
 
 ## São Paulo (SAO) · ano confiável 2016
 
+### 2006 · dados parciais
+
+Competições: Brasileirão 19/38 · Paulista 0/19 · Libertadores 14/14
+
+Avisos: 38 jogos sem escalação confiável ficaram fora da conta.
+
+GOL Rogério Ceni (1.350 min) · DEF Fabao (2.366 min) · DEF Edcarlos (1.408 min) · DEF Junior (1.101 min) · DEF Diego Lugano (1.080 min) · MEI Souza (2.520 min) · MEI Josué (2.508 min) · MEI Mineiro (2.430 min) · MEI Danilo (2.333 min) · ATA Aloísio (1.509 min) · ATA Leandro (1.260 min)
+
 ### 2007 · dados parciais
 
 Competições: Brasileirão 31/38 · Paulista 19/20 · Libertadores 8/8 · Sul-Americana 5/6
@@ -1767,12 +1775,10 @@ Competições: Brasileirão 38/38 · Copa do Brasil 10/10 · Carioca 13/13
 
 GOL Léo Jardim (5.310 min) · DEF Lucas Piton (4.404 min) · DEF Léo (4.332 min) · DEF Paulo Henrique (3.895 min) · DEF Maicon (3.115 min) · DEF João Victor (2.866 min) · MEI Matheus Carvalho (3.159 min) · MEI Hugo Moura (2.719 min) · MEI David (2.507 min) · MEI Dimitri Payet (2.439 min) · ATA Pablo Vegetti (4.615 min)
 
-### 2025 · dados parciais
+### 2025
 
-Competições: Brasileirão 38/38 · Copa do Brasil 12/12 · Carioca 2/2 · Sul-Americana 8/8
+Competições: Brasileirão 38/38 · Copa do Brasil 12/12 · Carioca 13/13 · Sul-Americana 8/8
 
-Avisos: Carioca: só 2 jogos na fonte.
-
-GOL Léo Jardim (5.220 min) · DEF Paulo Henrique (4.394 min) · DEF Lucas Piton (4.010 min) · DEF João Victor (2.786 min) · DEF Lucas Freitas (2.549 min) · MEI Rayan (4.505 min) · MEI Hugo Moura (4.038 min) · MEI Nuno Moreira (3.987 min) · MEI Philippe Coutinho (3.889 min) · MEI Tchê Tchê (2.829 min) · ATA Pablo Vegetti (3.994 min)
+GOL Léo Jardim (5.940 min) · DEF Paulo Henrique (4.979 min) · DEF Lucas Piton (4.661 min) · DEF João Victor (3.416 min) · DEF Lucas Freitas (2.813 min) · MEI Rayan (4.585 min) · MEI Hugo Moura (4.570 min) · MEI Philippe Coutinho (4.318 min) · MEI Nuno Moreira (3.987 min) · MEI Tchê Tchê (3.428 min) · ATA Pablo Vegetti (4.712 min)
 
 ⚠ Julio dos Santos (id 100047)
