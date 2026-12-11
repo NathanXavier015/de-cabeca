@@ -55,6 +55,10 @@ test('o CSV explícito vence: nada de fusão que o contrarie, nem com id separad
   const n = { x: '1990-05-05', x2: '1990-05-05' };
   assert.deepEqual(fusoes(trocaDeId(), n, lerCorrecoes('GRE;2007;x2;outro\n')), []);
   assert.deepEqual(fusoes(trocaDeId(), n, lerCorrecoes('GRE;2007;x;x-GRE\n')), []);
+  // linha do CSV no mesmo sentido não atrapalha (vale a de um ano; a automática cobre os outros anos)
+  assert.deepEqual(fusoes(trocaDeId(), n, lerCorrecoes('GRE;2007;x2;x\n')), [{ sigla: 'GRE', ano: '*', origem: 'x2', destino: 'x' }]);
+  // CSV em sentido contrário: o destino do CSV continua sendo o destino
+  assert.deepEqual(fusoes(trocaDeId(), n, lerCorrecoes('GRE;2007;x;x2\n')), [{ sigla: 'GRE', ano: '*', origem: 'x', destino: 'x2' }]);
   assert.equal(fusoes(trocaDeId(), n, lerCorrecoes('FLA;2007;x2;outro\n')).length, 1); // linha de outro clube não vale
   const b = trocaDeId();
   for (const p of Object.values(b.partidas)) for (const j of p.jogadores) if (j.id === 'x2') j.id = 'x2-GRE';

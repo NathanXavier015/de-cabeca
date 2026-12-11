@@ -23,7 +23,7 @@ function grupos(jogadores) {
 export const idsHomonimos = (jogadores) => [...grupos(jogadores).values()].flat();
 
 // nomes: Map id -> { nome }. Devolve correções de fusão { sigla, ano: '*', origem, destino }, em ordem estável.
-// Ids de separação (com hífen) e ids que o CSV já corrige neste clube ficam de fora (o CSV vence).
+// Ids de separação (com hífen) ficam de fora. O CSV vence: um id que o CSV já reescreve só é fundido no destino do CSV.
 export function fusoesAutomaticas({ sigla, brutosPorAno, nomes, nascimentos, correcoes = [] }) {
   const jogos = new Map(); // id -> conjunto de partidas do clube em que aparece
   for (const [ano, brutos] of brutosPorAno) {
@@ -34,12 +34,13 @@ export function fusoesAutomaticas({ sigla, brutosPorAno, nomes, nascimentos, cor
       }
     }
   }
-  const doCsv = new Set(correcoes.filter((c) => c.sigla === sigla).map((c) => c.origem));
+  const doCsv = new Map(); // origem -> destinos que o CSV dá a ela neste clube
+  for (const c of correcoes) if (c.sigla === sigla) doCsv.set(c.origem, new Set([...(doCsv.get(c.origem) ?? []), c.destino]));
   const pessoas = new Map(); // nome normalizado + nascimento -> ids
   for (const id of jogos.keys()) {
     const nascimento = nascimentoDe(nascimentos, id);
     const nome = nomes.get(id)?.nome;
-    if (idSeparado(id) || doCsv.has(id) || !nascimento || !nome) continue;
+    if (idSeparado(id) || !nascimento || !nome) continue;
     const chave = `${normalizar(nome)}|${nascimento}`;
     if (!pessoas.has(chave)) pessoas.set(chave, []);
     pessoas.get(chave).push(id);
@@ -48,9 +49,11 @@ export function fusoesAutomaticas({ sigla, brutosPorAno, nomes, nascimentos, cor
   for (const ids of pessoas.values()) {
     if (ids.length < 2) continue;
     ids.sort((a, b) => jogos.get(b).size - jogos.get(a).size || (a < b ? -1 : a > b ? 1 : 0));
-    const [destino, ...outros] = ids;
+    const destino = ids.find((id) => !doCsv.has(id));
+    if (destino === undefined) continue;
     const usados = new Set(jogos.get(destino));
-    for (const origem of outros) {
+    for (const origem of ids.filter((id) => id !== destino)) {
+      if (doCsv.has(origem) && !doCsv.get(origem).has(destino)) continue; // o CSV manda esse id para outro lugar
       if ([...jogos.get(origem)].some((p) => usados.has(p))) continue; // jogaram juntos: são pessoas diferentes
       for (const p of jogos.get(origem)) usados.add(p);
       fusoes.push({ sigla, ano: '*', origem, destino });
