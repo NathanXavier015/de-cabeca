@@ -39,6 +39,11 @@ A ESPN às vezes registra o mesmo jogador com dois ids (feeds de Libertadores 20
 
 Numa partida em que os dois ids aparecem juntos, nada é reescrito (seriam jogadores diferentes). Para achar candidatos, rode `node ferramentas/ids-duplicados.mjs` (`--todos` mostra também os pares que não mudam o time e as temporadas não publicadas) e confira cada um antes de incluir. Depois rode com `--sem-coleta` e regenere o relatório de conferência.
 
+## Jogos que faltam na agenda da ESPN
+Às vezes a agenda do clube na ESPN (`teams/<id>/schedule`) não lista uma competição inteira (caso: Série B 2015 do Botafogo), embora o placar diário da liga e os resumos dos jogos existam. Esses jogos entram por `dados/eventos-extras.csv` (colunas `sigla;ano;liga;id;data`, data `AAAA-MM-DD`; linhas com `#` são comentários; uma linha inválida aborta o robô informando o número da linha). Na coleta, os extras do clube, ano e liga somam-se à agenda; se o mesmo id vier nos dois, vale a agenda. O resto do fluxo é igual (resumo, titulares, regra do 404 recente).
+
+Para achar as linhas, rode `node ferramentas/buscar-eventos.mjs SIGLA LIGA DE ATE`, por exemplo `node ferramentas/buscar-eventos.mjs BOT bra.2 2015-04-01 2015-12-31`. Ela varre o placar da liga dia a dia, fica só com os jogos do time (pelo id ESPN do clube) e imprime as linhas CSV; confira a contagem (a Série B tem 38 jogos) e cole em `dados/eventos-extras.csv`. Depois rode `node robo/atualizar.js --clubes BOT --desde 2015 --ate 2015` e regenere o relatório de conferência.
+
 ## Adicionar um clube
 1. Inclua uma entrada em `CLUBES` (`js/config.js`) e o escudo em `img/`. Exemplos: Bahia, id ESPN `9967`, estadual `bra.camp.baiano` (se o código existir na ESPN); Bragantino, id `6079`, `bra.camp.paulista`.
 2. Atualize também `testes/dados.test.js`, que confere os 13 clubes: sem isso, a primeira execução do robô falha no `npm test` do workflow.

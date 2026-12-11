@@ -325,13 +325,11 @@ Avisos: 14 jogos sem escalação confiável ficaram fora da conta.
 
 GOL Jefferson (3.285 min) · DEF Bolívar (3.060 min) · DEF Júnior César (2.843 min) · DEF André Bahia (2.531 min) · DEF Edilson (1.994 min) · DEF Dankler (1.803 min) · MEI Gabriel (3.884 min) · MEI Wallyson (2.242 min) · MEI Airton (2.085 min) · MEI Mario Bolatti (1.982 min) · ATA Pablo Zeballos (2.049 min)
 
-### 2015 · dados parciais
+### 2015
 
-Competições: Copa do Brasil 6/6 · Carioca 19/19
+Competições: Série B 38/38 · Copa do Brasil 6/6 · Carioca 19/19
 
-Avisos: Sem o campeonato nacional (Série A ou B) na fonte.
-
-GOL Jefferson (1.260 min) · DEF Renan Fonseca (2.025 min) · DEF Thiago Carleto (1.791 min) · DEF Gilberto (1.521 min) · DEF Diego Giaretta (1.437 min) · MEI Willian Arão (1.913 min) · MEI Tomás (1.242 min) · MEI Marcelo Mattos (1.080 min) · MEI Fernandes (1.053 min) · ATA Bill (1.500 min) · ATA Jóbson (1.153 min)
+GOL Jefferson (3.600 min) · DEF Renan Fonseca (5.326 min) · DEF Diego Giaretta (4.131 min) · DEF Thiago Carleto (3.776 min) · DEF Luís Ricardo (3.200 min) · DEF Roger Carvalho (2.683 min) · DEF Gilberto (2.314 min) · MEI Willian Arão (5.063 min) · MEI Tomás (2.067 min) · MEI Fernandes (1.920 min) · ATA Bill (2.239 min)
 
 ### 2016
 

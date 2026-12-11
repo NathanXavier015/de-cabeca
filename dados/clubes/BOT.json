@@ -872,6 +872,12 @@
    "ano": 2015,
    "competicoes": [
     {
+     "liga": "bra.2",
+     "nome": "Série B",
+     "jogos": 38,
+     "usados": 38
+    },
+    {
      "liga": "bra.copa_do_brazil",
      "nome": "Copa do Brasil",
      "jogos": 6,
@@ -888,87 +894,82 @@
     {
      "id": "140728",
      "pos": "GOL",
-     "min": 1260,
-     "tit": 14,
-     "jogos": 14
+     "min": 3600,
+     "tit": 40,
+     "jogos": 40
     },
     {
      "id": "143034",
      "pos": "DEF",
-     "min": 2025,
-     "tit": 23,
-     "jogos": 23
-    },
-    {
-     "id": "113845",
-     "pos": "DEF",
-     "min": 1791,
-     "tit": 20,
-     "jogos": 20
-    },
-    {
-     "id": "198761",
-     "pos": "DEF",
-     "min": 1521,
-     "tit": 17,
-     "jogos": 18
+     "min": 5326,
+     "tit": 60,
+     "jogos": 60
     },
     {
      "id": "201612",
      "pos": "DEF",
-     "min": 1437,
-     "tit": 15,
-     "jogos": 18
+     "min": 4131,
+     "tit": 45,
+     "jogos": 50
+    },
+    {
+     "id": "113845",
+     "pos": "DEF",
+     "min": 3776,
+     "tit": 43,
+     "jogos": 43
+    },
+    {
+     "id": "198587",
+     "pos": "DEF",
+     "min": 3200,
+     "tit": 34,
+     "jogos": 40
+    },
+    {
+     "id": "23783",
+     "pos": "DEF",
+     "min": 2683,
+     "tit": 30,
+     "jogos": 32
+    },
+    {
+     "id": "198761",
+     "pos": "DEF",
+     "min": 2314,
+     "tit": 26,
+     "jogos": 27
     },
     {
      "id": "173621",
      "pos": "MEI",
-     "min": 1913,
-     "tit": 22,
-     "jogos": 23
+     "min": 5063,
+     "tit": 57,
+     "jogos": 58
     },
     {
      "id": "205482",
      "pos": "MEI",
-     "min": 1242,
-     "tit": 16,
-     "jogos": 19
-    },
-    {
-     "id": "198763",
-     "pos": "MEI",
-     "min": 1080,
-     "tit": 12,
-     "jogos": 12
+     "min": 2067,
+     "tit": 25,
+     "jogos": 33
     },
     {
      "id": "216053",
      "pos": "MEI",
-     "min": 1053,
-     "tit": 10,
-     "jogos": 18
+     "min": 1920,
+     "tit": 20,
+     "jogos": 35
     },
     {
      "id": "201642",
      "pos": "ATA",
-     "min": 1500,
-     "tit": 16,
-     "jogos": 19
-    },
-    {
-     "id": "141518",
-     "pos": "ATA",
-     "min": 1153,
-     "tit": 13,
-     "jogos": 17
+     "min": 2239,
+     "tit": 25,
+     "jogos": 28
     }
    ],
-   "avisos": [
-    {
-     "tipo": "brasileirao-incompleto",
-     "texto": "Sem o campeonato nacional (Série A ou B) na fonte."
-    }
-   ]
+   "avisos": []
   },
   {
    "ano": 2016,
@@ -2078,6 +2079,10 @@
    "nome": "Sebastián Abreu",
    "outros": []
   },
+  "23783": {
+   "nome": "Roger Carvalho",
+   "outros": []
+  },
   "47364": {
    "nome": "Bolívar",
    "outros": [
@@ -2313,10 +2318,6 @@
    "nome": "Jefferson",
    "outros": []
   },
-  "141518": {
-   "nome": "Jóbson",
-   "outros": []
-  },
   "143034": {
    "nome": "Renan Fonseca",
    "outros": []
@@ -2479,10 +2480,6 @@
   },
   "198761": {
    "nome": "Gilberto",
-   "outros": []
-  },
-  "198763": {
-   "nome": "Marcelo Mattos",
    "outros": []
   },
   "198975": {
