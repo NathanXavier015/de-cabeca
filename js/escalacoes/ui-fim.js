@@ -61,13 +61,16 @@ function porPosicao(analise) {
     + `<span class="q">${p.acertos}/${p.total}</span></li>`).join('');
 }
 
-function esquecidos(analise, resultado, nome) {
+// Homônimo no clube: posição e nascimento (ou anos no clube) logo depois do nome.
+const detalheHtml = (clube, id) => (clube.jogadores?.[id]?.detalhe ? ` <small class="detalhe">${escapar(clube.jogadores[id].detalhe)}</small>` : '');
+
+function esquecidos(analise, resultado, nome, clube) {
   const posicao = new Map();
   for (const t of resultado.temporadas) for (const v of t.vagas) posicao.set(v.id, v.pos);
   return analise.esquecidos.map((j, i) => {
     const pos = NOMES_POSICAO[posicao.get(j.id)];
     return `<li><span class="i" aria-hidden="true">${i + 1}</span>`
-      + `<span class="quem"><b>${escapar(nome(j.id))}</b><span class="muted">${pos ? `${pos} · ` : ''}${formatarAnos(j.anos)}</span></span>`
+      + `<span class="quem"><b>${escapar(nome(j.id))}</b>${detalheHtml(clube, j.id)}<span class="muted">${pos ? `${pos} · ` : ''}${formatarAnos(j.anos)}</span></span>`
       + `<span class="q">${formatarMinutos(j.min)}</span></li>`;
   }).join('');
 }
@@ -91,7 +94,7 @@ function gabarito(resultado, clube, nome) {
     const x = t.vagas.filter((v) => v.acertou).length;
     const vagas = vagasEmOrdem(t.vagas).map((v) =>
       `<li class="vaga ${v.acertou ? 'acertou' : 'errou'}" data-id="${escapar(v.id)}" data-pos="${escapar(v.pos)}">`
-      + `<span class="nome">${escapar(nome(v.id))}</span>${v.acertou ? '' : oculto(' (esqueceu)')}</li>`).join('');
+      + `<span class="nome">${escapar(nome(v.id))}${detalheHtml(clube, v.id)}</span>${v.acertou ? '' : oculto(' (esqueceu)')}</li>`).join('');
     const competicoes = dados.competicoes ? `<p class="competicoes">${escapar(textoDasCompeticoes(dados.competicoes))}</p>` : '';
     return `<article class="temporada" data-ano="${t.ano}" aria-labelledby="gabarito-${t.ano}">
       <header><h3 class="ano" id="gabarito-${t.ano}">${t.ano}</h3>${selo}<span class="contagem" aria-label="${x} de ${t.vagas.length}">${x}/${t.vagas.length}</span></header>
@@ -201,7 +204,7 @@ export function montarFim(raiz, { resultado, analise, clube, recorde, aoJogarDeN
       <div>
         <h2>Os esquecidos que mais jogaram</h2>
         <p class="muted sub">Minutos somados no período escolhido</p>
-        ${analise.esquecidos.length ? `<ol id="esquecidos" class="lista">${esquecidos(analise, resultado, nome)}</ol>`
+        ${analise.esquecidos.length ? `<ol id="esquecidos" class="lista">${esquecidos(analise, resultado, nome, clube)}</ol>`
           : '<ol id="esquecidos" class="lista"></ol><p class="muted">Ninguém: você lembrou de todos.</p>'}
       </div>
     </div>

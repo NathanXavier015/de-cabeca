@@ -39,6 +39,9 @@ A ESPN às vezes registra o mesmo jogador com dois ids (feeds de Libertadores 20
 
 Numa partida em que os dois ids aparecem juntos, nada é reescrito (seriam jogadores diferentes). Para achar candidatos, rode `node ferramentas/ids-duplicados.mjs` (`--todos` mostra também os pares que não mudam o time e as temporadas não publicadas) e confira cada um antes de incluir. Depois rode com `--sem-coleta` e regenere o relatório de conferência.
 
+## Homônimos no mesmo clube
+Dois ids da ESPN com o mesmo nome (normalizado) no mesmo clube são juntados automaticamente quando têm a mesma data de nascimento e nunca aparecem no mesmo jogo do clube; vale o id com mais jogos. A data vem de `athletes/{id}` da ESPN e fica em `dados/atletas.json` (`{"id": {"nascimento": "AAAA-MM-DD" | null}}`, `null` = consultado e sem data). Depois de publicar, o robô consulta só os ids de homônimos que ainda não estão no cache (com `--sem-coleta` também); se a ESPN falhar, segue com o cache. Ids com hífen (separações) não são consultados. As linhas de `dados/correcoes-ids.csv` têm precedência: nada é fundido contra elas nem com id separado. Os homônimos que sobram ganham `detalhe` em `jogadores` (posição e ano de nascimento, ou anos no clube se não há data), que o site mostra depois do nome. Para refazer uma data, apague a entrada do id em `dados/atletas.json`.
+
 ## De onde vêm os jogos de um clube
 Os jogos de cada clube, liga e ano vêm de três fontes, somadas na coleta (a agenda vence em id repetido; o resto do fluxo é igual: resumo, titulares, regra do 404 recente):
 1. **Agenda do clube** (`teams/<id>/schedule`).

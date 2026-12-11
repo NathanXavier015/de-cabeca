@@ -194,3 +194,5 @@
 .dlg-principal { display: flex; width: 100%; margin-top: 10px; }
 .dlg-principal[hidden] { display: none; }
 .dlg a[aria-disabled="true"] { opacity: .5; cursor: progress; pointer-events: none; }
+.detalhe { font-size: .78em; font-weight: 400; color: var(--muted); }
+.vaga .nome .detalhe { margin-left: 2px; }
