@@ -2073,6 +2073,121 @@
     }
    ],
    "avisos": []
+  },
+  {
+   "ano": 2026,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 38
+    },
+    {
+     "liga": "bra.copa_do_brazil",
+     "nome": "Copa do Brasil",
+     "jogos": 2,
+     "usados": 2
+    },
+    {
+     "liga": "bra.camp.carioca",
+     "nome": "Carioca",
+     "jogos": 10,
+     "usados": 10
+    },
+    {
+     "liga": "conmebol.libertadores",
+     "nome": "Libertadores",
+     "jogos": 4,
+     "usados": 4
+    },
+    {
+     "liga": "conmebol.sudamericana",
+     "nome": "Sul-Americana",
+     "jogos": 8,
+     "usados": 8
+    }
+   ],
+   "time": [
+    {
+     "id": "138398",
+     "pos": "GOL",
+     "min": 1620,
+     "tit": 18,
+     "jogos": 18
+    },
+    {
+     "id": "268700",
+     "pos": "DEF",
+     "min": 4097,
+     "tit": 47,
+     "jogos": 50
+    },
+    {
+     "id": "199734",
+     "pos": "DEF",
+     "min": 3753,
+     "tit": 45,
+     "jogos": 51
+    },
+    {
+     "id": "245291",
+     "pos": "DEF",
+     "min": 2989,
+     "tit": 33,
+     "jogos": 35
+    },
+    {
+     "id": "222631",
+     "pos": "DEF",
+     "min": 2218,
+     "tit": 25,
+     "jogos": 26
+    },
+    {
+     "id": "411648",
+     "pos": "DEF",
+     "min": 1953,
+     "tit": 21,
+     "jogos": 27
+    },
+    {
+     "id": "306764",
+     "pos": "MEI",
+     "min": 3373,
+     "tit": 38,
+     "jogos": 42
+    },
+    {
+     "id": "379785",
+     "pos": "MEI",
+     "min": 3150,
+     "tit": 39,
+     "jogos": 47
+    },
+    {
+     "id": "297056",
+     "pos": "MEI",
+     "min": 2862,
+     "tit": 34,
+     "jogos": 39
+    },
+    {
+     "id": "314841",
+     "pos": "MEI",
+     "min": 2688,
+     "tit": 33,
+     "jogos": 48
+    },
+    {
+     "id": "224103",
+     "pos": "ATA",
+     "min": 3163,
+     "tit": 35,
+     "jogos": 48
+    }
+   ],
+   "avisos": []
   }
  ],
  "jogadores": {
@@ -2315,6 +2430,10 @@
   },
   "134636": {
    "nome": "Elkeson",
+   "outros": []
+  },
+  "138398": {
+   "nome": "Neto",
    "outros": []
   },
   "140728": {
@@ -2578,6 +2697,10 @@
    "nome": "Alexander Barboza",
    "outros": []
   },
+  "224103": {
+   "nome": "Arthur Cabral",
+   "outros": []
+  },
   "225538": {
    "nome": "Matheus Fernandes",
    "outros": []
@@ -2630,6 +2753,10 @@
    "nome": "Marco Antônio",
    "outros": []
   },
+  "245291": {
+   "nome": "Nahuel Ferraresi",
+   "outros": []
+  },
   "252406": {
    "nome": "Lucas Perri",
    "outros": []
@@ -2671,6 +2798,10 @@
    "nome": "Warley",
    "outros": []
   },
+  "297056": {
+   "nome": "Cristian Medina",
+   "outros": []
+  },
   "299932": {
    "nome": "Caio Alexandre",
    "outros": []
@@ -2691,11 +2822,19 @@
    "nome": "Matheus Nascimento",
    "outros": []
   },
+  "306764": {
+   "nome": "Danilo Santos",
+   "outros": []
+  },
   "310205": {
    "nome": "Erison",
    "outros": [
     "Erison Danilo de Souza"
    ]
+  },
+  "314841": {
+   "nome": "Matheus Martins",
+   "outros": []
   },
   "334756": {
    "nome": "Cuiabano",
@@ -2707,6 +2846,14 @@
   },
   "357362": {
    "nome": "Newton",
+   "outros": []
+  },
+  "379785": {
+   "nome": "Álvaro Montoro",
+   "outros": []
+  },
+  "411648": {
+   "nome": "Gabriel Justino",
    "outros": []
   }
  }

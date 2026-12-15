@@ -2221,6 +2221,126 @@
     }
    ],
    "avisos": []
+  },
+  {
+   "ano": 2026,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 37
+    },
+    {
+     "liga": "bra.copa_do_brazil",
+     "nome": "Copa do Brasil",
+     "jogos": 9,
+     "usados": 9
+    },
+    {
+     "liga": "bra.camp.paulista",
+     "nome": "Paulista",
+     "jogos": 12,
+     "usados": 12
+    },
+    {
+     "liga": "conmebol.libertadores",
+     "nome": "Libertadores",
+     "jogos": 13,
+     "usados": 13
+    },
+    {
+     "liga": "fifa.intercontinental_cup",
+     "nome": "Intercontinental",
+     "jogos": 2,
+     "usados": 2
+    }
+   ],
+   "time": [
+    {
+     "id": "276741",
+     "pos": "GOL",
+     "min": 6120,
+     "tit": 68,
+     "jogos": 68
+    },
+    {
+     "id": "252609",
+     "pos": "DEF",
+     "min": 5098,
+     "tit": 57,
+     "jogos": 60
+    },
+    {
+     "id": "118395",
+     "pos": "DEF",
+     "min": 5071,
+     "tit": 59,
+     "jogos": 60
+    },
+    {
+     "id": "315619",
+     "pos": "DEF",
+     "min": 3923,
+     "tit": 45,
+     "jogos": 52
+    },
+    {
+     "id": "254007",
+     "pos": "DEF",
+     "min": 2989,
+     "tit": 35,
+     "jogos": 38
+    },
+    {
+     "id": "234016",
+     "pos": "MEI",
+     "min": 5426,
+     "tit": 62,
+     "jogos": 66
+    },
+    {
+     "id": "210143",
+     "pos": "MEI",
+     "min": 4725,
+     "tit": 55,
+     "jogos": 66
+    },
+    {
+     "id": "239566",
+     "pos": "MEI",
+     "min": 3972,
+     "tit": 45,
+     "jogos": 57
+    },
+    {
+     "id": "289046",
+     "pos": "MEI",
+     "min": 3267,
+     "tit": 39,
+     "jogos": 59
+    },
+    {
+     "id": "382966",
+     "pos": "MEI",
+     "min": 2906,
+     "tit": 35,
+     "jogos": 41
+    },
+    {
+     "id": "311743",
+     "pos": "ATA",
+     "min": 4915,
+     "tit": 58,
+     "jogos": 67
+    }
+   ],
+   "avisos": [
+    {
+     "tipo": "jogos-descartados",
+     "texto": "1 jogo sem escalação confiável ficou fora da conta."
+    }
+   ]
   }
  ],
  "jogadores": {
@@ -2647,6 +2767,10 @@
    "nome": "Gustavo Scarpa",
    "outros": []
   },
+  "210143": {
+   "nome": "Andreas Pereira",
+   "outros": []
+  },
   "213927": {
    "nome": "Róger Guedes",
    "outros": []
@@ -2655,12 +2779,20 @@
    "nome": "Gabriel Jesus",
    "outros": []
   },
+  "234016": {
+   "nome": "Marlon Freitas",
+   "outros": []
+  },
   "236314": {
    "nome": "Rony",
    "outros": []
   },
   "236321": {
    "nome": "Raphael Veiga",
+   "outros": []
+  },
+  "239566": {
+   "nome": "Jhon Arias",
    "outros": []
   },
   "252609": {
@@ -2673,6 +2805,10 @@
   },
   "254032": {
    "nome": "Matías Viña",
+   "outros": []
+  },
+  "276741": {
+   "nome": "Carlos Miguel",
    "outros": []
   },
   "286406": {
@@ -2719,6 +2855,10 @@
   },
   "376481": {
    "nome": "Estêvão",
+   "outros": []
+  },
+  "382966": {
+   "nome": "Allan Elias",
    "outros": []
   },
   "95558-PAL2007": {

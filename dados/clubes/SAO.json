@@ -2210,6 +2210,115 @@
     }
    ],
    "avisos": []
+  },
+  {
+   "ano": 2026,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 38
+    },
+    {
+     "liga": "bra.copa_do_brazil",
+     "nome": "Copa do Brasil",
+     "jogos": 2,
+     "usados": 2
+    },
+    {
+     "liga": "bra.camp.paulista",
+     "nome": "Paulista",
+     "jogos": 10,
+     "usados": 10
+    },
+    {
+     "liga": "conmebol.sudamericana",
+     "nome": "Sul-Americana",
+     "jogos": 10,
+     "usados": 10
+    }
+   ],
+   "time": [
+    {
+     "id": "199013",
+     "pos": "GOL",
+     "min": 4950,
+     "tit": 55,
+     "jogos": 55
+    },
+    {
+     "id": "285010",
+     "pos": "DEF",
+     "min": 2768,
+     "tit": 32,
+     "jogos": 36
+    },
+    {
+     "id": "201531",
+     "pos": "DEF",
+     "min": 2610,
+     "tit": 28,
+     "jogos": 32
+    },
+    {
+     "id": "206953",
+     "pos": "DEF",
+     "min": 2521,
+     "tit": 29,
+     "jogos": 33
+    },
+    {
+     "id": "196824",
+     "pos": "MEI",
+     "min": 3091,
+     "tit": 35,
+     "jogos": 48
+    },
+    {
+     "id": "266282",
+     "pos": "MEI",
+     "min": 3017,
+     "tit": 33,
+     "jogos": 40
+    },
+    {
+     "id": "301516",
+     "pos": "MEI",
+     "min": 2992,
+     "tit": 35,
+     "jogos": 40
+    },
+    {
+     "id": "236596",
+     "pos": "MEI",
+     "min": 2713,
+     "tit": 31,
+     "jogos": 35
+    },
+    {
+     "id": "319168",
+     "pos": "MEI",
+     "min": 2259,
+     "tit": 24,
+     "jogos": 39
+    },
+    {
+     "id": "162558",
+     "pos": "ATA",
+     "min": 3585,
+     "tit": 40,
+     "jogos": 48
+    },
+    {
+     "id": "190483",
+     "pos": "ATA",
+     "min": 3450,
+     "tit": 42,
+     "jogos": 47
+    }
+   ],
+   "avisos": []
   }
  ],
  "jogadores": {
@@ -2553,6 +2662,10 @@
    "nome": "Lucão",
    "outros": []
   },
+  "196824": {
+   "nome": "Danielzinho",
+   "outros": []
+  },
   "196855": {
    "nome": "Rafael Tolói",
    "outros": []
@@ -2619,6 +2732,10 @@
    "nome": "Anderson Vieira",
    "outros": []
   },
+  "206953": {
+   "nome": "Lucas Ramon",
+   "outros": []
+  },
   "212493": {
    "nome": "Júnior Tavares",
    "outros": []
@@ -2641,6 +2758,10 @@
   },
   "235894": {
    "nome": "Igor",
+   "outros": []
+  },
+  "236596": {
+   "nome": "Artur",
    "outros": []
   },
   "245291": {
