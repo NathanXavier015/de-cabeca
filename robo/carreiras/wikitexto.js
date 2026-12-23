@@ -26,10 +26,10 @@ export function redirecionamentoDe(texto) {
 /**
  * Títulos dos artigos listados na página, na ordem e sem repetir.
  * @param {string} texto  wikitexto
- * @param {{ secoes?: RegExp, ignorar?: RegExp, obrigatoria?: boolean }} opcoes  `secoes`: só essas seções (e subseções);
- *   `ignorar`: pula essas; `obrigatoria`: erro se nenhuma seção pedida existir
+ * @param {{ secoes?: RegExp, ignorar?: RegExp, obrigatoria?: boolean, corrido?: boolean }} opcoes  `secoes`: só essas seções (e subseções);
+ *   `ignorar`: pula essas; `obrigatoria`: erro se nenhuma seção pedida existir; `corrido`: a página lista os premiados em frases
  */
-export function linksPremiados(texto, { secoes = null, ignorar = null, obrigatoria = false } = {}) {
+export function linksPremiados(texto, { secoes = null, ignorar = null, obrigatoria = false, corrido = false } = {}) {
   const limpo = texto.replace(/<!--[\s\S]*?-->/g, '').replace(/<ref[^>]*\/>/gi, '').replace(/<ref[\s\S]*?<\/ref>/gi, '');
   const titulos = new Set();
   let nivelDentro = secoes ? Infinity : 0; // nível da seção pedida em que estamos (Infinity = fora)
@@ -49,7 +49,7 @@ export function linksPremiados(texto, { secoes = null, ignorar = null, obrigator
       continue;
     }
     if (nivelDentro === Infinity || nivelPulado !== Infinity) continue;
-    if (!/^\s*([|!*#:;]|\{\{)/.test(linha) || TECNICO.test(linha.replace(/\[\[[^\]]*\]\]/g, ''))) continue;
+    if ((!corrido && !/^\s*([|!*#:;]|\{\{)/.test(linha)) || TECNICO.test(linha.replace(/\[\[[^\]]*\]\]/g, ''))) continue;
     for (const m of linha.matchAll(/\{\{\s*(sort ?name\s*\|[^{}]*)\}\}|\[\[([^[\]|]+)/gi)) {
       const titulo = tituloDeArtigo((m[1] ? deSortname(m[1]) : m[2]) ?? '');
       if (titulo) titulos.add(titulo);

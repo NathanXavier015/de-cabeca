@@ -13,6 +13,7 @@ const temporada = (a) => `${a}–${a % 100 === 99 ? a + 1 : String((a + 1) % 100
 /**
  * Prêmios da pool. Cada um: código gravado em pool.json, a Wikipédia (pt para o futebol brasileiro, en para o resto) e as páginas.
  * `porAno`: páginas que podem não existir ainda. `secoes`: só essas seções da página.
+ * `corrido`: a página lista os premiados em frases, não em tabelas.
  * @param {number} ano  ano de hoje
  */
 export function premios(ano) {
@@ -30,7 +31,7 @@ export function premios(ano) {
     { codigo: 'selecao-de-la-liga', wiki: 'en', paginas: ['La Liga Team of the Season', 'Trofeo Alfredo Di Stéfano', 'Don Balón Award', 'La Liga Awards'] },
     { codigo: 'selecao-da-serie-a', wiki: 'en', paginas: ['Serie A Team of the Year', 'Serie A Footballer of the Year', 'Serie A Awards'], ignorar: /women/i },
     { codigo: 'selecao-da-ligue-1', wiki: 'en', paginas: ['Trophées UNFP du football'], ignorar: /women|ligue 2|division 2|f[ée]min/i },
-    { codigo: 'melhor-da-liga', wiki: 'en', paginas: ['Footballer of the Year (Germany)', 'Dutch Footballer of the Year', 'Eredivisie Player of the Year', 'Primeira Liga Player of the Year', 'Footballer of the Year of Argentina'], ignorar: /women/i },
+    { codigo: 'melhor-da-liga', wiki: 'en', paginas: ['Footballer of the Year (Germany)', 'Dutch Footballer of the Year', 'Primeira Liga Player of the Year', 'Footballer of the Year of Argentina'], ignorar: /women/i },
     { codigo: 'artilheiro-da-copa', wiki: 'en', paginas: ['List of FIFA World Cup top goalscorers'] },
     { codigo: 'artilheiro-da-euro', wiki: 'en', paginas: ['UEFA European Championship top goalscorers'] },
     { codigo: 'artilheiro-da-copa-america', wiki: 'en', paginas: ['List of Copa América top scorers'] },
@@ -42,7 +43,7 @@ export function premios(ano) {
     { codigo: 'melhor-da-america', wiki: 'en', paginas: ['South American Footballer of the Year'] },
     { codigo: 'selecao-da-america', wiki: 'pt', paginas: ['Equipe Ideal da América', 'Melhores do Futebol (El País)'] },
     { codigo: 'melhor-da-africa', wiki: 'en', paginas: ['African Footballer of the Year', 'CAF Team of the Year'], ignorar: /women/i },
-    { codigo: 'bola-de-prata', wiki: 'pt', paginas: ['Bola de Prata'], porAno: anos(2007, 2014).map((a) => `Bola de Prata de ${a}`), ignorar: /feminin/i },
+    { codigo: 'bola-de-prata', wiki: 'pt', paginas: ['Bola de Prata'], corrido: true, ignorar: /feminin/i },
     { codigo: 'craque-do-brasileirao', wiki: 'pt', paginas: ['Prêmio Craque do Brasileirão'], ignorar: /feminin|árbitr|arbitr/i },
     { codigo: 'artilheiro-do-brasileirao', wiki: 'pt', paginas: ['Lista de artilheiros do Campeonato Brasileiro de Futebol'] },
     { codigo: 'artilheiro-no-brasil', wiki: 'pt', paginas: ['Chuteira de Ouro da Revista Placar', 'Predefinição:Artilheiros da Copa do Brasil - Cronologia'], porAno: anos(2019, ano).map((a) => `Artilheiros do futebol brasileiro em ${a}`) },

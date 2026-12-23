@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { criarDump } from '../../../robo/carreiras/dump.js';
+import { criarDump, cadaLinha } from '../../../robo/carreiras/dump.js';
 
 const bz = (s) => execFileSync('bzip2', ['-c'], { input: s });
 const pagina = (t, texto) => `<page>\n<title>${t.replace(/&/g, '&amp;')}</title>\n<ns>0</ns>\n<text bytes="1" xml:space="preserve">${texto.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>\n</page>\n`;
@@ -17,7 +17,7 @@ function dumpFalso() {
   const inicio = 100;
   const corpo = Buffer.concat([Buffer.alloc(inicio), b1, b2]);
   const indice = bz([`${inicio}:1:Prêmio A`, `${inicio}:2:Antigo`, `${inicio + b1.length}:3:Meio`, `${inicio + b1.length}:4:Prêmio B`, `${inicio + b1.length}:5:Kaká Leite`, `${inicio + b1.length}:6:D'Alessandro (velho)`].join('\n') + '\n');
-  const sql = gzipSync("-- cabeçalho\nINSERT INTO `redirect` VALUES (2,0,'Meio','',''),(3,0,'Prêmio_B','',''),(5,0,'Kaká','','História'),(6,0,'Andrés_D\\'Alessandro','',''),(9,4,'Wikipédia:X','','');\n");
+  const sql = gzipSync("-- cabeçalho\nINSERT INTO `redirect` VALUES (2,0,'Meio','',''),(3,0,'Prêmio_B','','');\nINSERT INTO `redirect` VALUES\n(5,0,'Kaká','','História'),\n(6,0,'Andrés_D\\'Alessandro','',''),(9,4,'Wikipédia:X','','');\n");
   const pedidos = [];
   const buscar = async (url, { headers }) => {
     pedidos.push({ url, faixa: headers.Range ?? null, agente: headers['User-Agent'] });
@@ -60,4 +60,10 @@ test('índice baixado uma vez só', async () => {
 test('falha da Wikimedia vira erro com o arquivo', async () => {
   const dump = criarDump({ wiki: 'ptwiki', pasta: mkdtempSync(join(tmpdir(), 'dump-')), buscar: async () => new Response('x', { status: 503 }), esperar: async () => {} });
   await assert.rejects(dump.paginas(['X']), /Wikimedia falhou: 503 .*index/);
+});
+test('linhas de um fluxo, mesmo com acento e linha partidos entre pedaços', async () => {
+  const dados = Buffer.from('Atlético\nSão Paulo\nfim sem quebra');
+  const linhas = [];
+  await cadaLinha([dados.subarray(0, 5), dados.subarray(5, 12), dados.subarray(12)], (l) => linhas.push(l));
+  assert.deepEqual(linhas, ['Atlético', 'São Paulo', 'fim sem quebra']);
 });

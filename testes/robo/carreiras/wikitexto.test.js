@@ -61,3 +61,8 @@ test('redirecionamento em português e inglês', () => {
   assert.equal(redirecionamentoDe('#redirect [[ESM_Team of the Season#History]] {{R}}'), 'ESM Team of the Season');
   assert.equal(redirecionamentoDe('Um texto com #REDIRECT'), null);
 });
+test('página que lista os premiados em texto corrido', () => {
+  const texto = "=== 1982 ===\n'''Seleção:''' [[Carlos Roberto Gallo|Carlos]] e [[Leandro]]\n<br />'''Bola de Ouro:''' [[Zico]]\n=== Premiação feminina ===\n[[Marta]]";
+  assert.deepEqual(linksPremiados(texto), []);
+  assert.deepEqual(linksPremiados(texto, { corrido: true, ignorar: /feminin/i }), ['Carlos Roberto Gallo', 'Leandro', 'Zico']);
+});

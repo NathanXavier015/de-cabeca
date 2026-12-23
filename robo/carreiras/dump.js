@@ -3,10 +3,10 @@
 // Usa o `bzip2` do sistema, porque o Node não lê esse formato.
 import { spawn } from 'node:child_process';
 import { createReadStream, createWriteStream, existsSync, renameSync } from 'node:fs';
-import { createInterface } from 'node:readline';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
+import { StringDecoder } from 'node:string_decoder';
 import { createGunzip } from 'node:zlib';
 import { redirecionamentoDe } from './wikitexto.js';
 
@@ -50,6 +50,19 @@ function descompactar(dados) {
   });
 }
 
+// Chama fn com cada linha do fluxo. O índice em inglês tem 25 milhões de linhas: o readline seria várias vezes mais lento.
+export async function cadaLinha(fluxo, fn) {
+  const decodificador = new StringDecoder('utf8');
+  let resto = '';
+  for await (const pedaco of fluxo) {
+    const linhas = (resto + decodificador.write(pedaco)).split('\n');
+    resto = linhas.pop();
+    for (const linha of linhas) fn(linha);
+  }
+  resto += decodificador.end();
+  if (resto) fn(resto);
+}
+
 async function emParalelo(itens, fazer) {
   const fila = [...itens];
   await Promise.all(Array.from({ length: Math.min(PARALELAS, fila.length) }, async () => {
@@ -84,11 +97,11 @@ export function criarDump({ wiki, pasta, buscar, esperar }) {
     const arquivo = await baixar('pages-articles-multistream-index.txt.bz2');
     const p = spawn('bzip2', ['-dc', arquivo], { stdio: ['ignore', 'pipe', 'inherit'] });
     const fim = new Promise((ok, erro) => { p.on('error', erro); p.on('close', (c) => (c === 0 ? ok() : erro(new Error(`índice de ${wiki} ilegível`)))); });
-    for await (const linha of createInterface({ input: p.stdout, crlfDelay: Infinity })) {
+    await cadaLinha(p.stdout, (linha) => {
       const a = linha.indexOf(':');
       const b = linha.indexOf(':', a + 1);
       if (a > 0 && b > 0) fn(linha.slice(0, a), linha.slice(a + 1, b), linha.slice(b + 1));
-    }
+    });
     await fim;
   }
 
@@ -138,11 +151,10 @@ export function criarDump({ wiki, pasta, buscar, esperar }) {
   // Linhas "(id,espaço,'Título',...)" da tabela de redirecionamentos, só do espaço principal.
   async function percorrerRedirecionamentos(fn) {
     const arquivo = await baixar('redirect.sql.gz');
-    const fluxo = createReadStream(arquivo).pipe(createGunzip());
-    for await (const linha of createInterface({ input: fluxo, crlfDelay: Infinity })) {
-      if (!linha.startsWith('INSERT')) continue;
+    await cadaLinha(createReadStream(arquivo).pipe(createGunzip()), (linha) => {
+      if (!linha.startsWith('INSERT') && !linha.startsWith('(')) return; // os dumps recentes põem um registro por linha
       for (const m of linha.matchAll(/\((\d+),0,'((?:[^'\\]|\\.)*)'/g)) fn(m[1], m[2].replace(/\\(.)/g, '$1').replace(/_/g, ' '));
-    }
+    });
   }
 
   return {
