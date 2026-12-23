@@ -1,6 +1,10 @@
 // Cliente da ESPN: pausa entre pedidos, limite de 30 s por requisição e até 6 tentativas (espera crescente) em falhas temporárias.
 const BASE = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
 const BASE_ATLETAS = 'https://sports.core.api.espn.com/v2/sports/soccer/athletes';
+const BASE_LIGAS = 'https://sports.core.api.espn.com/v2/sports/soccer/leagues';
+
+// A API central lista endereços ("…/teams/83?lang=en"); interessa só o id.
+const finaisDosEnderecos = (r, tipo) => (r?.items ?? []).map((i) => new RegExp(`/${tipo}/(\\d+)`).exec(i.$ref)?.[1]).filter(Boolean);
 
 export function criarCliente({
   buscar = fetch,
@@ -44,6 +48,12 @@ export function criarCliente({
     agenda: (liga, idTime, temporada) => pedir(`${BASE}/${liga}/teams/${idTime}/schedule?season=${temporada}`),
     placar,
     atleta: (id) => pedir(`${BASE_ATLETAS}/${encodeURIComponent(id)}?lang=pt`, { aceitar404: true }),
+    temporadas: async (liga) => finaisDosEnderecos(await pedir(`${BASE_LIGAS}/${liga}/seasons?limit=200`), 'seasons').map(Number).sort((a, b) => a - b),
+    timesDaTemporada: async (liga, ano) => finaisDosEnderecos(await pedir(`${BASE_LIGAS}/${liga}/seasons/${ano}/teams?limit=200`, { aceitar404: true }), 'teams'),
+    elenco: async (liga, idTime, ano) => {
+      const r = await pedir(`${BASE}/${liga}/teams/${idTime}/roster?season=${ano}`, { aceitar404: true });
+      return { nome: r?.team?.displayName ?? null, atletas: r?.athletes ?? [] };
+    },
     resumo: (liga, idEvento) => pedir(`${BASE}/${liga}/summary?event=${idEvento}`, { aceitar404: true }),
   };
 }

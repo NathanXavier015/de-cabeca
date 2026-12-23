@@ -54,12 +54,17 @@ export function premios(ano) {
 export const COPA_BRASIL = 'copa-do-mundo-pelo-brasil';
 export const CAMPEAO_DO_MUNDO = 'campeao-do-mundo';
 
-/** Ligas da ESPN com elenco por temporada. `calendario`: 'europa' (2003 = 2003/04) ou 'ano'. */
+/**
+ * Ligas da ESPN com jogos por jogador. `calendario`: 'europa' (2003 = 2003/04) ou 'ano'. `ausencia: false`: a liga mudou de
+ * calendário no período, então quem falta no elenco pode só estar na temporada vizinha.
+ */
+const ligas = (calendario, slugs, extra = {}) => slugs.map((slug) => ({ slug, calendario, ...extra }));
 export const LIGAS_ESPN = [
-  ...['eng.1', 'esp.1', 'ita.1', 'ger.1', 'fra.1', 'por.1', 'ned.1', 'tur.1', 'bel.1', 'sco.1', 'gre.1', 'rus.1', 'mex.1', 'ksa.1', 'eng.2', 'esp.2'].map((slug) => ({ slug, calendario: 'europa' })),
-  ...['bra.1', 'bra.2', 'arg.1', 'usa.1', 'col.1', 'chi.1', 'uru.1', 'per.1', 'jpn.1', 'chn.1'].map((slug) => ({ slug, calendario: 'ano' })),
+  ...ligas('europa', ['eng.1', 'eng.2', 'esp.1', 'esp.2', 'ita.1', 'ita.2', 'ger.1', 'ger.2', 'fra.1', 'fra.2', 'por.1', 'ned.1', 'sco.1', 'mex.1', 'ksa.1', 'tur.1', 'bel.1', 'gre.1', 'sui.1', 'den.1', 'aus.1']),
+  ...ligas('europa', ['rus.1'], { ausencia: false }),
+  ...ligas('ano', ['bra.1', 'bra.2', 'usa.1', 'col.1', 'chi.1', 'par.1', 'ecu.1', 'per.1', 'ven.1', 'bol.1', 'jpn.1', 'chn.1']),
+  ...ligas('ano', ['arg.1', 'arg.2', 'uru.1'], { ausencia: false }),
 ];
-export const PRIMEIRA_TEMPORADA_ESPN = 2001;
 
-/** Torneios de seleções na ESPN: quem jogou o mesmo torneio pela mesma seleção foi companheiro. */
+/** Torneios de seleções na ESPN: quem foi convocado para o mesmo torneio pela mesma seleção foi companheiro. */
 export const TORNEIOS_ESPN = ['fifa.world', 'conmebol.america', 'uefa.euro', 'fifa.confederations', 'caf.nations', 'afc.asian.cup', 'concacaf.gold'];
