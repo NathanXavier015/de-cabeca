@@ -60,6 +60,13 @@ export function companheirosNoTime(misterioso, { id: idTime, ...time }) {
     .sort((a, b) => (b.n ?? -1) - (a.n ?? -1) || a.nome.localeCompare(b.nome));
 }
 
+/** Anota em cada companheiro os outros times em que ele também jogou com o misterioso (`tambem`). */
+export function marcarRepetidos(times) {
+  const onde = new Map();
+  for (const t of times) for (const c of t.companheiros) onde.set(c.id, [...(onde.get(c.id) ?? []), t.id]);
+  for (const t of times) for (const c of t.companheiros) c.tambem = onde.get(c.id).filter((id) => id !== t.id);
+}
+
 /**
  * Do código ao desafio completo, no mesmo formato do diário.
  * @param {{ modo: string, resposta: string, pistas: { id: string, time: string }[] }} codigo  lerCodigo()

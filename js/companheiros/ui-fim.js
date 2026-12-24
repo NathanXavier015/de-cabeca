@@ -1,7 +1,7 @@
 // Fim da partida: quem era, de onde vem cada pista, sequência e compartilhar.
 import { criarRecado, escapar } from '../comum/tela.js';
+import { enderecoNaWikipedia, nomeComLink, nomeInteiro } from './pessoa.js';
 
-const legenda = (p) => [p.detalhe, p.nasc].filter(Boolean).join(' · ');
 const jogos = (p) => (p.jogos ? `${p.exato ? '' : '~'}${p.jogos} ${p.jogos === 1 ? 'jogo' : 'jogos'}` : '');
 
 function comoFoi({ acertou, pista, ajuda, chutes }, modo) {
@@ -28,23 +28,24 @@ function estatisticas({ sequencia, melhor, porPista, ajuda, erros }, resultado) 
 /**
  * Monta o fim dentro de `raiz` (substitui o conteúdo).
  * @param {HTMLElement} raiz
- * @param {{ olho: string, desafio: Object, resultado: Object, modo: 'uma'|'todas', resumo: Object|null, trocado: boolean, texto: string,
+ * @param {{ olho: string, desafio: Object, resultado: Object, escudos: Object, modo: 'uma'|'todas', resumo: Object|null, trocado: boolean, texto: string,
  *   ligacoes: { href: string, texto: string }[], focar: boolean }} o  resumo null = não conta para a sequência (desafio criado)
  */
-export function montarFim(raiz, { olho, desafio, resultado, modo, resumo, trocado, texto, ligacoes, focar }) {
+export function montarFim(raiz, { olho, desafio, resultado, escudos, modo, resumo, trocado, texto, ligacoes, focar }) {
   const { resposta, pistas } = desafio;
   raiz.innerHTML = `
     <p class="olho">${escapar(olho)}</p>
-    <h1 id="titulo" tabindex="-1">Era o ${escapar(resposta.nome)}${resultado.acertou ? '!' : '.'}</h1>
-    <p class="intro" id="como-foi">${resposta.detalhe ? `${escapar(resposta.detalhe)}, nascido em ${resposta.nasc}. ` : ''}${comoFoi(resultado, modo)}</p>
+    <h1 id="titulo" tabindex="-1">Era o ${escapar(nomeInteiro(resposta))}${resultado.acertou ? '!' : '.'}</h1>
+    <p class="intro" id="como-foi">${comoFoi(resultado, modo)}</p>
+    <p><a id="wikipedia" href="${enderecoNaWikipedia(escapar(resposta.id))}" target="_blank" rel="noopener">Conheça a carreira dele na Wikipédia</a></p>
     ${trocado ? '<p class="aviso" id="trocado">Este desafio foi corrigido depois que você jogou. Seu resultado continua valendo.</p>' : ''}
     <ol class="pistas reveladas" id="pistas">${pistas.map((p, k) => `
-      <li class="pista"><span class="num">${k + 1}</span>
-        <span class="quem"><b>${escapar(p.nome)}</b> <small>${escapar(legenda(p))}</small></span>
+      <li class="pista"><span class="num">${k + 1}</span>${escudos.imagem(p.idTime, '')}
+        <span class="quem">${nomeComLink(p)}</span>
         <span class="onde">${[p.time, p.periodo].filter(Boolean).map(escapar).join(' · ')}</span>
         <span class="juntos">${jogos(p)}</span></li>`).join('')}
     </ol>
-    ${pistas.some((p) => p.jogos && !p.exato) ? '<p class="nota">Jogos em que os dois estiveram no mesmo time. O ~ marca <a href="sobre.html#jogos">estimativa</a>.</p>' : '<p class="nota">Jogos em que os dois entraram em campo pelo mesmo time.</p>'}
+    ${pistas.some((p) => p.jogos && !p.exato) ? '<p class="nota">Jogos em que os dois estiveram no mesmo time. O ~ marca <a href="sobre.html#jogos">estimativa</a>. Os nomes levam à Wikipédia.</p>' : '<p class="nota">Jogos em que os dois entraram em campo pelo mesmo time. Os nomes levam à Wikipédia.</p>'}
     <h2>Compartilhe</h2>
     <div class="share">
       <div id="caixa-texto"><pre id="texto-compartilhar">${escapar(texto)}</pre></div>

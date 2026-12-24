@@ -5,11 +5,11 @@ const junto = (normal) => normal.replace(/ /g, '');
 // Também sem espaços: "ngolo" acha N'Golo.
 const palheiro = (normal) => ` ${normal} ${junto(normal)}`;
 
-/** @param {[string, string, number, string[], string|null][]} jogadores  nomes.json: id, nome, nascimento, outros nomes, nome completo; por fama */
+/** @param {[string, string, number, string[], string|null][]} jogadores  nomes.json: id, nome, nascimento, outros nomes, apelido ou sobrenome; por fama */
 export function criarBusca(jogadores) {
   const lista = jogadores.map(([id, nome, nasc, outros, detalhe]) => {
     const principal = normalizar(nome);
-    const demais = [...outros, ...(detalhe ? [detalhe] : [])].map(normalizar);
+    const demais = [...outros, ...(detalhe ? [detalhe, `${nome} ${detalhe}`] : [])].map(normalizar);
     return { pessoa: { id, nome, nasc, ...(detalhe && { detalhe }) }, principal: palheiro(principal), demais: demais.map(palheiro), inteiros: new Set([principal, ...demais].map(junto)) };
   });
   const porId = new Map(lista.map((j) => [j.pessoa.id, j.pessoa]));

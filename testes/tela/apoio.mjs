@@ -6,7 +6,7 @@ import { extname, join, normalize } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { clubeDeTeste, indiceDeTeste } from '../apoio/clube.js';
-import { arquivosDeTeste } from '../apoio/companheiros.js';
+import { arquivosDeTeste, COM_ESCUDO } from '../apoio/companheiros.js';
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url));
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
@@ -31,7 +31,8 @@ function servir(porta) {
       res.end(gerar ? gerar() : 'não encontrado');
       return;
     }
-    const arquivo = join(RAIZ, normalize(caminho.endsWith('/') ? `${caminho}index.html` : caminho));
+    const deTeste = COM_ESCUDO.some((id) => caminho === `/img/times/${id}.png`); // os times de teste não existem de verdade
+    const arquivo = deTeste ? join(RAIZ, 'apple-touch-icon.png') : join(RAIZ, normalize(caminho.endsWith('/') ? `${caminho}index.html` : caminho));
     try {
       const corpo = await readFile(arquivo);
       res.writeHead(200, { 'Content-Type': TIPOS[extname(arquivo)] ?? 'application/octet-stream' });

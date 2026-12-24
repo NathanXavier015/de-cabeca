@@ -3,10 +3,11 @@ import { criarBusca } from './busca.js';
 import { escreverCodigo, lerCodigo } from './codigo.js';
 import { textoCompartilhar } from './compartilhar.js';
 import { montarDesafio } from './criacao.js';
-import { carregarDia, carregarIndice, carregarNomes, carregarTimes } from './dados.js';
+import { carregarDia, carregarEscudos, carregarIndice, carregarNomes, carregarTimes } from './dados.js';
 import { dataPorExtenso, hojeEmBrasilia, somarDias } from './dias.js';
 import { CHAVE_DOS_CRIADOS, criarHistorico, resumir } from './historico.js';
 import { criarPartida } from './partida.js';
+import { comApelidos, criarEscudos } from './pessoa.js';
 import { escreverRota, lerRota } from './rota.js';
 import { montarAnteriores } from './ui-anteriores.js';
 import { montarFim } from './ui-fim.js';
@@ -20,12 +21,13 @@ const erro = document.getElementById('erro-dados');
 const avisoNovo = document.getElementById('aviso-novo');
 const historico = criarHistorico();
 const historicoDosCriados = criarHistorico(undefined, CHAVE_DOS_CRIADOS);
-const base = Promise.all([carregarIndice(), carregarNomes()]);
+const base = Promise.all([carregarIndice(), carregarNomes(), carregarEscudos()]);
 base.catch(() => {}); // o erro aparece em abrir()
 
 let hoje = hojeEmBrasilia();
 let vez = 0; // só a última tela pedida aparece
 let busca = null;
+let escudos = null;
 
 function telaDoDia({ desafio, data, primeiro }) {
   const olho = `Jogo 2 · ${dataPorExtenso(data)} · nº ${desafio.n}`;
@@ -36,7 +38,7 @@ function telaDoDia({ desafio, data, primeiro }) {
   function fim(resultado, focar) {
     const anterior = somarDias(data, -1);
     montarFim(tela, {
-      olho, desafio, resultado, modo: 'uma', focar,
+      olho, desafio, resultado, escudos, modo: 'uma', focar,
       trocado: trocado && terminado !== null,
       resumo: resumir(historico.todos(), hoje),
       texto: textoCompartilhar({ n: desafio.n, data, total: desafio.pistas.length, resultado }),
@@ -51,7 +53,7 @@ function telaDoDia({ desafio, data, primeiro }) {
   const noDia = data === hoje;
   const partida = criarPartida(desafio, trocado ? [] : antigo?.lances);
   const guardar = () => historico.guardar(data, { resposta: desafio.resposta.id, lances: partida.lances(), resultado: partida.resultado(), noDia });
-  montarPartida(tela, { olho, desafio, partida, busca, aoMudar: guardar, aoTerminar: () => fim(partida.resultado(), true) });
+  montarPartida(tela, { olho, desafio, partida, busca, escudos, aoMudar: guardar, aoTerminar: () => fim(partida.resultado(), true) });
 }
 
 // Desafio que um amigo montou: fica guardado à parte, sem mexer na sequência do diário.
@@ -59,7 +61,7 @@ function telaDoCriado(desafio, codigo) {
   const olho = 'Desafio de um amigo';
   const { modo } = desafio;
   const fim = (resultado, focar) => montarFim(tela, {
-    olho, desafio, resultado, modo, focar, trocado: false, resumo: null,
+    olho, desafio, resultado, escudos, modo, focar, trocado: false, resumo: null,
     texto: textoCompartilhar({ codigo, modo, total: desafio.pistas.length, resultado }),
     ligacoes: [{ href: 'criar.html', texto: 'Criar o meu desafio' }, { href: escreverRota({ tela: 'dia', data: hoje }), texto: 'Jogar o desafio de hoje' }],
   });
@@ -67,7 +69,7 @@ function telaDoCriado(desafio, codigo) {
   const partida = criarPartida(desafio, antigo?.lances, modo);
   if (partida.encerrada()) return fim(partida.resultado(), false);
   montarPartida(tela, {
-    olho, desafio, partida, busca,
+    olho, desafio, partida, busca, escudos,
     aoMudar: () => historicoDosCriados.guardar(codigo, { resposta: desafio.resposta.id, lances: partida.lances(), resultado: partida.resultado(), noDia: false }),
     aoTerminar: () => fim(partida.resultado(), true),
   });
@@ -101,8 +103,9 @@ function semDesafio() {
 async function abrir() {
   const minha = ++vez;
   try {
-    const [{ primeiro, ultimo }, nomes] = await base;
+    const [{ primeiro, ultimo }, nomes, comEscudo] = await base;
     busca ??= criarBusca(nomes);
+    escudos ??= criarEscudos(comEscudo);
     const rota = lerRota(location.hash, { hoje, primeiro });
     const desafio = rota.tela === 'dia' && rota.data <= ultimo ? await carregarDia(rota.data) : null;
     if (minha !== vez) return;
@@ -110,7 +113,7 @@ async function abrir() {
     if (rota.data === hoje) avisoNovo.hidden = true;
     if (rota.tela === 'desafio') await abrirCriado(rota.codigo, () => minha === vez);
     else if (rota.tela === 'anteriores') montarAnteriores(tela, { hoje, primeiro, ultimo, registros: historico.todos() });
-    else if (desafio) telaDoDia({ desafio, data: rota.data, primeiro });
+    else if (desafio) telaDoDia({ desafio: comApelidos(desafio, busca.pessoa), data: rota.data, primeiro });
     else semDesafio();
     scrollTo(0, 0);
   } catch {

@@ -15,7 +15,7 @@ O site é estático (HTML, CSS e JavaScript puros, sem build e sem dependências
 - Um robô em Node 22, sem dependências (`robo/`), roda no GitHub Actions toda semana e, de 15 a 31 de dezembro, todo dia. Ele consulta a ESPN, grava os dados brutos em `dados/brutos/`, recalcula `dados/clubes/*.json` e `dados/indice.json`, roda os testes e faz o commit.
 - Uma temporada só entra depois de encerrada e com pelo menos 20 jogos válidos.
 - A base de carreiras (`dados/carreiras/`), usada pelo Companheiros, reúne os jogadores mais conhecidos e premiados e quem jogou com cada um, por clube, seleção e temporada. Um segundo robô (`robo/atualizar-carreiras.js`) a refaz todo mês a partir da Wikipédia, do Wikidata e da ESPN.
-- Toda quinta, um terceiro robô (`robo/preparar-desafios.js`) prepara os próximos 60 desafios diários e os elencos que a tela de criar usa (`dados/companheiros/`), sem consultar a internet.
+- Toda quinta, um terceiro robô (`robo/preparar-desafios.js`) prepara os próximos 60 desafios diários e os elencos que a tela de criar usa (`dados/companheiros/`), sem consultar a internet. Em seguida, `robo/atualizar-escudos.js` baixa em `img/times/` o escudo ou a bandeira dos times novos.
 - Como rodar à mão, o que fazer quando a coleta falha e como acrescentar clubes: [docs/OPERACAO.md](docs/OPERACAO.md).
 - De onde vem cada número e quais são as lacunas conhecidas: páginas "Sobre os dados" do próprio site (`escalacoes/sobre.html` e `companheiros/sobre.html`).
 
@@ -29,6 +29,7 @@ npm run tela     # verificações de tela com Playwright (cada uma imprime "nome
 npm run atualizar  # roda o robô de dados (consulta a ESPN)
 npm run carreiras  # roda o robô da base de carreiras (consulta Wikidata, Wikimedia e ESPN)
 npm run desafios   # prepara os próximos desafios do Companheiros (não consulta a internet)
+npm run escudos    # baixa os escudos que faltam no Companheiros (consulta ESPN e Wikimedia Commons)
 ```
 
 `npm run tela` usa o Playwright, que precisa estar instalado no ambiente. As verificações servem o site por um servidor local e usam dados de teste, nunca os de `dados/`.
@@ -42,7 +43,7 @@ A prévia do link (`img/og.png`) e o ícone do iOS (`apple-touch-icon.png`) são
 - Especificação: [docs/superpowers/specs/2026-12-10-de-cabeca-design.md](docs/superpowers/specs/2026-12-10-de-cabeca-design.md)
 - Plano de implementação: [docs/superpowers/plans/2026-12-10-de-cabeca.md](docs/superpowers/plans/2026-12-10-de-cabeca.md)
 - Base de carreiras: [especificação](docs/superpowers/specs/2026-12-23-base-de-carreiras-design.md) e [plano](docs/superpowers/plans/2026-12-23-base-de-carreiras.md)
-- Companheiros: [desafio diário](docs/superpowers/specs/2026-12-24-companheiros-design.md), [desafio criado](docs/superpowers/specs/2026-12-24-criar-desafio-design.md) e [plano](docs/superpowers/plans/2026-12-24-companheiros.md)
+- Companheiros: [desafio diário](docs/superpowers/specs/2026-12-24-companheiros-design.md), [desafio criado](docs/superpowers/specs/2026-12-24-criar-desafio-design.md), [escudos e apelidos](docs/superpowers/specs/2026-12-24-visual-companheiros-design.md) e [plano](docs/superpowers/plans/2026-12-24-companheiros.md)
 - Operação dos robôs: [docs/OPERACAO.md](docs/OPERACAO.md)
 
 ## Créditos e licenças
@@ -51,6 +52,7 @@ A prévia do link (`img/og.png`) e o ícone do iOS (`apple-touch-icon.png`) são
 - Carreiras e listas de premiados: Wikipédia em inglês e em português (CC BY-SA 4.0).
 - Nomes em português e carreiras que faltam na Wikipédia: Wikidata (licença CC0). Leituras por página: Wikimedia (CC0).
 - Fontes Barlow e Barlow Condensed (Barlow Project Authors): SIL Open Font License; o texto está em [fontes/OFL.txt](fontes/OFL.txt).
-- Escudos e logos pertencem aos respectivos clubes; são os mesmos do projeto irmão [Maiores do Brasil](https://github.com/NathanXavier015/maiores-do-brasil), o ranking histórico dos clubes.
+- Escudos e bandeiras do Companheiros: ESPN e Wikimedia Commons (origem de cada um em `dados/carreiras/escudos.csv`; sem linha lá, é da ESPN).
+- Escudos e logos pertencem aos respectivos clubes; os do Escalações são os mesmos do projeto irmão [Maiores do Brasil](https://github.com/NathanXavier015/maiores-do-brasil), o ranking histórico dos clubes.
 
 Projeto de fã, sem fins comerciais.

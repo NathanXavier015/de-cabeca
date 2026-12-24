@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { carregarDia, carregarIndice, carregarNomes, carregarTimes } from '../../js/companheiros/dados.js';
+import { carregarDia, carregarEscudos, carregarIndice, carregarNomes, carregarTimes } from '../../js/companheiros/dados.js';
 import { embaralhar } from '../../js/companheiros/embaralho.js';
 
 const site = (arquivos) => async (url) => (url in arquivos ? { ok: true, json: async () => arquivos[url] } : { ok: false, status: 404 });
@@ -10,6 +10,10 @@ test('lê o índice, os nomes e o desafio do dia', async () => {
   assert.deepEqual(await carregarNomes(buscar, 'b/'), [['A']]);
   assert.deepEqual(await carregarDia('2027-01-05', buscar, 'b/'), { n: 36 });
   await assert.rejects(carregarDia('2027-01-06', buscar, 'b/'), /dados indisponíveis/);
+});
+test('sem a lista de escudos, o jogo segue só com os nomes', async () => {
+  assert.deepEqual(await carregarEscudos(site({ 'b/escudos.json': ['Q1'] }), 'b/'), ['Q1']);
+  assert.deepEqual(await carregarEscudos(site({}), 'b/'), []);
 });
 test('times: o que saiu da base não vem; outra falha é erro', async () => {
   const buscar = site({ 'b/times/Q1.json': { nome: 'Um' } });

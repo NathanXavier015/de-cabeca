@@ -1,7 +1,8 @@
 // Tela de criar um desafio: carrega os nomes e as carreiras e guarda a montagem na aba, para recarregar não perder o que foi feito.
 // Ela não vai para o endereço: quem copiasse a barra em vez do link entregaria a resposta.
 import { criarBusca } from './busca.js';
-import { carregarCarreiras, carregarNomes, carregarTimes } from './dados.js';
+import { carregarCarreiras, carregarEscudos, carregarNomes, carregarTimes } from './dados.js';
+import { criarEscudos } from './pessoa.js';
 import { montarCriacao } from './ui-criar.js';
 
 const CHAVE = 'decabeca:companheiros:montagem';
@@ -29,10 +30,11 @@ function falhou() {
 }
 
 try {
-  const [nomes, carreiras] = await Promise.all([carregarNomes(), carregarCarreiras()]);
+  const [nomes, carreiras, comEscudo] = await Promise.all([carregarNomes(), carregarCarreiras(), carregarEscudos()]);
   montarCriacao(document.getElementById('criar'), {
     busca: criarBusca(nomes),
     carreiras,
+    escudos: criarEscudos(comEscudo),
     carregarTimes: (ids) => carregarTimes(ids),
     inicial: lerMontagem(),
     aoMudar: guardarMontagem,

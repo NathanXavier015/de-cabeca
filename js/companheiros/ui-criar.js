@@ -3,12 +3,13 @@ import { formatarTemporadas } from '../comum/formato.js';
 import { criarRecado, escapar } from '../comum/tela.js';
 import { escreverCodigo, MAXIMO_DE_PISTAS, MINIMO_DE_PISTAS } from './codigo.js';
 import { textoDoConvite } from './compartilhar.js';
-import { companheirosNoTime, NIVEIS, outrasRespostas } from './criacao.js';
+import { companheirosNoTime, marcarRepetidos, NIVEIS, outrasRespostas } from './criacao.js';
+import { linkDaWikipedia, nomeComLink, nomeEmHtml, nomeInteiro } from './pessoa.js';
 import { montarBusca } from './ui-busca.js';
 import { ligarCompartilhar } from './ui-fim.js';
 
 const TODAS = '';
-const legenda = (p) => [p.detalhe, p.nasc].filter(Boolean).join(' · ');
+const OUTROS_ESCUDOS = 4; // quantos cabem ao lado da estrela no celular
 const emLista = (nomes) => (nomes.length > 1 ? `${nomes.slice(0, -1).join(', ')} e ${nomes.at(-1)}` : nomes[0]);
 
 function jogos({ n, exato }) {
@@ -19,7 +20,7 @@ function jogos({ n, exato }) {
 
 /** Times do misterioso em ordem de carreira, com a seleção no fim, cada um com os companheiros dele. */
 function prepararTimes(misterioso, arquivos) {
-  return [...arquivos].map(([id, t]) => {
+  const times = [...arquivos].map(([id, t]) => {
     const companheiros = companheirosNoTime(misterioso, { id, ...t });
     const temporadas = [...new Set(companheiros.flatMap((c) => c.temporadas))].sort((a, b) => a - b);
     const filtros = t.selecao
@@ -27,15 +28,17 @@ function prepararTimes(misterioso, arquivos) {
       : temporadas.map((ano) => ({ valor: String(ano), nome: formatarTemporadas([ano], t.calendario) }));
     return { id, nome: t.nome, selecao: t.selecao, inicio: temporadas[0] ?? 9999, periodo: formatarTemporadas(temporadas, t.calendario), filtros, companheiros };
   }).filter((t) => t.companheiros.length).sort((a, b) => a.selecao - b.selecao || a.inicio - b.inicio);
+  marcarRepetidos(times);
+  return times;
 }
 
 /**
  * Monta a criação dentro de `raiz`.
  * @param {HTMLElement} raiz
- * @param {{ busca: Object, carreiras: Object, carregarTimes: (ids: string[]) => Promise<Map>, inicial: Object|null,
+ * @param {{ busca: Object, carreiras: Object, escudos: Object, carregarTimes: (ids: string[]) => Promise<Map>, inicial: Object|null,
  *   aoMudar: (montagem: Object|null) => void, aoFalhar: () => void }} o  montagem e inicial = { modo, resposta, pistas: { id, time }[] }
  */
-export function montarCriacao(raiz, { busca, carreiras, carregarTimes, inicial, aoMudar, aoFalhar }) {
+export function montarCriacao(raiz, { busca, carreiras, escudos, carregarTimes, inicial, aoMudar, aoFalhar }) {
   raiz.innerHTML = `
     <h2>1. O jogador misterioso</h2>
     <div id="escolha"></div>
@@ -47,7 +50,7 @@ export function montarCriacao(raiz, { busca, carreiras, carregarTimes, inicial, 
         <label><input type="radio" name="modo" value="todas"><span><b>Todas de uma vez</b> Dá para chutar até acertar, e o resultado conta quantos chutes foram.</span></label>
       </fieldset>
       <h2>3. As pistas</h2>
-      <p class="nota">De ${MINIMO_DE_PISTAS} a ${MAXIMO_DE_PISTAS}, uma por time. Abra um time, escolha a temporada e toque em quem vai ser a pista. O <a href="sobre.html#niveis">nível</a> junta a fama do jogador e os jogos ao lado do misterioso.</p>
+      <p class="nota">De ${MINIMO_DE_PISTAS} a ${MAXIMO_DE_PISTAS}, uma por time. Abra um time, escolha a temporada e toque em quem vai ser a pista. O <a href="sobre.html#niveis">nível</a> junta a fama do jogador e os jogos ao lado do misterioso. O W abre a página dele na Wikipédia.</p>
       <ul id="times" class="times"></ul>
       <h2 id="titulo-pistas" tabindex="-1"></h2>
       <ol id="pistas" class="pistas"></ol>
@@ -67,7 +70,7 @@ export function montarCriacao(raiz, { busca, carreiras, carregarTimes, inicial, 
   let misterioso = null; // Pessoa
   let arquivos = new Map();
   let times = [];
-  let pistas = []; // { id, time, nome, nasc, detalhe?, n, exato }
+  let pistas = []; // { id, time, nome, detalhe?, n, exato }
   let aberto = null; // time com o elenco à vista
   let filtro = TODAS;
   let pedido = 0;
@@ -104,7 +107,7 @@ export function montarCriacao(raiz, { busca, carreiras, carregarTimes, inicial, 
       return c ? [{ ...c, time }] : [];
     });
     avisar('');
-    $('#escolha').innerHTML = `<div class="pista escolhido"><span class="num">?</span><span class="quem"><b>${escapar(pessoa.nome)}</b> <small>${escapar(legenda(pessoa))}</small></span><button type="button" id="trocar" class="btn">Trocar</button></div>`;
+    $('#escolha').innerHTML = `<div class="pista escolhido"><span class="num">?</span><span class="quem">${nomeComLink(pessoa)}</span><button type="button" id="trocar" class="btn">Trocar</button></div>`;
     $('#trocar').addEventListener('click', () => {
       pedido++;
       $('#montagem').hidden = true;
@@ -116,15 +119,24 @@ export function montarCriacao(raiz, { busca, carreiras, carregarTimes, inicial, 
   }
 
   // ---- 3. Times, elencos e pistas ----
+  // Estrela: jogou com o misterioso em outros times também. Os escudos ao lado são os outros.
+  function estrela(c) {
+    if (!c.tambem.length) return '';
+    const cabem = c.tambem.length > OUTROS_ESCUDOS ? OUTROS_ESCUDOS - 1 : OUTROS_ESCUDOS;
+    const resto = c.tambem.length - cabem;
+    const nomes = emLista(c.tambem.map((id) => timeDe(id).nome));
+    return `<span class="tambem" title="Também em ${escapar(nomes)}"><span class="so-leitor">Também jogou com ele em ${escapar(nomes)}</span><span class="estrela" aria-hidden="true">★</span>${c.tambem.slice(0, cabem).map((id) => escudos.imagem(id, '')).join('')}${resto > 0 ? `<i aria-hidden="true">+${resto}</i>` : ''}</span>`;
+  }
   function elenco(t) {
     const servem = t.companheiros.filter((c) => filtro === TODAS || (t.selecao ? c.torneios.includes(filtro) : c.temporadas.includes(Number(filtro))));
     const chip = ({ valor, nome }) => `<button type="button" class="chip" data-filtro="${escapar(valor)}" aria-pressed="${valor === filtro}">${escapar(nome)}</button>`;
     return `<div class="elenco">
       <div class="chips" role="group" aria-label="${t.selecao ? 'Competição' : 'Temporada'}">${[{ valor: TODAS, nome: t.selecao ? 'Todos' : 'Todas' }, ...t.filtros].map(chip).join('')}</div>
+      ${servem.some((c) => c.tambem.length) ? '<p class="legenda-estrela"><span class="estrela" aria-hidden="true">★</span> Jogou com ele em mais de um time. Os escudos ao lado são os outros.</p>' : ''}
       <ul>${servem.map((c) => {
     const usado = pistas.find((p) => p.id === c.id);
-    return `<li><button type="button" data-id="${escapar(c.id)}"${usado ? ' disabled' : ''}><span class="quem"><b>${escapar(c.nome)}</b> <small>${escapar(legenda(c))}</small></span>
-        <span class="juntos">${usado ? `já é pista (${escapar(timeDe(usado.time).nome)})` : jogos(c)}</span>${c.nivel ? `<span class="nivel" data-nivel="${c.nivel}">${NIVEIS[c.nivel]}</span>` : ''}</button></li>`;
+    return `<li><button type="button" data-id="${escapar(c.id)}"${usado ? ' disabled' : ''}><span class="quem">${nomeEmHtml(c)}${estrela(c)}</span>
+        <span class="juntos">${usado ? `já é pista (${escapar(timeDe(usado.time).nome)})` : jogos(c)}</span>${c.nivel ? `<span class="nivel" data-nivel="${c.nivel}">${NIVEIS[c.nivel]}</span>` : ''}</button>${linkDaWikipedia(c)}</li>`;
   }).join('')}</ul></div>`;
   }
   function desenharTimes() {
@@ -132,20 +144,20 @@ export function montarCriacao(raiz, { busca, carreiras, carregarTimes, inicial, 
       const pista = pistas.find((p) => p.time === t.id);
       const cheio = pistas.length >= MAXIMO_DE_PISTAS;
       const ligado = t.id === aberto;
-      return `<li data-time="${escapar(t.id)}"><button type="button" class="time" aria-expanded="${ligado}"${pista || cheio ? ' disabled' : ''}><b>${escapar(t.nome)}</b>
-        <span>${escapar(t.periodo)}</span><em>${pista ? `Pista: ${escapar(pista.nome)}` : `${t.companheiros.length} ${t.companheiros.length === 1 ? 'companheiro' : 'companheiros'}`}</em></button>${ligado ? elenco(t) : ''}</li>`;
+      return `<li data-time="${escapar(t.id)}"><button type="button" class="time" aria-expanded="${ligado}"${pista || cheio ? ' disabled' : ''}>${escudos.imagem(t.id, '')}<b>${escapar(t.nome)}</b>
+        <span>${escapar(t.periodo)}</span><em>${pista ? `Pista: ${escapar(nomeInteiro(pista))}` : `${t.companheiros.length} ${t.companheiros.length === 1 ? 'companheiro' : 'companheiros'}`}</em></button>${ligado ? elenco(t) : ''}</li>`;
     }).join('');
   }
   function desenharPistas() {
     $('#titulo-pistas').textContent = pistas.length ? `${pistas.length} de ${MAXIMO_DE_PISTAS} pistas` : 'Nenhuma pista ainda';
-    $('#pistas').innerHTML = pistas.map((p, k) => `<li class="pista" data-id="${escapar(p.id)}"><span class="num">${k + 1}</span>
-      <span class="quem"><b>${escapar(p.nome)}</b> <small>${escapar(legenda(p))}</small></span><span class="onde">${escapar(timeDe(p.time).nome)}${jogos(p) ? ` · ${jogos(p)}` : ''}</span>
+    $('#pistas').innerHTML = pistas.map((p, k) => `<li class="pista" data-id="${escapar(p.id)}"><span class="num">${k + 1}</span>${escudos.imagem(p.time, '')}
+      <span class="quem">${nomeComLink(p)}</span><span class="onde">${escapar(timeDe(p.time).nome)}${jogos(p) ? ` · ${jogos(p)}` : ''}</span>
       <span class="mexer"><button type="button" data-acao="subir" aria-label="Mostrar ${escapar(p.nome)} antes"${k ? '' : ' disabled'}>↑</button><button type="button" data-acao="descer" aria-label="Mostrar ${escapar(p.nome)} depois"${k < pistas.length - 1 ? '' : ' disabled'}>↓</button><button type="button" data-acao="tirar" aria-label="Tirar ${escapar(p.nome)}">×</button></span></li>`).join('');
   }
   function desenharEnvio() {
     const falta = MINIMO_DE_PISTAS - pistas.length;
     const codigo = falta > 0 ? null : escreverCodigo({ modo: modo(), resposta: misterioso.id, pistas });
-    const outras = codigo ? outrasRespostas({ resposta: misterioso.id, pistas }, arquivos).map((p) => p.nome) : [];
+    const outras = codigo ? outrasRespostas({ resposta: misterioso.id, pistas }, arquivos).map(nomeInteiro) : [];
     $('#outras').hidden = outras.length === 0;
     $('#outras').textContent = outras.length
       ? `Cuidado: ${emLista(outras.length > 4 ? [...outras.slice(0, 3), `mais ${outras.length - 3}`] : outras)} também ${outras.length === 1 ? 'jogou' : 'jogaram'} com todos eles, nesses mesmos times. Só ${misterioso.nome} vale como resposta.` : '';

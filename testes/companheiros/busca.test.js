@@ -47,3 +47,9 @@ test('Enter sem escolher na lista', () => {
   assert.deepEqual(busca.resolver('xyz'), { tipo: 'nenhum', id: null });
   assert.deepEqual(busca.resolver('  '), { tipo: 'vazio', id: null });
 });
+test('nome e apelido digitados juntos', () => {
+  const b = criarBusca([['CR7', 'Cristiano Ronaldo', 1985, [], null], ['R9', 'Ronaldo', 1976, [], 'Fenômeno'], ['R2', 'Ronaldo', 1977, [], 'Guiaro']]);
+  assert.deepEqual(b.sugerir('ronaldo feno').map((p) => p.id), ['R9']);
+  assert.deepEqual(b.resolver('Ronaldo Fenômeno'), { tipo: 'ok', id: 'R9' });
+  assert.equal(b.resolver('ronaldo').tipo, 'ambiguo');
+});

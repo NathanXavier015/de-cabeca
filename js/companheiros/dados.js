@@ -14,6 +14,9 @@ export const carregarIndice = (buscar = fetch, base = BASE) => ler(`${base}indic
 
 export const carregarNomes = async (buscar = fetch, base = BASE) => (await ler(`${base}nomes.json`, buscar)).jogadores;
 
+/** Os times que têm imagem em img/times/. Sem a lista, o jogo segue só com os nomes. */
+export const carregarEscudos = (buscar = fetch, base = BASE) => ler(`${base}escudos.json`, buscar).catch(() => []);
+
 /** O desafio de um dia: { n, data, resposta, pistas } */
 export const carregarDia = async (data, buscar = fetch, base = BASE) => desembaralhar((await ler(`${base}dias/${data}.json`, buscar)).d);
 

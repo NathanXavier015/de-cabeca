@@ -27,7 +27,7 @@ async function acertarNaTerceira(browser, url) {
     const { contexto, page, erros } = await entrar(browser, url, { viewport, opcoes: { permissions: ['clipboard-read', 'clipboard-write'] } });
     assert.match(await texto(page, '.olho'), /5 de janeiro de 2027 · nº 36/i);
     assert.equal(await abertas(page), 1);
-    assert.match(await texto(page, '.pista >> nth=0'), /Anthony Martial 1995/);
+    assert.match(await texto(page, '.pista >> nth=0'), /^1\s*Anthony Martial$/);
     assert.equal(await page.locator('#pistas').getByText('Manchester United').count(), 0, 'o clube fica escondido');
     await chutar(page, 'bruno f');
     assert.equal(await page.locator('#recado[aria-live="polite"]').innerText(), 'Bruno Fernandes não é ele. Pista 2: Ricardo Quaresma.');
@@ -48,6 +48,12 @@ async function acertarNaTerceira(browser, url) {
     assert.equal(await texto(page, 'h1'), 'ERA O CASEMIRO!');
     assert.match(await texto(page, '#como-foi'), /acertou na 3ª pista/);
     assert.match(await texto(page, '.pista >> nth=1'), /Porto · 2014\/15\s*~32 jogos/);
+    assert.match(await texto(page, '.pista >> nth=3'), /Oscar Emboaba/);
+    assert.equal(await page.locator('.pista img.escudo').count(), 4);
+    assert.equal(await page.locator('.pista svg.escudo').count(), 1, 'sem imagem: escudo neutro');
+    assert.equal(await page.locator('main').getByText(/19[89]\d/).count(), 0, 'nenhum ano de nascimento');
+    assert.match(await page.locator('#wikipedia').getAttribute('href'), /GoToLinkedPage.*\/Q1$/);
+    assert.equal(await page.locator('.pista a.nome[target="_blank"]').count(), 5);
     assert.match(await texto(page, '.pista >> nth=4'), /São Paulo · 2011 e 2012\s*53 jogos/);
     assert.ok(!/~53/.test(await texto(page, '.pista >> nth=4')));
     assert.deepEqual([await texto(page, '#sequencia'), await texto(page, '#melhor')], ['1', '1']);
@@ -75,7 +81,13 @@ async function perderTudo(browser, url) {
   assert.equal(await page.locator('.clube').count(), 0);
   await chutar(page, 'danilo');
   assert.equal(await texto(page, '#recado'), 'Danilo não é ele. Última chance, agora com os clubes.');
-  assert.deepEqual(await page.locator('.clube').allInnerTexts(), ['Manchester United', 'Porto', 'Real Madrid', 'Seleção Brasileira', 'São Paulo']);
+  assert.deepEqual(await page.locator('.clube img').evaluateAll((l) => l.map((i) => i.alt)), ['Manchester United', 'Porto', 'Real Madrid', 'Seleção Brasileira']);
+  assert.deepEqual((await page.locator('.clube').allInnerTexts()).map((t) => t.trim()), ['', '', '', '', 'São Paulo'], 'o escudo no lugar do nome; sem imagem, o nome');
+  assert.equal(await page.locator('main a[href*="wiki"]').count(), 0, 'a Wikipédia entregaria os clubes');
+  await page.locator('.clube').nth(1).click();
+  assert.equal(await page.locator('.clube').nth(1).innerText(), 'Porto');
+  assert.equal(await page.locator('.clube').nth(1).getAttribute('aria-expanded'), 'true');
+  await semRolagemLateral(page);
   assert.equal(await texto(page, '#pular'), 'Desistir');
   page.once('dialog', (d) => d.dismiss());
   await page.locator('#pular').click();
@@ -115,7 +127,7 @@ async function sugestoes(browser, url) {
   assert.ok(await campo.evaluate((el) => el === document.activeElement), 'no computador, já pode digitar');
   await campo.pressSequentially('paul');
   assert.equal(await campo.getAttribute('aria-expanded'), 'true');
-  assert.match(await texto(page, '[role="option"] >> nth=0'), /Paulinho\s+José Paulo Bezerra Maciel Júnior · 1988/);
+  assert.match(await texto(page, '[role="option"] >> nth=0'), /^Paulinho\s+José Maciel$/);
   await campo.press('Enter');
   assert.equal(await texto(page, '#recado'), 'Mais de um jogador com esse nome. Escolha na lista.');
   assert.equal(await abertas(page), 1);

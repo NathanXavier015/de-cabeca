@@ -6,15 +6,28 @@
 /* Pistas: uma escalação que vai sendo revelada */
 .pistas { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 6px; }
 .pista {
-  display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 0 10px; align-items: center; min-height: 52px; padding: 8px 14px 8px 8px;
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; min-height: 52px; padding: 8px 14px 8px 8px;
   background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
 }
 .pista .num { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1; text-align: center; color: var(--accent); font-variant-numeric: tabular-nums; }
-.pista:has(.clube, .onde) .num { grid-row: 1 / span 2; }
+.pista:has(.onde) :is(.num, .escudo) { grid-row: 1 / span 2; }
 .pista .quem { min-width: 0; line-height: 1.15; overflow-wrap: anywhere; }
 .pista .quem b { font-family: var(--display); font-weight: 700; font-size: 23px; letter-spacing: .005em; }
 .pista .quem small { color: var(--muted); font-size: 13.5px; }
-.pista .clube { grid-column: 2; font-weight: 600; color: var(--accent); }
+.pista .clube { grid-column: 3; max-width: 46vw; font-weight: 600; font-size: 15px; line-height: 1.15; text-align: right; color: var(--accent); }
+button.clube { display: flex; align-items: center; gap: 8px; margin: -4px -8px -4px 0; padding: 2px 6px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
+button.clube:hover { background: var(--sunk); }
+
+/* Escudos e bandeiras: a sombra fina dá contorno às imagens brancas no fundo claro */
+.escudo { display: block; flex: none; width: 40px; height: 40px; object-fit: contain; filter: var(--escudo-halo) drop-shadow(0 0 .6px rgba(0, 0, 0, .45)); }
+.escudo.neutro { fill: var(--sunk); stroke: var(--muted); stroke-width: 1.2; opacity: .7; }
+
+/* Links para a página do jogador na Wikipédia: o nome ou, onde ele já é botão, um W */
+.nome { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.nome:hover { color: var(--accent); text-decoration-color: currentColor; }
+.wiki { display: inline-grid; place-items: center; border-radius: 999px; color: var(--muted); text-decoration: none; }
+.wiki span { display: grid; place-items: center; width: 21px; height: 21px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font: 600 12px/1 Georgia, "Times New Roman", serif; }
+.wiki:hover span, .wiki:focus-visible span { color: var(--accent); border-color: var(--accent); }
 .pista.fechada { background: transparent; border-style: dashed; min-height: 40px; padding-block: 4px; }
 .pista.fechada .num, .pista.fechada .quem { color: var(--muted); font-size: 15px; }
 .pista.fechada .num { font-size: 18px; }
@@ -49,9 +62,9 @@
 .aviso-novo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
 
 /* Fim */
-.reveladas .pista { grid-template-columns: 34px minmax(0, 1fr) auto; }
-.reveladas .onde { grid-column: 2; color: var(--muted); font-size: 14.5px; }
-.reveladas .juntos { grid-column: 3; grid-row: 1 / span 2; font-family: var(--display); font-weight: 700; font-size: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.reveladas .pista { grid-template-columns: 26px 40px minmax(0, 1fr) auto; }
+.reveladas .onde { grid-column: 3; color: var(--muted); font-size: 14.5px; }
+.reveladas .juntos { grid-column: 4; grid-row: 1 / span 2; font-family: var(--display); font-weight: 700; font-size: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .nota { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
 .share { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 18px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
 @media (max-width: 560px) { .share { grid-template-columns: minmax(0, 1fr); } .share .btn { width: 100%; } }

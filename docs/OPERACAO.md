@@ -79,6 +79,7 @@ Edite `dados/carreiras/excecoes.csv`, uma linha por ajuste. O id do jogador é o
 - `excluir;Q123;;motivo`: sai da pool, mas continua podendo ser companheiro.
 - `ignorar;Q123;;motivo`: sai da base inteira, nem companheiro (jogador de futsal, por exemplo).
 - `renomear;Q123;Fred;motivo`: nome mostrado no jogo.
+- `apelido;Q123;Fenômeno;motivo`: o que aparece ao lado do nome quando outro jogador se chama igual. Sem esta linha, o robô usa o apelido da Wikipédia, o sobrenome ou o nome completo.
 - `separar;Q123;Q456;motivo`: estes dois não foram companheiros.
 - `juntar;Q123;Q456;motivo`: o primeiro time é o mesmo clube que o segundo (o Wikidata separa as fundações de um clube refundado).
 
@@ -99,6 +100,14 @@ O workflow "Preparar desafios" (`.github/workflows/preparar-desafios.yml`) roda 
 O mesmo robô refaz os elencos que a tela "Criar um desafio" usa (`dados/companheiros/times/` e `carreiras.json`). Os desafios criados pelas pessoas não ficam guardados em lugar nenhum: estão inteiros dentro do link. Se um jogador ou time sair da base, os links que dependem dele avisam que não abrem mais.
 
 Dia que já chegou não muda. Dia futuro só é refeito se a base corrigida mostrar uma pista errada ou uma segunda resposta possível.
+
+## Escudos
+Depois dos desafios, o mesmo workflow roda `node robo/atualizar-escudos.js`, que baixa em `img/times/` a imagem dos times que ainda não têm e refaz `dados/companheiros/escudos.json`. Se a imagem não vier, a tela mostra o nome do time e o robô tenta de novo na semana seguinte.
+
+A imagem vem do código do time na ESPN. Para trocar um escudo errado ou dar um a quem não tem, edite `dados/carreiras/escudos.csv` (o `Q...` do time é o do endereço dele em wikidata.org), apague a imagem antiga em `img/times/` e rode o workflow:
+- `Q123;espn;456;Nome`: o time 456 da ESPN.
+- `Q123;commons;Arquivo.svg;Nome`: um arquivo do Wikimedia Commons. Seleção sempre precisa desta linha, com a bandeira.
+- `Q123;nenhum;;Nome`: fica sem imagem.
 
 ## Escolher ou trocar o jogador de um dia
 Edite `dados/companheiros/ajustes.csv` e rode o workflow em Actions, "Preparar desafios", "Run workflow". O jogador é o `Q...` no endereço da página dele em wikidata.org.

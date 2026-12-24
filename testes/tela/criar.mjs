@@ -45,8 +45,17 @@ async function montar(browser, url) {
     await real.locator('.chip', { hasText: '2013/14' }).click();
     assert.equal(await real.locator('.chip[aria-pressed="true"]').innerText(), '2013/14');
     assert.deepEqual((await real.locator('.elenco .quem b').allInnerTexts()).sort(), ['Luka Modrić', 'Pepe'], 'só quem estava naquela temporada');
-    assert.match(umaLinha(await real.locator('.elenco li', { hasText: 'Pepe' }).innerText()), /Pepe 1983 ~\d+ jogos (Médio|Muito fácil)/);
+    assert.match(umaLinha(await real.locator('.elenco li', { hasText: 'Pepe' }).innerText()), /^Pepe ~\d+ jogos (Médio|Muito fácil) W$/);
     await semRolagemLateral(page);
+    assert.equal(await real.locator('.elenco .tambem').count(), 0, 'nenhum deles esteve em outro time dele');
+    await real.locator('.chip', { hasText: 'Todas' }).click();
+    const danilo = real.locator('.elenco li', { hasText: 'Danilo' });
+    assert.equal(await danilo.locator('.estrela').count(), 1);
+    assert.match(umaLinha(await danilo.locator('.tambem').textContent()), /Também jogou com ele em Porto e Seleção Brasileira/);
+    assert.equal(await danilo.locator('.tambem .escudo').count(), 2, 'os escudos dos outros times');
+    assert.equal(await real.locator('.elenco li .estrela').count(), 1);
+    assert.match(await real.locator('.legenda-estrela').innerText(), /mais de um time/);
+    assert.match(await danilo.locator('a.wiki').getAttribute('href'), /\/Q8$/);
     await real.locator('.elenco li button', { hasText: 'Pepe' }).click();
     assert.equal(await real.locator('.time').isDisabled(), true, 'um por time');
     assert.match(await real.locator('.time em').innerText(), /Pista: Pepe/);

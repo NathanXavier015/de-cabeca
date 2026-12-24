@@ -2,16 +2,16 @@
 import { numeroDoDia } from '../../js/companheiros/dias.js';
 import { embaralhar } from '../../js/companheiros/embaralho.js';
 
-const pista = (id, nome, nasc, time, periodo, jogos, exato = false) => ({ id, nome, nasc, idTime: `T-${id}`, time, periodo, jogos, exato });
+const pista = (id, nome, nasc, idTime, time, periodo, jogos, exato = false) => ({ id, nome, nasc, idTime, time, periodo, jogos, exato });
 export const desafioDeTeste = (data) => ({
   n: numeroDoDia(data), data,
   resposta: { id: 'Q1', nome: 'Casemiro', nasc: 1992 },
   pistas: [
-    pista('Q5', 'Anthony Martial', 1995, 'Manchester United', '2022/23 e 2023/24', 24),
-    pista('Q13', 'Ricardo Quaresma', 1983, 'Porto', '2014/15', 32),
-    pista('Q6', 'Pepe', 1983, 'Real Madrid', '2013/14, 2015/16 e 2016/17', 38),
-    pista('Q14', 'Oscar', 1991, 'Seleção Brasileira', '2011 a 2015', 41),
-    pista('Q15', 'Cícero', 1984, 'São Paulo', '2011 e 2012', 53, true),
+    pista('Q5', 'Anthony Martial', 1995, 'Q101', 'Manchester United', '2022/23 e 2023/24', 24),
+    pista('Q13', 'Ricardo Quaresma', 1983, 'Q102', 'Porto', '2014/15', 32),
+    pista('Q6', 'Pepe', 1983, 'Q103', 'Real Madrid', '2013/14, 2015/16 e 2016/17', 38),
+    pista('Q14', 'Oscar', 1991, 'Q104', 'Seleção Brasileira', '2011 a 2015', 41),
+    pista('Q15', 'Cícero', 1984, 'Q105', 'São Paulo', '2011 e 2012', 53, true),
   ],
 });
 export const nomesDeTeste = () => ({
@@ -26,12 +26,13 @@ export const nomesDeTeste = () => ({
     ['Q8', 'Danilo', 1991, [], null],
     ['Q9', 'Marcelo', 1988, [], null],
     ['Q10', 'Fabinho', 1993, [], null],
-    ['Q11', 'Paulinho', 1988, [], 'José Paulo Bezerra Maciel Júnior'],
-    ['Q12', 'Paulinho', 1988, [], 'Paulo Luiz Beraldo Santos'],
+    ['Q11', 'Paulinho', 1988, [], 'José Maciel'],
+    ['Q12', 'Paulinho', 1988, [], 'Paulo Santos'],
+    ['Q14', 'Oscar', 1991, [], 'Emboaba'],
   ],
 });
 export const indiceDeTeste = () => ({ primeiro: '2026-12-01', ultimo: '2027-01-06' });
-// Elencos para a tela de criar: [nome, nascimento, presença, jogos, fama, nome completo?] (robo/companheiros/elencos.js).
+// Elencos para a tela de criar: [nome, nascimento, presença, jogos, fama, apelido ou sobrenome?] (robo/companheiros/elencos.js).
 const time = (nome, calendario, jogadores, torneios) => ({ nome, selecao: Boolean(torneios), calendario, ...(torneios && { torneios }), jogadores });
 export const timesDeTeste = () => ({
   Q101: time('Manchester United', 'europa', {
@@ -56,6 +57,8 @@ export const timesDeTeste = () => ({
     Q1: ['Casemiro', 1992, '2010-2012', { 2010: 18, 2011: 21, 2012: 22 }, 2], Q15: ['Cícero', 1984, '2011-2012', { 2011: 27, 2012: 30 }, 1],
   }),
 });
+/** O São Paulo (Q105) fica sem imagem, para mostrar o que acontece. */
+export const COM_ESCUDO = ['Q101', 'Q102', 'Q103', 'Q104'];
 export const carreirasDeTeste = () => {
   const c = {};
   for (const [id, t] of Object.entries(timesDeTeste())) for (const q of Object.keys(t.jogadores)) (c[q] ??= []).push(id);
@@ -64,6 +67,7 @@ export const carreirasDeTeste = () => {
 export const arquivosDeTeste = () => ({
   'carreiras.json': carreirasDeTeste(),
   ...Object.fromEntries(Object.entries(timesDeTeste()).map(([id, t]) => [`times/${id}.json`, t])),
+  'escudos.json': COM_ESCUDO,
   'indice.json': indiceDeTeste(),
   'nomes.json': nomesDeTeste(),
   ...Object.fromEntries(['2026-12-31', '2027-01-04', '2027-01-05', '2027-01-06'].map((d) => [`dias/${d}.json`, { d: embaralhar(desafioDeTeste(d)) }])),

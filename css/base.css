@@ -61,7 +61,7 @@
 :root {
   --bg: #F7F9F6; --surface: #FFFFFF; --sunk: #EEF2ED; --line: #DDE3DC; --fg: #111612; --muted: #5A645C;
   --accent: #0A6B3C; --accent-soft: #E2F0E7; --neg: #B3261E; --pos: #0A7A41;
-  --warn: #8A5A00; --warn-soft: #FBF1DA; --escudo-halo: drop-shadow(0 0 0 transparent);
+  --warn: #8A5A00; --warn-soft: #FBF1DA; --estrela: #B87A00; --escudo-halo: drop-shadow(0 0 0 transparent);
   --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
   --body: "Barlow", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
@@ -69,7 +69,7 @@
   :root {
     --bg: #0E1310; --surface: #151B17; --sunk: #1B231E; --line: #29332C; --fg: #E9EFEA; --muted: #9BA89F;
     --accent: #43C27F; --accent-soft: #18301F; --neg: #FF8A80; --pos: #5BD08F;
-    --warn: #E3BD4C; --warn-soft: #2A2410;
+    --warn: #E3BD4C; --warn-soft: #2A2410; --estrela: #F2C94C;
     --escudo-halo: drop-shadow(0 0 1px rgba(255,255,255,.75)) drop-shadow(0 0 2px rgba(255,255,255,.35));
     color-scheme: dark;
   }

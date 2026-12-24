@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { companheirosNoTime, montarDesafio, nivelDaPista, outrasRespostas } from '../../js/companheiros/criacao.js';
+import { companheirosNoTime, montarDesafio, nivelDaPista, marcarRepetidos, outrasRespostas } from '../../js/companheiros/criacao.js';
 import { montarElencos } from '../../robo/companheiros/elencos.js';
 import { mundo } from '../robo/companheiros/mundo.js';
 
@@ -87,4 +87,13 @@ test('avisa quem mais serviria de resposta', () => {
   m.por('FORA_DA_POOL', { T1, T3, S }, {}, { naPool: false });
   m.por('QUASE', { T1, T3 }, {});
   assert.deepEqual(outrasRespostas(codigo, times(m)).map((p) => p.id), ['IGUAL'], 'só quem dá para chutar');
+});
+test('quem jogou com o misterioso em mais de um time leva a lista dos outros', () => {
+  const times = [
+    { id: 'T1', companheiros: [{ id: 'A' }, { id: 'B' }] },
+    { id: 'T2', companheiros: [{ id: 'A' }] },
+    { id: 'S', companheiros: [{ id: 'A' }, { id: 'C' }] },
+  ];
+  marcarRepetidos(times);
+  assert.deepEqual(times.map((t) => t.companheiros.map((c) => c.tambem)), [[['T2', 'S'], []], [['T1', 'S']], [['T1', 'T2'], []]]);
 });

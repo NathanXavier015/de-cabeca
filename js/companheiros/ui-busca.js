@@ -1,8 +1,6 @@
 // Campo de jogador com lista de sugestões (padrão "combobox"): setas, Enter, Esc, clique ou toque.
 import { escapar, temTeclado } from '../comum/tela.js';
 
-const legenda = (p) => [p.detalhe, p.nasc].filter(Boolean).join(' · ');
-
 /**
  * Monta o campo dentro de `raiz` (substitui o conteúdo).
  * @param {HTMLElement} raiz
@@ -35,7 +33,7 @@ export function montarBusca(raiz, { busca, rotulo, botao, aoEscolher, aoFalhar }
   }
   function mostrar(pessoas) {
     opcoes = pessoas;
-    lista.innerHTML = pessoas.map((p, k) => `<li id="sugestao-${k}" role="option" aria-selected="false" data-id="${escapar(p.id)}"><span>${escapar(p.nome)}</span> <small>${escapar(legenda(p))}</small></li>`).join('');
+    lista.innerHTML = pessoas.map((p, k) => `<li id="sugestao-${k}" role="option" aria-selected="false" data-id="${escapar(p.id)}"><span>${escapar(p.nome)}</span>${p.detalhe ? ` <small>${escapar(p.detalhe)}</small>` : ''}</li>`).join('');
     lista.hidden = pessoas.length === 0;
     campo.setAttribute('aria-expanded', String(pessoas.length > 0));
     marcar(-1);
