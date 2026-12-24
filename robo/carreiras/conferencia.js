@@ -38,7 +38,7 @@ export function ligarAtletas(atletas, perfis, anotados) {
 function* cadaElenco(elencos) {
   for (const [liga, temporadas] of Object.entries(elencos)) {
     for (const [temporada, times] of Object.entries(temporadas)) {
-      for (const [idTime, { j }] of Object.entries(times)) yield { chave: `${liga} ${idTime}`, temporada: Number(temporada), jogos: j };
+      for (const [idTime, { j }] of Object.entries(times)) yield { liga, chave: `${liga} ${idTime}`, temporada: Number(temporada), jogos: j };
     }
   }
 }
@@ -65,15 +65,18 @@ export function ligarTimes(elencos, atletas, passagens) {
   return ligados;
 }
 
-/** Junta os elencos num índice de consulta: jogos por jogador, time e temporada, e que elencos estão completos. */
-export function montarProvas(elencos, atletas, times) {
+/**
+ * Junta os elencos num índice de consulta: jogos por jogador, time e temporada, e que elencos estão completos.
+ * @param {(liga: string) => boolean} provaAusencia  o elenco dessa liga serve para dizer que alguém não estava lá?
+ */
+export function montarProvas(elencos, atletas, times, provaAusencia = () => true) {
   const jogosDe = new Map();
   const completos = new Set();
   const comFicha = new Set(atletas.values());
-  for (const { chave, temporada, jogos } of cadaElenco(elencos)) {
+  for (const { liga, chave, temporada, jogos } of cadaElenco(elencos)) {
     const time = times.get(chave);
     if (!time) continue;
-    if (Object.values(jogos).filter((n) => n > 0).length >= ELENCO_COMPLETO) completos.add(`${time} ${temporada}`);
+    if (provaAusencia(liga) && Object.values(jogos).filter((n) => n > 0).length >= ELENCO_COMPLETO) completos.add(`${time} ${temporada}`);
     for (const [idAtleta, n] of Object.entries(jogos)) {
       const q = atletas.get(idAtleta);
       if (!q) continue;

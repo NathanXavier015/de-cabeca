@@ -1,0 +1,97 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { montarPool, nomeDeFutebol, nomeDeTime, tipoDoTime } from '../../../robo/carreiras/pool.js';
+import { lerExcecoes } from '../../../robo/carreiras/excecoes.js';
+
+test('nome de futebol: o título em português, sem o registro completo', () => {
+  assert.equal(nomeDeFutebol({ titulo: 'Ronaldinho Gaúcho', en: 'Ronaldinho' }), 'Ronaldinho Gaúcho');
+  assert.equal(nomeDeFutebol({ titulo: 'Frederico Chaves Guedes', ptbr: 'Frederico Chaves Guedes', en: 'Fred' }), 'Fred');
+  assert.equal(nomeDeFutebol({ titulo: 'Dida (futebolista)', pt: 'Nelson de Jesus Silva', en: 'Dida' }), 'Dida');
+  assert.equal(nomeDeFutebol({ titulo: 'Kevin De Bruyne', en: 'Kevin De Bruyne' }), 'Kevin De Bruyne');
+  assert.equal(nomeDeFutebol({ titulo: null, ptbr: null, pt: null, en: 'Joe Bloggs' }), 'Joe Bloggs');
+  assert.equal(nomeDeFutebol({ titulo: null }), null);
+});
+test('time adulto, seleção ou nenhum dos dois', () => {
+  assert.equal(tipoDoTime({ en: 'Clube Atlético Mineiro' }), 'clube');
+  assert.equal(tipoDoTime({ en: "Brazil men's national football team", ptbr: 'Seleção Brasileira de Futebol' }), 'selecao');
+  for (const en of ['Brazil national under-20 football team', 'FC Barcelona Atlètic', 'Real Madrid Castilla', 'Bayern Munich II', 'Manchester United F.C. Reserves and Academy', "Brazil women's national football team", 'Chelsea F.C. Academy', 'Brazil Olympic football team', 'Sevilla Atlético', 'FC Porto B', 'PSV U21']) assert.equal(tipoDoTime({ en }), null, en);
+  assert.equal(tipoDoTime({ en: null, pt: 'Seleção Brasileira de Futebol Sub-20' }), null);
+  assert.equal(tipoDoTime({ en: null, pt: 'Seleção Italiana de Futebol' }), 'selecao');
+  assert.equal(tipoDoTime({}), null);
+});
+test('nome de time: o da ESPN quando há; seleção sem "de Futebol"', () => {
+  assert.equal(nomeDeTime({ ptbr: 'Clube Atlético Mineiro' }, 'clube', 'Atlético-MG'), 'Atlético-MG');
+  assert.equal(nomeDeTime({ ptbr: 'Seleção Brasileira de Futebol Masculino' }, 'selecao', 'Brazil'), 'Seleção Brasileira');
+  assert.equal(nomeDeTime({ pt: 'Manchester City Football Club' }, 'clube'), 'Manchester City');
+  assert.equal(nomeDeTime({ en: 'A.C. Milan' }, 'clube'), 'A.C. Milan');
+});
+test('exceções: lê ações conhecidas e recusa linha inválida dizendo qual', () => {
+  const e = lerExcecoes('﻿# comentário\nacao;jogador;valor;motivo\nincluir;Q1;;faltava\nexcluir;Q2;;é outro\nrenomear;Q3;Fred;\nseparar;Q4;Q5;nunca jogaram juntos\n');
+  assert.deepEqual(e, { incluir: new Set(['Q1']), excluir: new Set(['Q2']), nomes: new Map([['Q3', 'Fred']]), separados: ['Q4|Q5'] });
+  assert.throws(() => lerExcecoes('apagar;Q1;;'), /linha 1/);
+  assert.throws(() => lerExcecoes('separar;Q1;;'), /linha 1/);
+});
+
+// Mundo de mentira: 4 clubes; A joga nos quatro, cada um dos demais em parte deles.
+const p = (time, ini, fim, jogos = 40) => ({ time, ini, fim, mesIni: null, mesFim: null, jogos });
+const mundo = (extra = {}) => ({
+  hoje: '2026-12-23',
+  universo: new Map([['A', { titulo: 'Craque A', idiomas: 50 }], ['B', { titulo: 'Craque B', idiomas: 40 }], ['C', { titulo: 'Craque C', idiomas: 30 }], ['D', { titulo: 'Júlio César (goleiro)', idiomas: 20 }], ['E', { titulo: 'Júlio César (zagueiro)', idiomas: 16 }], ['Z', { titulo: 'Longe Daqui', idiomas: 15 }]]),
+  perfis: new Map([['A', { ano: 1980 }], ['B', { ano: 1981 }], ['C', { ano: 1982 }], ['D', { ano: 1979 }], ['E', { ano: 1963 }], ['Z', { ano: 1990 }]].map(([q, x]) => [q, { ptbr: null, pt: null, en: null, nascimento: null, ...x }])),
+  passagens: new Map([
+    ['A', [p('T1', 2000, 2002), p('T2', 2002, 2004), p('T3', 2004, 2006), p('S', 2000, 2008)]],
+    ['B', [p('T1', 2000, 2003), p('T9', 2003, 2010)]],
+    ['C', [p('T2', 2000, 2005), p('T3', 2005, 2010), p('T4', 2010, 2012)]],
+    ['D', [p('T2', 2002, 2004), p('T4', 2004, 2012), p('S', 2001, 2007)]],
+    ['E', [p('T3', 1985, 1990)]],
+    ['Z', [p('T8', 2010, 2012), p('T7', 2012, 2014), p('T6', 2014, 2016)]],
+  ]),
+  torneios: new Map(),
+  times: new Map([...['T1', 'T2', 'T3', 'T4', 'T6', 'T7', 'T8', 'T9'].map((t) => [t, { ptbr: `Clube ${t}`, pt: null, en: null, pais: 'Q29' }]), ['S', { ptbr: 'Seleção Brasileira de Futebol', pt: null, en: "Brazil national football team", pais: 'Q155' }]]),
+  apelidos: new Map([['A', ['O Craque', 'Craque A']]]),
+  leitura: { noites: ['n'], jogadores: { A: [5, 10], C: [4, 9], B: [3, 8] } },
+  premios: { D: ['bola-de-prata'], B: ['chuteira-de-ouro'] },
+  elencos: {}, atletas: {}, anotados: new Map(),
+  excecoes: lerExcecoes(''),
+  cortes: { lidos: 2, recentes: 1, famosos: 1, times: 3, pista: 3000 },
+  ...extra,
+});
+
+test('pool: fama ou prêmio, com 3 times; os outros seguem como companheiros', () => {
+  const { pool, jogadores, times } = montarPool(mundo());
+  assert.deepEqual(pool.jogadores.map((j) => [j.id, j.motivos]), [['A', ['lido-no-brasil', 'lido-recentemente', 'famoso-no-mundo']], ['C', ['lido-no-brasil']], ['D', ['bola-de-prata']]]);
+  assert.ok(jogadores.jogadores.B, 'premiado com 2 times fica fora da pool, mas é companheiro');
+  assert.equal(jogadores.jogadores.Z, undefined, 'quem não passou por time da pool não é publicado');
+  assert.deepEqual(jogadores.jogadores.B, { n: 'Craque B', a: 1981, f: 3, p: { T1: '2000-2002' } });
+  assert.deepEqual(times.S, { nome: 'Seleção Brasileira', selecao: true });
+  assert.equal(times.T9, undefined);
+  assert.equal(pool.atualizado_em, '2026-12-23');
+});
+test('pistas: quantos times diferentes têm um companheiro próprio', () => {
+  const a = montarPool(mundo()).pool.jogadores[0];
+  assert.equal(a.pistas, 3, 'T1 com B, T2 ou T3 com C, seleção ou T2 com D');
+});
+test('nomes aceitos: apelidos sem repetir; homônimos se distinguem pelo id e pelo nascimento', () => {
+  const { pool, jogadores } = montarPool(mundo());
+  assert.deepEqual(pool.jogadores[0].outros, ['O Craque']);
+  assert.deepEqual([jogadores.jogadores.D.n, jogadores.jogadores.D.a], ['Júlio César', 1979]);
+  assert.deepEqual([jogadores.jogadores.E.n, jogadores.jogadores.E.a], ['Júlio César', 1963]);
+});
+test('exceções incluem, excluem, renomeiam e separam', () => {
+  const { pool, jogadores } = montarPool(mundo({ excecoes: lerExcecoes('incluir;Z;;\nexcluir;C;;\nrenomear;A;Bruxo;\nseparar;A;B;') }));
+  assert.deepEqual(pool.jogadores.map((j) => [j.id, j.nome]), [['A', 'Bruxo'], ['D', 'Júlio César'], ['Z', 'Longe Daqui']]);
+  assert.ok(pool.jogadores[0].outros.includes('Craque A'));
+  assert.deepEqual(jogadores.separados, ['A|B']);
+  assert.equal(pool.jogadores[0].pistas, 2);
+});
+test('convocados do mesmo torneio na ESPN são companheiros de seleção mesmo com poucos jogos', () => {
+  const m = mundo();
+  m.passagens.set('B', [...m.passagens.get('B'), p('S', 2002, 2002, 2)]);
+  m.elencos = { 'fifa.world': { 2002: { 205: { n: 'Brazil', j: { 1: 5, 2: 0, 3: 3 } } } } };
+  m.atletas = { 1: ['a', null], 2: ['b', null], 3: ['d', null] };
+  m.anotados = new Map([['1', 'A'], ['2', 'B'], ['3', 'D']]);
+  const { jogadores } = montarPool(m);
+  assert.equal(jogadores.jogadores.B.p.S, undefined, 'dois votos com jogos não bastam para ligar a seleção');
+  m.elencos['fifa.world'][2002][205].j[2] = 1;
+  assert.equal(montarPool(m).jogadores.jogadores.B.p.S, 's:fifa.world-2002');
+});

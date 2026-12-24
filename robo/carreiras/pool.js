@@ -1,0 +1,141 @@
+// Monta os arquivos publicados: quem está na pool, onde cada jogador esteve e quantas pistas isso rende.
+import { companheirosDe, criarElencos, maximoDePistas } from '../../js/comum/companheiros.js';
+import { ligarAtletas, ligarTimes, montarProvas, conferir } from './conferencia.js';
+import { FAMOSOS_NO_MUNDO, LIDOS_NO_BRASIL, LIDOS_RECENTES, LIGAS_ESPN, PISTA_CONHECIDA, TIMES_MINIMOS, TORNEIOS_ESPN } from './config.js';
+import { ordenar } from './leitura.js';
+import { calendarioDe, escreverPresenca, presencaNaSelecao, presencasDoClube } from './presenca.js';
+
+const CORTES = { lidos: LIDOS_NO_BRASIL, recentes: LIDOS_RECENTES, famosos: FAMOSOS_NO_MUNDO, times: TIMES_MINIMOS, pista: PISTA_CONHECIDA };
+
+const NAO_ADULTO = /under[- ]?\d+|\bsub[- ]?\d+|\bU-?\d\d\b|\byouth\b|\bjuniors? team\b|olympic|ol[ií]mpic|academy|reserves?\b|\bwomen|\bfemin|\bB$| II$|castilla|atl[eè]tic$|sevilla atl[eé]tico|juvenil|\bamateur/i;
+
+/** 'clube', 'selecao' ou null (categoria de base, time B, feminino, sem nome). */
+export function tipoDoTime({ ptbr, pt, en } = {}) {
+  const nomes = [en, ptbr, pt].filter(Boolean);
+  if (nomes.length === 0 || nomes.some((n) => NAO_ADULTO.test(n))) return null;
+  return nomes.some((n) => /\bnational\b.*\bteam\b|^sele[cç][aã]o\b.*\bfutebol\b/i.test(n)) ? 'selecao' : 'clube';
+}
+
+const semParenteses = (s) => s.replace(/\s*\([^)]*\)\s*$/, '').trim();
+const contar = (s) => s.split(/\s+/).length;
+
+/** Os títulos em português às vezes são o nome de registro ("Frederico Chaves Guedes"); nesses casos o inglês traz o apelido. */
+export function nomeDeFutebol({ titulo = null, ptbr = null, pt = null, en = null }) {
+  const base = titulo ?? ptbr ?? pt ?? en;
+  if (!base) return null;
+  const nome = semParenteses(base);
+  const ingles = en ? semParenteses(en) : null;
+  return ingles && contar(nome) >= 3 && contar(ingles) < contar(nome) ? ingles : nome;
+}
+
+const GENERICO = /\s+(football club|futebol clube|f\.?c\.?|c\.?f\.?|a\.?f\.?c\.?|s\.?c\.?)$/i;
+
+export function nomeDeTime({ ptbr = null, pt = null, en = null }, tipo, espn = null) {
+  const rotulo = semParenteses(ptbr ?? pt ?? en);
+  if (tipo === 'selecao') return rotulo.replace(/\s+de futebol.*$/i, '');
+  return espn ?? rotulo.replace(GENERICO, '');
+}
+
+/**
+ * @param {Object} d  tudo o que foi coletado: { hoje, universo, perfis, passagens, torneios, times, apelidos, leitura, premios,
+ *   elencos, atletas, anotados, excecoes, cortes? }  (premios: { id: motivos[] }; anotados: id da ESPN -> id do Wikidata)
+ * @returns {{ pool: Object, jogadores: Object, times: Object }}  conteúdo de pool.json, jogadores.json e times.json
+ */
+export function montarPool(d) {
+  const cortes = { ...CORTES, ...d.cortes };
+  const ano = Number(d.hoje.slice(0, 4));
+  const tipos = new Map([...d.times].map(([t, r]) => [t, tipoDoTime(r)]));
+  const clubes = { has: (t) => tipos.get(t) === 'clube' };
+  const nomeDe = (q) => d.excecoes.nomes.get(q) ?? nomeDeFutebol({ ...d.universo.get(q), ...d.perfis.get(q) }) ?? q;
+
+  // ---- Conferência com a ESPN ----
+  const fichas = new Map([...d.perfis].map(([q, p]) => [q, { nomes: [d.universo.get(q)?.titulo, p.ptbr, p.pt, p.en], nascimento: p.nascimento }]));
+  const atletas = ligarAtletas(d.atletas, fichas, d.anotados);
+  const timesEspn = ligarTimes(d.elencos, atletas, d.passagens);
+  const ligaPorSlug = new Map(LIGAS_ESPN.map((l) => [l.slug, l]));
+  const calendarioDaLiga = new Map();
+  const nomeEspn = new Map();
+  for (const [chave, time] of timesEspn) {
+    const [slug, idTime] = chave.split(' ');
+    if (ligaPorSlug.has(slug)) calendarioDaLiga.set(time, ligaPorSlug.get(slug).calendario);
+    const nomes = Object.entries(d.elencos[slug]).sort((a, b) => b[0] - a[0]).map(([, times]) => times[idTime]?.n).filter(Boolean);
+    if (nomes.length && !nomeEspn.has(time)) nomeEspn.set(time, nomes[0]);
+  }
+  const semTorneios = Object.fromEntries(Object.entries(d.elencos).filter(([slug]) => !TORNEIOS_ESPN.includes(slug)));
+  const provas = montarProvas(semTorneios, atletas, timesEspn, (slug) => ligaPorSlug.get(slug)?.ausencia !== false);
+  const convocacoes = new Map(); // "jogador time" -> torneios na ESPN
+  for (const slug of TORNEIOS_ESPN) {
+    for (const [edicao, times] of Object.entries(d.elencos[slug] ?? {})) {
+      for (const [idTime, { j }] of Object.entries(times)) {
+        const time = timesEspn.get(`${slug} ${idTime}`);
+        if (tipos.get(time) !== 'selecao') continue;
+        for (const idAtleta of Object.keys(j)) {
+          const chave = `${atletas.get(idAtleta)} ${time}`;
+          convocacoes.set(chave, [...(convocacoes.get(chave) ?? []), `${slug}-${edicao}`]);
+        }
+      }
+    }
+  }
+
+  // ---- Onde cada um esteve ----
+  const presencas = new Map();
+  for (const [q, passagens] of d.passagens) {
+    const nascimento = d.perfis.get(q)?.ano ?? null;
+    const p = {};
+    for (const time of new Set(passagens.map((s) => s.time))) {
+      const tipo = tipos.get(time);
+      if (!tipo) continue;
+      let texto;
+      if (tipo === 'selecao') {
+        texto = presencaNaSelecao(passagens, time, { torneios: [...(d.torneios.get(q) ?? []), ...(convocacoes.get(`${q} ${time}`) ?? [])], hoje: ano, nascimento });
+      } else {
+        const calendario = calendarioDe({ pais: d.times.get(time).pais, liga: calendarioDaLiga.get(time) });
+        texto = escreverPresenca(conferir(presencasDoClube(passagens, time, { calendario, clubes, hoje: ano, nascimento }), q, time, provas));
+      }
+      if (texto) p[time] = texto;
+    }
+    if (Object.keys(p).length) presencas.set(q, p);
+  }
+
+  // ---- Fama e pool ----
+  const jogadoresDeFutebol = (ids) => ids.filter((q) => presencas.has(q) && d.universo.has(q));
+  const { geral, recente } = ordenar(d.leitura);
+  const lidos = jogadoresDeFutebol(geral);
+  const lidosAgora = jogadoresDeFutebol(recente);
+  const porIdiomas = jogadoresDeFutebol([...d.universo.keys()]).sort((a, b) => d.universo.get(b).idiomas - d.universo.get(a).idiomas || (a < b ? -1 : 1));
+  const fama = new Map([...new Set([...lidos, ...porIdiomas])].map((q, k) => [q, k + 1]));
+
+  const motivos = new Map();
+  const motivar = (ids, motivo) => { for (const q of ids) motivos.set(q, [...(motivos.get(q) ?? []), motivo]); };
+  motivar(lidos.slice(0, cortes.lidos), 'lido-no-brasil');
+  motivar(lidosAgora.slice(0, cortes.recentes), 'lido-recentemente');
+  motivar(porIdiomas.slice(0, cortes.famosos), 'famoso-no-mundo');
+  for (const [q, lista] of Object.entries(d.premios)) for (const m of lista) motivar([q], m);
+  motivar(d.excecoes.incluir, 'incluido-a-mao');
+  const naPool = [...motivos.keys()].filter((q) => presencas.has(q) && !d.excecoes.excluir.has(q)
+    && (d.excecoes.incluir.has(q) || Object.keys(presencas.get(q)).length >= cortes.times))
+    .sort((a, b) => fama.get(a) - fama.get(b));
+
+  // ---- Publicados: a pool e quem passou pelos times dela ----
+  const timesDaPool = new Set(naPool.flatMap((q) => Object.keys(presencas.get(q))));
+  const jogadores = {};
+  for (const [q, p] of [...presencas].sort((a, b) => fama.get(a[0]) - fama.get(b[0]))) {
+    const comuns = Object.entries(p).filter(([t]) => timesDaPool.has(t));
+    if (comuns.length) jogadores[q] = { n: nomeDe(q), a: d.perfis.get(q)?.ano ?? null, f: fama.get(q), p: Object.fromEntries(comuns) };
+  }
+  const base = { separados: d.excecoes.separados, jogadores };
+
+  const membros = new Set(naPool);
+  const elencos = criarElencos(jogadores);
+  const pool = naPool.map((q) => {
+    const conhecidos = companheirosDe(q, base, elencos).map(({ time, ids }) => ({ time, ids: ids.filter((x) => membros.has(x) || jogadores[x].f <= cortes.pista) }));
+    const nome = nomeDe(q);
+    const { ptbr, pt, en, ano: nasc } = d.perfis.get(q) ?? {};
+    const outros = [d.universo.get(q)?.titulo, ptbr, pt, en, ...(d.apelidos.get(q) ?? [])].filter(Boolean).map(semParenteses);
+    return { id: q, nome, nasc: nasc ?? null, outros: [...new Set(outros)].filter((n) => n && n !== nome), motivos: motivos.get(q), pistas: maximoDePistas(conhecidos) };
+  });
+
+  const times = {};
+  for (const t of [...timesDaPool].sort()) times[t] = { nome: nomeDeTime(d.times.get(t), tipos.get(t), nomeEspn.get(t) ?? null), selecao: tipos.get(t) === 'selecao' };
+  return { pool: { atualizado_em: d.hoje, jogadores: pool }, jogadores: { atualizado_em: d.hoje, ...base }, times };
+}

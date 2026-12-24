@@ -4,7 +4,8 @@ const LOTE = 250;
 const LOTE_TITULOS = 400;
 const PARALELAS = 4;
 
-const FUTEBOLISTA = '?q wdt:P106 wd:Q937857 ; wdt:P21 wd:Q6581097 .';
+// p:/ps: em vez de wdt:, que só vê a profissão "preferida": Lothar Matthäus e outros viraram técnicos e sumiriam.
+const FUTEBOLISTA = '?q p:P106/ps:P106 wd:Q937857 ; wdt:P21 wd:Q6581097 .';
 const COPA_DO_MUNDO = 'wd:Q19317';
 const BRASIL = 'wd:Q83459';
 // Torneios de seleções que servem de prova de convivência: Copa, Euro, Copa América, Confederações, Copa Africana,
@@ -178,10 +179,16 @@ export function criarWikidata({
     async convocados() {
       const [brasil, campeoes] = await Promise.all([
         consultar('convocados', `SELECT DISTINCT ?q WHERE { ?q wdt:P54 ${BRASIL} ; wdt:P1344 ?e . ?e wdt:P3450 ${COPA_DO_MUNDO} . }`),
-        consultar('campeões', `SELECT DISTINCT ?q WHERE { ?e wdt:P3450 ${COPA_DO_MUNDO} ; wdt:P1346 ?s . ?q wdt:P1344 ?e ; wdt:P54 ?s ; wdt:P106 wd:Q937857 . }`),
+        consultar('campeões', `SELECT DISTINCT ?q WHERE { ?e wdt:P3450 ${COPA_DO_MUNDO} ; wdt:P1346 ?s . ?q wdt:P1344 ?e ; wdt:P54 ?s . ${FUTEBOLISTA} }`),
       ]);
       const lista = (linhas) => linhas.map((l) => id(texto(l, 'q'))).filter(Boolean);
       return { brasil: lista(brasil), campeoes: lista(campeoes) };
+    },
+
+    /** id do atleta na ESPN -> id, onde o Wikidata informa */
+    async idsEspn() {
+      const linhas = await consultar('ids da ESPN', `SELECT ?q ?e WHERE { ?q wdt:P3681 ?e . ${FUTEBOLISTA} }`);
+      return new Map(linhas.map((l) => [texto(l, 'e'), id(texto(l, 'q'))]).filter(([, q]) => q));
     },
 
     /** id -> outros nomes em português ("Fenômeno", "Reizinho do Parque") */

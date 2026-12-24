@@ -75,3 +75,9 @@ test('títulos da Wikipédia viram ids, com aspas e apóstrofos', async () => {
   assert.match(pedidos[0].consulta, /"O \\"Rei\\""@en/);
   assert.match(pedidos[0].consulta, /<https:\/\/en\.wikipedia\.org\/>/);
 });
+test('jogador que virou técnico (profissão preferida: treinador) continua sendo achado', async () => {
+  const { wd, pedidos } = fonte(() => resposta([]));
+  await wd.universo();
+  await wd.porTitulos('en', ['Lothar Matthäus']);
+  assert.ok(pedidos.every((p) => p.consulta.includes('p:P106/ps:P106 wd:Q937857') && !p.consulta.includes('wdt:P106')));
+});
