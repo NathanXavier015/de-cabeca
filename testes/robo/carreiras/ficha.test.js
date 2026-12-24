@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { lerFicha, modeloDeClube, unirPassagens } from '../../../robo/carreiras/ficha.js';
+import { lerFicha as ler, modeloDeClube, unirPassagens } from '../../../robo/carreiras/ficha.js';
 
+// Os rótulos (nome que a ficha mostra) têm teste próprio.
+const lerFicha = (...a) => { const f = ler(...a); return { ...f, passagens: f.passagens.map(({ rotulo, ...x }) => x) }; };
 const s = (alvo, ini, fim, jogos, emprestimo = false) => ({ alvo, ini, fim, jogos, emprestimo });
 
 test('ficha em inglês: clubes, empréstimo, seleção; base e texto fora da ficha não entram', () => {
@@ -67,9 +69,9 @@ test('listas desencontradas: anos e clubes que não casam um a um são ignorados
   assert.deepEqual(f('2000<br>2001<br>', '[[A]]<br>[[B]]', '10<br>20'), [['A', 10], ['B', 20]]);
 });
 test('modelo de clube: o artigo para onde aponta', () => {
-  assert.equal(modeloDeClube('[[Clube de Regatas do Flamengo|{{{1|Flamengo}}}]]<noinclude>[[Categoria:X]]</noinclude>'), 'Clube de Regatas do Flamengo');
-  assert.equal(modeloDeClube('{{Futebol/Clube|bandeira=BRA|[[Uberlândia Esporte Clube]]}}'), 'Uberlândia Esporte Clube');
-  assert.equal(modeloDeClube('[[Imagem:Flag.svg|20px]] [[Goiás Esporte Clube|Goiás]]'), 'Goiás Esporte Clube');
+  assert.equal(modeloDeClube('[[Clube de Regatas do Flamengo|{{{1|Flamengo}}}]]<noinclude>[[Categoria:X]]</noinclude>').alvo, 'Clube de Regatas do Flamengo');
+  assert.equal(modeloDeClube('{{Futebol/Clube|bandeira=BRA|[[Uberlândia Esporte Clube]]}}').alvo, 'Uberlândia Esporte Clube');
+  assert.equal(modeloDeClube('[[Imagem:Flag.svg|20px]] [[Goiás Esporte Clube|Goiás]]').alvo, 'Goiás Esporte Clube');
   assert.equal(modeloDeClube('nada'), null);
 });
 
@@ -86,4 +88,10 @@ test('o que falta na ficha principal vem das outras: jogos e meses', () => {
   const en = [p('T1', 2000, 2002, 33)];
   const wikidata = [p('T2', 2002, 2004, 7, { mesIni: 8, mesFim: 1 }), p('T1', 2005, 2006, 99)];
   assert.deepEqual(unirPassagens({ en, pt, wikidata, brasileiro: true }), [p('T1', 2000, 2002, 33), p('T2', 2002, 2004, 7, { mesIni: 8, mesFim: 1 })]);
+});
+test('rótulo: o nome curto que a ficha ou o modelo mostra para o time', () => {
+  const f = ler("{{Info/Futebol|ano1=2000|clube1=[[FC Dynamo Kyiv|Dínamo de Kiev]]|ano2=2001|clube2={{Futebol Santos}}|ano3=2002|clube3=[[Grêmio (futebol)]]}}", 'pt');
+  assert.deepEqual(f.passagens.map((x) => x.rotulo), ['Dínamo de Kiev', null, 'Grêmio']);
+  assert.equal(modeloDeClube('[[Clube de Regatas do Flamengo|{{{1|Flamengo}}}]]').rotulo, 'Flamengo');
+  assert.equal(modeloDeClube('{{Bandeira|X}} [[Sport Lisboa e Benfica|<span>Benfica</span>]]').rotulo, 'Benfica');
 });

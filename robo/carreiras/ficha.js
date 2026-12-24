@@ -69,17 +69,22 @@ function jogos(bruto = '') {
 }
 
 const NAO_ARTIGO = /^:?(?:file|image|ficheiro|imagem|arquivo|categoria|category):/i;
-const primeiroArtigo = (texto) => {
-  for (const [, titulo] of texto.matchAll(/\[\[([^\]|#]+)/g)) {
+const textoPuro = (s) => s.replace(/\{\{[^{}|]*\|([^{}|]*)\}\}/g, '$1').replace(/<[^>]*>/g, ' ').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/'{2,}|\{\{[^{}]*\}\}/g, '').replace(/\s+/g, ' ').trim();
+
+// Primeiro link para um artigo: { alvo: título, rotulo: texto que a página mostra }.
+function primeiroLink(texto) {
+  for (const [, titulo, mostrado] of texto.matchAll(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?/g)) {
     if (NAO_ARTIGO.test(titulo)) continue;
     const limpo = titulo.replace(/_/g, ' ').trim();
-    return limpo ? copiar(limpo[0].toUpperCase() + limpo.slice(1)) : null;
+    if (!limpo) return null;
+    const rotulo = textoPuro((mostrado ?? '').replace(/\{\{\{[^{}|]*\|([^{}]*)\}\}\}/g, '$1')) || limpo.replace(/\s*\([^)]*\)$/, '');
+    return { alvo: copiar(limpo[0].toUpperCase() + limpo.slice(1)), rotulo: copiar(rotulo) };
   }
   return null;
-};
+}
 
-/** Artigo do clube a que um modelo como {{Futebol Flamengo}} leva. */
-export const modeloDeClube = primeiroArtigo;
+/** Artigo e nome curto do clube a que um modelo como {{Futebol Flamengo}} leva: { alvo, rotulo } ou null. */
+export const modeloDeClube = primeiroLink;
 
 const separar = (lista) => (lista ?? '').replace(/(?:\s*<br\s*\/?>\s*)+$/i, '').split(/<br\s*\/?>/i);
 
@@ -94,14 +99,12 @@ function* linhasDaFicha(p, { numerados, listas }) {
   }
 }
 
-const textoPuro = (s) => s.replace(/\{\{[^{}|]*\|([^{}|]*)\}\}/g, '$1').replace(/<[^>]*>/g, ' ').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/'{2,}|\{\{[^{}]*\}\}/g, '').replace(/\s+/g, ' ').trim();
-
 /**
  * Nome de futebol e passagens da ficha. `alvo` é o título do artigo do time ou, em português, o do modelo
- * ("Predefinição:Futebol Flamengo").
+ * ("Predefinição:Futebol Flamengo"); `rotulo`, o nome que a ficha mostra para ele (null no caso do modelo).
  * @param {string} texto  wikitexto do artigo
  * @param {'en'|'pt'} wiki
- * @returns {{ nome: string|null, passagens: { alvo: string, ini: number, fim: number|null, jogos: number|null, emprestimo: boolean }[] }}
+ * @returns {{ nome: string|null, passagens: { alvo: string, rotulo: string|null, ini: number, fim: number|null, jogos: number|null, emprestimo: boolean }[] }}
  */
 export function lerFicha(texto, wiki) {
   const ficha = FICHAS[wiki];
@@ -114,9 +117,9 @@ export function lerFicha(texto, wiki) {
   for (const { anos, clube, partidas } of linhasDaFicha(p, ficha)) {
     if (!anos || TIME_B.test(clube)) continue;
     const modelo = wiki === 'pt' ? /\{\{\s*(Futebol [^|{}]+)/i.exec(clube) : null;
-    const alvo = primeiroArtigo(clube) ?? (modelo ? copiar(`Predefinição:F${modelo[1].trim().slice(1)}`) : null);
-    if (!alvo) continue;
-    for (const { ini, fim } of periodos(anos)) passagens.push({ alvo, ini, fim, jogos: jogos(partidas), emprestimo: EMPRESTIMO.test(clube) });
+    const time = primeiroLink(clube) ?? (modelo ? { alvo: copiar(`Predefinição:F${modelo[1].trim().slice(1)}`), rotulo: null } : null);
+    if (!time) continue;
+    for (const { ini, fim } of periodos(anos)) passagens.push({ ...time, ini, fim, jogos: jogos(partidas), emprestimo: EMPRESTIMO.test(clube) });
   }
   const nome = textoPuro(p.get(ficha.nome) ?? '');
   return { nome: nome ? copiar(nome) : null, passagens };

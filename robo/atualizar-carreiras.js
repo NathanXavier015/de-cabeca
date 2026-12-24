@@ -60,12 +60,12 @@ async function atualizarLeitura({ leitura, universo, dumps, linhasDaNoite, hoje,
 // Quem entrou em campo pelos clubes do Escalações, partida a partida (dados/brutos/, coletado pelo outro robô).
 export function lerEscalacoes(raiz) {
   const escalacoes = [];
-  for (const { sigla, espn } of CLUBES) {
+  for (const { sigla, nome, espn } of CLUBES) {
     const pasta = join(raiz, 'dados', 'brutos', sigla);
     if (!existsSync(pasta)) continue;
     for (const arquivo of readdirSync(pasta).filter((f) => /^\d{4}\.json$/.test(f))) {
       const { ano, partidas } = JSON.parse(readFileSync(join(pasta, arquivo), 'utf8'));
-      escalacoes.push({ clube: `bra.1 ${espn}`, ano, partidas: Object.values(partidas).map((p) => ({ data: p.data, atletas: p.jogadores.filter((j) => j.tit || (j.ent ?? null) !== null).map((j) => j.id) })) });
+      escalacoes.push({ clube: `bra.1 ${espn}`, nome, ano, partidas: Object.values(partidas).map((p) => ({ data: p.data, atletas: p.jogadores.filter((j) => j.tit || (j.ent ?? null) !== null).map((j) => j.id) })) });
     }
   }
   return escalacoes;
@@ -105,7 +105,7 @@ export async function atualizarCarreiras({ raiz, fontes, hoje, minimoDoUniverso 
   const perfis = await wikidata.perfis(ids);
   const passagens = await wikidata.passagens(ids);
   const brasileiros = await wikidata.brasileiros();
-  const fichas = await coletarFichas({ wikidata, dumps, universo, avisar });
+  const { fichas, nomes } = await coletarFichas({ wikidata, dumps, universo, avisar });
   const comFicha = [...fichas.values()].filter((f) => f.en.length || f.pt.length).length;
   if (comFicha < universo.size / 2) throw new Error(`Só ${comFicha} de ${universo.size} jogadores com ficha na Wikipédia; nada foi gravado`);
   const torneios = await wikidata.torneios(ids);
@@ -118,7 +118,7 @@ export async function atualizarCarreiras({ raiz, fontes, hoje, minimoDoUniverso 
   if (existsSync(espnDir)) for (const f of readdirSync(espnDir)) if (f !== 'atletas.json' && f.endsWith('.json')) guardados.elencos[f.slice(0, -5)] = ler(`espn/${f}`, {});
   const { elencos, atletas } = await coletarElencos({ cliente: espn, guardados, ligas: LIGAS_ESPN, torneios: TORNEIOS_ESPN, anoAtual: Number(hoje.slice(0, 4)), avisar });
 
-  const dados = { hoje, universo, perfis, fichas, brasileiros, escalacoes: lerEscalacoes(raiz), passagens, torneios, times, apelidos: new Map(), leitura, premios: ganhadores, elencos, atletas, anotados, excecoes };
+  const dados = { hoje, universo, perfis, fichas, nomes, brasileiros, escalacoes: lerEscalacoes(raiz), passagens, torneios, times, apelidos: new Map(), leitura, premios: ganhadores, elencos, atletas, anotados, excecoes };
   dados.apelidos = await wikidata.apelidos(montarPool(dados).pool.jogadores.map((j) => j.id));
   const { pool, jogadores, times: timesPublicados } = montarPool(dados);
 

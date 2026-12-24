@@ -8,13 +8,15 @@ import { calendarioDe, escreverPresenca, presencaNaSelecao, presencasDoClube } f
 
 const CORTES = { lidos: LIDOS_NO_BRASIL, recentes: LIDOS_RECENTES, famosos: FAMOSOS_NO_MUNDO, times: TIMES_MINIMOS, pista: PISTA_CONHECIDA };
 
-const NAO_ADULTO = /under[- ]?\d+|\bsub[- ]?\d+|\bU-?\d\d\b|\byouth\b|\bjuniors? team\b|olympic|ol[ií]mpic|academy|reserves?\b|\bwomen|\bfemin|\bB$| II$|castilla|atl[eè]tic$|sevilla atl[eé]tico|juvenil|\bamateur/i;
+const NAO_ADULTO = /under[- ]?\d+|\bsub[- ]?\d+|\bU-?\d\d\b|\byouth\b|\bjuniors? team\b|olympic|ol[ií]mpic|academy|reserves?\b|\bwomen|\bfemin|\bB$| II$|castilla|atl[eè]tic$|sevilla atl[eé]tico|juvenil|\bamateur|\bB national\b|\bB team\b/i;
+const SEM_PAIS = /catal|\bbasque|\bbasca|euskal|andalu|breton|cors[ie]/i; // seleções regionais só fazem amistosos
 
 /** 'clube', 'selecao' ou null (categoria de base, time B, feminino, sem nome). */
 export function tipoDoTime({ ptbr, pt, en } = {}) {
   const nomes = [en, ptbr, pt].filter(Boolean);
   if (nomes.length === 0 || nomes.some((n) => NAO_ADULTO.test(n))) return null;
-  return nomes.some((n) => /\bnational\b.*\bteam\b|^sele[cç][aã]o\b.*\bfutebol\b/i.test(n)) ? 'selecao' : 'clube';
+  if (!nomes.some((n) => /\bnational\b.*\bteam\b|^sele[cç][aã]o\b.*\bfutebol\b/i.test(n))) return 'clube';
+  return nomes.some((n) => SEM_PAIS.test(n)) ? null : 'selecao';
 }
 
 const semParenteses = (s) => s.replace(/\s*\([^)]*\)\s*$/, '').trim();
@@ -36,16 +38,31 @@ export function nomeDeFutebol({ nomeDaFicha = null, brasileiro = false, titulo =
 
 const GENERICO = /\s+(football club|futebol clube|f\.?c\.?|c\.?f\.?|a\.?f\.?c\.?|s\.?c\.?)$/i;
 
-export function nomeDeTime({ ptbr = null, pt = null, en = null }, tipo, espn = null) {
+export function nomeDeTime({ ptbr = null, pt = null, en = null }, tipo, { doHub = null, usual = null, espn = null } = {}) {
   const rotulo = semParenteses(ptbr ?? pt ?? en);
-  if (tipo === 'selecao') return rotulo.replace(/\s+de futebol.*$/i, '');
-  return espn ?? rotulo.replace(GENERICO, '');
+  if (tipo === 'selecao') return rotulo.replace(/\s+de futebol.*$/i, '').replace(/^seleção (\p{L})/iu, (_, l) => `Seleção ${l.toUpperCase()}`);
+  return doHub ?? usual ?? espn ?? rotulo.replace(GENERICO, '');
+}
+
+// Cada time com um nome só dele: entre os de mesmo nome, o de mais jogadores na pool fica com o simples, e os outros ganham o
+// país ("River Plate (Uruguai)") ou, se nem assim, o nome inteiro.
+function nomesDosTimes(times, { simples, pais, inteiro, jogadores }) {
+  const nomes = new Map();
+  const usados = new Set();
+  const tamanho = new Map(times.map((t) => [t, jogadores(t)]));
+  for (const t of times.sort((a, b) => tamanho.get(b) - tamanho.get(a) || (a < b ? -1 : 1))) {
+    const opcoes = [simples(t), pais(t) && `${simples(t)} (${pais(t)})`, inteiro(t), `${inteiro(t)} (${t})`];
+    const nome = opcoes.find((n) => n && !usados.has(n.toLowerCase()));
+    usados.add(nome.toLowerCase());
+    nomes.set(t, nome);
+  }
+  return nomes;
 }
 
 /**
- * @param {Object} d  tudo o que foi coletado: { hoje, universo, perfis, fichas, brasileiros, passagens, torneios, times, apelidos,
+ * @param {Object} d  tudo o que foi coletado: { hoje, universo, perfis, fichas, nomes, brasileiros, passagens, torneios, times, apelidos,
  *   leitura, premios, elencos, atletas, anotados, escalacoes, excecoes, cortes? }. premios: { id: motivos[] }; anotados: id da
- *   ESPN -> id do Wikidata; escalacoes: [{ clube: 'bra.1 7632', ano, partidas: [{ data, atletas }] }]
+ *   ESPN -> id do Wikidata; escalacoes: [{ clube: 'bra.1 7632', nome, ano, partidas: [{ data, atletas }] }]
  * @returns {{ pool: Object, jogadores: Object, times: Object }}  conteúdo de pool.json, jogadores.json e times.json
  */
 export function montarPool(d) {
@@ -145,7 +162,13 @@ export function montarPool(d) {
     return { id: q, nome, nasc: nasc ?? null, outros: [...new Set(outros)].filter((n) => n && n !== nome), motivos: motivos.get(q), pistas: maximoDePistas(conhecidos) };
   });
 
-  const times = {};
-  for (const t of [...timesDaPool].sort()) times[t] = { nome: nomeDeTime(d.times.get(t), tipos.get(t), nomeEspn.get(t) ?? null), selecao: tipos.get(t) === 'selecao' };
+  const doHub = new Map(d.escalacoes.map((e) => [timesEspn.get(e.clube), e.nome]));
+  const nomes = nomesDosTimes([...timesDaPool], {
+    simples: (t) => nomeDeTime(d.times.get(t), tipos.get(t), { doHub: doHub.get(t), usual: d.nomes.get(t), espn: nomeEspn.get(t) }),
+    pais: (t) => d.times.get(t).nomeDoPais,
+    inteiro: (t) => d.times.get(t).ptbr ?? d.times.get(t).pt ?? d.times.get(t).en,
+    jogadores: (t) => pool.filter((p) => base.jogadores[p.id]?.p?.[t]).length,
+  });
+  const times = Object.fromEntries([...timesDaPool].sort().map((t) => [t, { nome: nomes.get(t), selecao: tipos.get(t) === 'selecao' }]));
   return { pool: { atualizado_em: d.hoje, jogadores: pool }, jogadores: { atualizado_em: d.hoje, ...base }, times };
 }

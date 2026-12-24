@@ -18,14 +18,17 @@ test('nome de futebol: o título em português, sem o registro completo', () => 
 test('time adulto, seleção ou nenhum dos dois', () => {
   assert.equal(tipoDoTime({ en: 'Clube Atlético Mineiro' }), 'clube');
   assert.equal(tipoDoTime({ en: "Brazil men's national football team", ptbr: 'Seleção Brasileira de Futebol' }), 'selecao');
-  for (const en of ['Brazil national under-20 football team', 'FC Barcelona Atlètic', 'Real Madrid Castilla', 'Bayern Munich II', 'Manchester United F.C. Reserves and Academy', "Brazil women's national football team", 'Chelsea F.C. Academy', 'Brazil Olympic football team', 'Sevilla Atlético', 'FC Porto B', 'PSV U21']) assert.equal(tipoDoTime({ en }), null, en);
+  for (const en of ['Brazil national under-20 football team', 'FC Barcelona Atlètic', 'Real Madrid Castilla', 'Bayern Munich II', 'Manchester United F.C. Reserves and Academy', "Brazil women's national football team", 'Chelsea F.C. Academy', 'Brazil Olympic football team', 'Sevilla Atlético', 'FC Porto B', 'PSV U21', 'Germany national football B team', 'France B national football team', 'Basque Country national football team']) assert.equal(tipoDoTime({ en }), null, en);
   assert.equal(tipoDoTime({ en: null, pt: 'Seleção Brasileira de Futebol Sub-20' }), null);
   assert.equal(tipoDoTime({ en: null, pt: 'Seleção Italiana de Futebol' }), 'selecao');
+  assert.equal(tipoDoTime({ en: 'Catalonia national football team', pt: 'Seleção Catalã de Futebol' }), null, 'seleção regional');
   assert.equal(tipoDoTime({}), null);
 });
 test('nome de time: o da ESPN quando há; seleção sem "de Futebol"', () => {
-  assert.equal(nomeDeTime({ ptbr: 'Clube Atlético Mineiro' }, 'clube', 'Atlético-MG'), 'Atlético-MG');
-  assert.equal(nomeDeTime({ ptbr: 'Seleção Brasileira de Futebol Masculino' }, 'selecao', 'Brazil'), 'Seleção Brasileira');
+  assert.equal(nomeDeTime({ ptbr: 'Clube Atlético Mineiro' }, 'clube', { usual: 'Atlético Mineiro', doHub: 'Atlético-MG' }), 'Atlético-MG');
+  assert.equal(nomeDeTime({ en: 'FC Dynamo Kyiv' }, 'clube', { usual: 'Dínamo de Kiev', espn: 'Dynamo Kiev' }), 'Dínamo de Kiev');
+  assert.equal(nomeDeTime({ ptbr: 'Seleção Brasileira de Futebol Masculino' }, 'selecao', { usual: 'Brasil', espn: 'Brazil' }), 'Seleção Brasileira');
+  assert.equal(nomeDeTime({ pt: 'seleção polonesa de futebol' }, 'selecao'), 'Seleção Polonesa');
   assert.equal(nomeDeTime({ pt: 'Manchester City Football Club' }, 'clube'), 'Manchester City');
   assert.equal(nomeDeTime({ en: 'A.C. Milan' }, 'clube'), 'A.C. Milan');
 });
@@ -55,7 +58,7 @@ const mundo = (extra = {}) => ({
   apelidos: new Map([['A', ['O Craque', 'Craque A']]]),
   leitura: { noites: ['n'], jogadores: { A: [5, 10], C: [4, 9], B: [3, 8] } },
   premios: { D: ['bola-de-prata'], B: ['chuteira-de-ouro'] },
-  fichas: new Map(), brasileiros: new Set(), escalacoes: [],
+  fichas: new Map(), nomes: new Map(), brasileiros: new Set(), escalacoes: [],
   elencos: {}, atletas: {}, anotados: new Map(),
   excecoes: lerExcecoes(''),
   cortes: { lidos: 2, recentes: 1, famosos: 1, times: 3, pista: 3000 },
@@ -103,4 +106,11 @@ test('convocados do mesmo torneio na ESPN são companheiros de seleção mesmo c
 test('a ficha da Wikipédia vale mais que o Wikidata', () => {
   const { jogadores } = montarPool(mundo({ fichas: new Map([['B', { en: [p('T1', 2001, 2003)], pt: [] }]]) }));
   assert.equal(jogadores.jogadores.B.p.T1, '2001-2002');
+});
+test('dois times com o mesmo nome usual: o menos comum ganha o país', () => {
+  const { times } = montarPool(mundo({ nomes: new Map([['T1', 'Nacional'], ['T2', 'Nacional'], ['T3', 'Nacional'], ['T4', 'Outro']]), times: new Map(['T1', 'T2', 'T3', 'T4'].map((t, k) => [t, { ptbr: `Clube ${t}`, pt: null, en: null, pais: 'Q29', nomeDoPais: ['Uruguai', 'Portugal', 'Portugal', 'Brasil'][k] }])) }));
+  const nomes = Object.values(times).map((t) => t.nome);
+  assert.equal(new Set(nomes).size, nomes.length);
+  assert.equal(times.T2.nome, 'Nacional', 'o time com mais jogadores da pool fica com o nome simples');
+  assert.deepEqual([times.T1.nome, times.T3.nome], ['Nacional (Uruguai)', 'Nacional (Portugal)']);
 });

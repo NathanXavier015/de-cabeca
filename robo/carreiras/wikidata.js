@@ -167,15 +167,15 @@ export function criarWikidata({
       return m;
     },
 
-    /** id do time -> { ptbr, pt, en, pais } */
+    /** id do time -> { ptbr, pt, en, pais, nomeDoPais } */
     async times(ids) {
-      const linhas = await emLotes('times', ids, (lote) => `SELECT ?t ?ptbr ?pt ?en ?pais WHERE { VALUES ?t { ${valores(lote)} }
+      const linhas = await emLotes('times', ids, (lote) => `SELECT ?t ?ptbr ?pt ?en ?pais ?nomeDoPais WHERE { VALUES ?t { ${valores(lote)} }
  OPTIONAL { ?t rdfs:label ?ptbr . FILTER(LANG(?ptbr) = "pt-br") } OPTIONAL { ?t rdfs:label ?pt . FILTER(LANG(?pt) = "pt") }
- OPTIONAL { ?t rdfs:label ?en . FILTER(LANG(?en) = "en") } OPTIONAL { ?t wdt:P17 ?pais } }`);
+ OPTIONAL { ?t rdfs:label ?en . FILTER(LANG(?en) = "en") } OPTIONAL { ?t wdt:P17 ?pais . ?pais rdfs:label ?nomeDoPais . FILTER(LANG(?nomeDoPais) = "pt") } }`);
       const m = new Map();
       for (const l of linhas) {
         const t = id(texto(l, 't'));
-        if (t && !m.has(t)) m.set(t, { ptbr: texto(l, 'ptbr'), pt: texto(l, 'pt'), en: texto(l, 'en'), pais: id(texto(l, 'pais')) });
+        if (t && !m.has(t)) m.set(t, { ptbr: texto(l, 'ptbr'), pt: texto(l, 'pt'), en: texto(l, 'en'), pais: id(texto(l, 'pais')), nomeDoPais: texto(l, 'nomeDoPais') });
       }
       return m;
     },

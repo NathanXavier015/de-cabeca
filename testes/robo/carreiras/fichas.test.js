@@ -21,10 +21,11 @@ const wikidata = {
 test('as duas fichas de cada jogador, com o clube já como id e o nome da ficha em português', async () => {
   const lidos = { en: [], pt: [] };
   const universo = new Map([['Q1', { titulo: 'Alex (futebolista)' }], ['Q2', { titulo: 'Joe Bloggs' }], ['Q3', { titulo: 'Vazio' }], ['Q4', { titulo: null }]]);
-  const r = await coletarFichas({ wikidata, dumps: { en: dump('en', lidos.en), pt: dump('pt', lidos.pt) }, universo });
+  const { fichas: r, nomes } = await coletarFichas({ wikidata, dumps: { en: dump('en', lidos.en), pt: dump('pt', lidos.pt) }, universo });
   const f = (time, ini, fim, jogos) => ({ time, ini, fim, mesIni: null, mesFim: null, jogos, emprestimo: false });
   assert.deepEqual(r.get('Q1'), { en: [f('T1', 2000, 2002, 20)], pt: [f('T3', 2000, 2003, 50)], nome: 'Apelido' });
   assert.deepEqual(r.get('Q2'), { en: [f('T2', 2000, 2002, 20)], pt: [], nome: 'Apelido' }, 'clube que ninguém reconhece sai');
   assert.deepEqual(r.get('Q3'), { en: [], pt: [f('T4', 2000, 2003, 50)], nome: 'Apelido' });
   assert.equal(r.get('Q4'), undefined);
+  assert.deepEqual([...nomes], [['T3', 'Palmeiras'], ['T4', 'Santos']], 'nome usual de cada time, pelas fichas em português');
 });
