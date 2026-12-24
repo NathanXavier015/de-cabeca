@@ -63,6 +63,13 @@ export function conviveram(textoA, textoB) {
   return ehSelecao(textoA) ? conviveramNaSelecao(ler(textoA), ler(textoB)) : conviveramNoClube(ler(textoA), ler(textoB));
 }
 
+/** Estiveram no time em alguma temporada em comum, mesmo que a regra não garanta que jogaram juntos? Na seleção, sem os anos, pode ser. */
+export function mesmaEpoca(textoA, textoB) {
+  const [a, b] = [ler(textoA), ler(textoB)];
+  if (!ehSelecao(textoA)) return [...a.keys()].some((ano) => b.has(ano));
+  return a.de === null || b.de === null || Math.min(a.ate, b.ate) >= Math.max(a.de, b.de);
+}
+
 /** time -> ids de quem tem presença nele */
 export function criarElencos(jogadores) {
   const elencos = new Map();

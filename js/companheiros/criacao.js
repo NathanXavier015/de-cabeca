@@ -12,11 +12,12 @@ const pessoaDe = (id, j) => ({ id, nome: j[NOME], nasc: j[NASC], ...(j[DETALHE] 
 const conhecido = (j) => j[FAMA] & 3;
 const goleiro = (j) => Boolean(j[FAMA] & 4);
 
+const separados = (a, b, time) => (time.separados ?? []).some((par) => par === `${a}|${b}` || par === `${b}|${a}`);
+
 /** Jogaram juntos neste time? Dois goleiros nunca estão em campo ao mesmo tempo. */
 function foramCompanheiros(a, b, time) {
   const [ja, jb] = [time.jogadores[a], time.jogadores[b]];
-  return a !== b && conviveram(ja[PRESENCA], jb[PRESENCA]) && !(goleiro(ja) && goleiro(jb))
-    && !(time.separados ?? []).some((par) => par === `${a}|${b}` || par === `${b}|${a}`);
+  return a !== b && conviveram(ja[PRESENCA], jb[PRESENCA]) && !(goleiro(ja) && goleiro(jb)) && !separados(a, b, time);
 }
 
 function contarJuntos(a, b, id, time) {
@@ -24,6 +25,18 @@ function contarJuntos(a, b, id, time) {
   const [presencas, jogos] = [campo(PRESENCA), campo(JOGOS)];
   const porTime = (valores, embrulho) => Object.fromEntries(Object.entries(valores).map(([q, v]) => [q, embrulho({ [id]: v ?? undefined })]));
   return criarJuntos({ base: { jogadores: porTime(presencas, (p) => ({ p })) }, jogos: { jogadores: porTime(jogos, (j) => j) }, times: { [id]: time } })(a, b, id);
+}
+
+/** @returns {{ n: number|null, exato: boolean, temporadas: number[] }|null}  null = a base não confirma que jogaram juntos neste time */
+export function juntosNoTime(a, b, { id, ...time }) {
+  if (!time.jogadores[a] || !time.jogadores[b] || !foramCompanheiros(a, b, time)) return null;
+  const juntos = contarJuntos(a, b, id, time);
+  return juntos.temporadas.length || time.selecao ? juntos : null; // no clube, sem temporada = nunca entraram na mesma partida
+}
+
+/** Dois goleiros, ou uma dupla separada à mão: com certeza não jogaram juntos. */
+export function nuncaJuntos(a, b, time) {
+  return [a, b].every((q) => goleiro(time.jogadores[q])) || separados(a, b, time);
 }
 
 function torneiosEmComum(a, b, time) {
@@ -50,14 +63,14 @@ export function nivelDaPista({ n, selecao, conhecido: fama }) {
  * @param {string} misterioso
  * @param {Object} time  o arquivo do time, com o id dele junto
  */
-export function companheirosNoTime(misterioso, { id: idTime, ...time }) {
+export function companheirosNoTime(misterioso, time) {
   if (!time.jogadores[misterioso]) return [];
-  return Object.keys(time.jogadores).filter((q) => foramCompanheiros(misterioso, q, time)).map((q) => {
-    const { n, exato, temporadas } = contarJuntos(misterioso, q, idTime, time);
-    const j = time.jogadores[q];
-    return { ...pessoaDe(q, j), n, exato, temporadas, torneios: torneiosEmComum(misterioso, q, time), nivel: nivelDaPista({ n, selecao: time.selecao, conhecido: conhecido(j) }) };
-  }).filter((c) => c.temporadas.length || time.selecao) // no clube, sem temporada = nunca entraram na mesma partida
-    .sort((a, b) => (b.n ?? -1) - (a.n ?? -1) || a.nome.localeCompare(b.nome));
+  return Object.entries(time.jogadores).flatMap(([q, j]) => {
+    const juntos = juntosNoTime(misterioso, q, time);
+    if (!juntos) return [];
+    const { n, exato, temporadas } = juntos;
+    return [{ ...pessoaDe(q, j), n, exato, temporadas, torneios: torneiosEmComum(misterioso, q, time), nivel: nivelDaPista({ n, selecao: time.selecao, conhecido: conhecido(j) }) }];
+  }).sort((a, b) => (b.n ?? -1) - (a.n ?? -1) || a.nome.localeCompare(b.nome));
 }
 
 /** Anota em cada companheiro os outros times em que ele também jogou com o misterioso (`tambem`). */
