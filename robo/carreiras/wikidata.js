@@ -116,6 +116,19 @@ export function criarWikidata({
       return m;
     },
 
+    /** id -> título do artigo em inglês, de quem tem */
+    async titulosEmIngles(ids) {
+      const linhas = await emLotes('títulos em inglês', ids, (lote) => `SELECT ?q ?n WHERE { VALUES ?q { ${valores(lote)} }
+ ?a schema:about ?q ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?n . }`, LOTE_TITULOS);
+      return new Map(linhas.map((l) => [id(texto(l, 'q')), texto(l, 'n')]));
+    },
+
+    /** ids dos futebolistas brasileiros */
+    async brasileiros() {
+      const linhas = await consultar('brasileiros', `SELECT DISTINCT ?q WHERE { ?q wdt:P27 wd:Q155 . ${FUTEBOLISTA} }`);
+      return new Set(linhas.map((l) => id(texto(l, 'q'))));
+    },
+
     /** id -> passagens cruas (P54), inclusive seleções e categorias de base */
     async passagens(ids) {
       const linhas = await emLotes('passagens', ids, (lote) => `SELECT ?q ?s ?t ?i ?pi ?f ?pf ?j WHERE { VALUES ?q { ${valores(lote)} }
@@ -167,11 +180,11 @@ export function criarWikidata({
       return m;
     },
 
-    /** título na Wikipédia (wiki 'pt' ou 'en') -> id, só futebolistas homens */
-    async porTitulos(wiki, titulos) {
+    /** título na Wikipédia (wiki 'pt' ou 'en') -> id; por padrão, só futebolistas homens */
+    async porTitulos(wiki, titulos, { futebolistas = true } = {}) {
       const literal = (t) => `"${t.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"@${wiki}`;
       const linhas = await emLotes(`títulos ${wiki}`, titulos, (lote) => `SELECT ?n ?q WHERE { VALUES ?n { ${lote.map(literal).join(' ')} }
- ?a schema:name ?n ; schema:isPartOf <https://${wiki}.wikipedia.org/> ; schema:about ?q . ${FUTEBOLISTA} }`, LOTE_TITULOS);
+ ?a schema:name ?n ; schema:isPartOf <https://${wiki}.wikipedia.org/> ; schema:about ?q . ${futebolistas ? FUTEBOLISTA : ''} }`, LOTE_TITULOS);
       return new Map(linhas.map((l) => [texto(l, 'n'), id(texto(l, 'q'))]).filter(([, q]) => q));
     },
 

@@ -13,10 +13,11 @@ const pagina = (t, texto) => `<page>\n<title>${t.replace(/&/g, '&amp;')}</title>
 // Um dump de mentira: dois blocos de páginas, o índice e a tabela de redirecionamentos.
 function dumpFalso() {
   const b1 = bz(pagina('Prêmio A', '| [[Zico]] <ref>x</ref>') + pagina('Antigo', '#REDIRECIONAMENTO [[Meio]]'));
-  const b2 = bz(pagina('Meio', '#REDIRECT [[Prêmio B]]') + pagina('Prêmio B', '| [[Tom & Jerry]]') + '</mediawiki>');
+  const b2 = bz(pagina('Meio', '#REDIRECT [[Prêmio B]]') + pagina('Prêmio B', '| [[Tom & Jerry]]'));
+  const b3 = bz(pagina('Fim', 'x') + '</mediawiki>');
   const inicio = 100;
-  const corpo = Buffer.concat([Buffer.alloc(inicio), b1, b2]);
-  const indice = bz([`${inicio}:1:Prêmio A`, `${inicio}:2:Antigo`, `${inicio + b1.length}:3:Meio`, `${inicio + b1.length}:4:Prêmio B`, `${inicio + b1.length}:5:Kaká Leite`, `${inicio + b1.length}:6:D'Alessandro (velho)`].join('\n') + '\n');
+  const corpo = Buffer.concat([Buffer.alloc(inicio), b1, b2, b3]);
+  const indice = bz([`${inicio}:1:Prêmio A`, `${inicio}:2:Antigo`, `${inicio + b1.length}:3:Meio`, `${inicio + b1.length}:4:Prêmio B`, `${inicio + b1.length}:5:Kaká Leite`, `${inicio + b1.length}:6:D'Alessandro (velho)`, `${inicio + b1.length + b2.length}:7:Fim`].join('\n') + '\n');
   const sql = gzipSync("-- cabeçalho\nINSERT INTO `redirect` VALUES (2,0,'Meio','',''),(3,0,'Prêmio_B','','');\nINSERT INTO `redirect` VALUES\n(5,0,'Kaká','','História'),\n(6,0,'Andrés_D\\'Alessandro','',''),(9,4,'Wikipédia:X','','');\n");
   const pedidos = [];
   const buscar = async (url, { headers }) => {
@@ -35,7 +36,8 @@ test('páginas pelo título, baixando só a faixa do bloco', async () => {
   const { dump, pedidos } = dumpFalso();
   const p = await dump.paginas(['Prêmio A', 'Prêmio B', 'Não existe']);
   assert.deepEqual([...p], [['Prêmio A', '| [[Zico]] <ref>x</ref>'], ['Prêmio B', '| [[Tom & Jerry]]']]);
-  assert.equal(pedidos.filter((x) => x.faixa).length, 2);
+  assert.equal(pedidos.filter((x) => x.faixa).length, 1, 'blocos vizinhos vão num pedido só');
+  assert.equal((await dump.paginas(['Fim'])).get('Fim'), 'x', 'o último bloco não tem fim conhecido');
   assert.ok(pedidos.every((x) => x.agente === 'robo-escalacoes/1.0' && x.url.startsWith('https://dumps.wikimedia.org/ptwiki/latest/')));
 });
 test('página que virou redirecionamento, mesmo em cadeia, traz o texto do destino', async () => {
@@ -66,4 +68,8 @@ test('linhas de um fluxo, mesmo com acento e linha partidos entre pedaços', asy
   const linhas = [];
   await cadaLinha([dados.subarray(0, 5), dados.subarray(5, 12), dados.subarray(12)], (l) => linhas.push(l));
   assert.deepEqual(linhas, ['Atlético', 'São Paulo', 'fim sem quebra']);
+});
+test('extrair: guarda só o que interessa de cada página', async () => {
+  const { dump } = dumpFalso();
+  assert.deepEqual([...await dump.paginas(['Prêmio A', 'Antigo'], (t) => t.length)], [['Prêmio A', 23], ['Antigo', 17]]);
 });

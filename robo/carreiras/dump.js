@@ -13,6 +13,8 @@ import { redirecionamentoDe } from './wikitexto.js';
 const BASE = 'https://dumps.wikimedia.org';
 const SALTOS = 4;
 const PARALELAS = 3;
+const LACUNA = 300_000;
+const PEDIDO_MAXIMO = 8_000_000;
 
 export function criarPedido({ buscar = fetch, esperar = (ms) => new Promise((r) => setTimeout(r, ms)), tentativas = 4 } = {}) {
   return async function pedir(url, faixa = null) {
@@ -128,24 +130,41 @@ export function criarDump({ wiki, pasta, buscar, esperar }) {
     for (const t of faltam) procurados.add(t);
   }
 
-  async function textosDe(titulos) {
-    await localizar(titulos);
-    const porBloco = new Map();
+  // Blocos próximos vão num pedido só: menos pedidos, e baixar uma lacuna pequena sai mais barato que abrir outro.
+  function juntarBlocos(titulos) {
+    const blocos = new Map();
     for (const t of titulos) {
       const a = achados.get(t);
-      if (a) porBloco.set(a.ini, { fim: a.fim, titulos: [...(porBloco.get(a.ini)?.titulos ?? []), t] });
+      if (a) blocos.set(a.ini, { ini: a.ini, fim: a.fim, titulos: [...(blocos.get(a.ini)?.titulos ?? []), t] });
     }
-    const textos = new Map();
-    await emParalelo(porBloco, async ([ini, { fim, titulos: lista }]) => {
+    const pedidos = [];
+    for (const b of [...blocos.values()].sort((x, y) => x.ini - y.ini)) {
+      const ultimo = pedidos.at(-1);
+      if (ultimo && b.fim !== null && b.ini - ultimo.fim <= LACUNA && b.fim - ultimo.ini <= PEDIDO_MAXIMO) {
+        ultimo.fim = b.fim;
+        ultimo.titulos.push(...b.titulos);
+      } else pedidos.push({ ...b });
+    }
+    return pedidos;
+  }
+
+  // título -> { destino } (é redirecionamento) ou { valor } (o que `extrair` tirou do texto).
+  async function lerTextos(titulos, extrair) {
+    await localizar(titulos);
+    const lidos = new Map();
+    await emParalelo(juntarBlocos(titulos), async ({ ini, fim, titulos: lista }) => {
       const r = await pedir(url('pages-articles-multistream.xml.bz2'), `${ini}-${fim === null ? '' : fim - 1}`);
       const xml = await descompactar(Buffer.from(await r.arrayBuffer()));
       const querem = new Set(lista);
       for (const m of xml.matchAll(/<title>([^<]*)<\/title>[\s\S]*?<text[^>]*?(?:\/>|>([\s\S]*?)<\/text>)/g)) {
         const titulo = semEntidades(m[1]);
-        if (querem.has(titulo)) textos.set(titulo, semEntidades(m[2] ?? ''));
+        if (!querem.has(titulo)) continue;
+        const texto = semEntidades(m[2] ?? '');
+        const destino = redirecionamentoDe(texto);
+        lidos.set(titulo, destino ? { destino } : { valor: extrair(texto) });
       }
     });
-    return textos;
+    return lidos;
   }
 
   // Linhas "(id,espaço,'Título',...)" da tabela de redirecionamentos, só do espaço principal.
@@ -158,23 +177,25 @@ export function criarDump({ wiki, pasta, buscar, esperar }) {
   }
 
   return {
-    /** título -> wikitexto, seguindo redirecionamentos; quem não existe fica de fora. */
-    async paginas(titulos) {
+    /**
+     * título -> o que `extrair` tira do wikitexto (por padrão, o próprio texto), seguindo redirecionamentos; quem não existe
+     * fica de fora. Para milhares de páginas, passe `extrair`: os textos inteiros não caberiam na memória.
+     */
+    async paginas(titulos, extrair = (texto) => texto) {
+      const pedidos = [...new Set(titulos)];
       const resultado = new Map();
-      let pendentes = new Map([...new Set(titulos)].map((t) => [t, [t]])); // título a ler -> títulos pedidos
+      let pendentes = new Map(pedidos.map((t) => [t, [t]])); // título a ler -> títulos pedidos
       for (let k = 0; k < SALTOS && pendentes.size; k++) {
-        const textos = await textosDe(pendentes.keys().toArray());
+        const lidos = await lerTextos([...pendentes.keys()], extrair);
         const seguintes = new Map();
-        for (const [lido, pedidos] of pendentes) {
-          const texto = textos.get(lido);
-          if (texto === undefined) continue;
-          const destino = redirecionamentoDe(texto);
-          if (destino) seguintes.set(destino, [...(seguintes.get(destino) ?? []), ...pedidos]);
-          else for (const p of pedidos) resultado.set(p, texto);
+        for (const [lido, origem] of pendentes) {
+          const pagina = lidos.get(lido);
+          if (pagina?.destino) seguintes.set(pagina.destino, [...(seguintes.get(pagina.destino) ?? []), ...origem]);
+          else if (pagina) for (const t of origem) resultado.set(t, pagina.valor);
         }
         pendentes = seguintes;
       }
-      return new Map([...new Set(titulos)].filter((t) => resultado.has(t)).map((t) => [t, resultado.get(t)]));
+      return new Map(pedidos.filter((t) => resultado.has(t)).map((t) => [t, resultado.get(t)]));
     },
 
     /** título de redirecionamento -> título atual, só dos pedidos que são redirecionamento. Um salto: cadeias a Wikipédia desfaz sozinha. */
