@@ -58,7 +58,7 @@ async function atualizarLeitura({ leitura, universo, dumps, linhasDaNoite, hoje,
 }
 
 // Quem entrou em campo pelos clubes do Escalações, partida a partida (dados/brutos/, coletado pelo outro robô).
-function lerEscalacoes(raiz) {
+export function lerEscalacoes(raiz) {
   const escalacoes = [];
   for (const { sigla, espn } of CLUBES) {
     const pasta = join(raiz, 'dados', 'brutos', sigla);

@@ -1,5 +1,6 @@
 // A ficha lateral do jogador na Wikipédia: clubes, anos e jogos. É a fonte principal das passagens, porque o Wikidata tem
 // buracos (em 2026, Bruno Henrique aparecia sem o Flamengo, e Pedro, sem datas).
+import { copiar } from './dump.js';
 
 const FICHAS = {
   en: { nome: /\{\{\s*infobox (?:football|soccer)[^|}\n]*/i, campos: [['years', 'clubs', 'caps'], ['nationalyears', 'nationalteam', 'nationalcaps']] },
@@ -61,7 +62,7 @@ const primeiroArtigo = (texto) => {
   for (const [, titulo] of texto.matchAll(/\[\[([^\]|#]+)/g)) {
     if (NAO_ARTIGO.test(titulo)) continue;
     const limpo = titulo.replace(/_/g, ' ').trim();
-    return limpo ? limpo[0].toUpperCase() + limpo.slice(1) : null;
+    return limpo ? copiar(limpo[0].toUpperCase() + limpo.slice(1)) : null;
   }
   return null;
 };
@@ -88,7 +89,7 @@ export function lerFicha(texto, wiki) {
       const clube = p.get(`${time}${k}`);
       if (!clube || !p.get(`${anos}${k}`) || TIME_B.test(clube)) continue;
       const modelo = wiki === 'pt' ? /\{\{\s*(Futebol [^|{}]+)/i.exec(clube) : null;
-      const alvo = primeiroArtigo(clube) ?? (modelo ? `Predefinição:F${modelo[1].trim().slice(1)}` : null);
+      const alvo = primeiroArtigo(clube) ?? (modelo ? copiar(`Predefinição:F${modelo[1].trim().slice(1)}`) : null);
       if (!alvo) continue;
       for (const { ini, fim } of periodos(p.get(`${anos}${k}`))) passagens.push({ alvo, ini, fim, jogos: jogos(p.get(`${partidas}${k}`)), emprestimo: EMPRESTIMO.test(clube) });
     }

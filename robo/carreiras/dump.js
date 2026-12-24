@@ -37,6 +37,8 @@ export function criarPedido({ buscar = fetch, esperar = (ms) => new Promise((r) 
 }
 
 const ENTIDADES = { '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#039;': "'", '&amp;': '&' };
+// Um pedaço de texto cortado (slice, regex) segura na memória o texto inteiro de onde saiu; copiar solta o resto.
+export const copiar = (s) => Buffer.from(s).toString();
 const semEntidades = (s) => s.replace(/&(?:lt|gt|quot|#039|amp);/g, (e) => ENTIDADES[e]);
 
 // Pedaços bzip2 -> texto. O último bloco do arquivo pode trazer sobra depois do fim; o bzip2 reclama, mas o texto sai.
@@ -123,8 +125,8 @@ export function criarDump({ wiki, pasta, buscar, esperar }) {
       }
       const titulo = cru.includes('&') ? semEntidades(cru) : cru;
       if (!faltam.has(titulo)) return;
-      const achado = { id, ini: Number(deslocamento), fim: null };
-      achados.set(titulo, achado);
+      const achado = { id: copiar(id), ini: Number(deslocamento), fim: null };
+      achados.set(copiar(titulo), achado);
       abertos.push(achado);
     });
     for (const t of faltam) procurados.add(t);
@@ -204,7 +206,7 @@ export function criarDump({ wiki, pasta, buscar, esperar }) {
       await localizar(pedidos);
       const tituloDoId = new Map([...pedidos].filter((t) => achados.has(t)).map((t) => [achados.get(t).id, t]));
       const atual = new Map();
-      await percorrerRedirecionamentos((id, destino) => { if (tituloDoId.has(id)) atual.set(tituloDoId.get(id), destino); });
+      await percorrerRedirecionamentos((id, destino) => { if (tituloDoId.has(id)) atual.set(tituloDoId.get(id), copiar(destino)); });
       return new Map([...pedidos].filter((t) => atual.has(t)).map((t) => [t, atual.get(t)]));
     },
 
@@ -212,9 +214,9 @@ export function criarDump({ wiki, pasta, buscar, esperar }) {
     async apontamPara(titulos) {
       const alvos = new Set(titulos);
       const destinoDoId = new Map();
-      await percorrerRedirecionamentos((id, destino) => { if (alvos.has(destino)) destinoDoId.set(id, destino); });
+      await percorrerRedirecionamentos((id, destino) => { if (alvos.has(destino)) destinoDoId.set(copiar(id), copiar(destino)); });
       const m = new Map();
-      await percorrerIndice((_, id, titulo) => { if (destinoDoId.has(id)) m.set(semEntidades(titulo), destinoDoId.get(id)); });
+      await percorrerIndice((_, id, titulo) => { if (destinoDoId.has(id)) m.set(copiar(semEntidades(titulo)), destinoDoId.get(id)); });
       return m;
     },
   };

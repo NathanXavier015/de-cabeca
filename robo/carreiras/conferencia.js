@@ -122,18 +122,26 @@ export function conferir(presencas, jogador, time, { jogosDe, completos, comFich
   const ficou = temporadas.filter(([, p]) => p.peso === 2).length >= TEMPORADAS_SEM_NUMERO;
   const temFicha = comFicha.has(jogador);
   const saida = new Map();
+  let sumiu = false; // faltou num elenco completo e não apareceu mais: contrato sem data de saída, em geral
   for (const [temporada, { peso, jogos, continua }] of temporadas) {
     if (Math.max(jogos ?? 0, totalVisto) < JOGOS_MINIMOS && !(jogos === null && ficou)) continue;
     if (temFicha && reais.has(`${time} ${temporada}`)) {
       const v = emCampo.get(chave(temporada));
       if (v) saida.set(temporada, v.antes && v.depois ? 2 : 1);
+      sumiu = !v;
       continue;
     }
     const semRegistro = temFicha && completos.has(`${time} ${temporada}`) && vistos(temporada) === 0;
-    if (vistos(temporada) > 0) saida.set(temporada, Math.max(peso, 1));
+    if (vistos(temporada) > 0) {
+      saida.set(temporada, Math.max(peso, 1));
+      sumiu = false;
+    } else if (sumiu) continue;
     // A ESPN omite quem saiu no meio do ano: para quem não seguiu no clube, a falta no elenco só deixa a dúvida.
     else if (!semRegistro) saida.set(temporada, peso);
-    else if (peso >= 1 && !continua) saida.set(temporada, peso === 2 ? 0.5 : peso);
+    else {
+      if (peso >= 1 && !continua) saida.set(temporada, peso === 2 ? 0.5 : peso);
+      sumiu = true;
+    }
   }
   return saida;
 }

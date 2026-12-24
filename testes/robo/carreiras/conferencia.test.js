@@ -81,3 +81,9 @@ test('ano com poucas partidas guardadas não prova nada', () => {
   somarEscalacoes(provas, { time: 'T1', ano: 2005, partidas: [{ data: '2005-05-01', atletas: ['2'] }] }, new Map([['1', 'A'], ['2', 'B']]));
   assert.deepEqual([...conferir(new Map([[2005, { peso: 2, jogos: 40, continua: true }]]), 'A', 'T1', provas)], [[2005, 2]]);
 });
+test('contrato sem data de saída: depois de sumir do elenco, só volta se aparecer de novo', () => {
+  const temporadas = Object.fromEntries([2003, 2004, 2006].map((t) => [t, { 83: { n: 'B', j: { ...cheio, ...(t === 2003 ? { 1: 30 } : {}) } } }]));
+  const provas = montarProvas({ 'esp.1': temporadas }, new Map([['1', 'A']]), new Map([['esp.1 83', 'T1']]));
+  const aberto = new Map([2003, 2004, 2005, 2006, 2007].map((t) => [t, { peso: 2, jogos: 60, continua: t < 2007 }]));
+  assert.deepEqual([...conferir(aberto, 'A', 'T1', provas)], [[2003, 2]], '2005 e 2007 não têm elenco na ESPN, mas ele já tinha sumido');
+});
