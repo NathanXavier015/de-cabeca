@@ -41,7 +41,9 @@ export function premios(ano) {
     { codigo: 'chuteira-de-ouro', wiki: 'en', paginas: ['European Golden Shoe'] },
     { codigo: 'artilheiro-de-liga', wiki: 'en', paginas: ['Pichichi Trophy', 'List of La Liga top scorers', 'Capocannoniere', 'Premier League Golden Boot', 'List of English football first tier top scorers', 'List of Bundesliga top scorers', 'List of Ligue 1 top scorers', 'List of Eredivisie top scorers', 'Bola de Prata (Portugal)', 'List of Süper Lig top scorers', 'List of Argentine Primera División top scorers', 'List of Uruguayan Primera División top scorers', 'List of Mexican league top scorers'], ignorar: /by club|multiple|by country|nationality/i },
     { codigo: 'melhor-da-america', wiki: 'en', paginas: ['South American Footballer of the Year'] },
-    { codigo: 'selecao-da-america', wiki: 'pt', paginas: ['Equipe Ideal da América', 'Melhores do Futebol (El País)'] },
+    { codigo: 'selecao-da-america', wiki: 'pt', paginas: ['Equipe Ideal da América'] },
+    // Prêmios do jornal El País, de Montevidéu: seleção da América e, em alguns anos, o melhor da Europa.
+    { codigo: 'melhores-do-el-pais', wiki: 'pt', paginas: ['Melhores do Futebol (El País)'] },
     { codigo: 'melhor-da-africa', wiki: 'en', paginas: ['African Footballer of the Year', 'CAF Team of the Year'], ignorar: /women/i },
     { codigo: 'bola-de-prata', wiki: 'pt', paginas: ['Bola de Prata'], corrido: true, ignorar: /feminin/i },
     { codigo: 'craque-do-brasileirao', wiki: 'pt', paginas: ['Prêmio Craque do Brasileirão'], ignorar: /feminin|árbitr|arbitr/i },
