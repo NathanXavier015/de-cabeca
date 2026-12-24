@@ -14,7 +14,7 @@ test('jogou junto, talvez ou nunca', () => {
   assert.equal(cruzar('A', 'B', []).v, 'nao', 'nenhum time em comum');
   assert.equal(v(j('2010*'), j('2010*')), 'talvez', 'cada um em parte da temporada');
   assert.equal(v(j('2010', { 2010: 'f' }), j('2010', { 2010: 'f0' })), 'talvez', 'no elenco, mas nunca na mesma partida');
-  assert.equal(v(j('2010', {}, 5), j('2010', {}, 5)), 'nao', 'dois goleiros');
+  assert.equal(v(j('2010', {}, 5), j('2010', {}, 5)), 'talvez', 'dois goleiros: do mesmo elenco, nunca em campo ao mesmo tempo');
   assert.equal(v(j('2010'), j('2010'), { separados: ['B|A'] }), 'nao', 'dupla separada à mão');
 });
 test('na seleção, poucos anos em comum são dúvida', () => {

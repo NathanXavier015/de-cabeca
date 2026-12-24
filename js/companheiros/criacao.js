@@ -12,7 +12,8 @@ const pessoaDe = (id, j) => ({ id, nome: j[NOME], nasc: j[NASC], ...(j[DETALHE] 
 const conhecido = (j) => j[FAMA] & 3;
 const goleiro = (j) => Boolean(j[FAMA] & 4);
 
-const separados = (a, b, time) => (time.separados ?? []).some((par) => par === `${a}|${b}` || par === `${b}|${a}`);
+/** Dupla que alguém conferiu e separou à mão (dados/carreiras/excecoes.csv). */
+export const separados = (a, b, time) => (time.separados ?? []).some((par) => par === `${a}|${b}` || par === `${b}|${a}`);
 
 /** Jogaram juntos neste time? Dois goleiros nunca estão em campo ao mesmo tempo. */
 function foramCompanheiros(a, b, time) {
@@ -32,11 +33,6 @@ export function juntosNoTime(a, b, { id, ...time }) {
   if (!time.jogadores[a] || !time.jogadores[b] || !foramCompanheiros(a, b, time)) return null;
   const juntos = contarJuntos(a, b, id, time);
   return juntos.temporadas.length || time.selecao ? juntos : null; // no clube, sem temporada = nunca entraram na mesma partida
-}
-
-/** Dois goleiros, ou uma dupla separada à mão: com certeza não jogaram juntos. */
-export function nuncaJuntos(a, b, time) {
-  return [a, b].every((q) => goleiro(time.jogadores[q])) || separados(a, b, time);
 }
 
 function torneiosEmComum(a, b, time) {

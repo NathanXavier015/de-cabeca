@@ -7,8 +7,8 @@ quadrinho laranja no texto; (2) refazer o visual do resumo e do compartilhar, "m
 
 - Cada chute errado é cruzado só com as pistas abertas quando foi feito; não muda depois. Vale no diário, nos anteriores e nos criados.
 - `sim`: a mesma regra da tela de criar diz que jogaram juntos em algum time. `talvez`: estiveram no mesmo time na mesma época, mas a
-  base não confirma. `nao`: o resto, mais as duplas de goleiros e as separadas à mão.
-- Conferência com a base real: das 15.674 duplas que a ESPN escalou na mesma partida, 15.431 dão `sim`, 243 `talvez` e nenhuma `nao`.
+  base não confirma; dois goleiros do mesmo elenco também. `nao`: o resto, mais as duplas separadas à mão.
+- Conferência com a base real: das 15.674 duplas que a ESPN escalou na mesma partida, 15.403 dão `sim`, 271 `talvez` e nenhuma `nao`.
 - "Bom palpite" = nenhum `nao` e pelo menos um `sim`. No texto de compartilhar, vira 🟧.
 - Durante a partida não se diz em que clube foi: isso é a ajuda da última chance. No fim, a lista mostra os clubes.
 - Sem os dados (rede caída), a lista de chutes continua, sem marcas. A foto de um chute que tenha o misterioso junto fica escondida.

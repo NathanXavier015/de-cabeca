@@ -1,8 +1,9 @@
 // O chute foi condizente? Cruza quem foi chutado com as pistas abertas naquela hora. Roda no navegador e no Node.
 //
-// Marca de cada pista: 'sim' (jogaram juntos), 'nao' (nunca) ou 'talvez' (no mesmo time, na mesma época, sem a base confirmar).
+// Marca de cada pista: 'sim' (jogaram juntos), 'nao' (nunca) ou 'talvez' (no mesmo time, na mesma
+// época, sem a base confirmar; vale também para dois goleiros, que nunca estão em campo ao mesmo tempo).
 import { mesmaEpoca } from '../comum/companheiros.js';
-import { juntosNoTime, nuncaJuntos } from './criacao.js';
+import { juntosNoTime, separados } from './criacao.js';
 
 const PRESENCA = 2;
 const NOMES_NA_FRASE = 3;
@@ -18,7 +19,7 @@ export function cruzar(chute, pista, times) {
   const comuns = times.filter((t) => t.jogadores[chute] && t.jogadores[pista]);
   const certo = comuns.find((t) => juntosNoTime(chute, pista, t));
   if (certo) return { v: 'sim', idTime: certo.id, time: certo.nome };
-  const naDuvida = comuns.some((t) => !nuncaJuntos(chute, pista, t) && mesmaEpoca(t.jogadores[chute][PRESENCA], t.jogadores[pista][PRESENCA]));
+  const naDuvida = comuns.some((t) => !separados(chute, pista, t) && mesmaEpoca(t.jogadores[chute][PRESENCA], t.jogadores[pista][PRESENCA]));
   return { v: naDuvida ? 'talvez' : 'nao' };
 }
 
