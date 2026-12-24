@@ -1,10 +1,12 @@
 // Monta os arquivos publicados: quem está na pool, onde cada jogador esteve e quantas pistas isso rende.
-import { companheirosDe, criarElencos, maximoDePistas } from '../../js/comum/companheiros.js';
+import { companheirosDe, criarElencos, lerSelecao, maximoDePistas } from '../../js/comum/companheiros.js';
 import { ligarAtletas, ligarPeloClube, ligarTimes, montarProvas, somarEscalacoes, conferir } from './conferencia.js';
 import { FAMOSOS_NO_MUNDO, LIDOS_NO_BRASIL, LIDOS_RECENTES, LIGAS_ESPN, PISTA_CONHECIDA, TIMES_MINIMOS, TORNEIOS_ESPN } from './config.js';
 import { unirPassagens } from './ficha.js';
+import { jogosNoClube, jogosPorAnoNaSelecao } from './jogos.js';
 import { ordenar } from './leitura.js';
 import { calendarioDe, escreverPresenca, presencaNaSelecao, presencasDoClube } from './presenca.js';
+import { nomeDoTorneio } from './torneios.js';
 
 const CORTES = { lidos: LIDOS_NO_BRASIL, recentes: LIDOS_RECENTES, famosos: FAMOSOS_NO_MUNDO, times: TIMES_MINIMOS, pista: PISTA_CONHECIDA };
 
@@ -70,9 +72,9 @@ function nomesDosTimes(times, { simples, pais, inteiro, jogadores }) {
 
 /**
  * @param {Object} d  tudo o que foi coletado: { hoje, universo, perfis, fichas, nomes, brasileiros, passagens, torneios, times, apelidos,
- *   leitura, premios, elencos, atletas, anotados, escalacoes, excecoes, cortes? }. premios: { id: motivos[] }; anotados: id da
+ *   leitura, premios, elencos, atletas, anotados, escalacoes, excecoes, cortes?, goleiros?, edicoes? }. premios: { id: motivos[] }; anotados: id da
  *   ESPN -> id do Wikidata; escalacoes: [{ clube: 'bra.1 7632', nome, ano, partidas: [{ data, atletas }], nomes: { id: nome } }]
- * @returns {{ pool: Object, jogadores: Object, times: Object }}  conteúdo de pool.json, jogadores.json e times.json
+ * @returns {{ pool: Object, jogadores: Object, times: Object, jogos: Object, torneios: Object }}  conteúdo dos arquivos de mesmo nome
  */
 export function montarPool(d) {
   const cortes = { ...CORTES, ...d.cortes };
@@ -82,10 +84,8 @@ export function montarPool(d) {
   const nomeDe = (q) => d.excecoes.nomes.get(q) ?? nomeDeFutebol({ ...d.universo.get(q), ...d.perfis.get(q), nomeDaFicha: d.fichas.get(q)?.nome, brasileiro: d.brasileiros.has(q) }) ?? q;
 
   const noTimeCerto = (lista) => lista?.map((s) => (d.excecoes.times.has(s.time) ? { ...s, time: d.excecoes.times.get(s.time) } : s));
-  const passagens = new Map([...d.universo.keys()].map((q) => {
-    const { en, pt } = d.fichas.get(q) ?? {};
-    return [q, unirPassagens({ en: noTimeCerto(en), pt: noTimeCerto(pt), wikidata: noTimeCerto(d.passagens.get(q)), brasileiro: d.brasileiros.has(q) })];
-  }));
+  const fontesDe = (q) => ({ en: noTimeCerto(d.fichas.get(q)?.en), pt: noTimeCerto(d.fichas.get(q)?.pt), wikidata: noTimeCerto(d.passagens.get(q)) });
+  const passagens = new Map([...d.universo.keys()].map((q) => [q, unirPassagens({ ...fontesDe(q), brasileiro: d.brasileiros.has(q) })]));
 
   // ---- Conferência com a ESPN ----
   const fichas = new Map([...d.perfis].map(([q, p]) => [q, { nomes: [d.universo.get(q)?.titulo, p.ptbr, p.pt, p.en, d.fichas.get(q)?.nome], nascimento: p.nascimento }]));
@@ -124,6 +124,7 @@ export function montarPool(d) {
   }
 
   // ---- Onde cada um esteve ----
+  const calendario = (time) => (tipos.get(time) === 'selecao' ? 'ano' : calendarioDe({ pais: d.times.get(time).pais, liga: calendarioDaLiga.get(time) }));
   const presencas = new Map();
   for (const [q, minhas] of passagens) {
     if (d.excecoes.ignorar.has(q)) continue;
@@ -136,8 +137,7 @@ export function montarPool(d) {
       if (tipo === 'selecao') {
         texto = presencaNaSelecao(minhas, time, { torneios: [...(d.torneios.get(q) ?? []), ...(convocacoes.get(`${q} ${time}`) ?? [])], hoje: ano, nascimento, outrasFichas: [d.fichas.get(q)?.en ?? [], d.fichas.get(q)?.pt ?? []] });
       } else {
-        const calendario = calendarioDe({ pais: d.times.get(time).pais, liga: calendarioDaLiga.get(time) });
-        texto = escreverPresenca(conferir(presencasDoClube(minhas, time, { calendario, clubes, hoje: ano, nascimento }), q, time, provas));
+        texto = escreverPresenca(conferir(presencasDoClube(minhas, time, { calendario: calendario(time), clubes, hoje: ano, nascimento }), q, time, provas));
       }
       if (texto) p[time] = texto;
     }
@@ -179,7 +179,7 @@ export function montarPool(d) {
     const nome = nomeDe(q);
     const { ptbr, pt, en, ano: nasc } = d.perfis.get(q) ?? {};
     const outros = [d.fichas.get(q)?.nome, d.universo.get(q)?.titulo, ptbr, pt, en, ...(d.apelidos.get(q) ?? [])].filter(Boolean).map(semParenteses);
-    return { id: q, nome, nasc: nasc ?? null, outros: [...new Set(outros)].filter((n) => n && n !== nome), motivos: motivos.get(q), pistas: maximoDePistas(conhecidos) };
+    return { id: q, nome, nasc: nasc ?? null, outros: [...new Set(outros)].filter((n) => n && n !== nome), motivos: motivos.get(q), pistas: maximoDePistas(conhecidos), ...(d.goleiros?.has(q) && { goleiro: true }) };
   });
 
   const doHub = new Map(d.escalacoes.map((e) => [timesEspn.get(e.clube), e.nome]));
@@ -189,6 +189,25 @@ export function montarPool(d) {
     inteiro: (t) => d.times.get(t).ptbr ?? d.times.get(t).pt ?? d.times.get(t).en,
     jogadores: (t) => pool.filter((p) => base.jogadores[p.id]?.p?.[t]).length,
   });
-  const times = Object.fromEntries([...timesDaPool].sort().map((t) => [t, { nome: nomes.get(t), selecao: tipos.get(t) === 'selecao' }]));
-  return { pool: { atualizado_em: d.hoje, jogadores: pool }, jogadores: { atualizado_em: d.hoje, ...base }, times };
+  const times = Object.fromEntries([...timesDaPool].sort().map((t) => [t, { nome: nomes.get(t), selecao: tipos.get(t) === 'selecao', calendario: calendario(t) }]));
+
+  // ---- Jogos por temporada e nome dos torneios ----
+  const jogos = {};
+  const codigos = new Set();
+  for (const [q, { p }] of Object.entries(jogadores)) {
+    const fontes = fontesDe(q);
+    jogos[q] = {};
+    for (const [time, presenca] of Object.entries(p)) {
+      if (tipos.get(time) === 'selecao') {
+        const porAno = jogosPorAnoNaSelecao({ time, fichas: fontes, hoje: ano });
+        if (porAno !== null) jogos[q][time] = porAno;
+        for (const t of lerSelecao(presenca).torneios) codigos.add(t);
+      } else {
+        const porTemporada = jogosNoClube({ q, time, presenca, fichas: fontes, brasileiro: d.brasileiros.has(q), provas, hoje: ano });
+        if (Object.keys(porTemporada).length) jogos[q][time] = porTemporada;
+      }
+    }
+  }
+  const torneios = Object.fromEntries([...codigos].sort().map((c) => [c, nomeDoTorneio(c, d.edicoes ?? new Map())]).filter(([, nome]) => nome));
+  return { pool: { atualizado_em: d.hoje, jogadores: pool }, jogadores: { atualizado_em: d.hoje, ...base }, times, jogos: { atualizado_em: d.hoje, jogadores: jogos }, torneios };
 }

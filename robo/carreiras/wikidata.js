@@ -1,4 +1,6 @@
 // Consultas ao Wikidata (SPARQL) para a base de carreiras. Licença dos dados: CC0.
+import { COMPETICOES } from './torneios.js';
+
 const ENDERECO = 'https://query.wikidata.org/sparql';
 const LOTE = 250;
 const LOTE_TITULOS = 400;
@@ -11,7 +13,7 @@ const COPA_DO_MUNDO = 'wd:Q19317';
 const BRASIL = 'wd:Q83459';
 // Torneios de seleções que servem de prova de convivência: Copa, Euro, Copa América, Confederações, Copa Africana,
 // Copa da Ásia, Copa Ouro e Olimpíada.
-const TORNEIOS = ['Q19317', 'Q260858', 'Q178750', 'Q171789', 'Q83145', 'Q157894', 'Q189327', 'Q159821'];
+const TORNEIOS = Object.keys(COMPETICOES);
 
 const id = (uri) => (/\/entity\/([A-Z]\w*)$/.exec(uri ?? '')?.[1] ?? null);
 const texto = (l, k) => l[k]?.value ?? null;
@@ -166,6 +168,25 @@ export function criarWikidata({
         if (q && e) m.set(q, [...(m.get(q) ?? []), e]);
       }
       return m;
+    },
+
+    /** id da edição -> { torneio, ano }: "Copa do Mundo de 2002". O ano é o do nome; sem ele, o da data. */
+    async edicoes() {
+      const linhas = await consultar('edições', `SELECT ?e ?c ?n ?d WHERE { VALUES ?c { ${valores(TORNEIOS)} } ?e wdt:P3450 ?c .
+ OPTIONAL { ?e rdfs:label ?n . FILTER(LANG(?n) = "en") } OPTIONAL { ?e wdt:P580|wdt:P585 ?d } }`);
+      const m = new Map();
+      for (const l of linhas) {
+        const e = id(texto(l, 'e'));
+        const ano = /\b(1[89]|20)\d\d\b/.exec(texto(l, 'n') ?? '')?.[0] ?? /^\d{4}/.exec(texto(l, 'd') ?? '')?.[0];
+        if (e && ano && !m.has(e)) m.set(e, { torneio: id(texto(l, 'c')), ano: Number(ano) });
+      }
+      return m;
+    },
+
+    /** ids de quem é goleiro */
+    async goleiros(ids) {
+      const linhas = await emLotes('goleiros', ids, (lote) => `SELECT DISTINCT ?q WHERE { VALUES ?q { ${valores(lote)} } ?q wdt:P413 wd:Q201330 }`);
+      return new Set(linhas.map((l) => id(texto(l, 'q'))));
     },
 
     /** id do time -> { ptbr, pt, en, pais, nomeDoPais, tipos, esportes }; os dois últimos em inglês ("association football club", "futsal") */

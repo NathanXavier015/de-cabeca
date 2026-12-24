@@ -20,6 +20,8 @@ function fontes(extra = {}) {
       torneios: async () => new Map(),
       times: async (ids) => new Map(ids.map((t) => [t, { ptbr: `Clube ${t}`, pt: null, en: null, pais: 'Q29' }])),
       apelidos: async () => new Map(),
+      goleiros: async () => new Set(['Q2']),
+      edicoes: async () => new Map(),
       idsEspn: async () => new Map(),
       convocados: async () => ({ brasil: ['Q2'], campeoes: [] }),
       porTitulos: async (_w, titulos, { futebolistas = true } = {}) => new Map(titulos.filter((t) => (futebolistas ? t === 'Craque' : /^T\d$/.test(t))).map((t) => [t, futebolistas ? 'Q1' : t])),
@@ -43,7 +45,10 @@ test('coleta, monta e grava os arquivos', async () => {
   assert.ok(ler(raiz, 'pool.json').jogadores[1].motivos.includes('copa-do-mundo-pelo-brasil'));
   assert.equal(ler(raiz, 'jogadores.json').jogadores.Q1.p.T1, '2000-2001');
   assert.deepEqual(ler(raiz, 'leitura.json'), { noites: ['20160309-02'], jogadores: { Q1: [1.792, 5], Q2: [1.099, 2] } });
-  assert.deepEqual(ler(raiz, 'times.json').T1, { nome: 'Clube T1', selecao: false });
+  assert.deepEqual(ler(raiz, 'times.json').T1, { nome: 'Clube T1', selecao: false, calendario: 'europa' });
+  assert.equal(ler(raiz, 'pool.json').jogadores[1].goleiro, true);
+  assert.deepEqual(ler(raiz, 'jogos.json').jogadores.Q1.T1, { 2000: 20, 2001: 20 });
+  assert.deepEqual(ler(raiz, 'torneios.json'), {});
 });
 test('noite já somada não é baixada de novo', async () => {
   const raiz = pastaNova();

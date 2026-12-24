@@ -71,7 +71,7 @@ Usada pelo próximo jogo do hub, o do jogador misterioso. O workflow "Atualizar 
 3. **ESPN**: elencos por temporada, de 2003 em diante. Temporada encerrada é coletada uma vez só; as duas mais recentes, todo mês.
 4. **Escalações do outro robô** (`dados/brutos/`): quem entrou em campo pelos clubes brasileiros, de 2006 em diante.
 
-Os arquivos ficam em `dados/carreiras/`. `pool.json`, `jogadores.json` e `times.json` são o resultado; `leitura.json` e `espn/` guardam o que já foi coletado. Não edite nenhum deles à mão: a próxima execução refaz tudo.
+Os arquivos ficam em `dados/carreiras/`. `pool.json`, `jogadores.json`, `times.json`, `jogos.json` (jogos por temporada) e `torneios.json` são o resultado; `leitura.json` e `espn/` guardam o que já foi coletado. Não edite nenhum deles à mão: a próxima execução refaz tudo.
 
 ## Corrigir a base
 Edite `dados/carreiras/excecoes.csv`, uma linha por ajuste. O id do jogador é o `Q...` no endereço da página dele em wikidata.org.

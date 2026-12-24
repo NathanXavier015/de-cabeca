@@ -123,9 +123,11 @@ export async function atualizarCarreiras({ raiz, fontes, hoje, minimoDoUniverso 
   if (existsSync(espnDir)) for (const f of readdirSync(espnDir)) if (f !== 'atletas.json' && f.endsWith('.json')) guardados.elencos[f.slice(0, -5)] = ler(`espn/${f}`, {});
   const { elencos, atletas } = await coletarElencos({ cliente: espn, guardados, ligas: LIGAS_ESPN, torneios: TORNEIOS_ESPN, anoAtual: Number(hoje.slice(0, 4)), avisar });
 
-  const dados = { hoje, universo, perfis, fichas, nomes, brasileiros, escalacoes: lerEscalacoes(raiz), passagens, torneios, times, apelidos: new Map(), leitura, premios: ganhadores, elencos, atletas, anotados, excecoes };
-  dados.apelidos = await wikidata.apelidos(montarPool(dados).pool.jogadores.map((j) => j.id));
-  const { pool, jogadores, times: timesPublicados } = montarPool(dados);
+  const dados = { hoje, universo, perfis, fichas, nomes, brasileiros, escalacoes: lerEscalacoes(raiz), passagens, torneios, times, apelidos: new Map(), edicoes: await wikidata.edicoes(), leitura, premios: ganhadores, elencos, atletas, anotados, excecoes };
+  const daPool = montarPool(dados).pool.jogadores.map((j) => j.id);
+  dados.apelidos = await wikidata.apelidos(daPool);
+  dados.goleiros = await wikidata.goleiros(daPool);
+  const { pool, jogadores, times: timesPublicados, jogos, torneios: nomesDosTorneios } = montarPool(dados);
 
   const antes = ler('pool.json', { jogadores: [] }).jogadores.length;
   if (pool.jogadores.length < antes * (1 - QUEDA_MAXIMA)) throw new Error(`A pool encolheu de ${antes} para ${pool.jogadores.length} jogadores; nada foi gravado`);
@@ -136,6 +138,8 @@ export async function atualizarCarreiras({ raiz, fontes, hoje, minimoDoUniverso 
     'pool.json': `{"atualizado_em":${JSON.stringify(pool.atualizado_em)},"jogadores":${lista(pool.jogadores)}}`,
     'jogadores.json': `{"atualizado_em":${JSON.stringify(jogadores.atualizado_em)},"separados":${JSON.stringify(jogadores.separados)},"jogadores":${emLinhas(jogadores.jogadores)}}`,
     'times.json': emLinhas(timesPublicados),
+    'jogos.json': `{"atualizado_em":${JSON.stringify(jogos.atualizado_em)},"jogadores":${emLinhas(jogos.jogadores)}}`,
+    'torneios.json': emLinhas(nomesDosTorneios),
     'espn/atletas.json': emLinhas(atletas),
     ...Object.fromEntries(Object.entries(elencos).map(([slug, t]) => [`espn/${slug}.json`, emLinhas(t)])),
   };

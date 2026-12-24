@@ -84,7 +84,7 @@ test('pool: fama ou prêmio, com 3 times; os outros seguem como companheiros', (
   assert.ok(jogadores.jogadores.B, 'premiado com 2 times fica fora da pool, mas é companheiro');
   assert.equal(jogadores.jogadores.Z, undefined, 'quem não passou por time da pool não é publicado');
   assert.deepEqual(jogadores.jogadores.B, { n: 'Craque B', a: 1981, f: 3, p: { T1: '2000-2002' } });
-  assert.deepEqual(times.S, { nome: 'Seleção Brasileira', selecao: true });
+  assert.deepEqual(times.S, { nome: 'Seleção Brasileira', selecao: true, calendario: 'ano' });
   assert.equal(times.T9, undefined);
   assert.equal(pool.atualizado_em, '2026-12-23');
 });
@@ -167,4 +167,14 @@ test('o nome da ficha identifica o jogador na ESPN', () => {
   const presenca = (nome) => montarPool({ ...m, ...espn, fichas: new Map([['A', { nome, en: m.passagens.get('A'), pt: [] }]]) }).jogadores.jogadores.A.p.T2;
   assert.equal(presenca('Dodô'), '2003', 'com ficha na ESPN, a falta no elenco completo de 2002 conta');
   assert.equal(presenca(undefined), '2002-2003');
+});
+test('publica também jogos por temporada, goleiros, calendário e nome dos torneios', () => {
+  const m = mundo({ goleiros: new Set(['D', 'E']), torneios: new Map([['A', ['Q47735']], ['D', ['Q47735', 'Q5']]]), edicoes: new Map([['Q47735', { torneio: 'Q19317', ano: 2002 }]]) });
+  const { pool, jogadores, times, jogos, torneios } = montarPool(m);
+  assert.deepEqual(pool.jogadores.map((j) => [j.id, j.goleiro]), [['A', undefined], ['C', undefined], ['D', true]]);
+  assert.deepEqual([times.T1.calendario, times.S.calendario], ['europa', 'ano']);
+  assert.equal(jogos.atualizado_em, '2026-12-23');
+  assert.deepEqual(Object.keys(jogos.jogadores), Object.keys(jogadores.jogadores), 'todos os publicados');
+  assert.deepEqual(jogos.jogadores.A, { T1: { 2000: 20, 2001: 20 }, T2: { 2002: 20, 2003: 20 }, T3: { 2004: 20, 2005: 20 }, S: 4.4 });
+  assert.deepEqual(torneios, { Q47735: 'Copa do Mundo 2002' });
 });

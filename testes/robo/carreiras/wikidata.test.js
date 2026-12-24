@@ -89,3 +89,16 @@ test('times: nomes, país e que tipo de coisa cada item é', async () => {
   assert.deepEqual(m.get('Q1'), { ptbr: null, pt: 'Clube Um', en: 'Club One', pais: 'Q155', nomeDoPais: 'Brasil', tipos: ['association football club'], esportes: ['association football'] });
   assert.deepEqual([m.get('Q2').tipos, m.get('Q2').esportes], [['human'], []]);
 });
+test('edições de torneio: o ano do nome vale mais que o da data', async () => {
+  const { wd } = fonte([resposta([
+    { e: Q('Q1'), c: Q('Q83145'), n: '2021 Africa Cup of Nations', d: '2022-01-09T00:00:00Z' },
+    { e: Q('Q2'), c: Q('Q178750'), n: 'Copa América Centenario', d: '2016-06-03T00:00:00Z' },
+    { e: Q('Q3'), c: Q('Q19317'), n: 'FIFA World Cup' },
+  ])]);
+  assert.deepEqual([...await wd.edicoes()], [['Q1', { torneio: 'Q83145', ano: 2021 }], ['Q2', { torneio: 'Q178750', ano: 2016 }]]);
+});
+test('goleiros: só os que o Wikidata marca', async () => {
+  const { wd, pedidos } = fonte([resposta([{ q: Q('Q2') }])]);
+  assert.deepEqual(await wd.goleiros(['Q1', 'Q2']), new Set(['Q2']));
+  assert.match(pedidos[0].consulta, /wdt:P413 wd:Q201330/);
+});
