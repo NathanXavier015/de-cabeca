@@ -6,15 +6,15 @@
 /* Pistas: uma escalação que vai sendo revelada */
 .pistas { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 6px; }
 .pista {
-  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; min-height: 52px; padding: 8px 14px 8px 8px;
+  display: grid; grid-template-columns: 28px 56px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; min-height: 52px; padding: 8px 14px 8px 8px;
   background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
 }
 .pista .num { font-family: var(--display); font-weight: 800; font-size: 26px; line-height: 1; text-align: center; color: var(--accent); font-variant-numeric: tabular-nums; }
-.pista:has(.onde) :is(.num, .escudo) { grid-row: 1 / span 2; }
+.pista:has(.onde) :is(.num, .cracha) { grid-row: 1 / span 2; }
 .pista .quem { min-width: 0; line-height: 1.15; overflow-wrap: anywhere; }
 .pista .quem b { font-family: var(--display); font-weight: 700; font-size: 23px; letter-spacing: .005em; }
 .pista .quem small { color: var(--muted); font-size: 13.5px; }
-.pista .clube { grid-column: 3; max-width: 46vw; font-weight: 600; font-size: 15px; line-height: 1.15; text-align: right; color: var(--accent); }
+.pista .clube { grid-column: 4; max-width: 34vw; font-weight: 600; font-size: 15px; line-height: 1.15; text-align: right; color: var(--accent); }
 button.clube { display: flex; align-items: center; gap: 8px; margin: -4px -8px -4px 0; padding: 2px 6px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
 button.clube:hover { background: var(--sunk); }
 
@@ -22,13 +22,38 @@ button.clube:hover { background: var(--sunk); }
 .escudo { display: block; flex: none; width: 40px; height: 40px; object-fit: contain; filter: var(--escudo-halo) drop-shadow(0 0 .6px rgba(0, 0, 0, .45)); }
 .escudo.neutro { fill: var(--sunk); stroke: var(--muted); stroke-width: 1.2; opacity: .7; }
 
+/* Fotos do Wikimedia Commons. O rosto costuma estar no alto; sem foto, uma silhueta */
+.foto { position: relative; display: block; flex: none; width: 56px; height: 56px; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: var(--sunk); }
+.foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.foto:not(:has(img))::before {
+  content: ''; position: absolute; inset: 0; background: var(--muted); opacity: .4;
+  -webkit-mask: var(--silhueta) center / cover no-repeat; mask: var(--silhueta) center / cover no-repeat;
+  --silhueta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Ccircle cx='28' cy='22' r='10'/%3E%3Cpath d='M8 56c0-12 8-19 20-19s20 7 20 19z'/%3E%3C/svg%3E");
+}
+button.foto { cursor: zoom-in; }
+button.foto:hover { border-color: var(--accent); }
+.cracha { position: relative; display: block; width: max-content; }
+.cracha .escudo { position: absolute; right: -9px; bottom: -5px; width: 26px; height: 26px; pointer-events: none; }
+.revelado { display: flex; align-items: center; gap: 18px; }
+.revelado > div { min-width: 0; }
+.revelado .foto { width: 148px; height: 180px; border-radius: 14px; }
+.revelado span.foto { display: none; } /* a foto não abriu: o título basta */
+@media (max-width: 560px) { .revelado { gap: 14px; } .revelado .foto { width: 112px; height: 144px; } }
+.foto-grande { width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0 0 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--fg); overflow: auto; }
+.foto-grande::backdrop { background: rgba(0, 0, 0, .6); }
+.foto-grande img { display: block; width: 100%; min-height: 160px; max-height: 68dvh; object-fit: contain; background: var(--sunk); }
+.foto-grande p { margin: 10px 16px 0; }
+#foto-nome { font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1.1; }
+.foto-grande .credito { margin-top: 4px; min-height: 1.5em; font-size: 13.5px; color: var(--muted); overflow-wrap: anywhere; }
+.foto-grande .fechar { position: absolute; z-index: 1; top: 8px; right: 8px; width: 40px; height: 40px; border: 0; border-radius: 999px; background: rgba(0, 0, 0, .62); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+
 /* Links para a página do jogador na Wikipédia: o nome ou, onde ele já é botão, um W */
 .nome { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .nome:hover { color: var(--accent); text-decoration-color: currentColor; }
 .wiki { display: inline-grid; place-items: center; border-radius: 999px; color: var(--muted); text-decoration: none; }
 .wiki span { display: grid; place-items: center; width: 21px; height: 21px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font: 600 12px/1 Georgia, "Times New Roman", serif; }
 .wiki:hover span, .wiki:focus-visible span { color: var(--accent); border-color: var(--accent); }
-.pista.fechada { background: transparent; border-style: dashed; min-height: 40px; padding-block: 4px; }
+.pista.fechada { grid-template-columns: 28px minmax(0, 1fr); background: transparent; border-style: dashed; min-height: 40px; padding-block: 4px; }
 .pista.fechada .num, .pista.fechada .quem { color: var(--muted); font-size: 15px; }
 .pista.fechada .num { font-size: 18px; }
 .pista.nova { animation: pista-nova 1.6s ease-out; }
@@ -44,8 +69,10 @@ button.clube:hover { background: var(--sunk); }
   position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; right: 0; max-height: 318px; overflow-y: auto; list-style: none; margin: 0; padding: 4px;
   background: var(--surface); border: 1px solid var(--muted); border-radius: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, .22);
 }
-.sugestoes li { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding: 9px 10px; border-radius: 7px; cursor: pointer; font-weight: 600; }
+.sugestoes li { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; padding: 5px 10px 5px 6px; border-radius: 7px; cursor: pointer; font-weight: 600; }
+.sugestoes .foto { width: 36px; height: 36px; border-radius: 7px; }
 .sugestoes small { color: var(--muted); font-weight: 400; font-size: 13px; text-align: right; }
+@media (max-width: 359px) { .sugestoes li { grid-template-columns: 36px minmax(0, 1fr); } .sugestoes li:has(small) .foto { grid-row: 1 / span 2; } .sugestoes small { grid-column: 2; text-align: left; } }
 .sugestoes li:hover, .sugestoes li[aria-selected="true"] { background: var(--accent-soft); }
 
 .recado { margin: 10px 0; min-height: 34px; padding: 6px 12px; border-radius: 6px; font-weight: 600; background: var(--sunk); width: fit-content; max-width: 100%; }
@@ -62,9 +89,10 @@ button.clube:hover { background: var(--sunk); }
 .aviso-novo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
 
 /* Fim */
-.reveladas .pista { grid-template-columns: 26px 40px minmax(0, 1fr) auto; }
+.reveladas .pista { grid-template-columns: 22px 62px minmax(0, 1fr) auto; }
 .reveladas .onde { grid-column: 3; color: var(--muted); font-size: 14.5px; }
 .reveladas .juntos { grid-column: 4; grid-row: 1 / span 2; font-family: var(--display); font-weight: 700; font-size: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 359px) { .reveladas .pista:has(.juntos:not(:empty)) :is(.num, .cracha) { grid-row: 1 / span 3; } .reveladas .juntos { grid-column: 3; grid-row: 3; font-size: 17px; } }
 .nota { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
 .share { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 18px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
 @media (max-width: 560px) { .share { grid-template-columns: minmax(0, 1fr); } .share .btn { width: 100%; } }

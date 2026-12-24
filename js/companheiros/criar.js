@@ -1,9 +1,11 @@
 // Tela de criar um desafio: carrega os nomes e as carreiras e guarda a montagem na aba, para recarregar não perder o que foi feito.
 // Ela não vai para o endereço: quem copiasse a barra em vez do link entregaria a resposta.
 import { criarBusca } from './busca.js';
-import { carregarCarreiras, carregarEscudos, carregarNomes, carregarTimes } from './dados.js';
+import { carregarCarreiras, carregarCredito, carregarEscudos, carregarFotos, carregarNomes, carregarTimes } from './dados.js';
+import { criarFotos } from './fotos.js';
 import { criarEscudos } from './pessoa.js';
 import { montarCriacao } from './ui-criar.js';
+import { ligarFotos } from './ui-foto.js';
 
 const CHAVE = 'decabeca:companheiros:montagem';
 const MENSAGEM_ERRO_DADOS = 'Não foi possível carregar os jogadores. Confira a conexão e recarregue a página.';
@@ -30,11 +32,14 @@ function falhou() {
 }
 
 try {
-  const [nomes, carreiras, comEscudo] = await Promise.all([carregarNomes(), carregarCarreiras(), carregarEscudos()]);
+  const [nomes, carreiras, comEscudo, comFoto] = await Promise.all([carregarNomes(), carregarCarreiras(), carregarEscudos(), carregarFotos()]);
+  const fotos = criarFotos(comFoto);
+  ligarFotos({ carregarCredito: (id) => carregarCredito(id), aoFalhar: fotos.naoAbriu });
   montarCriacao(document.getElementById('criar'), {
     busca: criarBusca(nomes),
     carreiras,
     escudos: criarEscudos(comEscudo),
+    fotos,
     carregarTimes: (ids) => carregarTimes(ids),
     inicial: lerMontagem(),
     aoMudar: guardarMontagem,

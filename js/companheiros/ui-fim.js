@@ -28,19 +28,21 @@ function estatisticas({ sequencia, melhor, porPista, ajuda, erros }, resultado) 
 /**
  * Monta o fim dentro de `raiz` (substitui o conteúdo).
  * @param {HTMLElement} raiz
- * @param {{ olho: string, desafio: Object, resultado: Object, escudos: Object, modo: 'uma'|'todas', resumo: Object|null, trocado: boolean, texto: string,
+ * @param {{ olho: string, desafio: Object, resultado: Object, escudos: Object, fotos: Object, modo: 'uma'|'todas', resumo: Object|null, trocado: boolean, texto: string,
  *   ligacoes: { href: string, texto: string }[], focar: boolean }} o  resumo null = não conta para a sequência (desafio criado)
  */
-export function montarFim(raiz, { olho, desafio, resultado, escudos, modo, resumo, trocado, texto, ligacoes, focar }) {
+export function montarFim(raiz, { olho, desafio, resultado, escudos, fotos, modo, resumo, trocado, texto, ligacoes, focar }) {
   const { resposta, pistas } = desafio;
   raiz.innerHTML = `
     <p class="olho">${escapar(olho)}</p>
+    <div class="revelado">${fotos.tem(resposta) ? fotos.quadro(resposta, { largura: 330, amplia: true }) : ''}<div>
     <h1 id="titulo" tabindex="-1">Era o ${escapar(nomeInteiro(resposta))}${resultado.acertou ? '!' : '.'}</h1>
     <p class="intro" id="como-foi">${comoFoi(resultado, modo)}</p>
     <p><a id="wikipedia" href="${enderecoNaWikipedia(escapar(resposta.id))}" target="_blank" rel="noopener">Conheça a carreira dele na Wikipédia</a></p>
+    </div></div>
     ${trocado ? '<p class="aviso" id="trocado">Este desafio foi corrigido depois que você jogou. Seu resultado continua valendo.</p>' : ''}
     <ol class="pistas reveladas" id="pistas">${pistas.map((p, k) => `
-      <li class="pista"><span class="num">${k + 1}</span>${escudos.imagem(p.idTime, '')}
+      <li class="pista"><span class="num">${k + 1}</span><span class="cracha">${fotos.quadro(p, { largura: 250, amplia: true })}${escudos.imagem(p.idTime, '')}</span>
         <span class="quem">${nomeComLink(p)}</span>
         <span class="onde">${[p.time, p.periodo].filter(Boolean).map(escapar).join(' · ')}</span>
         <span class="juntos">${jogos(p)}</span></li>`).join('')}

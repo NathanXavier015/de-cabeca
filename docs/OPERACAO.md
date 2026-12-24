@@ -95,7 +95,7 @@ Nada é gravado, a base publicada continua no ar e o GitHub avisa por e-mail. As
 
 # Companheiros (desafio diário)
 
-O workflow "Preparar desafios" (`.github/workflows/preparar-desafios.yml`) roda toda quinta-feira e executa `node robo/preparar-desafios.js`. Ele não consulta a internet: lê a base de carreiras e deixa sempre 60 dias prontos em `dados/companheiros/dias/`. Se falhar, o jogo continua por semanas com o que já está pronto. O desenho está em `docs/superpowers/specs/2026-12-24-companheiros-design.md`.
+O workflow "Preparar desafios" (`.github/workflows/preparar-desafios.yml`) roda toda quinta-feira e executa `node robo/preparar-desafios.js`. Esse robô não consulta a internet: lê a base de carreiras e deixa sempre 60 dias prontos em `dados/companheiros/dias/`. Se falhar, o jogo continua por semanas com o que já está pronto. O desenho está em `docs/superpowers/specs/2026-12-24-companheiros-design.md`.
 
 O mesmo robô refaz os elencos que a tela "Criar um desafio" usa (`dados/companheiros/times/` e `carreiras.json`). Os desafios criados pelas pessoas não ficam guardados em lugar nenhum: estão inteiros dentro do link. Se um jogador ou time sair da base, os links que dependem dele avisam que não abrem mais.
 
@@ -109,6 +109,17 @@ A imagem vem do código do time na ESPN. Para trocar um escudo errado ou dar um 
 - `Q123;commons;Arquivo.svg;Nome`: um arquivo do Wikimedia Commons. Seleção sempre precisa desta linha, com a bandeira.
 - `Q123;nenhum;;Nome`: fica sem imagem.
 
+## Fotos
+Antes dos desafios, o mesmo workflow roda `node robo/atualizar-fotos.js` (cerca de meio minuto). Ele pergunta ao Wikidata qual é a foto de cada jogador e ao QLever, uma cópia pública dos dados do Wikimedia Commons, o tamanho, o autor e a licença. Descarta estátua, túmulo, figurinha, assinatura e foto muito larga, que costuma ser do time inteiro, e grava `dados/carreiras/fotos.json`. Se falhar, continuam as da semana anterior.
+
+Nenhuma imagem é baixada para o projeto: o navegador de quem joga as busca no Wikimedia Commons. Foto que não abre vira silhueta.
+
+Para trocar ou tirar uma foto, edite `dados/carreiras/fotos.csv` e rode o workflow. O jogador é o `Q...` no endereço da página dele em wikidata.org:
+- `trocar;Q123;Nome do arquivo.jpg;motivo`: outra foto do Wikimedia Commons. O nome é o que vem depois de "File:" na página dela.
+- `sem;Q123;;motivo`: fica a silhueta.
+
+Durante a partida, se o nome do arquivo de uma pista cita o misterioso, a foto fica escondida até o fim: os dois devem estar nela.
+
 ## Escolher ou trocar o jogador de um dia
 Edite `dados/companheiros/ajustes.csv` e rode o workflow em Actions, "Preparar desafios", "Run workflow". O jogador é o `Q...` no endereço da página dele em wikidata.org.
 - `marcar;2027-01-29;Q178649;aniversário do Romário`: o misterioso desse dia será ele. Só vale para dia que ainda não chegou.
@@ -117,6 +128,8 @@ Edite `dados/companheiros/ajustes.csv` e rode o workflow em Actions, "Preparar d
 Para ler o que está preparado sem estragar a surpresa de ninguém, use `node ferramentas/ver-desafios.mjs` no seu computador. Aceita uma data ou um intervalo: `node ferramentas/ver-desafios.mjs 2027-01-01 2027-01-31`.
 
 ## Quando falha
+- `fotos.csv, linha N inválida`: confira ação, id e nome do arquivo.
+- `As fotos caíram de N para M`: o Wikidata ou o QLever responderam pela metade. Nada foi gravado; rode de novo mais tarde.
 - `ajustes.csv, linha N inválida`: confira ação, data (AAAA-MM-DD) e id.
 - `Fulano em AAAA-MM-DD: só 3 times com pista possível`: ele não rende um desafio (precisa de 4 times com companheiro famoso e 20 jogos juntos). Marque outro.
 - `Fulano em AAAA-MM-DD: sem resposta única`: outro jogador passou pelos mesmos times que ele. Marque outro.

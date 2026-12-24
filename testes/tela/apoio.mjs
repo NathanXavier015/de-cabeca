@@ -73,9 +73,10 @@ async function esperarServidor(url) {
 // `opcoes` vai para o contexto do navegador (ex.: { reducedMotion: 'reduce' }).
 export async function abrir(browser, viewport, opcoes = {}) {
   const contexto = await browser.newContext({ viewport, deviceScaleFactor: 1, ...opcoes });
+  await contexto.route('https://upload.wikimedia.org/**', (rota) => (rota.request().url().includes('Nao_abre') ? rota.abort() : rota.fulfill({ path: join(RAIZ, 'apple-touch-icon.png') })));
   const page = await contexto.newPage();
   const erros = [];
-  page.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error' && !m.location().url.includes('Nao_abre')) erros.push(m.text()); });
   page.on('pageerror', (e) => erros.push(String(e)));
   return { contexto, page, erros };
 }

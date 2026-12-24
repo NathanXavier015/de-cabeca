@@ -26,7 +26,17 @@ async function misterioso(page, quem = 'Casemiro') {
 }
 async function por(page, nomeDoTime, quem) {
   await time(page, nomeDoTime).locator('.time').click();
-  await time(page, nomeDoTime).locator('.elenco li button', { hasText: quem }).click();
+  await time(page, nomeDoTime).locator('.elenco li button:not(.foto)', { hasText: quem }).click();
+}
+
+async function celularEstreito(browser, url) {
+  const { contexto, page, erros } = await entrar(browser, url, { viewport: { width: 320, height: 640 } });
+  await misterioso(page);
+  await por(page, 'Porto', 'Quaresma');
+  assert.ok(await page.locator('#pistas .quem').evaluate((e) => e.getBoundingClientRect().width) > 130, 'espaço para o nome');
+  await semRolagemLateral(page);
+  assert.deepEqual(erros, []);
+  await contexto.close();
 }
 
 async function montar(browser, url) {
@@ -56,14 +66,21 @@ async function montar(browser, url) {
     assert.equal(await real.locator('.elenco li .estrela').count(), 1);
     assert.match(await real.locator('.legenda-estrela').innerText(), /mais de um time/);
     assert.match(await danilo.locator('a.wiki').getAttribute('href'), /\/Q8$/);
-    await real.locator('.elenco li button', { hasText: 'Pepe' }).click();
+    assert.match(await danilo.locator('button.foto img').getAttribute('src'), /120px-Danilo/);
+    assert.equal(await real.locator('.elenco li', { hasText: 'Pepe' }).locator('span.foto').count(), 1, 'sem foto: silhueta');
+    await danilo.locator('button.foto').click();
+    assert.match(await page.locator('dialog.foto-grande').innerText(), /Danilo/);
+    await page.locator('dialog.foto-grande .fechar').click();
+    assert.equal(await page.locator('#pistas li').count(), 0, 'ampliar a foto não escolhe a pista');
+    assert.equal(await page.locator('.escolhido .foto img').count(), 1);
+    await real.locator('.elenco li button:not(.foto)', { hasText: 'Pepe' }).click();
     assert.equal(await real.locator('.time').isDisabled(), true, 'um por time');
     assert.match(await real.locator('.time em').innerText(), /Pista: Pepe/);
 
     const selecao = time(page, 'Seleção Brasileira');
     await selecao.locator('.time').click();
     assert.deepEqual(await selecao.locator('.chip').allInnerTexts(), ['Todos', 'Copa do Mundo 2018', 'Copa do Mundo 2022']);
-    await selecao.locator('.elenco li button', { hasText: 'Oscar' }).click();
+    await selecao.locator('.elenco li button:not(.foto)', { hasText: 'Oscar' }).click();
     assert.equal(await texto(page, '#faltam'), 'Falta 1 pista para o link ficar pronto.');
     await por(page, 'Porto', 'Quaresma');
     assert.equal(await texto(page, '#titulo-pistas'), '3 DE 5 PISTAS');
@@ -171,4 +188,4 @@ async function codigoRuim(browser, url) {
   await contexto.close();
 }
 
-await rodar('criar', 8789, [montar, poucosTimes, criarEJogar, codigoRuim]);
+await rodar('criar', 8789, [montar, celularEstreito, poucosTimes, criarEJogar, codigoRuim]);

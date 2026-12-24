@@ -1,12 +1,14 @@
 // Campo de jogador com lista de sugestões (padrão "combobox"): setas, Enter, Esc, clique ou toque.
 import { escapar, temTeclado } from '../comum/tela.js';
 
+const ESPERA_DAS_FOTOS_MS = 250;
+
 /**
  * Monta o campo dentro de `raiz` (substitui o conteúdo).
  * @param {HTMLElement} raiz
- * @param {{ busca: Object, rotulo: string, botao: string, aoEscolher: (id: string) => void, aoFalhar: (tipo: 'nenhum'|'ambiguo', texto: string) => void }} o
+ * @param {{ busca: Object, fotos: Object, rotulo: string, botao: string, aoEscolher: (id: string) => void, aoFalhar: (tipo: 'nenhum'|'ambiguo', texto: string) => void }} o
  */
-export function montarBusca(raiz, { busca, rotulo, botao, aoEscolher, aoFalhar }) {
+export function montarBusca(raiz, { busca, fotos, rotulo, botao, aoEscolher, aoFalhar }) {
   raiz.innerHTML = `
     <form class="busca" autocomplete="off">
       <label class="so-leitor" for="jogador">${escapar(rotulo)}</label>
@@ -21,6 +23,8 @@ export function montarBusca(raiz, { busca, rotulo, botao, aoEscolher, aoFalhar }
   const lista = raiz.querySelector('#sugestoes');
   let opcoes = [];
   let ativa = -1;
+  let espera = null;
+  const vistas = new Set(); // fotos que já foram pedidas: voltam na hora
 
   function marcar(k) {
     ativa = k;
@@ -31,9 +35,19 @@ export function montarBusca(raiz, { busca, rotulo, botao, aoEscolher, aoFalhar }
       lista.children[k].scrollIntoView({ block: 'nearest' });
     }
   }
+  // Só busca as fotos quando a pessoa para de digitar: cada letra troca a lista inteira.
+  function carregarFotos() {
+    for (const img of lista.querySelectorAll('img[data-src]')) {
+      vistas.add(img.dataset.src);
+      img.src = img.dataset.src;
+    }
+  }
   function mostrar(pessoas) {
     opcoes = pessoas;
-    lista.innerHTML = pessoas.map((p, k) => `<li id="sugestao-${k}" role="option" aria-selected="false" data-id="${escapar(p.id)}"><span>${escapar(p.nome)}</span>${p.detalhe ? ` <small>${escapar(p.detalhe)}</small>` : ''}</li>`).join('');
+    lista.innerHTML = pessoas.map((p, k) => `<li id="sugestao-${k}" role="option" aria-selected="false" data-id="${escapar(p.id)}">${fotos.quadro(p, { adiar: true })}<span>${escapar(p.nome)}</span>${p.detalhe ? ` <small>${escapar(p.detalhe)}</small>` : ''}</li>`).join('');
+    for (const img of lista.querySelectorAll('img[data-src]')) if (vistas.has(img.dataset.src)) img.src = img.dataset.src;
+    clearTimeout(espera);
+    espera = setTimeout(carregarFotos, ESPERA_DAS_FOTOS_MS);
     lista.hidden = pessoas.length === 0;
     campo.setAttribute('aria-expanded', String(pessoas.length > 0));
     marcar(-1);

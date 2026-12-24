@@ -73,6 +73,77 @@ async function acertarNaTerceira(browser, url) {
   }
 }
 
+async function fotos(browser, url) {
+  for (const viewport of [CELULAR, COMPUTADOR]) {
+    const { contexto, page, erros } = await entrar(browser, url, { viewport });
+    const pedidas = [];
+    page.on('request', (r) => { if (r.url().includes('upload.wikimedia.org')) pedidas.push(r.url()); });
+    const foto = page.locator('.pista >> nth=0').locator('button.foto');
+    assert.match(await foto.locator('img').getAttribute('src'), /\/thumb\/5\/55\/Martial\.jpg\/250px-Martial\.jpg$/);
+    await foto.click();
+    const janela = page.locator('dialog.foto-grande');
+    await janela.locator('.credito a', { hasText: 'CC BY-SA 4.0' }).waitFor();
+    assert.match(await janela.innerText(), /Anthony Martial\s+Foto: Ana Souza · CC BY-SA 4\.0 · Wikimedia Commons/);
+    assert.equal(await janela.getByRole('link', { name: 'Wikimedia Commons' }).getAttribute('href'), 'https://commons.wikimedia.org/wiki/File:Martial.jpg');
+    assert.match(await janela.locator('img').getAttribute('src'), /500px-Martial/);
+    await semRolagemLateral(page);
+    await page.keyboard.press('Escape');
+    assert.equal(await janela.isVisible(), false);
+    assert.ok(await foto.evaluate((e) => e === document.activeElement), 'o foco volta para a foto');
+    await foto.click();
+    await page.mouse.click(4, 4);
+    assert.equal(await janela.isVisible(), false, 'tocar fora fecha');
+
+    await page.locator('#jogador').fill('paul');
+    const naLista = page.locator('[role="option"] .foto img');
+    assert.equal(await naLista.first().getAttribute('src'), null, 'espera a pessoa parar de digitar');
+    await page.clock.runFor(400);
+    assert.match(await naLista.first().getAttribute('src'), /120px-Paulinho_1/);
+    await page.locator('#jogador').fill('');
+
+    for (let k = 0; k < 4; k++) await page.locator('#pular').click();
+    assert.equal(await page.locator('.pista .foto').count(), 5);
+    assert.equal(await page.locator('.pista >> nth=2').locator('.foto img').count(), 0, 'sem foto: silhueta');
+    assert.equal(await page.locator('.pista >> nth=3').locator('.foto img').count(), 0, 'o misterioso está na foto: só no fim');
+    await page.waitForFunction(() => !document.querySelectorAll('.pista')[4].querySelector('img:not(.escudo), button.foto'), null, { timeout: 5000 }); // não abriu: silhueta
+    assert.ok(!pedidas.some((u) => u.includes('Casemiro')), 'a foto da resposta não é pedida antes da hora');
+    await semRolagemLateral(page);
+    await page.locator('#pular').click();
+    await chutar(page, 'casemiro');
+    assert.match(await page.locator('.revelado button.foto img').getAttribute('src'), /330px-Casemiro_2022/);
+    assert.equal(await page.locator('.pista >> nth=3').locator('.foto img').count(), 1, 'agora pode');
+    assert.equal(pedidas.filter((u) => u.includes('Nao_abre')).length, 1, 'não insiste na foto que falhou');
+    assert.equal(await page.locator('.pista .cracha .escudo').count(), 5, 'o escudo vira crachá da foto');
+    await page.locator('.revelado button.foto').click();
+    await janela.locator('.credito', { hasText: 'Autor e licença na página da foto' }).waitFor();
+    await semRolagemLateral(page);
+    assert.deepEqual(erros, []);
+    await contexto.close();
+  }
+}
+
+async function celularEstreito(browser, url) {
+  const { contexto, page, erros } = await entrar(browser, url, { viewport: { width: 320, height: 640 } });
+  await page.locator('#jogador').fill('paul');
+  assert.ok(await page.locator('[role="option"] > span:not(.foto)').first().evaluate((e) => e.getBoundingClientRect().width) > 100, 'espaço para o nome na lista');
+  await page.locator('#jogador').fill('');
+  await chutar(page, 'casemiro');
+  for (const largura of await page.locator('.reveladas .quem').evaluateAll((l) => l.map((e) => e.getBoundingClientRect().width))) assert.ok(largura > 130, `nome espremido: ${largura}`);
+  await semRolagemLateral(page);
+  assert.deepEqual(erros, []);
+  await contexto.close();
+}
+
+async function semLista(browser, url) {
+  const { contexto, page } = await abrir(browser, CELULAR);
+  await page.route('**/dados/companheiros/fotos.json', (r) => r.fulfill({ status: 500, body: '' }));
+  await page.clock.install({ time: new Date(HOJE) });
+  await page.goto(pagina(url));
+  await page.locator('#pular').waitFor();
+  assert.equal(await page.locator('.pista span.foto').count(), 1, 'silhueta, e o jogo segue');
+  await contexto.close();
+}
+
 async function perderTudo(browser, url) {
   const { contexto, page, erros } = await entrar(browser, url, { viewport: CELULAR });
   for (const quem of ['bruno', 'modri', 'kroos', 'james']) await chutar(page, quem);
@@ -209,4 +280,4 @@ async function semDados(browser, url) {
   await contexto.close();
 }
 
-await rodar('companheiros', 8787, [acertarNaTerceira, perderTudo, continuar, desafioCorrigido, sugestoes, anteriores, viradaDoDia, semDados]);
+await rodar('companheiros', 8787, [acertarNaTerceira, fotos, celularEstreito, semLista, perderTudo, continuar, desafioCorrigido, sugestoes, anteriores, viradaDoDia, semDados]);

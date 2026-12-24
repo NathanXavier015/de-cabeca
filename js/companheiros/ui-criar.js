@@ -35,10 +35,10 @@ function prepararTimes(misterioso, arquivos) {
 /**
  * Monta a criação dentro de `raiz`.
  * @param {HTMLElement} raiz
- * @param {{ busca: Object, carreiras: Object, escudos: Object, carregarTimes: (ids: string[]) => Promise<Map>, inicial: Object|null,
+ * @param {{ busca: Object, carreiras: Object, escudos: Object, fotos: Object, carregarTimes: (ids: string[]) => Promise<Map>, inicial: Object|null,
  *   aoMudar: (montagem: Object|null) => void, aoFalhar: () => void }} o  montagem e inicial = { modo, resposta, pistas: { id, time }[] }
  */
-export function montarCriacao(raiz, { busca, carreiras, escudos, carregarTimes, inicial, aoMudar, aoFalhar }) {
+export function montarCriacao(raiz, { busca, carreiras, escudos, fotos, carregarTimes, inicial, aoMudar, aoFalhar }) {
   raiz.innerHTML = `
     <h2>1. O jogador misterioso</h2>
     <div id="escolha"></div>
@@ -80,7 +80,7 @@ export function montarCriacao(raiz, { busca, carreiras, escudos, carregarTimes, 
   // ---- 1. O misterioso ----
   function pedirMisterioso() {
     const campo = montarBusca($('#escolha'), {
-      busca, rotulo: 'Jogador misterioso', botao: 'Escolher', aoEscolher: escolherMisterioso,
+      busca, fotos, rotulo: 'Jogador misterioso', botao: 'Escolher', aoEscolher: escolherMisterioso,
       aoFalhar: (tipo, texto) => avisar(tipo === 'ambiguo' ? 'Mais de um jogador com esse nome. Escolha na lista.' : `Não achei “${texto}”. Confira o nome e escolha na lista.`, 'aviso'),
     });
     campo.focar();
@@ -107,7 +107,7 @@ export function montarCriacao(raiz, { busca, carreiras, escudos, carregarTimes, 
       return c ? [{ ...c, time }] : [];
     });
     avisar('');
-    $('#escolha').innerHTML = `<div class="pista escolhido"><span class="num">?</span><span class="quem">${nomeComLink(pessoa)}</span><button type="button" id="trocar" class="btn">Trocar</button></div>`;
+    $('#escolha').innerHTML = `<div class="pista escolhido"><span class="num">?</span>${fotos.quadro(pessoa, { largura: 250, amplia: true })}<span class="quem">${nomeComLink(pessoa)}</span><button type="button" id="trocar" class="btn">Trocar</button></div>`;
     $('#trocar').addEventListener('click', () => {
       pedido++;
       $('#montagem').hidden = true;
@@ -135,7 +135,7 @@ export function montarCriacao(raiz, { busca, carreiras, escudos, carregarTimes, 
       ${servem.some((c) => c.tambem.length) ? '<p class="legenda-estrela"><span class="estrela" aria-hidden="true">★</span> Jogou com ele em mais de um time. Os escudos ao lado são os outros.</p>' : ''}
       <ul>${servem.map((c) => {
     const usado = pistas.find((p) => p.id === c.id);
-    return `<li><button type="button" data-id="${escapar(c.id)}"${usado ? ' disabled' : ''}><span class="quem">${nomeEmHtml(c)}${estrela(c)}</span>
+    return `<li>${fotos.quadro(c, { amplia: true, longa: true })}<button type="button" data-id="${escapar(c.id)}"${usado ? ' disabled' : ''}><span class="quem">${nomeEmHtml(c)}${estrela(c)}</span>
         <span class="juntos">${usado ? `já é pista (${escapar(timeDe(usado.time).nome)})` : jogos(c)}</span>${c.nivel ? `<span class="nivel" data-nivel="${c.nivel}">${NIVEIS[c.nivel]}</span>` : ''}</button>${linkDaWikipedia(c)}</li>`;
   }).join('')}</ul></div>`;
   }
@@ -150,7 +150,7 @@ export function montarCriacao(raiz, { busca, carreiras, escudos, carregarTimes, 
   }
   function desenharPistas() {
     $('#titulo-pistas').textContent = pistas.length ? `${pistas.length} de ${MAXIMO_DE_PISTAS} pistas` : 'Nenhuma pista ainda';
-    $('#pistas').innerHTML = pistas.map((p, k) => `<li class="pista" data-id="${escapar(p.id)}"><span class="num">${k + 1}</span>${escudos.imagem(p.time, '')}
+    $('#pistas').innerHTML = pistas.map((p, k) => `<li class="pista" data-id="${escapar(p.id)}"><span class="num">${k + 1}</span><span class="cracha">${fotos.quadro(p, { largura: 250, amplia: true })}${escudos.imagem(p.time, '')}</span>
       <span class="quem">${nomeComLink(p)}</span><span class="onde">${escapar(timeDe(p.time).nome)}${jogos(p) ? ` · ${jogos(p)}` : ''}</span>
       <span class="mexer"><button type="button" data-acao="subir" aria-label="Mostrar ${escapar(p.nome)} antes"${k ? '' : ' disabled'}>↑</button><button type="button" data-acao="descer" aria-label="Mostrar ${escapar(p.nome)} depois"${k < pistas.length - 1 ? '' : ' disabled'}>↓</button><button type="button" data-acao="tirar" aria-label="Tirar ${escapar(p.nome)}">×</button></span></li>`).join('');
   }
@@ -184,7 +184,7 @@ export function montarCriacao(raiz, { busca, carreiras, escudos, carregarTimes, 
 
   $('#times').addEventListener('click', (e) => {
     const botao = e.target.closest('button');
-    if (!botao) return;
+    if (!botao || botao.classList.contains('foto')) return;
     const time = botao.closest('[data-time]').dataset.time;
     const refocar = (seletor) => raiz.querySelector(`[data-time="${CSS.escape(time)}"] ${seletor}`)?.focus({ preventScroll: true });
     if (botao.classList.contains('time')) {
@@ -208,7 +208,7 @@ export function montarCriacao(raiz, { busca, carreiras, escudos, carregarTimes, 
   });
   $('#pistas').addEventListener('click', (e) => {
     const botao = e.target.closest('button');
-    if (!botao) return;
+    if (!botao || botao.classList.contains('foto')) return;
     const { id } = botao.closest('[data-id]').dataset;
     const k = pistas.findIndex((p) => p.id === id);
     const [pista] = pistas.splice(k, 1);

@@ -1,5 +1,6 @@
 // Tela da partida: pistas, campo de chute, pular e o que já foi tentado.
 import { criarRecado, escapar } from '../comum/tela.js';
+import { entregaAResposta } from './fotos.js';
 import { nomeEmHtml, nomeInteiro } from './pessoa.js';
 import { montarBusca } from './ui-busca.js';
 
@@ -9,9 +10,9 @@ function clube(p, k, { escudos, escrito }) {
   return `<button type="button" class="clube" data-k="${k}" aria-expanded="${escrito}" title="${escapar(p.time)}">${escrito ? `<span>${escapar(p.time)}</span>` : ''}${escudos.imagem(p.idTime, p.time)}</button>`;
 }
 
-function linhaDaPista(p, k, { aberta, clubes, nova, escudos, escrito }) {
+function linhaDaPista(p, k, { aberta, clubes, nova, escudos, escrito, foto }) {
   if (!aberta) return `<li class="pista fechada"><span class="num">${k + 1}</span><span class="quem">Pista ${k + 1}</span></li>`;
-  return `<li class="pista${nova ? ' nova' : ''}"><span class="num">${k + 1}</span>
+  return `<li class="pista${nova ? ' nova' : ''}"><span class="num">${k + 1}</span>${foto}
     <span class="quem">${nomeEmHtml(p)}</span>
     ${clubes ? clube(p, k, { escudos, escrito }) : ''}</li>`;
 }
@@ -25,9 +26,9 @@ function textoDoPulo(partida) {
 /**
  * Monta a partida dentro de `raiz` (substitui o conteúdo).
  * @param {HTMLElement} raiz
- * @param {{ olho: string, desafio: Object, partida: Object, busca: Object, escudos: Object, aoMudar: () => void, aoTerminar: () => void }} o
+ * @param {{ olho: string, desafio: Object, partida: Object, busca: Object, escudos: Object, fotos: Object, aoMudar: () => void, aoTerminar: () => void }} o
  */
-export function montarPartida(raiz, { olho, desafio, partida, busca, escudos, aoMudar, aoTerminar }) {
+export function montarPartida(raiz, { olho, desafio, partida, busca, escudos, fotos, aoMudar, aoTerminar }) {
   raiz.innerHTML = `
     <p class="olho">${escapar(olho)}</p>
     <h1 id="titulo">Quem jogou com todos eles?</h1>
@@ -45,9 +46,12 @@ export function montarPartida(raiz, { olho, desafio, partida, busca, escudos, ao
   const nome = (id) => { const p = busca.pessoa(id); return p ? nomeInteiro(p) : 'Alguém'; };
   const escritos = new Set(); // pistas com o nome do clube à vista
 
+  // Com o misterioso junto na foto, ela só aparece no fim.
+  const foto = (p) => fotos.quadro(p, { largura: 250, amplia: true, esconder: fotos.tem(p) && entregaAResposta(fotos.codigo(p), desafio.resposta, p) });
+
   function desenhar(nova = -1) {
     const clubes = partida.clubesVisiveis();
-    $('#pistas').innerHTML = desafio.pistas.map((p, k) => linhaDaPista(p, k, { aberta: k < partida.visiveis(), clubes, nova: k === nova, escudos, escrito: escritos.has(k) })).join('');
+    $('#pistas').innerHTML = desafio.pistas.map((p, k) => linhaDaPista(p, k, { aberta: k < partida.visiveis(), clubes, nova: k === nova, escudos, escrito: escritos.has(k), foto: foto(p) })).join('');
     $('#dica-escudos').hidden = !clubes || !desafio.pistas.some((p) => escudos.tem(p.idTime));
     $('#pular').textContent = textoDoPulo(partida);
     const feitos = partida.lances().map((id) => (id === null ? '<li class="pulou">pulou</li>' : `<li>${escapar(nome(id))}</li>`));
@@ -69,6 +73,7 @@ export function montarPartida(raiz, { olho, desafio, partida, busca, escudos, ao
 
   const campo = montarBusca($('#busca'), {
     busca,
+    fotos,
     rotulo: 'Quem é o jogador misterioso?',
     botao: 'Chutar',
     aoEscolher(id) {
