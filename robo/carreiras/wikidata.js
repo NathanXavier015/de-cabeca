@@ -2,6 +2,7 @@
 const ENDERECO = 'https://query.wikidata.org/sparql';
 const LOTE = 250;
 const LOTE_TITULOS = 400;
+const LOTE_CLASSES = 500;
 const PARALELAS = 4;
 
 // p:/ps: em vez de wdt:, que só vê a profissão "preferida": Lothar Matthäus e outros viraram técnicos e sumiriam.
@@ -167,7 +168,7 @@ export function criarWikidata({
       return m;
     },
 
-    /** id do time -> { ptbr, pt, en, pais, nomeDoPais } */
+    /** id do time -> { ptbr, pt, en, pais, nomeDoPais, tipos, esportes }; os dois últimos em inglês ("association football club", "futsal") */
     async times(ids) {
       const linhas = await emLotes('times', ids, (lote) => `SELECT ?t ?ptbr ?pt ?en ?pais ?nomeDoPais WHERE { VALUES ?t { ${valores(lote)} }
  OPTIONAL { ?t rdfs:label ?ptbr . FILTER(LANG(?ptbr) = "pt-br") } OPTIONAL { ?t rdfs:label ?pt . FILTER(LANG(?pt) = "pt") }
@@ -175,7 +176,14 @@ export function criarWikidata({
       const m = new Map();
       for (const l of linhas) {
         const t = id(texto(l, 't'));
-        if (t && !m.has(t)) m.set(t, { ptbr: texto(l, 'ptbr'), pt: texto(l, 'pt'), en: texto(l, 'en'), pais: id(texto(l, 'pais')), nomeDoPais: texto(l, 'nomeDoPais') });
+        if (t && !m.has(t)) m.set(t, { ptbr: texto(l, 'ptbr'), pt: texto(l, 'pt'), en: texto(l, 'en'), pais: id(texto(l, 'pais')), nomeDoPais: texto(l, 'nomeDoPais'), tipos: [], esportes: [] });
+      }
+      const classes = await emLotes('tipos de time', [...m.keys()], (lote) => `SELECT DISTINCT ?t ?tipo ?esporte WHERE { VALUES ?t { ${valores(lote)} }
+ { ?t wdt:P31 ?a . ?a rdfs:label ?tipo . FILTER(LANG(?tipo) = "en") } UNION { ?t wdt:P641 ?b . ?b rdfs:label ?esporte . FILTER(LANG(?esporte) = "en") } }`, LOTE_CLASSES);
+      for (const l of classes) {
+        const t = m.get(id(texto(l, 't')));
+        if (texto(l, 'tipo')) t?.tipos.push(texto(l, 'tipo'));
+        if (texto(l, 'esporte')) t?.esportes.push(texto(l, 'esporte'));
       }
       return m;
     },

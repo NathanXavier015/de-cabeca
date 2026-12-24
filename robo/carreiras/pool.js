@@ -9,13 +9,21 @@ import { calendarioDe, escreverPresenca, presencaNaSelecao, presencasDoClube } f
 const CORTES = { lidos: LIDOS_NO_BRASIL, recentes: LIDOS_RECENTES, famosos: FAMOSOS_NO_MUNDO, times: TIMES_MINIMOS, pista: PISTA_CONHECIDA };
 
 const NAO_ADULTO = /under[- ]?\d+|\bsub[- ]?\d+|\bU-?\d\d\b|\byouth\b|\bjuniors? team\b|olympic|ol[ií]mpic|academy|reserves?\b|\bwomen|\bfemin|\bB$|\sC$| II$|castilla|atl[eè]tic$|sevilla atl[eé]tico|juvenil|\bamateur|\bB national\b|\bB team\b/i;
-const SEM_PAIS = /catal|\bbasque|\bbasca|euskal|andalu|breton|cors[ie]/i; // seleções regionais só fazem amistosos
+const OUTRO_ESPORTE = /futsal|beach|\bareia\b|arena soccer|women|reserve team|rowing/i;
+// Seleções regionais, B e militares só fazem amistosos.
+const SEM_PAIS = /catal|\bbasque|\bbasca|euskal|andalu|breton|cors[ie]|galeg|galicia|\bsard|silesia|resto do mundo|europa\b|carioca|paulista|milita|\bA['’]|\bA2\b|\bC team\b|-2$/i;
 
-/** 'clube', 'selecao' ou null (categoria de base, time B, feminino, sem nome). */
-export function tipoDoTime({ ptbr, pt, en } = {}) {
+/**
+ * 'clube', 'selecao' ou null (categoria de base, time B, feminino, outro esporte, ou item que nem time é: cidade, pessoa).
+ * @param {Object} time  de wikidata.times
+ * @param {string|null} usual  o nome que as fichas mostram ("Levante B")
+ */
+export function tipoDoTime({ ptbr, pt, en, tipos = [], esportes = [] } = {}, usual = null) {
   const nomes = [en, ptbr, pt].filter(Boolean);
-  if (nomes.length === 0 || nomes.some((n) => NAO_ADULTO.test(n))) return null;
-  if (!nomes.some((n) => /\bnational\b.*\bteam\b|^sele[cç][aã]o\b.*\bfutebol\b/i.test(n))) return 'clube';
+  if (nomes.length === 0 || [...nomes, usual ?? ''].some((n) => NAO_ADULTO.test(n))) return null;
+  if ([...nomes, ...tipos].some((n) => OUTRO_ESPORTE.test(n))) return null;
+  if (esportes.length ? !esportes.some((e) => /association football/.test(e)) : tipos.length && !tipos.some((t) => /club|team|football|soccer/i.test(t))) return null;
+  if (!nomes.some((n) => /\bnational\b.*\bteam\b|^sele[cç]+[aã]o\b.*\bfutebol\b/i.test(n))) return 'clube';
   return nomes.some((n) => SEM_PAIS.test(n)) ? null : 'selecao';
 }
 
@@ -39,7 +47,7 @@ const GENERICO = /\s+(football club|futebol clube|f\.?c\.?|c\.?f\.?|a\.?f\.?c\.?
 
 export function nomeDeTime({ ptbr = null, pt = null, en = null }, tipo, { doHub = null, usual = null, espn = null } = {}) {
   const rotulo = semParenteses(ptbr ?? pt ?? en);
-  if (tipo === 'selecao') return rotulo.replace(/\s+de futebol.*$/i, '').replace(/^seleção (\p{L})/iu, (_, l) => `Seleção ${l.toUpperCase()}`);
+  if (tipo === 'selecao') return rotulo.replace(/\s+de futebol(?:\s+masculino)?/i, '').replace(/^selec?ção (d[aeo]s? )?(\p{L})/iu, (_, de, l) => `Seleção ${de?.toLowerCase() ?? ''}${l.toUpperCase()}`);
   return doHub ?? usual ?? espn ?? rotulo.replace(GENERICO, '');
 }
 
@@ -50,8 +58,9 @@ function nomesDosTimes(times, { simples, pais, inteiro, jogadores }) {
   const usados = new Set();
   const tamanho = new Map(times.map((t) => [t, jogadores(t)]));
   for (const t of times.sort((a, b) => tamanho.get(b) - tamanho.get(a) || (a < b ? -1 : 1))) {
-    const opcoes = [simples(t), pais(t) && `${simples(t)} (${pais(t)})`, inteiro(t), `${inteiro(t)} (${t})`];
-    const nome = opcoes.find((n) => n && !usados.has(n.toLowerCase()));
+    const opcoes = [simples(t), pais(t) && `${simples(t)} (${pais(t)})`, inteiro(t)];
+    let nome = opcoes.find((n) => n && !usados.has(n.toLowerCase()));
+    for (let k = 2; !nome; k++) if (!usados.has(`${simples(t)} (${k})`.toLowerCase())) nome = `${simples(t)} (${k})`;
     usados.add(nome.toLowerCase());
     nomes.set(t, nome);
   }
@@ -67,7 +76,7 @@ function nomesDosTimes(times, { simples, pais, inteiro, jogadores }) {
 export function montarPool(d) {
   const cortes = { ...CORTES, ...d.cortes };
   const ano = Number(d.hoje.slice(0, 4));
-  const tipos = new Map([...d.times].map(([t, r]) => [t, tipoDoTime(r)]));
+  const tipos = new Map([...d.times].map(([t, r]) => [t, tipoDoTime(r, d.nomes.get(t))]));
   const clubes = { has: (t) => tipos.get(t) === 'clube' };
   const nomeDe = (q) => d.excecoes.nomes.get(q) ?? nomeDeFutebol({ ...d.universo.get(q), ...d.perfis.get(q), nomeDaFicha: d.fichas.get(q)?.nome, brasileiro: d.brasileiros.has(q) }) ?? q;
 

@@ -113,3 +113,7 @@ test('seleção: campos com sublinhado em inglês; modelo de bandeira em portugu
   assert.deepEqual(pt('[[Seleção Brasileira de Futebol|Brasil]] [[Futebol nos Jogos Olímpicos de Verão de 1996|Olímpico]]'), []);
   assert.deepEqual(pt('[[Seleção Brasileira de Futebol|Brasil Sub-23]]'), []);
 });
+test('rótulo sem letras (seta, número) não serve de nome', () => {
+  const r = (clube) => ler(`{{Info/Futebol|ano1=2000|clube1=${clube}}}`, 'pt').passagens[0].rotulo;
+  assert.equal(r('[[América Futebol Clube (Teófilo Otoni)|→]]'), 'América Futebol Clube');
+});

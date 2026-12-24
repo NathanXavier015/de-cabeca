@@ -81,3 +81,11 @@ test('jogador que virou técnico (profissão preferida: treinador) continua send
   await wd.porTitulos('en', ['Lothar Matthäus']);
   assert.ok(pedidos.every((p) => p.consulta.includes('p:P106/ps:P106 wd:Q937857') && !p.consulta.includes('wdt:P106')));
 });
+test('times: nomes, país e que tipo de coisa cada item é', async () => {
+  const { wd } = fonte((_n, consulta) => resposta(consulta.includes('P641')
+    ? [{ t: Q('Q1'), tipo: 'association football club' }, { t: Q('Q1'), esporte: 'association football' }, { t: Q('Q2'), tipo: 'human' }]
+    : [{ t: Q('Q1'), pt: 'Clube Um', en: 'Club One', pais: Q('Q155'), nomeDoPais: 'Brasil' }, { t: Q('Q2'), pt: 'Vasco da Gama' }]));
+  const m = await wd.times(['Q1', 'Q2']);
+  assert.deepEqual(m.get('Q1'), { ptbr: null, pt: 'Clube Um', en: 'Club One', pais: 'Q155', nomeDoPais: 'Brasil', tipos: ['association football club'], esportes: ['association football'] });
+  assert.deepEqual([m.get('Q2').tipos, m.get('Q2').esportes], [['human'], []]);
+});

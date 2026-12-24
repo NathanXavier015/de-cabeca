@@ -24,12 +24,23 @@ test('time adulto, seleção ou nenhum dos dois', () => {
   assert.equal(tipoDoTime({ en: null, pt: 'Seleção Italiana de Futebol' }), 'selecao');
   assert.equal(tipoDoTime({ en: 'Catalonia national football team', pt: 'Seleção Catalã de Futebol' }), null, 'seleção regional');
   assert.equal(tipoDoTime({}), null);
+  const de = (en, tipos, esportes = [], usual = null) => tipoDoTime({ en, tipos, esportes }, usual);
+  assert.equal(de('CA San Lorenzo', ['sports club'], ['association football', 'futsal']), 'clube');
+  assert.equal(de('Clube sem classe', []), 'clube');
+  assert.equal(de('San Diego Sockers', ['football club']), 'clube');
+  for (const [en, tipos, esportes] of [['Vasco da Gama', ['human']], ['Vasco da Gama', ['rowing club']], ['Volta Redonda', ['municipality of Brazil', 'big city']], ['Nacional', ['Wikimedia disambiguation page']], ['Inter FS', ['futsal club'], ['futsal']], ['Brazil national beach soccer team', ['national beach soccer team'], ['beach soccer']], ['Jong AZ', ['association football team', 'reserve team'], ['association football']], ['Tiradentes', ["women's association football team"], ['association football']]]) assert.equal(de(en, tipos, esportes), null, `${en}: ${tipos}`);
+  assert.equal(de('Atlético Levante UD', ['association football club'], ['association football'], 'Levante B'), null, 'o nome usual diz que é o time B');
+  for (const en of ["Ghana A' national football team", 'Turkey A2 national football team', 'England national association football C team', 'Algeria military national football team', 'Silesia national football team']) assert.equal(de(en, ['national association football team']), null, en);
+  assert.equal(tipoDoTime({ pt: 'Seleção Paulista de Futebol' }), null, 'seleção estadual');
 });
 test('nome de time: o da ESPN quando há; seleção sem "de Futebol"', () => {
   assert.equal(nomeDeTime({ ptbr: 'Clube Atlético Mineiro' }, 'clube', { usual: 'Atlético Mineiro', doHub: 'Atlético-MG' }), 'Atlético-MG');
   assert.equal(nomeDeTime({ en: 'FC Dynamo Kyiv' }, 'clube', { usual: 'Dínamo de Kiev', espn: 'Dynamo Kiev' }), 'Dínamo de Kiev');
   assert.equal(nomeDeTime({ ptbr: 'Seleção Brasileira de Futebol Masculino' }, 'selecao', { usual: 'Brasil', espn: 'Brazil' }), 'Seleção Brasileira');
   assert.equal(nomeDeTime({ pt: 'seleção polonesa de futebol' }, 'selecao'), 'Seleção Polonesa');
+  assert.equal(nomeDeTime({ ptbr: 'Seleção de Futebol dos Estados Unidos' }, 'selecao'), 'Seleção dos Estados Unidos');
+  assert.equal(nomeDeTime({ pt: 'Selecção Angolana de Futebol' }, 'selecao'), 'Seleção Angolana');
+  assert.equal(nomeDeTime({ pt: 'Seleção da CEI de Futebol' }, 'selecao'), 'Seleção da CEI');
   assert.equal(nomeDeTime({ pt: 'Manchester City Football Club' }, 'clube'), 'Manchester City');
   assert.equal(nomeDeTime({ en: 'A.C. Milan' }, 'clube'), 'A.C. Milan');
 });
@@ -114,6 +125,7 @@ test('dois times com o mesmo nome usual: o menos comum ganha o país', () => {
   assert.equal(new Set(nomes).size, nomes.length);
   assert.equal(times.T2.nome, 'Nacional', 'o time com mais jogadores da pool fica com o nome simples');
   assert.deepEqual([times.T1.nome, times.T3.nome], ['Nacional (Uruguai)', 'Nacional (Portugal)']);
+  assert.ok(nomes.every((n) => !/Q\d/.test(n)));
 });
 test('exceção "ignorar": nem pool, nem companheiro', () => {
   const { pool, jogadores } = montarPool(mundo({ excecoes: lerExcecoes('ignorar;B;;jogador de futsal') }));

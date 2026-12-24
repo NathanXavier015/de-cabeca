@@ -79,7 +79,8 @@ function primeiroLink(texto) {
     if (NAO_ARTIGO.test(titulo)) continue;
     const limpo = titulo.replace(/_/g, ' ').trim();
     if (!limpo) return null;
-    const rotulo = textoPuro((mostrado ?? '').replace(/\{\{\{[^{}|]*\|([^{}]*)\}\}\}/g, '$1')) || limpo.replace(/\s*\([^)]*\)$/, '');
+    const visivel = textoPuro((mostrado ?? '').replace(/\{\{\{[^{}|]*\|([^{}]*)\}\}\}/g, '$1'));
+    const rotulo = /\p{L}/u.test(visivel) ? visivel : limpo.replace(/\s*\([^)]*\)$/, '');
     return { alvo: copiar(limpo[0].toUpperCase() + limpo.slice(1)), rotulo: copiar(rotulo) };
   }
   return null;
