@@ -1,6 +1,6 @@
 // Monta os arquivos publicados: quem está na pool, onde cada jogador esteve e quantas pistas isso rende.
 import { companheirosDe, criarElencos, maximoDePistas } from '../../js/comum/companheiros.js';
-import { ligarAtletas, ligarTimes, montarProvas, somarEscalacoes, conferir } from './conferencia.js';
+import { ligarAtletas, ligarPeloClube, ligarTimes, montarProvas, somarEscalacoes, conferir } from './conferencia.js';
 import { FAMOSOS_NO_MUNDO, LIDOS_NO_BRASIL, LIDOS_RECENTES, LIGAS_ESPN, PISTA_CONHECIDA, TIMES_MINIMOS, TORNEIOS_ESPN } from './config.js';
 import { unirPassagens } from './ficha.js';
 import { ordenar } from './leitura.js';
@@ -84,8 +84,13 @@ export function montarPool(d) {
 
   // ---- Conferência com a ESPN ----
   const fichas = new Map([...d.perfis].map(([q, p]) => [q, { nomes: [d.universo.get(q)?.titulo, p.ptbr, p.pt, p.en], nascimento: p.nascimento }]));
-  const atletas = ligarAtletas(d.atletas, fichas, d.anotados);
-  const timesEspn = ligarTimes(d.elencos, atletas, passagens);
+  const pelaData = ligarAtletas(d.atletas, fichas, d.anotados);
+  const timesEspn = ligarTimes(d.elencos, pelaData, passagens);
+  const quemJogou = [
+    ...Object.entries(d.elencos).flatMap(([slug, anos]) => Object.entries(anos).flatMap(([a, times]) => Object.entries(times).map(([id, { j }]) => ({ clube: `${slug} ${id}`, ano: Number(a), ids: Object.keys(j).filter((x) => j[x] > 0) })))),
+    ...d.escalacoes.map(({ clube, ano: a, partidas }) => ({ clube, ano: a, ids: [...new Set(partidas.flatMap((p) => p.atletas.map(String)))] })),
+  ].filter((e) => timesEspn.has(e.clube)).map((e) => ({ ...e, time: timesEspn.get(e.clube) }));
+  const atletas = ligarPeloClube({ elencos: quemJogou, atletas: d.atletas, ligados: pelaData, passagens, perfis: fichas });
   const ligaPorSlug = new Map(LIGAS_ESPN.map((l) => [l.slug, l]));
   const calendarioDaLiga = new Map();
   const nomeEspn = new Map();

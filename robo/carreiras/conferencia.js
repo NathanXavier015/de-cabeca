@@ -37,6 +37,32 @@ export function ligarAtletas(atletas, perfis, anotados) {
   return ligados;
 }
 
+/**
+ * Completa ligarAtletas: a ESPN às vezes tem duas fichas da mesma pessoa, uma delas com o nascimento errado. Quem ficou sem dono
+ * casa com o jogador de mesmo nome que estava naquele clube naquele ano, se houver um só e ele já não estiver no elenco.
+ * @param {{ time: string, ano: number, ids: string[] }[]} elencos  ids da ESPN de quem jogou
+ */
+export function ligarPeloClube({ elencos, atletas, ligados, passagens, perfis }) {
+  const doTime = new Map();
+  for (const [q, minhas] of passagens) {
+    const nomes = palavras((perfis.get(q)?.nomes ?? []).filter(Boolean).join(' '));
+    for (const { time, ini, fim } of minhas) if (ini !== null) doTime.set(time, [...(doTime.get(time) ?? []), { q, ini, fim: fim ?? Infinity, nomes }]);
+  }
+  const votos = new Map(); // id -> Set de jogadores; com mais de um, não dá para saber quem é
+  for (const { time, ano, ids } of elencos) {
+    const presentes = new Set(ids.map((id) => ligados.get(id)).filter(Boolean));
+    for (const id of ids) {
+      if (ligados.has(id)) continue;
+      const minhas = [...palavras(atletas[id]?.[0] ?? '')];
+      if (!minhas.length) continue;
+      const donos = new Set((doTime.get(time) ?? []).filter((s) => s.ini <= ano && s.fim >= ano && minhas.every((w) => s.nomes.has(w))).map((s) => s.q));
+      if (donos.size === 1 && presentes.has([...donos][0])) continue;
+      if (donos.size) votos.set(id, new Set([...(votos.get(id) ?? []), ...donos]));
+    }
+  }
+  return new Map([...ligados, ...[...votos].filter(([, d]) => d.size === 1).map(([id, d]) => [id, [...d][0]])]);
+}
+
 function* cadaElenco(elencos) {
   for (const [liga, temporadas] of Object.entries(elencos)) {
     for (const [temporada, times] of Object.entries(temporadas)) {
@@ -135,7 +161,7 @@ export function conferir(presencas, jogador, time, { jogosDe, completos, comFich
     if (vistos(temporada) > 0) {
       saida.set(temporada, Math.max(peso, 1));
       sumiu = false;
-    } else if (sumiu) continue;
+    } else if (sumiu || peso === 0) continue;
     // A ESPN omite quem saiu no meio do ano: para quem não seguiu no clube, a falta no elenco só deixa a dúvida.
     else if (!semRegistro) saida.set(temporada, peso);
     else {

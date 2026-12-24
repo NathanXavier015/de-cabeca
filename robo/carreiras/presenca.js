@@ -1,9 +1,10 @@
 // Passagens do Wikidata (clube, anos, jogos) -> presença por temporada, no calendário do clube.
 // A temporada leva o ano em que começa: no calendário europeu, 2003 é 2003/04.
 //
-// Pesos: 2 = temporada inteira; 1 = parte dela; 0,5 = pode ter sido essa ou a vizinha (ver js/comum/companheiros.js).
-// Medido contra as escalações reais: no ano em que o jogador troca de clube, ele atuou em 61% a 79% dos casos; nos
-// demais, em mais de 92%. Por isso o ano da troca fica em dúvida, a menos que se saiba o mês.
+// Pesos: 2 = temporada inteira; 1 = parte dela; 0,5 = pode ter sido essa ou a vizinha (ver js/comum/companheiros.js);
+// 0 = quase certamente emprestado, só vale se a conferência o vir em campo.
+// Medido contra as escalações reais: no ano em que o jogador troca de clube, ele atuou em 59% a 91% dos casos; no ano em
+// que volta de um empréstimo, ou é emprestado e volta, em 16% a 43%; nos demais, em cerca de 90%.
 
 export const JOGOS_MINIMOS = 10;
 const IDADE_ATIVA = 36;
@@ -84,7 +85,9 @@ export function presencasDoClube(passagens, time, { calendario, clubes, hoje, na
       if (ocupada === 2) continue;
       const dividida = ocupada === 1 || (calendario === 'ano' && antes.some((t) => t.fim === temporada));
       // Dividida com outro clube: com o mês, ou numa passagem de um ano só, sabe-se que esteve lá; senão, é dúvida.
-      const peso = !dividida || inicial < 2 ? inicial : s.ini === s.fim ? 1 : 0.5;
+      // Depois do ano da chegada, só há dúvida se ele saiu nesse ano para ficar no outro clube.
+      const emprestado = calendario === 'ano' && temporada > s.ini && depois.some((t) => ocupa(t, temporada, calendario) && !(t.ini === temporada && t.fim > temporada));
+      const peso = !dividida || inicial < 2 ? inicial : s.ini === s.fim ? 1 : emprestado ? 0 : 0.5;
       const anterior = resultado.get(temporada);
       if (anterior && anterior.peso >= peso) continue;
       const ultima = calendario === 'ano' ? s.fim : s.fim - 1;

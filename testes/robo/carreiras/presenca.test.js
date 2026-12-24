@@ -5,7 +5,7 @@ import { calendarioDe, presencasDoClube, escreverPresenca, presencaNaSelecao } f
 const p = (time, ini, fim, extra = {}) => ({ time, ini, fim, mesIni: null, mesFim: null, jogos: 30, ...extra });
 const clubes = new Set(['A', 'B', 'C']);
 const presenca = (passagens, calendario = 'europa', extra = {}) => escreverPresenca(new Map(
-  [...presencasDoClube(passagens, 'A', { calendario, clubes, hoje: 2026, nascimento: 1980, ...extra })].map(([s, v]) => [s, v.peso])));
+  [...presencasDoClube(passagens, 'A', { calendario, clubes, hoje: 2026, nascimento: 1980, ...extra })].filter(([, v]) => v.peso > 0).map(([s, v]) => [s, v.peso])));
 
 test('calendário: país com ano civil, europeu para o resto; a liga da ESPN manda', () => {
   assert.equal(calendarioDe({ pais: 'Q155' }), 'ano');
@@ -25,8 +25,15 @@ test('ano civil: no ano da troca de clube fica a dúvida; passagem de um ano só
 });
 test('empréstimo tira do clube dono a temporada coberta', () => {
   assert.equal(presenca([p('A', 1999, 2005), p('B', 2003, 2004)]), '1999-2002,2004');
-  assert.equal(presenca([p('A', 2010, 2015), p('B', 2011, 2013)], 'ano'), '2010,2011?,2013?,2014-2015');
+  assert.equal(presenca([p('A', 2010, 2015), p('B', 2011, 2013)], 'ano'), '2010,2011?,2014-2015');
   assert.equal(presenca([p('A', 2010, 2013), p('B', 2011, 2011)]), '2010-2011?,2012');
+});
+test('ano civil: emprestado e de volta no mesmo ano só conta se a conferência o vir em campo (peso 0)', () => {
+  const pesos = (...outros) => Object.fromEntries([...presencasDoClube([p('A', 2010, 2013), ...outros], 'A', { calendario: 'ano', clubes, hoje: 2026, nascimento: 1980 })].map(([t, v]) => [t, v.peso]));
+  assert.deepEqual(pesos(p('B', 2011, 2011)), { 2010: 2, 2011: 0, 2012: 2, 2013: 2 }, 'empréstimo de um ano só');
+  assert.deepEqual(pesos(p('B', 2013, 2013)), { 2010: 2, 2011: 2, 2012: 2, 2013: 0 }, 'emprestado no último ano');
+  assert.deepEqual(pesos(p('B', 2011, 2012)), { 2010: 2, 2011: 0.5, 2012: 0, 2013: 2 }, 'na ida, dúvida; na volta, não');
+  assert.deepEqual(pesos(p('B', 2010, 2010)), { 2010: 0.5, 2011: 2, 2012: 2, 2013: 2 }, 'no ano da chegada, segue a dúvida');
 });
 test('quem recebe o empréstimo não perde nada para o clube dono', () => {
   assert.equal(presenca([p('B', 1999, 2005), p('A', 2003, 2004)]), '2003');

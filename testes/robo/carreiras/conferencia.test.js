@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ligarAtletas, ligarTimes, montarProvas, somarEscalacoes, conferir } from '../../../robo/carreiras/conferencia.js';
+import { ligarAtletas, ligarPeloClube, ligarTimes, montarProvas, somarEscalacoes, conferir } from '../../../robo/carreiras/conferencia.js';
 
 const perfis = new Map([
   ['Q1', { nomes: ['Ronaldinho Gaúcho', 'Ronaldinho'], nascimento: '1980-03-21' }],
@@ -32,6 +32,18 @@ test('time casa pelos jogadores em comum', () => {
   assert.equal(ligarTimes(elencos, ids, poucos).size, 0, 'dois jogadores não bastam');
 });
 
+test('mesma pessoa com duas fichas na ESPN: casa pelo clube, pelo ano e pelo nome', () => {
+  const perfis = new Map([['A', { nomes: ['Ebert Betão'] }], ['B', { nomes: ['Romarinho'] }], ['C', { nomes: ['Carlos Alberto Silva'] }], ['D', { nomes: ['Carlos Alberto Souza'] }]]);
+  const passagens = new Map([['A', [p('T1', 2001, 2007)]], ['B', [p('T1', 2012, 2014)]], ['C', [p('T1', 2005, 2007)]], ['D', [p('T1', 2005, 2007)]]]);
+  const atletas = { 1: ['Betao', '1991-10-14'], 2: ['Romarinho', '1993-09-20'], 3: ['Carlos Alberto', null], 4: ['Bruno', null], 5: ['Betão', null] };
+  const ligar = (ligados, elencos) => [...ligarPeloClube({ elencos, atletas, ligados, passagens, perfis })].filter(([id]) => !ligados.has(id));
+  const em = (ano, ...ids) => [{ time: 'T1', ano, ids }];
+  assert.deepEqual(ligar(new Map(), em(2007, '1', '3', '4')), [['1', 'A']], 'dois Carlos Albertos no elenco: não dá para saber');
+  assert.deepEqual(ligar(new Map(), em(2007, '2')), [], 'o Romarinho de 2007 não é o que chegou em 2012');
+  assert.deepEqual(ligar(new Map([['5', 'A']]), em(2007, '1', '5')), [], 'o Betão já está no elenco com a outra ficha: este é outro');
+  assert.deepEqual(ligar(new Map([['5', 'A']]), em(2007, '1')), [['1', 'A']]);
+});
+
 const cheio = Object.fromEntries(Array.from({ length: 14 }, (_, k) => [100 + k, 20]));
 const provasDe = (j) => montarProvas({ 'esp.1': { 2003: { 83: { n: 'B', j: { ...cheio, ...j } } }, 2004: { 83: { n: 'B', j: { 1: 5 } } } } }, new Map([['1', 'A'], ['2', 'B']]), new Map([['esp.1 83', 'T1']]));
 const presenca = (peso, jogos, continua) => new Map([[2003, { peso, jogos, continua }]]);
@@ -49,6 +61,11 @@ test('ausência derruba só quem continuava no clube e tem ficha na ESPN', () =>
   assert.deepEqual([...conferir(presenca(2, 40, false), 'A', 'T1', provasDe({}))], [[2003, 0.5]], 'pode ter saído no meio do ano: fica a dúvida');
   assert.deepEqual([...conferir(presenca(0.5, 40, false), 'A', 'T1', provasDe({}))], [], 'dúvida sem confirmação cai');
   assert.deepEqual([...conferir(presenca(2, 40, true), 'Z', 'T1', provasDe({}))], [[2003, 2]], 'sem ficha na ESPN, a ausência não diz nada');
+});
+test('peso 0 (emprestado) só vale para quem foi visto em campo', () => {
+  assert.deepEqual([...conferir(presenca(0, 40, true), 'A', 'T1', provasDe({ 1: 12 }))], [[2003, 1]]);
+  assert.deepEqual([...conferir(presenca(0, 40, true), 'A', 'T1', provasDe({}))], []);
+  assert.deepEqual([...conferir(presenca(0, 40, true), 'Z', 'T1', provasDe({}))], [], 'sem ficha na ESPN, também cai');
 });
 test('elenco incompleto da ESPN não prova ausência', () => {
   const m = new Map([[2004, { peso: 2, jogos: 40, continua: true }]]);
