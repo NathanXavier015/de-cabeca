@@ -1,6 +1,6 @@
 {"nome":"Znicz Pruszków","selecao":false,"calendario":"europa","jogadores":{
 "Q151269":["Robert Lewandowski",1988,"2006-2007",{"2006":4,"2007":29.5},2],
-"Q1676922":["Jacek Gmoch",1939,"1953-1959",null,0],
-"Q3148296":["Igor Lewczuk",1985,"2006-2007,2021-2022",{"2021":13.5,"2022":13.5},0],
-"Q577187":["Radosław Majewski",1986,"2002-2006,2024-2025",{"2024":37.5,"2025":37.5},0]
+"Q1676922":["Jacek Gmoch",1939,"1953-1959",null,0,null,"b2Gmoch_Jacek.jpg"],
+"Q3148296":["Igor Lewczuk",1985,"2006-2007,2021-2022",{"2021":13.5,"2022":13.5},0,null,"07Igor_Lewczuk_(2016).jpg"],
+"Q577187":["Radosław Majewski",1986,"2002-2006,2024-2025",{"2024":37.5,"2025":37.5},0,null,"b3Radoslaw_Majewski_2014.jpg"]
 }}

@@ -1,14 +1,14 @@
 {"nome":"Seleção Malaia","selecao":true,"calendario":"ano","torneios":{"Q20779252":"Copa da Ásia 2023","Q8438":"Olimpíada 1972"},"jogadores":{
-"Q1943172":["Mokhtar Dahari",1953,"s1972-1985:",10.1,0],
-"Q28606367":["Endrick Parafita",1995,"s2023-2026:Q20779252",7.5,0],
+"Q1943172":["Mokhtar Dahari",1953,"s1972-1985:",10.1,0,null,"2dThe_late_Mokhtar_Dahari_training_at_the_field,_c._1970s.jpg|272"],
+"Q28606367":["Endrick Parafita",1995,"s2023-2026:Q20779252",7.5,0,null,"13Johor_Darul_Ta'zim_v_Lion_City_Sailors_85.jpg"],
 "Q3299653":["Soh Chin Aun",1950,"s1970-1984:Q8438",6.3,1],
-"Q583127":["Rajagopal Krishnasamy",1956,"s1980-1982:",6.7,0],
-"Q7967027":["Wan Zack Haikal",1991,"s2012-2026:",1.9,0],
-"Q18426129":["Dion Cools",1996,"s2021-2026:",7.2,0],
-"Q26898381":["La’Vere Corbin-Ong",1991,"s2019-2026:",6.5,0],
-"Q1387788":["Indra Putra Mahayuddin",1981,"s2002-2015:",4,0],
-"Q26829736":["Safawi Rasid",1997,"s2016-2026:",6.8,0],
-"Q1144041":["Mohd Safee Mohd Sali",1984,"s2006-2017:",6.3,0],
-"Q21622092":["Mohd Faisal Abdul Halim",1998,"s2019-2026:",5.4,0],
-"Q6893979":["Muslim Ahmad",1989,"s2009-2015:",4,0]
+"Q583127":["Rajagopal Krishnasamy",1956,"s1980-1982:",6.7,0,null,"38Rajagobal_Krishnasamy_-_53715181174.jpg"],
+"Q7967027":["Wan Zack Haikal",1991,"s2012-2026:",1.9,0,null,"4aWzh.png"],
+"Q18426129":["Dion Cools",1996,"s2021-2026:",7.2,0,null,"5dDion_Cools_Hong_Kong_2022_(cropped).jpg"],
+"Q26898381":["La’Vere Corbin-Ong",1991,"s2019-2026:",6.5,0,null,"d0La'Vere_Corbin-Ong_vs_Hong_Kong_2022.jpg"],
+"Q1387788":["Indra Putra Mahayuddin",1981,"s2002-2015:",4,0,null,"27MALAYSIA_CUP_2012_SEMI_FINAL_(8414249718)_(INDRA_PUTRA_MAHAYUDDIN).jpg|468"],
+"Q26829736":["Safawi Rasid",1997,"s2016-2026:",6.8,0,null,"acSafawi_Rasid.png"],
+"Q1144041":["Mohd Safee Mohd Sali",1984,"s2006-2017:",6.3,0,null,"25Own_work,_safeesali.png|330"],
+"Q21622092":["Mohd Faisal Abdul Halim",1998,"s2019-2026:",5.4,0,null,"d7Faisal_Halim_in_2022.jpg|435"],
+"Q6893979":["Muslim Ahmad",1989,"s2009-2015:",4,0,null,"12Mohd_Muslim_Ahmad.png|169"]
 }}

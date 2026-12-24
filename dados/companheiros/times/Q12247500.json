@@ -1,9 +1,9 @@
 {"nome":"Al-Ula Club","selecao":false,"calendario":"europa","jogadores":{
 "Q18124343":["Danilo Barbosa",1996,"2025",{"2025":21},2],
 "Q18205889":["Eduardo Henrique",1995,"2024?",{"2024":31},0],
-"Q455787":["Matija Nastasić",1993,"2025",{"2025":19},0],
-"Q56282469":["Adama Traoré",1995,"2025",{"2025":17},0,"I"],
-"Q22442684":["Abdulmajeed Al-Sulaiheem",1994,"2025",{"2025":18},0],
-"Q22677970":["Mohammed Al-Owais",1991,"2025",{"2025":35},0],
-"Q15768492":["Christian Irobiso",1993,"2023?",{"2023":10},0]
+"Q455787":["Matija Nastasić",1993,"2025",{"2025":19},0,null,"80Nastasic_Schalke_2015.jpg"],
+"Q56282469":["Adama Traoré",1995,"2025",{"2025":17},0,"I","68RC_Lens_-_US_Orléans_(17-05-2019)_13.jpg"],
+"Q22442684":["Abdulmajeed Al-Sulaiheem",1994,"2025",{"2025":18},0,null,"b4AFC_Elite_League_Western,_Azadi_Stadium,_Persepolis_0-0_Al_Nassr,_17_February_2025,_Abdulmajeed_Al-Sulaiheem.jpg|151"],
+"Q22677970":["Mohammed Al-Owais",1991,"2025",{"2025":35},0,null,"bcMohammed_Al-Owais_2018.jpg"],
+"Q15768492":["Christian Irobiso",1993,"2023?",{"2023":10},0,null,"e9Christian_Irobiso_-_Petrolul_Ploiesti_vs_UTA_Arad,_17_March_2023.jpg"]
 }}

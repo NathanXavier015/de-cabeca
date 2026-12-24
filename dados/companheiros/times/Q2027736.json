@@ -2,11 +2,11 @@
 "Q24006455":["Lucas Ribamar",1997,"2018*",{"2018":7.7},2],
 "Q1027483":["Apodi",1986,"2018?",{"2018":9.8},2],
 "Q19519318":["Ronaldo Henrique",1994,"2016-2017?",{"2016":3.5,"2017":3.5},0],
-"Q314395":["Ryad Boudebouz",1990,"2023",{"2023":26},0],
-"Q368416":["Carl Medjani",1985,"2019",{"2019":15},0],
-"Q346699":["Isaac Vorsah",1988,"2017?",{"2017":18},0],
-"Q495048":["Hussein Sulaimani",1977,"2018",{"2018":11},0],
-"Q4453740":["Adolphe Teikeu",1990,"2018",{"2018":27},0],
+"Q314395":["Ryad Boudebouz",1990,"2023",{"2023":26},0,null,"b9Ryad_Boudebouz.jpg|184"],
+"Q368416":["Carl Medjani",1985,"2019",{"2019":15},0,null,"bdAlgérie_-_Arménie_-_20140531_-_Carl_Medjani.jpg"],
+"Q346699":["Isaac Vorsah",1988,"2017?",{"2017":18},0,null,"f9Isaac_Vorsah15.JPG"],
+"Q495048":["Hussein Sulaimani",1977,"2018",{"2018":11},0,null,"79BPpt3orCAAEWqDv.jpg"],
+"Q4453740":["Adolphe Teikeu",1990,"2018",{"2018":27},0,null,"3bAdolphe_Teikeu1.jpeg|367"],
 "Q2733507":["Mohammed Al-Khilaiwi",1971,"2006-2008",null,0],
 "Q2748753":["Azzedine Doukha",1986,"2017",{"2017":29},0],
 "Q2408950":["Ibrahim al-Harbi",1975,"2007-2008",null,0],
@@ -14,6 +14,6 @@
 "Q482920":["Redha Tukar",1975,"1993-2000",null,0],
 "Q2602724":["Mohsin Harthi",1976,"2007-2008",null,0],
 "Q2609893":["Hamzah Idris",1972,"1988-1996",{"1988":16.3,"1989":16.3,"1990":16.3,"1991":16.3,"1992":16.3,"1993":16.3,"1994":16.3,"1995":16.3,"1996":16.3},1],
-"Q659940":["Carolus Andriamatsinoro",1989,"2017,2021?",{"2017":10,"2021":34},0],
-"Q18758120":["Mohsin Al-Khaldi",1988,"2017-2018?",{"2017":5,"2018":5},0]
+"Q659940":["Carolus Andriamatsinoro",1989,"2017,2021?",{"2017":10,"2021":34},0,null,"5eStade_rennais_vs_USM_Alger,_July_16th_2016_-_Andria_Carolus.jpg|440"],
+"Q18758120":["Mohsin Al-Khaldi",1988,"2017-2018?",{"2017":5,"2018":5},0,null,"4dMohsin_Al-Khaldi.jpg"]
 }}

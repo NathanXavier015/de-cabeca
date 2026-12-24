@@ -1,8 +1,8 @@
 {"nome":"Football Club Vilnius","selecao":false,"calendario":"ano","jogadores":{
 "Q73082":["Paulinho",1988,"2006,2007?",{"2006":30.4,"2007":7.6},2,"José Maciel"],
-"Q982988":["Saulius Mikoliūnas",1984,"2002",{"2002":13},0],
-"Q717583":["Arvydas Novikovas",1990,"2008",{"2008":18},0],
-"Q235800":["Akaki Khubutia",1986,"2006",{"2006":22},0],
-"Q1631258":["Rodnei",1985,"2006?",{"2006":45},0],
+"Q982988":["Saulius Mikoliūnas",1984,"2002",{"2002":13},0,null,"44Миколюнас1.jpg"],
+"Q717583":["Arvydas Novikovas",1990,"2008",{"2008":18},0,null,"e2Arvydas_Novikovas.jpg"],
+"Q235800":["Akaki Khubutia",1986,"2006",{"2006":22},0,null,"d4Akakiihubutia.jpg"],
+"Q1631258":["Rodnei",1985,"2006?",{"2006":45},0,null,"6fFC_Liefering_vs_FC_Blau-Weiß_Linz_(24._April_2018)_06.jpg"],
 "Q240816":["Paulius Grybauskas",1984,"2003",{"2003":13},0]
 }}

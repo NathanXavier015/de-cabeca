@@ -1,10 +1,10 @@
 {"nome":"Seleção Kuwaitiana","selecao":true,"calendario":"ano","torneios":{"Q161810":"Eurocopa 1992","Q182770":"Eurocopa 1984","Q46934":"Copa do Mundo 1982","Q46938":"Copa do Mundo 1986","Q46943":"Copa do Mundo 1978","Q8444":"Olimpíada 1976","Q8450":"Olimpíada 1980","Q8488":"Olimpíada 1992","Q8544":"Olimpíada 2000","Q876301":"Copa da Ásia 2015"},"jogadores":{
 "Q4261":["Michel Platini",1955,"s:Q161810,Q182770,Q46934,Q46938,Q46943,Q8444",1,2],
 "Q623283":["Bashar Abdullah",1977,"s1996-2007:Q8544",11.2,0],
-"Q532893":["Bader Al-Mutawa",1985,"s2003-2022:Q876301",5,0],
+"Q532893":["Bader Al-Mutawa",1985,"s2003-2022:Q876301",5,0,null,"99Bader_Al-Mutwa.jpg"],
 "Q1764345":["Abdullah Al-Buloushi",1960,"s1978-1988:Q46934,Q8450",5.5,0],
-"Q2016792":["Jasem Yacob",1953,"s1972-1982:Q46934,Q8450",4.5,0],
-"Q2469886":["Fathi Kamel",1955,"s1973-1984:Q46934,Q8450",6.7,0],
+"Q2016792":["Jasem Yacob",1953,"s1972-1982:Q46934,Q8450",4.5,0,null,"8eJasem_Yaqoub_in_his_playing_days.png"],
+"Q2469886":["Fathi Kamel",1955,"s1973-1984:Q46934,Q8450",6.7,0,null,"77صورة_فتحي_كميل_في_كأس_العالم_1982_2014-06-12_06-53.jpeg|300"],
 "Q3866866":["Mubarak Marzouq",1961,"s:Q46934",null,0],
 "Q3944134":["Saad Al-Houti",1954,"s:Q46934,Q8450",null,0],
 "Q778771":["Ahmed Al-Tarabilsi",1947,"s:Q46934,Q8450",null,0],
@@ -30,12 +30,12 @@
 "Q4666074":["Abdullah Saihan",1971,"s1996-2005:Q8488,Q8544",3.5,0],
 "Q7403884":["Saleh Al-Buraiki",1977,"s1998-2000:Q8544",7.6,0],
 "Q10513600":["Nawaf Al-Humaidan",1981,"s2004-2007:Q8544",3.5,0],
-"Q6399232":["Khalaf Al-Salamah",1979,"s2000-2008:Q8544",3.7,0],
+"Q6399232":["Khalaf Al-Salamah",1979,"s2000-2008:Q8544",3.7,0,null,"51Ibrahim_Al-Frayan_in_Kuwait.jpg"],
 "Q5396714":["Esam Al-Kandari",1971,"s1997-2002:",8.3,0],
 "Q5434766":["Faraj Laheeb",1978,"s2000-2000:Q8544",3.8,0],
 "Q14636403":["Adel Al-Anezi",1977,"s:Q8544",1,0],
 "Q14636419":["Nasser Al-Othman",1975,"s1998-2005:",3.4,0],
 "Q28145530":["Yousef Zayed",1978,"s2002-2008:",3.3,0],
-"Q5643943":["Hamad Al-Tayyar",1982,"s2001-2007:Q8544",3.1,0],
+"Q5643943":["Hamad Al-Tayyar",1982,"s2001-2007:Q8544",3.1,0,null,"27Hamed_Altyer.jpg"],
 "Q27999215":["Sadoun Salman",1977,"s:Q8544",null,0]
 }}

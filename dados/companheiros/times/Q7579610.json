@@ -1,7 +1,7 @@
 {"nome":"Sportivo Belgrano","selecao":false,"calendario":"ano","jogadores":{
 "Q41777366":["Juan Pablo Vojvoda",1975,"2010?,2011",{"2010":16,"2011":45},2],
 "Q10514205":["Leandro Chaparro",1991,"2013",{"2013":10},0],
-"Q16302958":["Fernando Zampedri",1988,"2010,2011-2013?",{"2010":16.8,"2011":4.2,"2012":8.7,"2013":8.7},0],
+"Q16302958":["Fernando Zampedri",1988,"2010,2011-2013?",{"2010":16.8,"2011":4.2,"2012":8.7,"2013":8.7},0,null,"9dFernando_Zampedri_Universidad_Católica_v_Coquimbo_Unido_20230723_01.jpg"],
 "Q336372":["Diego Pozo",1978,"2014*",{"2014":12},0],
 "Q6792125":["Matías Quiroga",1986,"2013?,2014",{"2013":10,"2014":40},0],
 "Q983694":["Ernesto Vidal",1921,"1936-1940",null,1]

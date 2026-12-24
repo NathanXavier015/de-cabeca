@@ -1,15 +1,15 @@
 {"nome":"Guizhou Hengfeng FC","selecao":false,"calendario":"ano","jogadores":{
 "Q3956198":["Sérgio Mota",1989,"2019-2020",{"2019":15.5,"2020":15.5},0],
-"Q631157":["Rubén Castro",1981,"2017",{"2017":12},0],
-"Q370403":["Mario Suárez",1987,"2017*,2018",{"2017":12,"2018":17},0],
+"Q631157":["Rubén Castro",1981,"2017",{"2017":12},0,null,"5eRubénCastro.jpg"],
+"Q370403":["Mario Suárez",1987,"2017*,2018",{"2017":12,"2018":17},0,null,"c8Mario_Suárez_-_01.jpg"],
 "Q221233":["Nikica Jelavić",1985,"2017-2019,2020*",{"2017":26,"2018":18,"2019":8.9,"2020":4.4},1],
-"Q866723":["Ryan McGowan",1989,"2017?",{"2017":12},0],
-"Q463863":["Jahmir Hyka",1988,"2020-2021*",{"2020":5.5,"2021":5.5},0],
+"Q866723":["Ryan McGowan",1989,"2017?",{"2017":12},0,null,"b7Ryan_McGowan.jpg"],
+"Q463863":["Jahmir Hyka",1988,"2020-2021*",{"2020":5.5,"2021":5.5},0,null,"24YB_vs._FCL_-_Hyka_2.jpg"],
 "Q494875":["Du Wei",1982,"2017?",{"2017":12},0],
 "Q922706":["Carlo Costly",1982,"2013",{"2013":11},0],
-"Q1574084":["Marcelino Júnior Lopes Arruda",1989,"2016",{"2016":28},0],
-"Q182036":["Tjaronn Chery",1988,"2017*",{"2017":18},0],
-"Q21477438":["Bubacarr Trawally",1994,"2018",{"2018":29},0],
+"Q1574084":["Marcelino Júnior Lopes Arruda",1989,"2016",{"2016":28},0,null,"d6Tractor_FC_vs_Esteghlal_FC,_1_November_2019_-_025_(cropped).jpg"],
+"Q182036":["Tjaronn Chery",1988,"2017*",{"2017":18},0,null,"6dGAE_-_NEC_-_53493621503_(Tjaronn_Chery).jpg"],
+"Q21477438":["Bubacarr Trawally",1994,"2018",{"2018":29},0,null,"c4Hammarby-Göteborg_2022-07-11_Bubacarr_Trawally_2.jpg"],
 "Q800170":["Ibán Cuadrado",1979,"2015-2016",{"2015":26,"2016":26},0],
-"Q4353567":["Mason Trafford",1986,"2013",{"2013":29},0]
+"Q4353567":["Mason Trafford",1986,"2013",{"2013":29},0,null,"3eMason-trafford-2008-10-05.jpg|400"]
 }}

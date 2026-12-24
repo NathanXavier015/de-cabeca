@@ -1,13 +1,13 @@
 {"nome":"Chelmsford City","selecao":false,"calendario":"europa","jogadores":{
 "Q297271":["Jimmy Greaves",1940,"1976",{"1976":25},1],
 "Q10494689":["Jordão Diogo",1985,"2005",{"2005":10},0],
-"Q1245704":["Charlie Sheringham",1988,"2021",{"2021":4},0],
-"Q276046":["Nigel Spink",1958,"1976",{"1976":17},0],
-"Q1143826":["Leroy Lita",1984,"2019?",{"2019":12},0],
-"Q1319161":["Simeon Jackson",1987,"2021?,2022",{"2021":13.6,"2022":45},0],
-"Q403151":["Peter Taylor",1953,"1985?",{"1985":45},0,"John"],
-"Q6707962":["Lyle Taylor",1990,"2025",{"2025":44},0],
-"Q39236":["Adam Morgan",1994,"2020",{"2020":25},0],
-"Q533832":["Rhys Murphy",1990,"2018?",{"2018":38},0],
+"Q1245704":["Charlie Sheringham",1988,"2021",{"2021":4},0,null,"2dCharlie_Sheringham_CPFC_USA.jpg|320"],
+"Q276046":["Nigel Spink",1958,"1976",{"1976":17},0,null,"27Nigel_Spink_(cropped).jpg"],
+"Q1143826":["Leroy Lita",1984,"2019?",{"2019":12},0,null,"d3Leroy_Lita.jpg|271"],
+"Q1319161":["Simeon Jackson",1987,"2021?,2022",{"2021":13.6,"2022":45},0,null,"69Me_and_Simeon_Jackson2.JPG|394"],
+"Q403151":["Peter Taylor",1953,"1985?",{"1985":45},0,"John","2ePeter_Taylor_2011.jpg"],
+"Q6707962":["Lyle Taylor",1990,"2025",{"2025":44},0,null,"69Lyle_Taylor_2015.jpg"],
+"Q39236":["Adam Morgan",1994,"2020",{"2020":25},0,null,"24Adam_Morgan,_US_Tour_2012.jpg"],
+"Q533832":["Rhys Murphy",1990,"2018?",{"2018":38},0,null,"96Rhys_Murphy_04-01-2014_1.jpg"],
 "Q603728":["Lee Sawyer",1989,"2013?,2014,2015?",{"2013":2.8,"2014":11.2,"2015":7.7},0]
 }}

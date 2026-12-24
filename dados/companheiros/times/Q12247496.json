@@ -1,13 +1,13 @@
 {"nome":"Al Adalah","selecao":false,"calendario":"europa","jogadores":{
-"Q16337384":["Edson",1991,"2022*",{"2022":17},0,"Felipe da Cruz"],
+"Q16337384":["Edson",1991,"2022*",{"2022":17},0,"Felipe da Cruz","aeEdson_Felipe_2022.png"],
 "Q12201095":["Reinaldo Lenis",1992,"2022",{"2022":23},0],
-"Q56282469":["Adama Traoré",1995,"2019-2020?",{"2019":8,"2020":8},0,"I"],
+"Q56282469":["Adama Traoré",1995,"2019-2020?",{"2019":8,"2020":8},0,"I","68RC_Lens_-_US_Orléans_(17-05-2019)_13.jpg"],
 "Q793138":["Aymen Mathlouthi",1984,"2018-2019?",{"2018":5,"2019":5},5],
-"Q115879":["Ogenyi Onazi",1992,"2021?",{"2021":15},0],
+"Q115879":["Ogenyi Onazi",1992,"2021?",{"2021":15},0,null,"36Dnepr-Lazio_(4).jpg|263"],
 "Q10558666":["Housain Al-Mogahwi",1988,"2006-2009",null,0],
-"Q1317911":["Naif Hazazi",1988,"2019-2020?",{"2019":5,"2020":5},0],
+"Q1317911":["Naif Hazazi",1988,"2019-2020?",{"2019":5,"2020":5},0,null,"6eNaif_Hazazi_wah(1).png"],
 "Q22675860":["Riyadh Sharahili",1993,"2019?",{"2019":16},0],
-"Q17441500":["Moussa Doumbia",1994,"2023",{"2023":24},0,"Mali"],
+"Q17441500":["Moussa Doumbia",1994,"2023",{"2023":24},0,"Mali","72Rostov-Rubin_(3).jpg|349"],
 "Q4456420":["Christofer Gonzáles",1992,"2022,2023?",{"2022":26,"2023":7.4},0],
-"Q659940":["Carolus Andriamatsinoro",1989,"2018-2019",{"2018":31.5,"2019":31.5},0]
+"Q659940":["Carolus Andriamatsinoro",1989,"2018-2019",{"2018":31.5,"2019":31.5},0,null,"5eStade_rennais_vs_USM_Alger,_July_16th_2016_-_Andria_Carolus.jpg|440"]
 }}

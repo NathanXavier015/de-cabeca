@@ -1,14 +1,14 @@
 {"nome":"Al-Fujairah","selecao":false,"calendario":"europa","jogadores":{
-"Q3946645":["Samuel",1991,"2018?",{"2018":9.8},0,"Rosa Gonçalves"],
+"Q3946645":["Samuel",1991,"2018?",{"2018":9.8},0,"Rosa Gonçalves","9fSamuel_(10174881913).jpg"],
 "Q15830978":["Douglas Coutinho",1994,"2020-2021?",{"2020":4.6,"2021":4.6},0],
-"Q329501":["Hassan Yebda",1984,"2014?",{"2014":13},0],
-"Q349379":["Boubacar Sanogo",1982,"2014?",{"2014":25},0],
-"Q19962971":["Patrick Fabiano",1987,"2013?",{"2013":21.7},0],
-"Q313159":["Karim Ziani",1982,"2014-2015?",{"2014":5.5,"2015":5.5},0],
+"Q329501":["Hassan Yebda",1984,"2014?",{"2014":13},0,null,"11Yebda2.jpg"],
+"Q349379":["Boubacar Sanogo",1982,"2014?",{"2014":25},0,null,"15Boubacar_Sanogo_-_SV_Werder_Bremen_(1).jpg"],
+"Q19962971":["Patrick Fabiano",1987,"2013?",{"2013":21.7},0,null,"06PatrickFabianoKazmaFC.png"],
+"Q313159":["Karim Ziani",1982,"2014-2015?",{"2014":5.5,"2015":5.5},0,null,"68Karim_Ziani_3.jpg|232"],
 "Q3611619":["Ali Khaseif",1987,"2004",{"2004":10},0],
 "Q350377":["Madjid Bougherra",1982,"2014,2015?",{"2014":31.2,"2015":7.8},1],
-"Q154113":["Samuel Armenteros",1990,"2020?",{"2020":22},0],
-"Q2469378":["Hassan Maatouk",1987,"2013-2016",{"2013":22.8,"2014":22.8,"2015":22.8,"2016":22.8},0],
+"Q154113":["Samuel Armenteros",1990,"2020?",{"2020":22},0,null,"03Samuel_Armenteros_(cropped).jpg"],
+"Q2469378":["Hassan Maatouk",1987,"2013-2016",{"2013":22.8,"2014":22.8,"2015":22.8,"2016":22.8},0,null,"6eHassan_Maatouk_-_November_2023_(cropped).jpg"],
 "Q2527464":["Emiliano Alfaro",1988,"2016-2017?",{"2016":6,"2017":6},0],
 "Q16211577":["William Jebor",1991,"2019",{"2019":12},0]
 }}

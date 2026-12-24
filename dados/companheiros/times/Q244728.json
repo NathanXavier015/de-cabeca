@@ -1,7 +1,7 @@
 {"nome":"Seleção Tanzaniana","selecao":true,"calendario":"ano","torneios":{"Q11831154":"Copa Africana 2019"},"jogadores":{
 "Q3303586":["Mbwana Samatta",1992,"s2011-2026:Q11831154",5.6,1],
-"Q108513776":["Novatus Dismas",2002,"s2021-2026:",4,0],
-"Q1994240":["Nizar Khalfan",1988,"s2004-2012:",5,0],
+"Q108513776":["Novatus Dismas",2002,"s2021-2026:",4,0,null,"67Novatus_Miroshi.jpg"],
+"Q1994240":["Nizar Khalfan",1988,"s2004-2012:",5,0,null,"37Nizar-Khalfan.jpg|418"],
 "Q20605983":["Simon Msuva",1993,"s2012-2026:Q11831154",7.1,0],
 "Q3545200":["Mrisho Ngasa",1989,"s2006-2015:",10,0],
 "Q5384994":["Erasto Nyoni",1988,"s2006-2021:Q11831154",6.8,0],

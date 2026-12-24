@@ -1,13 +1,13 @@
 {"nome":"Auckland FC","selecao":false,"calendario":"europa","jogadores":{
-"Q558887":["Hiroki Sakai",1990,"2024-2025",{"2024":2,"2025":4},0],
-"Q1532263":["Felipe Gallegos",1991,"2024,2025?",{"2024":2,"2025":10.2},0],
+"Q558887":["Hiroki Sakai",1990,"2024-2025",{"2024":2,"2025":4},0,null,"adHiroki_Sakai.jpg|193"],
+"Q1532263":["Felipe Gallegos",1991,"2024,2025?",{"2024":2,"2025":10.2},0,null,"5918.LuisFelipeGallegos.jpg|362"],
 "Q462503":["Tommy Smith",1990,"2024*",{"2024":1},1],
-"Q54862548":["Michael Woud",1999,"2025",{"2025":4},0],
-"Q118287620":["Jesse Randall",2002,"2024-2025",{"2024":2,"2025":4},0],
-"Q62006806":["Callan Elliot",1999,"2024*,2025",{"2024":2,"2025":4},0],
-"Q107558242":["Alex Paulsen",2002,"2024",{"2024":2},0],
+"Q54862548":["Michael Woud",1999,"2025",{"2025":4},0,null,"42New_Zealand_National_Football_Team_visits_NASCAR_San_Diego_Weekend_(5)_(cropped)_2.jpg"],
+"Q118287620":["Jesse Randall",2002,"2024-2025",{"2024":2,"2025":4},0,null,"32Jesse_Randall.jpg"],
+"Q62006806":["Callan Elliot",1999,"2024*,2025",{"2024":2,"2025":4},0,null,"a5Callan_Elliot.jpg"],
+"Q107558242":["Alex Paulsen",2002,"2024",{"2024":2},0,null,"afAlex_Paulsen.jpg"],
 "Q64031855":["Nando Pijnaker",1999,"2024-2025",{"2024":2,"2025":4},0],
-"Q20963029":["Logan Rogerson",1998,"2024*,2025",{"2024":2,"2025":4},0],
-"Q29113776":["Francis de Vries",1994,"2024-2025",{"2024":2,"2025":3},0],
-"Q595599":["Cameron Howieson",1994,"2024-2025",{"2024":1,"2025":4},0]
+"Q20963029":["Logan Rogerson",1998,"2024*,2025",{"2024":2,"2025":4},0,null,"96Logan_Rogerson.jpg"],
+"Q29113776":["Francis de Vries",1994,"2024-2025",{"2024":2,"2025":3},0,null,"3aFrancis_de_Vries.jpg"],
+"Q595599":["Cameron Howieson",1994,"2024-2025",{"2024":1,"2025":4},0,null,"70New_Zealand_footballer,_Cameron_Howieson.jpg"]
 }}

@@ -75,3 +75,20 @@ test('erro no ajuste: nada é gravado', () => {
   assert.throws(() => rodar(outra), /Q1 em 2027-01-01: não está na base/);
   assert.equal(existsSync(join(outra, 'dados', 'companheiros', 'indice.json')), false);
 });
+test('fotos: a de quem dá para chutar numa lista só, a dos outros no arquivo do time, e o crédito à parte', () => {
+  const m = mundo();
+  m.por('Q1234', { T1: m.base.jogadores.X.p.T1 }, {}, { naPool: false });
+  const raiz = pastaNova({ m });
+  rodar(raiz);
+  assert.deepEqual(ler(raiz, 'fotos.json'), {}, 'sem a coleta das fotos, o jogo segue sem elas');
+  writeFileSync(join(raiz, 'dados', 'carreiras', 'fotos.json'), JSON.stringify({ jogadores: {
+    X: ['Zico 2012.jpg', 900, 'Ana', 'CC BY 4.0'], Q1234: ['Zico 2012.jpg', 300, null, null], SUMIU: ['A.jpg', 900, null, null],
+  } }));
+  rodar(raiz);
+  assert.deepEqual(ler(raiz, 'fotos.json'), { X: '97Zico_2012.jpg' });
+  const { jogadores } = ler(raiz, 'times/T1.json');
+  assert.deepEqual(jogadores.Q1234.slice(5), [null, '97Zico_2012.jpg|300']);
+  assert.equal(jogadores.X.length, 5);
+  assert.deepEqual(ler(raiz, 'creditos/34.json'), { Q1234: [null, null] });
+  assert.deepEqual(readdirSync(join(raiz, 'dados', 'companheiros', 'creditos')).sort(), ['0X.json', '34.json']);
+});

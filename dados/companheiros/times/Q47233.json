@@ -1,11 +1,11 @@
 {"nome":"Seleção Dominicana","selecao":true,"calendario":"ano","torneios":{"concacaf.gold-2025":"Copa Ouro 2025"},"jogadores":{
 "Q10556350":["Mariano Díaz",1993,"s:concacaf.gold-2025",0.6,2],
-"Q48568974":["Junior Firpo",1996,"s2024-2026:concacaf.gold-2025",6,0],
-"Q20972416":["Pablo Rosario",1997,"s2025-2026:concacaf.gold-2025",7,0],
+"Q48568974":["Junior Firpo",1996,"s2024-2026:concacaf.gold-2025",6,0,null,"bcJunior_Firpo_15032025_(1).jpg"],
+"Q20972416":["Pablo Rosario",1997,"s2025-2026:concacaf.gold-2025",7,0,null,"c3Rosario_asse_ogcn_2425.png"],
 "Q110244018":["Peter González",2002,"s2025-2026:concacaf.gold-2025",7,0],
 "Q116884106":["Edgar Pujol",2004,"s2025-2026:concacaf.gold-2025",6,0],
-"Q63079801":["Juan Familia-Castillo",2000,"s2025-2026:concacaf.gold-2025",7.5,0],
-"Q97495594":["Edison Azcona",2003,"s2021-2026:concacaf.gold-2025",3,0],
-"Q552404":["Heinz Barmettler",1987,"s2012-2016:",2.2,0],
+"Q63079801":["Juan Familia-Castillo",2000,"s2025-2026:concacaf.gold-2025",7.5,0,null,"ccLewes_0_Chelsea_DS_1_Pre_Season_22_07_2017-355_(36103181635)_(cropped).jpg"],
+"Q97495594":["Edison Azcona",2003,"s2021-2026:concacaf.gold-2025",3,0,null,"57Edison_Azcona_2023_(cropped).jpg"],
+"Q552404":["Heinz Barmettler",1987,"s2012-2016:",2.2,0,null,"53Barmettler2.jpg"],
 "Q10556614":["Tano Bonnín",1990,"s2013-2022:",2,0]
 }}

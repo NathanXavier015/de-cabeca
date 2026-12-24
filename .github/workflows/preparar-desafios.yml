@@ -25,6 +25,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Atualizar as fotos
+        run: node robo/atualizar-fotos.js
+        continue-on-error: true # se falhar, valem as da semana anterior
       - name: Preparar os desafios
         run: node robo/preparar-desafios.js
       - name: Baixar os escudos que faltam
@@ -38,7 +41,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add dados/companheiros img/times
+          git add dados/carreiras/fotos.json dados/companheiros img/times
           git diff --cached --quiet || git commit -m "dados: desafios $(date -u +%F)"
           git pull --rebase origin "$RAMO"
           git push origin HEAD:"$RAMO"

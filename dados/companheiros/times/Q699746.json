@@ -1,13 +1,13 @@
 {"nome":"TSV Hartberg","selecao":false,"calendario":"europa","jogadores":{
-"Q18712899":["Donis Avdijaj",1996,"2021-2022?,2023-2024",{"2021":9.5,"2022":9.5,"2023":12,"2024":24},0],
-"Q473944":["Sandro Foda",1989,"2012",{"2012":28},0],
-"Q16854449":["Peter Žulj",1993,"2013",{"2013":17},0],
-"Q21523326":["Maximilian Entrup",1997,"2023",{"2023":26},0],
+"Q18712899":["Donis Avdijaj",1996,"2021-2022?,2023-2024",{"2021":9.5,"2022":9.5,"2023":12,"2024":24},0,null,"94KnittelfeldHartberg19_(Avdijaj).jpg"],
+"Q473944":["Sandro Foda",1989,"2012",{"2012":28},0,null,"3bSK_Sturm_Graz_–_Sandro_Foda_(Portrait)_(bearb.).JPG"],
+"Q16854449":["Peter Žulj",1993,"2013",{"2013":17},0,null,"b2FC_Red_Bull_Salzburg_gegen_SK_Sturm_Graz_(6._Mai_2018)_03.jpg"],
+"Q21523326":["Maximilian Entrup",1997,"2023",{"2023":26},0,null,"4dSC_Wiener_Neustadt_vs._SKN_St._Pölten_2018-05-31_(145).jpg"],
 "Q99296828":["Mamadou Sangaré",2002,"2023",{"2023":45},1],
 "Q131721965":["Ármin Pécsi",2005,"2026*",{"2026":12},0],
 "Q114355328":["Ruben Providence",2001,"2022?,2023",{"2022":4.2,"2023":16.8},0],
-"Q15908493":["Jodel Dossou",1992,"2019",{"2019":31},0],
-"Q457538":["Patrick Farkas",1992,"2022",{"2022":30},0],
-"Q96033056":["Amadou Dante",2000,"2019",{"2019":10},0],
-"Q77834":["Okan Aydın",1994,"2022?",{"2022":26},0]
+"Q15908493":["Jodel Dossou",1992,"2019",{"2019":31},0,null,"2dSC_Wiener_Neustadt_vs._SC_Austria_Lustenau_2018-04-24_(039).jpg"],
+"Q457538":["Patrick Farkas",1992,"2022",{"2022":30},0,null,"16FC_Admira_Wacker_Mödling_vs._FC_Red_Bull_Salzburg_2018-04-15_(070).jpg"],
+"Q96033056":["Amadou Dante",2000,"2019",{"2019":10},0,null,"2dFC_RB_Salzburg_gegen_SK_Sturm_Graz_(24._Oktober_2021)_95_(cropped).jpg|468"],
+"Q77834":["Okan Aydın",1994,"2022?",{"2022":26},0,null,"d4Okan_Aydın.JPG"]
 }}

@@ -1,7 +1,7 @@
 {"nome":"Washington Whips","selecao":false,"calendario":"ano","jogadores":{
 "Q2017277":["Jack Reilly",1945,"1968",{"1968":17},0],
 "Q63341211":["Tonho",1938,"1968",{"1968":15},0],
-"Q10390398":["Victorio Casa",1943,"1968",{"1968":31},0],
+"Q10390398":["Victorio Casa",1943,"1968",{"1968":31},0,null,"b1Victorio_casa_figurita.jpg"],
 "Q1892066":["Ogün Altıparmak",1938,"1968",{"1968":19},1],
 "Q2000363":["Bobby Clark",1945,"1967",{"1967":12},0,"Escócia"],
 "Q2055685":["Kaj Hansen",1940,"1968",{"1968":32},0]

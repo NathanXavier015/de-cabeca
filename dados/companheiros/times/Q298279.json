@@ -1,12 +1,12 @@
 {"nome":"AS Cherbourg Football","selecao":false,"calendario":"europa","jogadores":{
 "Q27736107":["Édouard Mendy",1992,"2011-2013",{"2011":8.7,"2012":8.7,"2013":8.7},5],
 "Q762372":["Jacques Simon",1941,"1959-1962",null,1],
-"Q309628":["Papiss Cissé",1985,"2005",{"2005":28},0],
+"Q309628":["Papiss Cissé",1985,"2005",{"2005":28},0,null,"f0Papiss_Cisse.jpg"],
 "Q19895220":["Frédéric Guilbert",1994,"2013",{"2013":28},0],
 "Q6273598":["Jonathan Kodjia",1989,"2011",{"2011":16},0],
 "Q2724768":["Victor Correia",1985,"2007",{"2007":11},0],
-"Q2760995":["Thomas Heurtaux",1988,"2008",{"2008":25},0],
-"Q750744":["Julien Féret",1982,"2003",{"2003":24},0],
+"Q2760995":["Thomas Heurtaux",1988,"2008",{"2008":25},0,null,"29Thomas_heurtaux.jpg"],
+"Q750744":["Julien Féret",1982,"2003",{"2003":24},0,null,"0dEntrainement_SRFC_St-Malo_2013_(75bis).jpg"],
 "Q1312895":["Richmond Forson",1980,"2006-2007",{"2006":11,"2007":11},0],
 "Q3009942":["Cedric Moukouri",1979,"2004-2005",null,0],
 "Q522864":["André Simonyi",1914,"1960-1961",null,1]

@@ -6,9 +6,9 @@ import { criarJuntos } from '../comum/juntos.js';
 export const NIVEIS = ['', 'Muito difícil', 'Difícil', 'Médio', 'Fácil', 'Muito fácil'];
 
 const FAMOSO = 2;
-const [NOME, NASC, PRESENCA, JOGOS, FAMA, DETALHE] = [0, 1, 2, 3, 4, 5];
+const [NOME, NASC, PRESENCA, JOGOS, FAMA, DETALHE, FOTO] = [0, 1, 2, 3, 4, 5, 6];
 
-const pessoaDe = (id, j) => ({ id, nome: j[NOME], nasc: j[NASC], ...(j[DETALHE] && { detalhe: j[DETALHE] }) });
+const pessoaDe = (id, j) => ({ id, nome: j[NOME], nasc: j[NASC], ...(j[DETALHE] && { detalhe: j[DETALHE] }), ...(j[FOTO] && { foto: j[FOTO] }) });
 const conhecido = (j) => j[FAMA] & 3;
 const goleiro = (j) => Boolean(j[FAMA] & 4);
 

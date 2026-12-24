@@ -97,3 +97,11 @@ test('quem jogou com o misterioso em mais de um time leva a lista dos outros', (
   marcarRepetidos(times);
   assert.deepEqual(times.map((t) => t.companheiros.map((c) => c.tambem)), [[['T2', 'S'], []], [['T1', 'S']], [['T1', 'T2'], []]]);
 });
+test('quem não dá para chutar leva a própria foto do arquivo do time para a lista', () => {
+  const m = mundo();
+  m.por('POUCO', { T1: '2001' }, { T1: { 2001: 5 } }, { naPool: false });
+  const { T1 } = montarElencos({ ...m, torneios: TORNEIOS, fotos: { POUCO: '00Pouco.jpg', F1: '11Famoso.jpg' } }).times;
+  const lista = companheirosNoTime('X', { id: 'T1', ...T1 });
+  assert.equal(achar(lista, 'POUCO').foto, '00Pouco.jpg');
+  assert.equal('foto' in achar(lista, 'F1'), false, 'a dele está em fotos.json');
+});

@@ -1,8 +1,8 @@
 {"nome":"FC Znamya Noginsk","selecao":false,"calendario":"europa","jogadores":{
 "Q168029":["Roman Pavlyuchenko",1981,"2020-2021",{"2020":24,"2021":24},1],
-"Q2416149":["Alexandr Samedov",1984,"2019?",{"2019":18},0],
-"Q179886":["Renat Ianbaiev",1984,"2019-2022",{"2019":13.3,"2020":13.3,"2021":13.3,"2022":13.3},0],
-"Q645750":["Roman Chichkin",1987,"2020?,2021",{"2020":8.2,"2021":32.8},0],
+"Q2416149":["Alexandr Samedov",1984,"2019?",{"2019":18},0,null,"83Aleksandr_Samedov_Russia.jpg"],
+"Q179886":["Renat Ianbaiev",1984,"2019-2022",{"2019":13.3,"2020":13.3,"2021":13.3,"2022":13.3},0,null,"bdRenat_Yanbayev_2012.jpg|470"],
+"Q645750":["Roman Chichkin",1987,"2020?,2021",{"2020":8.2,"2021":32.8},0,null,"f9Roman_Shishkin_2012.jpg|412"],
 "Q959470":["Genrikh Fedosov",1932,"1964-1965?",{"1964":17,"1965":17},0],
-"Q2411437":["Aleksandr Chechukov",1983,"2019-2020",{"2019":5.5,"2020":5.5},0]
+"Q2411437":["Aleksandr Chechukov",1983,"2019-2020",{"2019":5.5,"2020":5.5},0,null,"56Aleksandr_Sheshukov_2012.jpg"]
 }}

@@ -1,8 +1,8 @@
 {"nome":"FC Akademiya Togliatti","selecao":false,"calendario":"europa","jogadores":{
 "Q20469":["Alan Dzagoyev",1990,"2006",{"2006":37},2],
-"Q116922":["Roman Zobnin",1994,"2011-2012",{"2011":11.5,"2012":11.5},0],
-"Q3624488":["Artur Rimovich Yusupov",1989,"2006",{"2006":45},0],
-"Q4249487":["Ilya Kutepov",1993,"2010-2011",{"2010":12,"2011":12},0],
-"Q2744031":["Dmitry Vladislavovich Yefremov",1995,"2011",{"2011":16},0],
-"Q2784199":["Stanislav Kritsyuk",1990,"2010-2011",{"2010":19.5,"2011":19.5},0]
+"Q116922":["Roman Zobnin",1994,"2011-2012",{"2011":11.5,"2012":11.5},0,null,"06Zobnin_Spartak_Moscow.jpg"],
+"Q3624488":["Artur Rimovich Yusupov",1989,"2006",{"2006":45},0,null,"efYusupov_Artur.jpg"],
+"Q4249487":["Ilya Kutepov",1993,"2010-2011",{"2010":12,"2011":12},0,null,"85Ilya_Kutepov_2022.jpg"],
+"Q2744031":["Dmitry Vladislavovich Yefremov",1995,"2011",{"2011":16},0,null,"b3Efremov15.jpg|294"],
+"Q2784199":["Stanislav Kritsyuk",1990,"2010-2011",{"2010":19.5,"2011":19.5},0,null,"2dKritsyuk_in_Zenit.png"]
 }}

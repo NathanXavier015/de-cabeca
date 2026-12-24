@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { carregarDia, carregarEscudos, carregarIndice, carregarNomes, carregarTimes } from '../../js/companheiros/dados.js';
+import { carregarCredito, carregarDia, carregarEscudos, carregarFotos, carregarIndice, carregarNomes, carregarTimes } from '../../js/companheiros/dados.js';
 import { embaralhar } from '../../js/companheiros/embaralho.js';
 
 const site = (arquivos) => async (url) => (url in arquivos ? { ok: true, json: async () => arquivos[url] } : { ok: false, status: 404 });
@@ -19,4 +19,12 @@ test('times: o que saiu da base não vem; outra falha é erro', async () => {
   const buscar = site({ 'b/times/Q1.json': { nome: 'Um' } });
   assert.deepEqual([...await carregarTimes(['Q1', 'Q2', 'Q1'], buscar, 'b/')], [['Q1', { nome: 'Um' }]]);
   await assert.rejects(carregarTimes(['Q1'], async () => ({ ok: false, status: 500 }), 'b/'), /dados indisponíveis/);
+});
+test('fotos e créditos: sem eles, o jogo segue', async () => {
+  const buscar = site({ 'b/fotos.json': { Q1: '97Zico_2012.jpg' }, 'b/creditos/34.json': { Q1234: ['Ana', 'CC BY 4.0'] }, 'b/creditos/07.json': { Q7: [null, null] } });
+  assert.deepEqual(await carregarFotos(buscar, 'b/'), { Q1: '97Zico_2012.jpg' });
+  assert.deepEqual(await carregarFotos(site({}), 'b/'), {});
+  assert.deepEqual(await carregarCredito('Q1234', buscar, 'b/'), { autor: 'Ana', licenca: 'CC BY 4.0' });
+  assert.deepEqual(await carregarCredito('Q7', buscar, 'b/'), { autor: null, licenca: null });
+  assert.deepEqual(await carregarCredito('Q99', buscar, 'b/'), { autor: null, licenca: null });
 });

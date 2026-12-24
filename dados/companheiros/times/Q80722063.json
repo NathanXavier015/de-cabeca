@@ -1,7 +1,7 @@
 {"nome":"Palmaflor","selecao":false,"calendario":"ano","jogadores":{
 "Q17621712":["Arturo Mina",1990,"2023",{"2023":17},1],
-"Q16605488":["Matías Pisano",1991,"2023",{"2023":17},0],
-"Q60583":["Jean-Christophe Bahebeck",1993,"2022",{"2022":15},0],
+"Q16605488":["Matías Pisano",1991,"2023",{"2023":17},0,null,"c0MatiasPisano.jpg|250"],
+"Q60583":["Jean-Christophe Bahebeck",1993,"2022",{"2022":15},0,null,"ddJean-Christophe_Bahebeck_20110724.jpg"],
 "Q2354795":["Ricardo Noir",1987,"2021",{"2021":19},0],
 "Q1122531":["Matías Abelairas",1985,"2020",{"2020":22},0],
 "Q3764210":["Gilbert Álvarez",1992,"2023",{"2023":20},0]

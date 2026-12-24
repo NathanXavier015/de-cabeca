@@ -1,10 +1,10 @@
 {"nome":"Club Deportivo Oro","selecao":false,"calendario":"ano","jogadores":{
-"Q2007275":["Gabriel Achilier",1985,"2002",{"2002":17},0],
-"Q3608362":["Alberto Gómez",1944,"1975-1976?",{"1975":12,"1976":12},0],
-"Q969564":["Juan Manuel Alejandrez",1944,"1973?,1974-1976,1977?",null,0],
+"Q2007275":["Gabriel Achilier",1985,"2002",{"2002":17},0,null,"dfENTRENAMIENTO_SELECCIÓN_ECUADOR_(22464364018)_(cropped).jpg"],
+"Q3608362":["Alberto Gómez",1944,"1975-1976?",{"1975":12,"1976":12},0,null,"ceAlbertoGómez1970.jpg|255"],
+"Q969564":["Juan Manuel Alejandrez",1944,"1973?,1974-1976,1977?",null,0,null,"d6Juan_Manuel_Alejándrez.jpg|241"],
 "Q976269":["Ramiro Navarro",1943,"1961-1965,1966?",null,0],
 "Q1381158":["Gustavo Peña",1942,"1960-1966,1967?",null,1],
-"Q603763":["Antonio Mota",1939,"1959-1963,1964?",null,0],
+"Q603763":["Antonio Mota",1939,"1959-1963,1964?",null,0,null,"8aAntonio_Mota.jpg|249"],
 "Q974120":["Narciso López",1928,"1948-1957,1958?",null,0],
 "Q455872":["Amaury Epaminondas",1935,"1961-1964,1965?",null,1]
 }}

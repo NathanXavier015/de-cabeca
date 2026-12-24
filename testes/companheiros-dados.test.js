@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { diasEntre, numeroDoDia, PRIMEIRO_DIA, somarDias } from '../js/companheiros/dias.js';
 import { desembaralhar } from '../js/companheiros/embaralho.js';
+import { enderecoDaFoto, pastaDoCredito } from '../js/companheiros/fotos.js';
 import { lerAjustes } from '../robo/companheiros/ajustes.js';
 
 const pasta = new URL('../dados/companheiros/', import.meta.url);
@@ -64,4 +65,22 @@ test('a lista de escudos bate com as imagens, todas leves', () => {
   assert.deepEqual(lista.filter((id) => !guardadas.has(id)), []);
   assert.ok(lista.length > 1200);
   for (const id of imagens) assert.ok(statSync(new URL(`../img/times/${id}.png`, import.meta.url)).size < 60_000, id);
+});
+test('fotos: códigos válidos, com crédito guardado, e quase toda pista tem a sua', () => {
+  const fotos = ler('fotos.json');
+  const codigo = /^[0-9a-f]{2}[^|/?#\s]+\.(jpe?g|png|webp)(\|\d+)?$/i;
+  const creditos = new Map(readdirSync(new URL('creditos/', pasta)).map((f) => [f.slice(0, -5), ler(`creditos/${f}`)]));
+  const conferir = (id, foto) => {
+    assert.match(foto, codigo, id);
+    assert.match(enderecoDaFoto(foto, 250), /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//);
+    assert.equal(creditos.get(pastaDoCredito(id))?.[id]?.length, 2, `${id} sem crédito`);
+  };
+  for (const [id, foto] of Object.entries(fotos)) {
+    assert.ok(nomes.has(id), id);
+    conferir(id, foto);
+  }
+  for (const f of readdirSync(new URL('times/', pasta))) for (const [id, j] of Object.entries(ler(`times/${f}`).jogadores)) if (j[6]) conferir(id, j[6]);
+  assert.ok(statSync(new URL('fotos.json', pasta)).size < 220_000);
+  const pistas = desafios.flatMap((d) => d.pistas);
+  assert.ok(pistas.filter((p) => fotos[p.id]).length / pistas.length > 0.8);
 });

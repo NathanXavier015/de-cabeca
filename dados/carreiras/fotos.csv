@@ -1,0 +1,4 @@
+# Ajustes das fotos dos jogadores no Companheiros. O robô robo/atualizar-fotos.js usa a foto que o Wikidata indica; aqui se troca ou se tira.
+#   trocar;Q123;Nome do arquivo.jpg;motivo   outra foto do Wikimedia Commons (o nome que aparece depois de "File:" na página dela)
+#   sem;Q123;;motivo                         ninguém reconhece por ela, ou é outra pessoa: fica a silhueta
+acao;jogador;arquivo;motivo

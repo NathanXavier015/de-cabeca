@@ -37,7 +37,7 @@ const time = (nome, calendario, jogadores, torneios) => ({ nome, selecao: Boolea
 export const timesDeTeste = () => ({
   Q101: time('Manchester United', 'europa', {
     Q1: ['Casemiro', 1992, '2022-2023', { 2022: 28, 2023: 25 }, 2], Q2: ['Bruno Fernandes', 1994, '2019-2023', { 2022: 37, 2023: 35 }, 2],
-    Q5: ['Anthony Martial', 1995, '2015-2023', { 2022: 21, 2023: 13 }, 2], Q21: ['Zidane Iqbal', 2003, '2021-2022', { 2022: 0 }, 0],
+    Q5: ['Anthony Martial', 1995, '2015-2023', { 2022: 21, 2023: 13 }, 2], Q21: ['Zidane Iqbal', 2003, '2021-2022', { 2022: 0 }, 0, null, '21Iqbal.jpg'],
   }),
   Q102: time('Porto', 'europa', {
     Q1: ['Casemiro', 1992, '2014', { 2014: 28 }, 2], Q8: ['Danilo', 1991, '2011-2014', { 2014: 29 }, 2], Q13: ['Ricardo Quaresma', 1983, '2013-2014', { 2014: 30 }, 1],
@@ -59,6 +59,11 @@ export const timesDeTeste = () => ({
 });
 /** O São Paulo (Q105) fica sem imagem, para mostrar o que acontece. */
 export const COM_ESCUDO = ['Q101', 'Q102', 'Q103', 'Q104'];
+/** Pepe (Q6) não tem foto; a do Oscar (Q14) cita o misterioso, e a do Zidane Iqbal vem no arquivo do time. */
+export const fotosDeTeste = () => ({
+  Q1: '11Casemiro_2022.jpg', Q2: '22Bruno.jpg', Q5: '55Martial.jpg', Q8: '88Danilo.jpg', Q11: 'aaPaulinho_1.jpg', Q12: 'bbPaulinho_2.jpg|200',
+  Q13: '13Quaresma.jpg|300', Q14: '14Oscar_and_Casemiro.jpg', Q15: '15Nao_abre.jpg',
+});
 export const carreirasDeTeste = () => {
   const c = {};
   for (const [id, t] of Object.entries(timesDeTeste())) for (const q of Object.keys(t.jogadores)) (c[q] ??= []).push(id);
@@ -68,6 +73,10 @@ export const arquivosDeTeste = () => ({
   'carreiras.json': carreirasDeTeste(),
   ...Object.fromEntries(Object.entries(timesDeTeste()).map(([id, t]) => [`times/${id}.json`, t])),
   'escudos.json': COM_ESCUDO,
+  'fotos.json': fotosDeTeste(),
+  'creditos/05.json': { Q5: ['Ana Souza', 'CC BY-SA 4.0'] },
+  'creditos/01.json': { Q1: [null, null] },
+  'creditos/08.json': { Q8: [null, 'CC0'] },
   'indice.json': indiceDeTeste(),
   'nomes.json': nomesDeTeste(),
   ...Object.fromEntries(['2026-12-31', '2027-01-04', '2027-01-05', '2027-01-06'].map((d) => [`dias/${d}.json`, { d: embaralhar(desafioDeTeste(d)) }])),

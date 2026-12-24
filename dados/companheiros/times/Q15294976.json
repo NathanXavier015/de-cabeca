@@ -1,9 +1,9 @@
 {"nome":"Sportivo Ameliano","selecao":false,"calendario":"ano","jogadores":{
-"Q456893":["Marcelo Estigarribia",1987,"2023",{"2023":6},0],
-"Q1356652":["Pablo Zeballos",1986,"2022",{"2022":25},0],
-"Q4016732":["Víctor Ayala",1988,"2022*",{"2022":37},0],
+"Q456893":["Marcelo Estigarribia",1987,"2023",{"2023":6},0,null,"2cEstigarribia.jpg|275"],
+"Q1356652":["Pablo Zeballos",1986,"2022",{"2022":25},0,null,"baPablo_Daniel_Zeballos.jpg|247"],
+"Q4016732":["Víctor Ayala",1988,"2022*",{"2022":37},0,null,"b5Victor_Ayala_2018.jpg"],
 "Q118935199":["Álex Arce",1995,"2021-2022",{"2021":18,"2022":35},1],
-"Q127179158":["Gustavo Caballero",2001,"2022-2023",{"2022":30,"2023":5},0],
+"Q127179158":["Gustavo Caballero",2001,"2022-2023",{"2022":30,"2023":5},0,null,"5fGustavo_Caballero_France_v_Paraguay_4_July_2026-154_(cropped).jpg"],
 "Q5730039":["Blas Cáceres",1989,"2023?",{"2023":18},0],
 "Q116287458":["Allan Wlk",2003,"2025*",{"2025":14},0]
 }}

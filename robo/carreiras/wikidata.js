@@ -5,6 +5,7 @@ const ENDERECO = 'https://query.wikidata.org/sparql';
 const LOTE = 250;
 const LOTE_TITULOS = 400;
 const LOTE_CLASSES = 500;
+const LOTE_FOTOS = 1500;
 const PARALELAS = 4;
 
 // p:/ps: em vez de wdt:, que só vê a profissão "preferida": Lothar Matthäus e outros viraram técnicos e sumiriam.
@@ -34,13 +35,15 @@ export function criarWikidata({
   tentativas = 5,
   esperasMs = [3000, 10000, 30000, 60000],
   timeoutMs = 70000,
+  endereco = ENDERECO,
+  servico = 'Wikidata',
 } = {}) {
   async function consultar(nome, consulta) {
     let falha;
     for (let k = 1; k <= tentativas; k++) {
       let status = null;
       try {
-        const r = await buscar(ENDERECO, {
+        const r = await buscar(endereco, {
           method: 'POST',
           signal: AbortSignal.timeout(timeoutMs),
           headers: { Accept: 'application/sparql-results+json', 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'robo-escalacoes/1.0' },
@@ -56,7 +59,7 @@ export function criarWikidata({
       }
       if (k < tentativas) await esperar(esperasMs[Math.min(k, esperasMs.length) - 1]);
     }
-    throw new Error(`Wikidata falhou (${nome}): ${falha}`);
+    throw new Error(`${servico} falhou (${nome}): ${falha}`);
   }
 
   // Roda as tarefas com no máximo PARALELAS ao mesmo tempo; devolve na ordem.
@@ -85,6 +88,16 @@ export function criarWikidata({
 
   return {
     consultar,
+
+    /** As fotos que o Wikidata indica para cada um: id -> endereços no Commons */
+    async fotos(ids) {
+      const m = new Map();
+      for (const l of await emLotes('fotos', ids, (lote) => `SELECT ?q ?f WHERE { VALUES ?q { ${valores(lote)} } ?q wdt:P18 ?f }`, LOTE_FOTOS)) {
+        const q = id(texto(l, 'q'));
+        m.set(q, [...(m.get(q) ?? []), texto(l, 'f')].sort());
+      }
+      return m;
+    },
 
     /** Futebolistas homens com artigo em português ou em 15 idiomas ou mais: id -> { titulo, idiomas } */
     async universo() {
