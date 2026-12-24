@@ -96,6 +96,8 @@ Nada é gravado, a base publicada continua no ar e o GitHub avisa por e-mail. As
 
 O workflow "Preparar desafios" (`.github/workflows/preparar-desafios.yml`) roda toda quinta-feira e executa `node robo/preparar-desafios.js`. Ele não consulta a internet: lê a base de carreiras e deixa sempre 60 dias prontos em `dados/companheiros/dias/`. Se falhar, o jogo continua por semanas com o que já está pronto. O desenho está em `docs/superpowers/specs/2026-12-24-companheiros-design.md`.
 
+O mesmo robô refaz os elencos que a tela "Criar um desafio" usa (`dados/companheiros/times/` e `carreiras.json`). Os desafios criados pelas pessoas não ficam guardados em lugar nenhum: estão inteiros dentro do link. Se um jogador ou time sair da base, os links que dependem dele avisam que não abrem mais.
+
 Dia que já chegou não muda. Dia futuro só é refeito se a base corrigida mostrar uma pista errada ou uma segunda resposta possível.
 
 ## Escolher ou trocar o jogador de um dia

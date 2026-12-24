@@ -1,0 +1,18 @@
+/* Página inicial: um cartão por jogo. */
+.jogos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; margin-top: 26px; }
+.jogo { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; color: var(--fg); text-decoration: none; }
+.jogo:hover { border-color: var(--fg); }
+.arte { display: block; width: 100%; height: 170px; background: var(--accent-soft); }
+.corpo { display: flex; flex-direction: column; flex: 1; padding: 16px 20px 20px; font-size: 16px; }
+.corpo .olho { margin: 0 0 4px; }
+.corpo b { font-family: var(--display); font-weight: 800; font-size: 40px; line-height: .95; text-transform: uppercase; margin-bottom: 8px; }
+.corpo .btn { align-self: flex-start; margin-top: auto; }
+.corpo b + span { margin-bottom: 18px; max-width: 52ch; }
+
+.arte text { font-family: var(--display); font-weight: 800; font-size: 24px; fill: var(--accent); }
+.arte .aberta > rect { fill: var(--surface); }
+.arte .aberta .barra { fill: var(--fg); }
+.arte .fechada rect { fill: none; stroke: var(--accent); stroke-dasharray: 4 4; }
+.arte .campo * { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: .55; }
+.arte .certos circle { fill: var(--accent); }
+.arte .faltam circle { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }

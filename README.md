@@ -1,19 +1,23 @@
 # De Cabeça
 
-Jogos de memória sobre futebol brasileiro, direto no navegador. O primeiro é o **Escalações**: escolha um clube e um período e escreva, contra o relógio, os 11 jogadores que mais jogaram em cada temporada. Um nome certo preenche todas as temporadas em que o jogador aparece.
+Jogos de memória sobre futebol, direto no navegador:
+
+- **Escalações**: escolha um clube e um período e escreva, contra o relógio, os 11 jogadores que mais jogaram em cada temporada. Um nome certo preenche todas as temporadas em que o jogador aparece.
+- **Companheiros**: descubra o jogador misterioso do dia pelos companheiros de carreira dele, cada um de um clube ou seleção diferente. Os dias passados continuam abertos, e qualquer um pode criar o próprio desafio e mandar por link.
 
 **Jogue em https://nathanxavier015.github.io/de-cabeca/**
 
-O site é estático (HTML, CSS e JavaScript puros, sem build e sem dependências) e roda no GitHub Pages. O resultado de uma partida pode ser copiado como texto ou salvo como imagem, e o link com `#clube=...&de=...&ate=...` abre o mesmo desafio para outra pessoa.
+O site é estático (HTML, CSS e JavaScript puros, sem build e sem dependências) e roda no GitHub Pages. No Escalações, o resultado pode ser copiado como texto ou salvo como imagem, e o link com `#clube=...&de=...&ate=...` abre o mesmo desafio para outra pessoa. No Companheiros, `#dia=AAAA-MM-DD` abre um dia e `#desafio=...` abre um desafio criado: o código leva o desafio inteiro, sem servidor.
 
 ## Como os dados funcionam
 
 - Os jogos, as escalações e os minutos vêm da interface pública da ESPN, que é gratuita mas **não oficial** e pode mudar.
 - Um robô em Node 22, sem dependências (`robo/`), roda no GitHub Actions toda semana e, de 15 a 31 de dezembro, todo dia. Ele consulta a ESPN, grava os dados brutos em `dados/brutos/`, recalcula `dados/clubes/*.json` e `dados/indice.json`, roda os testes e faz o commit.
 - Uma temporada só entra depois de encerrada e com pelo menos 20 jogos válidos.
-- A base de carreiras (`dados/carreiras/`), para o próximo jogo, reúne os jogadores mais conhecidos e premiados e quem jogou com cada um, por clube, seleção e temporada. Um segundo robô (`robo/atualizar-carreiras.js`) a refaz todo mês a partir da Wikipédia, do Wikidata e da ESPN.
+- A base de carreiras (`dados/carreiras/`), usada pelo Companheiros, reúne os jogadores mais conhecidos e premiados e quem jogou com cada um, por clube, seleção e temporada. Um segundo robô (`robo/atualizar-carreiras.js`) a refaz todo mês a partir da Wikipédia, do Wikidata e da ESPN.
+- Toda quinta, um terceiro robô (`robo/preparar-desafios.js`) prepara os próximos 60 desafios diários e os elencos que a tela de criar usa (`dados/companheiros/`), sem consultar a internet.
 - Como rodar à mão, o que fazer quando a coleta falha e como acrescentar clubes: [docs/OPERACAO.md](docs/OPERACAO.md).
-- De onde vem cada número e quais são as lacunas conhecidas: página "Sobre os dados" do próprio site (`escalacoes/sobre.html`).
+- De onde vem cada número e quais são as lacunas conhecidas: páginas "Sobre os dados" do próprio site (`escalacoes/sobre.html` e `companheiros/sobre.html`).
 
 ## Rodar e testar
 
@@ -24,6 +28,7 @@ npm test         # testes unitários (node:test), inclusive os do robô
 npm run tela     # verificações de tela com Playwright (cada uma imprime "nome: OK")
 npm run atualizar  # roda o robô de dados (consulta a ESPN)
 npm run carreiras  # roda o robô da base de carreiras (consulta Wikidata, Wikimedia e ESPN)
+npm run desafios   # prepara os próximos desafios do Companheiros (não consulta a internet)
 ```
 
 `npm run tela` usa o Playwright, que precisa estar instalado no ambiente. As verificações servem o site por um servidor local e usam dados de teste, nunca os de `dados/`.
@@ -37,7 +42,8 @@ A prévia do link (`img/og.png`) e o ícone do iOS (`apple-touch-icon.png`) são
 - Especificação: [docs/superpowers/specs/2026-12-10-de-cabeca-design.md](docs/superpowers/specs/2026-12-10-de-cabeca-design.md)
 - Plano de implementação: [docs/superpowers/plans/2026-12-10-de-cabeca.md](docs/superpowers/plans/2026-12-10-de-cabeca.md)
 - Base de carreiras: [especificação](docs/superpowers/specs/2026-12-23-base-de-carreiras-design.md) e [plano](docs/superpowers/plans/2026-12-23-base-de-carreiras.md)
-- Operação do robô de dados: [docs/OPERACAO.md](docs/OPERACAO.md)
+- Companheiros: [desafio diário](docs/superpowers/specs/2026-12-24-companheiros-design.md), [desafio criado](docs/superpowers/specs/2026-12-24-criar-desafio-design.md) e [plano](docs/superpowers/plans/2026-12-24-companheiros.md)
+- Operação dos robôs: [docs/OPERACAO.md](docs/OPERACAO.md)
 
 ## Créditos e licenças
 

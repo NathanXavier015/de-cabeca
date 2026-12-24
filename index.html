@@ -2,13 +2,72 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>De Cabeça</title>
-<!-- Por enquanto a raiz só leva ao jogo, mantendo o # do desafio. -->
-<script>location.replace('escalacoes/' + location.hash)</script>
-<meta http-equiv="refresh" content="0; url=escalacoes/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De Cabeça · Jogos de memória sobre futebol</title>
+<!-- Links antigos do Escalações passavam pela raiz: continuam abrindo o mesmo desafio. -->
+<script>if (/(?:^#|&)clube=/.test(location.hash)) location.replace('escalacoes/' + location.hash)</script>
+<meta name="description" content="Jogos de memória sobre futebol: descubra o jogador misterioso do dia ou escreva as escalações do seu time.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="De Cabeça">
+<meta property="og:title" content="De Cabeça">
+<meta property="og:description" content="Jogos de memória sobre futebol: descubra o jogador misterioso do dia ou escreva as escalações do seu time.">
+<meta property="og:url" content="https://nathanxavier015.github.io/de-cabeca/">
+<meta property="og:image" content="https://nathanxavier015.github.io/de-cabeca/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#F7F9F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1310" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="fontes/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/inicio.css">
 </head>
 <body>
-<p><a href="escalacoes/">Ir para o jogo Escalações</a></p>
+<div class="wrap">
+  <header class="topo">
+    <a class="marca" href="./">De Cabeça</a>
+  </header>
+
+  <main>
+    <p class="olho">Futebol, só na memória</p>
+    <h1>Escolha o jogo</h1>
+
+    <div class="jogos">
+      <a class="jogo" href="companheiros/">
+        <svg class="arte" viewBox="0 0 320 150" aria-hidden="true">
+          <g class="aberta"><rect x="24" y="14" width="272" height="34" rx="7"/><text x="42" y="38">1</text><rect class="barra" x="66" y="25" width="118" height="12" rx="3"/></g>
+          <g class="aberta"><rect x="24" y="54" width="272" height="34" rx="7"/><text x="42" y="78">2</text><rect class="barra" x="66" y="65" width="86" height="12" rx="3"/></g>
+          <g class="fechada"><rect x="24.5" y="94.5" width="271" height="33" rx="7"/><text x="42" y="118">3</text></g>
+        </svg>
+        <span class="corpo">
+          <span class="olho" id="hoje">Um desafio por dia</span>
+          <b>Companheiros</b>
+          <span>Descubra o jogador misterioso pelos companheiros de carreira dele, cada um de um clube ou seleção diferente. Dá também para criar o seu desafio e mandar para os amigos.</span>
+          <span class="btn primary">Jogar</span>
+        </span>
+      </a>
+
+      <a class="jogo" href="escalacoes/">
+        <svg class="arte" viewBox="0 0 320 150" aria-hidden="true">
+          <g class="campo"><rect x="24" y="12" width="272" height="126" rx="7"/><path d="M160 12v126M24 45h34v60H24M296 45h-34v60h34"/><circle cx="160" cy="75" r="22"/></g>
+          <g class="certos"><circle cx="40" cy="75" r="7"/><circle cx="92" cy="30" r="7"/><circle cx="84" cy="59" r="7"/><circle cx="84" cy="91" r="7"/><circle cx="150" cy="75" r="7"/><circle cx="246" cy="75" r="7"/><circle cx="228" cy="34" r="7"/></g>
+          <g class="faltam"><circle cx="92" cy="120" r="7"/><circle cx="166" cy="42" r="7"/><circle cx="166" cy="108" r="7"/><circle cx="228" cy="116" r="7"/></g>
+        </svg>
+        <span class="corpo">
+          <span class="olho">Contra o relógio</span>
+          <b>Escalações</b>
+          <span>Escolha um clube e um período e escreva os 11 jogadores que mais jogaram em cada temporada.</span>
+          <span class="btn primary">Jogar</span>
+        </span>
+      </a>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p>Projeto de fã, sem fins comerciais. Dados do <a href="companheiros/sobre.html">Companheiros</a> e do <a href="escalacoes/sobre.html">Escalações</a>.</p>
+    <p>Veja também: <a href="https://nathanxavier015.github.io/maiores-do-brasil/">Os maiores do Brasil</a>, o ranking histórico dos clubes.</p>
+  </footer>
+</div>
+<script type="module" src="js/inicio.js"></script>
 </body>
 </html>

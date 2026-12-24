@@ -1,5 +1,5 @@
 // Confere o site publicado. Uso: node ferramentas/conferir-ao-vivo.mjs https://nathanxavier015.github.io/de-cabeca/
-// Verifica: redireciona para /escalacoes/, ano padrão = ano_confiavel do índice no ar, chute certo, desistir e ausência de erros.
+// Verifica: a página inicial, o desafio de hoje do Companheiros, a tela de criar e uma partida do Escalações, sem erros no navegador.
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
@@ -28,8 +28,23 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
 
   await page.goto(raiz);
-  await page.waitForURL(/\/escalacoes\//);
-  assert.match(new URL(page.url()).pathname, /\/escalacoes\/$/, 'não redirecionou para /escalacoes/');
+  await page.locator('#hoje').filter({ hasText: /Desafio de hoje: nº \d+/ }).waitFor();
+  await page.locator('.jogo[href="companheiros/"]').click();
+  await page.locator('#pular').waitFor();
+  assert.equal(await page.locator('.pista:not(.fechada)').count(), 1, 'a partida começa com uma pista');
+  assert.ok((await page.locator('.pista b').first().innerText()).length > 1, 'pista sem nome');
+  await page.locator('#pular').click();
+  await page.locator('.pista:not(.fechada)').nth(1).waitFor();
+
+  await page.goto(`${raiz}companheiros/criar.html`);
+  await page.locator('#jogador').fill('Ronaldinho Gaúcho');
+  await page.locator('#jogador').press('Enter');
+  await page.locator('.time', { hasText: 'Atlético-MG' }).click();
+  await page.locator('.elenco li', { hasText: 'Victor' }).first().waitFor();
+
+  await page.goto(`${raiz}#clube=CAM`);
+  await page.waitForURL(/\/escalacoes\/#clube=CAM/);
+  await page.goto(`${raiz}escalacoes/`);
 
   await page.locator('button.clube[data-sigla="CAM"]').click();
   await page.locator('#de').waitFor();
