@@ -20,7 +20,12 @@ function deSortname(corpo) {
 
 export function redirecionamentoDe(texto) {
   const m = /^\s*#\s*redir\w*\s*:?\s*\[\[([^\]|]+)/i.exec(texto);
-  return m ? tituloDeArtigo(m[1]) : null;
+  if (!m) return null;
+  // Os modelos de clube ("Predefinição:Futebol Vasco da Gama") também redirecionam uns para os outros.
+  const modelo = /^\s*(?:predefinição|template)\s*:\s*([^#]+)/i.exec(m[1]);
+  if (!modelo) return tituloDeArtigo(m[1]);
+  const nome = modelo[1].replace(/_/g, ' ').trim();
+  return `Predefinição:${nome[0].toUpperCase()}${nome.slice(1)}`;
 }
 
 /**

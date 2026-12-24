@@ -60,6 +60,7 @@ test('redirecionamento em português e inglês', () => {
   assert.equal(redirecionamentoDe('#REDIRECIONAMENTO [[Bota de Ouro da UEFA]]'), 'Bota de Ouro da UEFA');
   assert.equal(redirecionamentoDe('#redirect [[ESM_Team of the Season#History]] {{R}}'), 'ESM Team of the Season');
   assert.equal(redirecionamentoDe('Um texto com #REDIRECT'), null);
+  assert.equal(redirecionamentoDe('#Redirecionamento [[Predefinição:Futebol_Vasco]]'), 'Predefinição:Futebol Vasco', 'modelo também redireciona');
 });
 test('página que lista os premiados em texto corrido', () => {
   const texto = "=== 1982 ===\n'''Seleção:''' [[Carlos Roberto Gallo|Carlos]] e [[Leandro]]\n<br />'''Bola de Ouro:''' [[Zico]]\n=== Premiação feminina ===\n[[Marta]]";
