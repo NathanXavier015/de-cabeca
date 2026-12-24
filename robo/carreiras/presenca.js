@@ -110,14 +110,29 @@ export function escreverPresenca(mapa) {
   return faixas.map((f) => `${f.de === f.ate ? f.de : `${f.de}-${f.ate}`}${MARCA[f.peso]}`).join(',');
 }
 
-/** Presença na seleção: "s1999-2013:Q47735". Os anos só valem com 10 jogos; '' quando não há nada a dizer. */
-export function presencaNaSelecao(passagens, time, { torneios = [], hoje, nascimento }) {
+const extremos = (lista) => [Math.min(...lista.map((s) => s.ini)), Math.max(...lista.map((s) => s.fim ?? Infinity))];
+
+/**
+ * Presença na seleção: "s1999-2013:Q47735". Os anos só valem com 10 jogos; '' quando não há nada a dizer.
+ * `outrasFichas`: as passagens de cada ficha da Wikipédia. Quando elas discordam nos anos, uma costuma contar convocação sem
+ * jogo ou partida de despedida; valem os anos em que concordam.
+ */
+export function presencaNaSelecao(passagens, time, { torneios = [], hoje, nascimento, outrasFichas = [] }) {
   const minhas = passagens.filter((s) => s.time === time && s.jogos !== 0);
   if (minhas.length === 0) return '';
   const comAnos = minhas.filter((s) => s.ini !== null).map((s) => ({ ...s, fim: s.fim ?? fimProvavel(s, [], hoje, nascimento) ?? s.ini }));
   const jogos = minhas.reduce((soma, s) => soma + (s.jogos ?? 0), 0);
-  const anos = comAnos.length > 0 && jogos >= JOGOS_MINIMOS
-    ? `${Math.min(...comAnos.map((s) => s.ini))}-${Math.max(...comAnos.map((s) => s.fim))}` : '';
+  let anos = '';
+  if (comAnos.length > 0 && jogos >= JOGOS_MINIMOS) {
+    let [de, ate] = extremos(comAnos);
+    for (const ficha of outrasFichas) {
+      const la = ficha.filter((s) => s.time === time && s.ini !== null);
+      if (la.length === 0) continue;
+      const [ini, fim] = extremos(la);
+      if (ini <= ate && fim >= de) [de, ate] = [Math.max(de, ini), Math.min(ate, fim)];
+    }
+    anos = `${de}-${ate}`;
+  }
   if (!anos && torneios.length === 0) return '';
   return `s${anos}:${[...new Set(torneios)].sort().join(',')}`;
 }

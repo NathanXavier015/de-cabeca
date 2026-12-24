@@ -134,7 +134,7 @@ export function montarPool(d) {
       if (!tipo) continue;
       let texto;
       if (tipo === 'selecao') {
-        texto = presencaNaSelecao(minhas, time, { torneios: [...(d.torneios.get(q) ?? []), ...(convocacoes.get(`${q} ${time}`) ?? [])], hoje: ano, nascimento });
+        texto = presencaNaSelecao(minhas, time, { torneios: [...(d.torneios.get(q) ?? []), ...(convocacoes.get(`${q} ${time}`) ?? [])], hoje: ano, nascimento, outrasFichas: [d.fichas.get(q)?.en ?? [], d.fichas.get(q)?.pt ?? []] });
       } else {
         const calendario = calendarioDe({ pais: d.times.get(time).pais, liga: calendarioDaLiga.get(time) });
         texto = escreverPresenca(conferir(presencasDoClube(minhas, time, { calendario, clubes, hoje: ano, nascimento }), q, time, provas));

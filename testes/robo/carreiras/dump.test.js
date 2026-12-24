@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { criarDump, cadaLinha } from '../../../robo/carreiras/dump.js';
+import { criarDump, cadaLinha, criarPedido } from '../../../robo/carreiras/dump.js';
 
 const bz = (s) => execFileSync('bzip2', ['-c'], { input: s });
 const pagina = (t, texto) => `<page>\n<title>${t.replace(/&/g, '&amp;')}</title>\n<ns>0</ns>\n<text bytes="1" xml:space="preserve">${texto.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>\n</page>\n`;
@@ -72,4 +72,14 @@ test('linhas de um fluxo, mesmo com acento e linha partidos entre pedaços', asy
 test('extrair: guarda só o que interessa de cada página', async () => {
   const { dump } = dumpFalso();
   assert.deepEqual([...await dump.paginas(['Prêmio A', 'Antigo'], (t) => t.length)], [['Prêmio A', 23], ['Antigo', 17]]);
+});
+test('conexão que cai no meio do corpo: pede de novo', async () => {
+  let n = 0;
+  const buscar = async () => ({ ok: true, status: 206, arrayBuffer: async () => { if (++n < 3) throw new Error('terminated'); return new ArrayBuffer(4); } });
+  const esperas = [];
+  const pedir = criarPedido({ buscar, esperar: async (ms) => { esperas.push(ms); } });
+  assert.equal((await pedir('https://x', '0-3', (r) => r.arrayBuffer())).byteLength, 4);
+  assert.equal(esperas.length, 2);
+  n = -9;
+  await assert.rejects(pedir('https://x', '0-3', (r) => r.arrayBuffer()), /Wikimedia falhou: terminated/);
 });

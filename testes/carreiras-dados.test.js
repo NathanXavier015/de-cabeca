@@ -29,6 +29,7 @@ test('quem chegou depois, ou foi emprestado antes, não foi companheiro', () => 
   for (const nome of ['Sergio Busquets', 'Gerard Piqué', 'Juan Román Riquelme']) assert.ok(!juntos(RONALDINHO, achar(nome), BARCELONA), nome);
   assert.ok(!juntos(RONALDINHO, achar('Pierre-Emerick Aubameyang'), MILAN));
   assert.ok(!juntos(achar('Philippe Coutinho'), achar('Zlatan Ibrahimović'), INTER));
+  assert.ok(!juntos(achar('Zico'), achar('Romário'), SELECAO), 'o Zico só voltou à seleção na despedida');
 });
 test('duplas famosas estão na base', () => {
   assert.ok(juntos(achar('Neymar'), achar('Lionel Messi'), BARCELONA));

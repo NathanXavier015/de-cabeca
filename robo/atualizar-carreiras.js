@@ -2,7 +2,7 @@
 import { mkdirSync, mkdtempSync, readFileSync, existsSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { Readable } from 'node:stream';
+import { Readable, pipeline } from 'node:stream';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createGunzip } from 'node:zlib';
 import { CLUBES } from '../js/config.js';
@@ -150,12 +150,12 @@ export function fontesReais({ pastaTemporaria, hoje }) {
     wikidata: criarWikidata(),
     dumps: { pt: criarDump({ wiki: 'ptwiki', pasta: pastaTemporaria }), en: criarDump({ wiki: 'enwiki', pasta: pastaTemporaria }) },
     // O arquivo da hora tem todos os idiomas: guarda só as linhas em português.
-    linhasDaNoite: async (noite) => {
-      const r = await pedir(enderecoDaNoite(noite));
+    linhasDaNoite: (noite) => pedir(enderecoDaNoite(noite), null, async (r) => {
       const linhas = [];
-      await cadaLinha(Readable.fromWeb(r.body).pipe(createGunzip()), (l) => { if (l.startsWith('pt ') || l.startsWith('pt.m ')) linhas.push(l); });
+      const fluxo = pipeline(Readable.fromWeb(r.body), createGunzip(), () => {}); // se a conexão cair, o erro chega a quem lê
+      await cadaLinha(fluxo, (l) => { if (l.startsWith('pt ') || l.startsWith('pt.m ')) linhas.push(l); });
       return linhas;
-    },
+    }),
     espn: criarCliente(),
     premios: listaDePremios(Number(hoje.slice(0, 4))),
   };

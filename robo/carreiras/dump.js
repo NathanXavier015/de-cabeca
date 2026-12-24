@@ -17,13 +17,14 @@ const LACUNA = 300_000;
 const PEDIDO_MAXIMO = 8_000_000;
 
 export function criarPedido({ buscar = fetch, esperar = (ms) => new Promise((r) => setTimeout(r, ms)), tentativas = 4 } = {}) {
-  return async function pedir(url, faixa = null) {
+  // `ler` consome o corpo aqui dentro, para uma conexão que cai no meio também ser tentada de novo.
+  return async function pedir(url, faixa = null, ler = (r) => r) {
     let falha;
     for (let k = 1; k <= tentativas; k++) {
       try {
         const r = await buscar(url, { headers: { 'User-Agent': 'robo-escalacoes/1.0', ...(faixa ? { Range: `bytes=${faixa}` } : {}) } });
         // Sem 206 a faixa foi ignorada e viria o arquivo inteiro (gigabytes).
-        if (faixa ? r.status === 206 : r.ok) return r;
+        if (faixa ? r.status === 206 : r.ok) return await ler(r);
         falha = r.status;
         await r.body?.cancel();
         if (r.status !== 429 && r.status < 500) break;
@@ -98,8 +99,7 @@ export function criarDump({ wiki, pasta, buscar, esperar }) {
       baixados.set(nome, (async () => {
         const destino = join(pasta, `${wiki}-${nome}`);
         if (existsSync(destino)) return destino;
-        const r = await pedir(url(nome));
-        await pipeline(Readable.fromWeb(r.body), createWriteStream(`${destino}.parte`));
+        await pedir(url(nome), null, (r) => pipeline(Readable.fromWeb(r.body), createWriteStream(`${destino}.parte`)));
         renameSync(`${destino}.parte`, destino);
         return destino;
       })());
@@ -166,8 +166,8 @@ export function criarDump({ wiki, pasta, buscar, esperar }) {
     await localizar(titulos);
     const lidos = new Map();
     await emParalelo(juntarBlocos(titulos), async ({ ini, fim, titulos: lista }) => {
-      const r = await pedir(url('pages-articles-multistream.xml.bz2'), `${ini}-${fim === null ? '' : fim - 1}`);
-      const xml = await descompactar(Buffer.from(await r.arrayBuffer()));
+      const bytes = await pedir(url('pages-articles-multistream.xml.bz2'), `${ini}-${fim === null ? '' : fim - 1}`, (r) => r.arrayBuffer());
+      const xml = await descompactar(Buffer.from(bytes));
       for (const titulo of lista) {
         const texto = textoDaPagina(xml, titulo);
         if (texto === null) continue;

@@ -63,7 +63,7 @@ Em repositórios públicos o GitHub desliga os agendamentos após 60 dias sem at
 
 # Base de carreiras (quem jogou com quem)
 
-Usada pelo próximo jogo do hub, o do jogador misterioso. O workflow "Atualizar carreiras" (`.github/workflows/atualizar-carreiras.yml`) roda no dia 6 de cada mês e executa `node robo/atualizar-carreiras.js`. O desenho completo está em `docs/superpowers/specs/2026-12-23-base-de-carreiras-design.md`.
+Usada pelo próximo jogo do hub, o do jogador misterioso. O workflow "Atualizar carreiras" (`.github/workflows/atualizar-carreiras.yml`) roda no dia 6 de cada mês e executa `node robo/atualizar-carreiras.js`. Leva cerca de uma hora, quase toda baixando as fichas da Wikipédia (o limite do workflow é de duas). O desenho completo está em `docs/superpowers/specs/2026-12-23-base-de-carreiras-design.md`.
 
 ## O que ele consulta
 1. **Wikidata**: quem são os jogadores, nomes, torneios e prêmios de seleção, e carreiras que faltam na Wikipédia.
@@ -80,6 +80,7 @@ Edite `dados/carreiras/excecoes.csv`, uma linha por ajuste. O id do jogador é o
 - `ignorar;Q123;;motivo`: sai da base inteira, nem companheiro (jogador de futsal, por exemplo).
 - `renomear;Q123;Fred;motivo`: nome mostrado no jogo.
 - `separar;Q123;Q456;motivo`: estes dois não foram companheiros.
+- `juntar;Q123;Q456;motivo`: o primeiro time é o mesmo clube que o segundo (o Wikidata separa as fundações de um clube refundado).
 
 Data ou clube errado se corrige melhor na origem, na ficha do jogador na Wikipédia (em português para brasileiros, em inglês para os demais): qualquer pessoa pode editar, e a base pega a mudança no mês seguinte. Depois de mexer no arquivo, rode o workflow em Actions, "Atualizar carreiras", "Run workflow".
 

@@ -53,13 +53,30 @@ Prêmio de técnico não conta.
 - pelo menos 10 jogos pelo clube. Sem o número de jogos, só se as escalações confirmarem ou se ele ficou duas temporadas inteiras;
 - a presença é por temporada, no calendário do clube (ano civil ou europeu);
 - temporada coberta por outro clube que começou depois (empréstimo, venda) sai. No ano da troca, a presença é **parcial** se houver outra fonte que confirme, ou se a passagem foi de um ano só; senão, é **dúvida**;
+- no ano em que o jogador volta de um empréstimo, ou é emprestado e volta, ele só conta se a ESPN ou as escalações o virem em campo (medido: estava no clube em 16% a 43% desses casos);
+- dois itens do Wikidata para o mesmo clube refundado contam como um (`juntar` em `excecoes.csv`);
 - dois jogadores são companheiros se há uma temporada em que um tem presença inteira e o outro, ao menos parcial, ou se há duas temporadas em comum com dúvida.
 
-**Seleção.** Companheiros são os convocados para o mesmo torneio. Sem torneio em comum, os dois precisam de 10 jogos e de 3 anos em comum.
+**Seleção.** Companheiros são os convocados para o mesmo torneio. Sem torneio em comum, os dois precisam de 10 jogos e de 3 anos em comum. Se as fichas em português e em inglês discordam nos anos, valem só os anos em que concordam: uma delas costuma contar convocação sem jogo ou partida de despedida.
 
 **Conferência com as escalações do Escalações.** Nos clubes que ele cobre, de 2006 em diante, elas mandam: quem entrou em campo conta, quem não entrou cai. Quem jogou só em uma metade do ano tem presença parcial.
 
 **Conferência na ESPN.** Elencos por temporada, com jogos, de 2003 em diante (em várias ligas, só mais tarde). Jogos maiores que zero confirmam a temporada. A ausência derruba a temporada se o jogador continuava no clube na seguinte; se era a última, só deixa a dúvida, porque a ESPN omite quem saiu no meio do ano. Contrato sem data de saída termina quando o jogador some do elenco. Nas ligas que trocaram de calendário no período (Argentina, Uruguai e Rússia), a ausência nunca derruba.
+
+O atleta da ESPN casa com o jogador pela data de nascimento e pelo nome. Como ela às vezes tem duas fichas da mesma pessoa, uma com a data errada, quem sobra casa pelo clube, ano e nome, quando só há um candidato.
+
+**O que é time.** Só times adultos de futebol masculino: ficam de fora base, time B, feminino, futsal, futebol de areia, seleções regionais e militares, e links errados das fichas (cidades, pessoas), pela classe do item no Wikidata.
+
+## Quanto dá para confiar
+
+Medido em dezembro de 2026 contra as escalações reais dos 13 clubes do Escalações, de 2006 a 2025, sem usá-las na montagem:
+
+| Regra | Pares na mesma temporada | Pares que dividiram um jogo |
+|---|---|---|
+| Fichas e ESPN (ligas cobertas, de 2003 em diante) | 98,9% | 94,2% |
+| Só as fichas (o caso das décadas anteriores) | 94,4% | 88,4% |
+
+A base acha 76% dos pares reais (69% só com as fichas): prefere perder um par a inventar um. Nos 13 clubes, as escalações entram como prova e o resultado publicado é o delas.
 
 ## Abordagens consideradas
 
@@ -80,7 +97,7 @@ As do projeto: sem pacotes, sem build, Node 22, tudo em português, nada pago. O
 - `jogadores.json`: todos os jogadores com presença em times da pool e as presenças deles. O site calcula os companheiros a partir daqui, com o mesmo código do robô (`js/comum/companheiros.js`).
 - `times.json`: nome e tipo (clube ou seleção).
 - `leitura.json` e `espn/`: o que foi coletado, para não consultar de novo o que não muda. Os prêmios são relidos inteiros a cada mês.
-- `excecoes.csv`: ajustes manuais: incluir, excluir, renomear e separar um par.
+- `excecoes.csv`: ajustes manuais: incluir, excluir, ignorar, renomear, separar um par e juntar dois itens do mesmo clube.
 
 ## Operação
 

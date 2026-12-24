@@ -82,3 +82,10 @@ test('seleção: anos só com 10 jogos ou mais; torneio sempre, menos com 0 jogo
   assert.equal(s([p('A', 1999, 2013, { jogos: 0 })], ['Q1']), '');
   assert.equal(s([p('A', 1999, 2001, { jogos: null })], ['Q1']), 's:Q1');
 });
+test('seleção: quando as duas fichas discordam, valem só os anos em que concordam', () => {
+  const zico = (outra) => presencaNaSelecao([p('S', 1976, 1989)], 'S', { hoje: 2026, nascimento: 1953, outrasFichas: [[p('X', 1990, 1999), ...outra]] });
+  assert.equal(zico([p('S', 1976, 1986)]), 's1976-1986:', 'a ficha em português conta o jogo de despedida');
+  assert.equal(zico([p('S', 1980, null)]), 's1980-1989:', 'sem data de saída, não corta');
+  assert.equal(zico([p('S', 1990, 1992)]), 's1976-1989:', 'sem nenhum ano em comum, vale a ficha principal');
+  assert.equal(zico([]), 's1976-1989:');
+});
