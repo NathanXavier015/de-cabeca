@@ -1,0 +1,41 @@
+name: Preparar desafios
+
+on:
+  schedule:
+    # Toda quinta. Há sempre 60 dias prontos: uma falha não para o jogo.
+    - cron: '37 8 * * 4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# O mesmo grupo dos outros robôs: todos fazem commit no mesmo ramo, então rodam um por vez.
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Preparar os desafios
+        run: node robo/preparar-desafios.js
+      - name: Testes
+        run: npm test
+      - name: Guardar mudanças
+        env:
+          RAMO: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add dados/companheiros
+          git diff --cached --quiet || git commit -m "dados: desafios $(date -u +%F)"
+          git pull --rebase origin "$RAMO"
+          git push origin HEAD:"$RAMO"

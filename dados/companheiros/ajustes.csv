@@ -1,0 +1,6 @@
+# Ajustes do desafio diário do Companheiros. O jogador é o id do Wikidata (o Q... no endereço da página dele em wikidata.org).
+#   marcar;AAAA-MM-DD;Q...;motivo    usa esse jogador nesse dia, se o dia ainda não chegou. Exemplo:
+#                                    marcar;2027-01-29;Q178649;aniversário do Romário
+#   trocar;AAAA-MM-DD;Q...;motivo    refaz o desafio desse dia se a resposta for esse jogador (corrija antes o erro em
+#                                    dados/carreiras/excecoes.csv). Exemplo: trocar;2027-02-03;Q123;pista errada
+acao;data;jogador;motivo

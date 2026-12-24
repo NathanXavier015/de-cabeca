@@ -1,0 +1,49 @@
+// Confere os desafios publicados (dados/companheiros/). Só a estrutura: a base muda todo mês, e dia que já chegou não muda junto.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { diasEntre, numeroDoDia, PRIMEIRO_DIA, somarDias } from '../js/companheiros/dias.js';
+import { desembaralhar } from '../js/companheiros/embaralho.js';
+import { lerAjustes } from '../robo/companheiros/ajustes.js';
+
+const pasta = new URL('../dados/companheiros/', import.meta.url);
+const ler = (n) => JSON.parse(readFileSync(new URL(n, pasta), 'utf8'));
+const datas = readdirSync(new URL('dias/', pasta)).map((f) => f.slice(0, -5)).sort();
+const desafios = datas.map((d) => desembaralhar(ler(`dias/${d}.json`).d));
+const nomes = new Map(ler('nomes.json').jogadores.map((j) => [j[0], j]));
+const times = JSON.parse(readFileSync(new URL('../dados/carreiras/times.json', import.meta.url), 'utf8'));
+
+test('um desafio por dia, sem buraco', () => {
+  assert.deepEqual(ler('indice.json'), { primeiro: PRIMEIRO_DIA, ultimo: datas.at(-1) });
+  assert.equal(datas[0], PRIMEIRO_DIA);
+  datas.forEach((d, k) => assert.equal(d, somarDias(PRIMEIRO_DIA, k)));
+});
+test('cada desafio segue as regras', () => {
+  desafios.forEach((d, k) => {
+    const onde = `dia ${datas[k]}`;
+    assert.deepEqual([d.data, d.n], [datas[k], numeroDoDia(datas[k])], onde);
+    assert.ok(d.pistas.length === 4 || d.pistas.length === 5, onde);
+    assert.equal(new Set(d.pistas.map((p) => p.idTime)).size, d.pistas.length, `${onde}: time repetido`);
+    assert.equal(new Set([d.resposta.id, ...d.pistas.map((p) => p.id)]).size, d.pistas.length + 1, `${onde}: alguém repetido`);
+    d.pistas.forEach((p, n) => {
+      assert.ok(p.nome && p.time && p.periodo, onde);
+      assert.ok(p.jogos >= (times[p.idTime]?.selecao ? 10 : 20) || !times[p.idTime], `${onde}: ${p.nome} com ${p.jogos} jogos`);
+      if (n) assert.ok(p.jogos >= d.pistas[n - 1].jogos, `${onde}: fora de ordem`);
+    });
+    assert.ok(nomes.has(d.resposta.id), `${onde}: a resposta não está na lista de chutes`);
+  });
+});
+test('ninguém volta em menos de um ano, a não ser marcado pelo dono', () => {
+  const { marcar } = lerAjustes(readFileSync(new URL('ajustes.csv', pasta), 'utf8'));
+  const visto = new Map();
+  desafios.forEach(({ resposta: { id } }, k) => {
+    const antes = visto.get(id);
+    if (antes && marcar.get(datas[k]) !== id && marcar.get(antes) !== id) assert.ok(diasEntre(antes, datas[k]) >= 365, `${id} em ${antes} e ${datas[k]}`);
+    visto.set(id, datas[k]);
+  });
+});
+test('a lista de nomes é leve e distingue todo mundo', () => {
+  assert.ok(statSync(new URL('nomes.json', pasta)).size < 500_000);
+  const chaves = [...nomes.values()].map(([, nome, nasc, , detalhe]) => `${nome} ${nasc} ${detalhe ?? ''}`);
+  assert.equal(new Set(chaves).size, chaves.length);
+});

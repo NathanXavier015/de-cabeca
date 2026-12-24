@@ -63,7 +63,7 @@ Em repositórios públicos o GitHub desliga os agendamentos após 60 dias sem at
 
 # Base de carreiras (quem jogou com quem)
 
-Usada pelo próximo jogo do hub, o do jogador misterioso. O workflow "Atualizar carreiras" (`.github/workflows/atualizar-carreiras.yml`) roda no dia 6 de cada mês e executa `node robo/atualizar-carreiras.js`. Leva cerca de uma hora, quase toda baixando as fichas da Wikipédia (o limite do workflow é de duas). O desenho completo está em `docs/superpowers/specs/2026-12-23-base-de-carreiras-design.md`.
+Usada pelo Companheiros, o jogo do jogador misterioso. O workflow "Atualizar carreiras" (`.github/workflows/atualizar-carreiras.yml`) roda no dia 6 de cada mês e executa `node robo/atualizar-carreiras.js`. Leva cerca de uma hora, quase toda baixando as fichas da Wikipédia (o limite do workflow é de duas). O desenho completo está em `docs/superpowers/specs/2026-12-23-base-de-carreiras-design.md`.
 
 ## O que ele consulta
 1. **Wikidata**: quem são os jogadores, nomes, torneios e prêmios de seleção, e carreiras que faltam na Wikipédia.
@@ -91,3 +91,22 @@ Nada é gravado, a base publicada continua no ar e o GitHub avisa por e-mail. As
 - `nenhum premiado em X`: a página mudou de formato. Veja `secoes`, `ignorar` e `corrido` do prêmio no mesmo arquivo.
 - `Só N de M jogadores com ficha na Wikipédia`: o nome do modelo da ficha mudou. Ajuste `FICHAS` em `robo/carreiras/ficha.js`.
 - `A pool encolheu de N para M`: mais de 10% dos jogadores sumiram de uma vez, sinal de fonte quebrada. Se a queda for esperada (você apertou um corte), apague `dados/carreiras/pool.json` antes de rodar.
+
+# Companheiros (desafio diário)
+
+O workflow "Preparar desafios" (`.github/workflows/preparar-desafios.yml`) roda toda quinta-feira e executa `node robo/preparar-desafios.js`. Ele não consulta a internet: lê a base de carreiras e deixa sempre 60 dias prontos em `dados/companheiros/dias/`. Se falhar, o jogo continua por semanas com o que já está pronto. O desenho está em `docs/superpowers/specs/2026-12-24-companheiros-design.md`.
+
+Dia que já chegou não muda. Dia futuro só é refeito se a base corrigida mostrar uma pista errada ou uma segunda resposta possível.
+
+## Escolher ou trocar o jogador de um dia
+Edite `dados/companheiros/ajustes.csv` e rode o workflow em Actions, "Preparar desafios", "Run workflow". O jogador é o `Q...` no endereço da página dele em wikidata.org.
+- `marcar;2027-01-29;Q178649;aniversário do Romário`: o misterioso desse dia será ele. Só vale para dia que ainda não chegou.
+- `trocar;2027-02-03;Q123;pista errada`: refaz o desafio desse dia, se a resposta ainda for esse jogador. Corrija antes o erro em `dados/carreiras/excecoes.csv` e rode "Atualizar carreiras"; senão a pista errada pode voltar. Quem já jogou o dia mantém o resultado.
+
+Para ler o que está preparado sem estragar a surpresa de ninguém, use `node ferramentas/ver-desafios.mjs` no seu computador. Aceita uma data ou um intervalo: `node ferramentas/ver-desafios.mjs 2027-01-01 2027-01-31`.
+
+## Quando falha
+- `ajustes.csv, linha N inválida`: confira ação, data (AAAA-MM-DD) e id.
+- `Fulano em AAAA-MM-DD: só 3 times com pista possível`: ele não rende um desafio (precisa de 4 times com companheiro famoso e 20 jogos juntos). Marque outro.
+- `Fulano em AAAA-MM-DD: sem resposta única`: outro jogador passou pelos mesmos times que ele. Marque outro.
+- `sem jogador livre para AAAA-MM-DD`: a base encolheu demais. Confira a última execução de "Atualizar carreiras".
