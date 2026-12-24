@@ -18,7 +18,7 @@ test('nome de futebol: o título em português, sem o registro completo', () => 
 test('time adulto, seleção ou nenhum dos dois', () => {
   assert.equal(tipoDoTime({ en: 'Clube Atlético Mineiro' }), 'clube');
   assert.equal(tipoDoTime({ en: "Brazil men's national football team", ptbr: 'Seleção Brasileira de Futebol' }), 'selecao');
-  for (const en of ['Brazil national under-20 football team', 'FC Barcelona Atlètic', 'Real Madrid Castilla', 'Bayern Munich II', 'Manchester United F.C. Reserves and Academy', "Brazil women's national football team", 'Chelsea F.C. Academy', 'Brazil Olympic football team', 'Sevilla Atlético', 'FC Porto B', 'PSV U21', 'Germany national football B team', 'France B national football team', 'Basque Country national football team']) assert.equal(tipoDoTime({ en }), null, en);
+  for (const en of ['Brazil national under-20 football team', 'FC Barcelona Atlètic', 'Real Madrid Castilla', 'Bayern Munich II', 'Manchester United F.C. Reserves and Academy', "Brazil women's national football team", 'Chelsea F.C. Academy', 'Brazil Olympic football team', 'Sevilla Atlético', 'FC Porto B', 'FC Barcelona C', 'PSV U21', 'Germany national football B team', 'France B national football team', 'Basque Country national football team']) assert.equal(tipoDoTime({ en }), null, en);
   assert.equal(tipoDoTime({ en: null, pt: 'Seleção Brasileira de Futebol Sub-20' }), null);
   assert.equal(tipoDoTime({ en: null, pt: 'Seleção Italiana de Futebol' }), 'selecao');
   assert.equal(tipoDoTime({ en: 'Catalonia national football team', pt: 'Seleção Catalã de Futebol' }), null, 'seleção regional');

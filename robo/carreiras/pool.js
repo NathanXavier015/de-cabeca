@@ -8,7 +8,7 @@ import { calendarioDe, escreverPresenca, presencaNaSelecao, presencasDoClube } f
 
 const CORTES = { lidos: LIDOS_NO_BRASIL, recentes: LIDOS_RECENTES, famosos: FAMOSOS_NO_MUNDO, times: TIMES_MINIMOS, pista: PISTA_CONHECIDA };
 
-const NAO_ADULTO = /under[- ]?\d+|\bsub[- ]?\d+|\bU-?\d\d\b|\byouth\b|\bjuniors? team\b|olympic|ol[ií]mpic|academy|reserves?\b|\bwomen|\bfemin|\bB$| II$|castilla|atl[eè]tic$|sevilla atl[eé]tico|juvenil|\bamateur|\bB national\b|\bB team\b/i;
+const NAO_ADULTO = /under[- ]?\d+|\bsub[- ]?\d+|\bU-?\d\d\b|\byouth\b|\bjuniors? team\b|olympic|ol[ií]mpic|academy|reserves?\b|\bwomen|\bfemin|\bB$|\sC$| II$|castilla|atl[eè]tic$|sevilla atl[eé]tico|juvenil|\bamateur|\bB national\b|\bB team\b/i;
 const SEM_PAIS = /catal|\bbasque|\bbasca|euskal|andalu|breton|cors[ie]/i; // seleções regionais só fazem amistosos
 
 /** 'clube', 'selecao' ou null (categoria de base, time B, feminino, sem nome). */
