@@ -41,7 +41,7 @@ const ENTIDADES = { '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#039;': "'", '&am
 export const copiar = (s) => Buffer.from(s).toString();
 const semEntidades = (s) => s.replace(/&(?:lt|gt|quot|#039|amp);/g, (e) => ENTIDADES[e]);
 
-// Pedaços bzip2 -> texto. O último bloco do arquivo pode trazer sobra depois do fim; o bzip2 reclama, mas o texto sai.
+// Pedaços bzip2 -> XML, ainda em bytes. O último bloco do arquivo pode trazer sobra depois do fim; o bzip2 reclama, mas o texto sai.
 function descompactar(dados) {
   return new Promise((ok, erro) => {
     const p = spawn('bzip2', ['-dc'], { stdio: ['pipe', 'pipe', 'ignore'] });
@@ -49,9 +49,20 @@ function descompactar(dados) {
     p.on('error', () => erro(new Error('bzip2 não encontrado no sistema')));
     p.stdin.on('error', () => {});
     p.stdout.on('data', (d) => partes.push(d));
-    p.on('close', () => (partes.length ? ok(Buffer.concat(partes).toString('utf8')) : erro(new Error('bloco bzip2 ilegível'))));
+    p.on('close', () => (partes.length ? ok(Buffer.concat(partes)) : erro(new Error('bloco bzip2 ilegível'))));
     p.stdin.end(dados);
   });
+}
+
+// Wikitexto de uma página, procurado direto nos bytes: um bloco tem dezenas de megabytes e só umas poucas páginas interessam.
+function textoDaPagina(xml, titulo) {
+  const basico = titulo.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const inicio = [basico, basico.replace(/'/g, '&#039;')].map((t) => xml.indexOf(`<title>${t}</title>`)).find((k) => k >= 0);
+  if (inicio === undefined) return null;
+  const marca = xml.indexOf('<text', inicio);
+  const abre = xml.indexOf('>', marca);
+  if (xml[abre - 1] === 0x2f) return ''; // <text ... />
+  return semEntidades(xml.toString('utf8', abre + 1, xml.indexOf('</text>', abre)));
 }
 
 // Chama fn com cada linha do fluxo. O índice em inglês tem 25 milhões de linhas: o readline seria várias vezes mais lento.
@@ -157,13 +168,11 @@ export function criarDump({ wiki, pasta, buscar, esperar }) {
     await emParalelo(juntarBlocos(titulos), async ({ ini, fim, titulos: lista }) => {
       const r = await pedir(url('pages-articles-multistream.xml.bz2'), `${ini}-${fim === null ? '' : fim - 1}`);
       const xml = await descompactar(Buffer.from(await r.arrayBuffer()));
-      const querem = new Set(lista);
-      for (const m of xml.matchAll(/<title>([^<]*)<\/title>[\s\S]*?<text[^>]*?(?:\/>|>([\s\S]*?)<\/text>)/g)) {
-        const titulo = semEntidades(m[1]);
-        if (!querem.has(titulo)) continue;
-        const texto = semEntidades(m[2] ?? '');
+      for (const titulo of lista) {
+        const texto = textoDaPagina(xml, titulo);
+        if (texto === null) continue;
         const destino = redirecionamentoDe(texto);
-        lidos.set(titulo, destino ? { destino } : { valor: extrair(texto) });
+        lidos.set(titulo, destino ? { destino: copiar(destino) } : { valor: extrair(texto) });
       }
     });
     return lidos;
