@@ -54,6 +54,14 @@ test('todo time das carreiras tem o seu elenco, em arquivo pequeno', () => {
 });
 test('a lista de nomes é leve e distingue todo mundo', () => {
   assert.ok(statSync(new URL('nomes.json', pasta)).size < 500_000);
-  const chaves = [...nomes.values()].map(([, nome, nasc, , detalhe]) => `${nome} ${nasc} ${detalhe ?? ''}`);
+  const chaves = [...nomes.values()].map(([, nome, , , detalhe]) => `${nome} (${detalhe ?? ''})`);
   assert.equal(new Set(chaves).size, chaves.length);
+});
+test('a lista de escudos bate com as imagens, todas leves', () => {
+  const imagens = readdirSync(new URL('../img/times/', import.meta.url)).map((f) => f.slice(0, -4));
+  const lista = ler('escudos.json');
+  const guardadas = new Set(imagens);
+  assert.deepEqual(lista.filter((id) => !guardadas.has(id)), []);
+  assert.ok(lista.length > 1200);
+  for (const id of imagens) assert.ok(statSync(new URL(`../img/times/${id}.png`, import.meta.url)).size < 60_000, id);
 });

@@ -1,0 +1,533 @@
+# De onde vem a imagem de cada time no Companheiros. Só entra aqui o time cujo código da ESPN não serve ou não existe na base
+# (dados/carreiras/times.json, campo "espn"). O robô robo/atualizar-escudos.js baixa o que falta em img/times/.
+#   Q...;espn;123;Nome          escudo do time 123 da ESPN
+#   Q...;commons;Arquivo.svg;Nome   arquivo do Wikimedia Commons
+#   Q...;nenhum;;Nome           fica sem imagem: a tela mostra o nome
+# Para trocar uma imagem que já está no site: mude a linha e apague img/times/Q....png.
+time;fonte;valor;nome
+Q83459;commons;Flag of Brazil.svg;Seleção Brasileira
+Q79800;commons;Flag of Argentina.svg;Seleção Argentina
+Q47774;commons;Flag of France.svg;Seleção Francesa
+Q47762;commons;Flag of England.svg;Seleção Inglesa
+Q676899;commons;Flag of Italy.svg;Seleção Italiana
+Q42267;commons;Flag of Spain.svg;Seleção Espanhola
+Q43310;commons;Flag of Germany.svg;Seleção Alemã
+Q134916;commons;Flag of Uruguay.svg;Seleção Uruguaia
+Q47050;commons;Flag of the Netherlands.svg;Seleção Neerlandesa
+Q267245;commons;Flag of Portugal (official).svg;Seleção Portuguesa
+Q212564;commons;Flag of Colombia.svg;Seleção Colombiana
+Q188363;commons;Flag of Yugoslavia (1946-1992).svg;Seleção Iugoslava
+Q164089;commons;Flag of Mexico.svg;Seleção Mexicana
+Q34044;commons;Flag of Scotland.svg;Seleção Escocesa
+Q172020;commons;Flag of Paraguay.svg;Seleção Paraguaia
+Q483856;commons;Flag of Turkey.svg;Seleção Turca
+Q166776;commons;Flag of Belgium.svg;Seleção Belga
+Q172025;commons;Flag of Chile.svg;Seleção Chilena
+Q160826;commons;Flag of Sweden.svg;Seleção Sueca
+Q131785;commons;Flag of Denmark.svg;Seleção Dinamarquesa
+Q163547;commons;Flag of Ireland.svg;Seleção Irlandesa
+Q189275;commons;Flag of the Soviet Union.svg;Seleção Soviética
+Q182072;commons;Flag of the Czech Republic.svg;Seleção Tchecoslovaca
+Q212166;commons;Flag of Peru.svg;Seleção Peruana
+Q987584;commons;Flag of Ecuador.svg;Seleção Equatoriana
+Q170561;commons;Flag of Hungary.svg;Seleção Húngara
+Q207337;commons;Flag of Morocco.svg;Seleção Marroquina
+Q134479;commons;Flag of Croatia.svg;Seleção Croata
+Q163534;commons;Flag of Austria.svg;Seleção Austríaca
+Q175145;commons;Flag of Côte d'Ivoire.svg;Seleção Marfinense
+Q181930;commons;Flag of Nigeria.svg;Seleção Nigeriana
+Q170566;commons;Flag of Japan.svg;Seleção Japonesa
+Q175309;commons;Flag of Cameroon.svg;Seleção Camaronesa
+Q166196;commons;Flag of Poland.svg;Seleção Polonesa
+Q172014;commons;Flag of Ghana.svg;Seleção Ganesa
+Q180857;commons;Flag of Wales.svg;Seleção Galesa
+Q165141;commons;Flag of Switzerland.svg;Seleção Suíça
+Q181903;commons;Flag of Algeria.svg;Seleção Argelina
+Q164134;commons;Flag of the United States (DDD-F-416E specifications).svg;Seleção dos Estados Unidos
+Q180845;commons;Flag of Bulgaria.svg;Seleção Búlgara
+Q207441;commons;Flag of Senegal.svg;Seleção Senegalesa
+Q483868;commons;Flag of the Czech Republic.svg;Seleção Tcheca
+Q726080;commons;Flag of Russia.svg;Seleção Russa
+Q134925;commons;Flag of Greece.svg;Seleção Grega
+Q152424;commons;Flag of the German Democratic Republic.svg;Seleção Alemã Oriental
+Q268208;commons;Flag of Australia (converted).svg;Seleção Australiana
+Q168397;commons;Flag of Romania.svg;Seleção Romena
+Q214151;commons;Flag of Venezuela.svg;Seleção Venezuelana
+Q170403;commons;Flag of Ukraine.svg;Seleção Ucraniana
+Q182740;commons;Flag of Serbia.svg;Seleção Sérvia
+Q184387;commons;Flag of Norway.svg;Seleção Norueguesa
+Q190978;commons;Ulster Banner.svg;Seleção Norte-Irlandesa
+Q211733;commons;Flag of Mali.svg;Seleção Malinesa
+Q27971;commons;Flag of Tunisia.svg;Seleção Tunisiana
+Q28089;commons;Flag of Egypt.svg;Seleção Egípcia
+Q1131732;commons;Flag of Serbia and Montenegro (1992–2006).svg;Seleção Servo-Montenegrina
+Q175315;commons;Flag of New Zealand.svg;Seleção Neozelandesa
+Q543842;commons;Flag of South Korea.svg;Seleção Sul-Coreana
+Q181190;commons;Flag of Bosnia and Herzegovina.svg;Seleção Bósnia
+Q193386;commons;Flag of Bolivia.svg;Seleção Boliviana
+Q208635;commons;Flag of Canada (Pantone).svg;Seleção Canadense
+Q184602;commons;Flag of Iran.svg;Seleção Iraniana
+Q172221;commons;Flag of Slovenia.svg;Seleção Eslovena
+Q186268;commons;Flag of Georgia.svg;Seleção Georgiana
+Q270080;commons;Flag of the Democratic Republic of the Congo.svg;Seleção da República Democrática do Congo
+Q170327;commons;Flag of South Africa.svg;Seleção Sul-Africana
+Q174512;commons;Flag of Slovakia.svg;Seleção Eslovaca
+Q180187;commons;Flag of Honduras (1949–2022, 2026–present).svg;Seleção Hondurenha
+Q194387;commons;Flag of Costa Rica.svg;Seleção Costarriquenha
+Q206350;commons;Flag of Zambia.svg;Seleção Zambiana
+Q235411;commons;Flag of Guinea.svg;Seleção Guineana
+Q721418;commons;Flag of the CIS.svg;Seleção da CEI
+Q130582;commons;Flag of the People's Republic of China.svg;Seleção Chinesa
+Q186532;commons;Flag of Finland.svg;Seleção Finlandesa
+Q191406;commons;Flag of Israel.svg;Seleção Israelense
+Q113143;commons;Flag of Kosovo.svg;Seleção Kosovar
+Q184266;commons;Flag of Luxembourg.svg;Seleção Luxemburguesa
+Q186243;commons;Flag of Iraq.svg;Seleção Iraquiana
+Q188568;commons;Flag of North Macedonia.svg;Seleção Macedônia
+Q189723;commons;Flag of Saudi Arabia.svg;Seleção Saudita
+Q192149;commons;Flag of Trinidad and Tobago.svg;Seleção Trinitária
+Q192828;commons;Flag of Angola.svg;Seleção Angolana
+Q235416;commons;Flag of Gabon.svg;Seleção Gabonense
+Q330039;commons;Flag of Cape Verde (10-17).svg;Seleção Cabo-Verdiana
+Q330056;commons;Flag of the Republic of the Congo.svg;Seleção Congolesa
+Q918214;commons;Flag of the United Kingdom (3-5).svg;Seleção Britânica
+Q1516237;commons;Saint Patrick's Saltire.svg;Seleção Irlandesa (Reino Unido)
+Q183326;commons;Flag of Armenia.svg;Seleção Armênia
+Q186262;commons;Flag of Albania.svg;Seleção Albanesa
+Q188228;commons;Flag of El Salvador.svg;Seleção Salvadorenha
+Q188791;commons;Flag of Cyprus.svg;Seleção Cipriota
+Q189018;commons;Flag of Montenegro.svg;Seleção Montenegrina
+Q191595;commons;Flag of Togo (3-2).svg;Seleção Togolesa
+Q206828;commons;Flag of Kuwait.svg;Seleção Kuwaitiana
+Q223748;commons;Flag of Panama.svg;Seleção Panamenha
+Q235399;commons;Flag of Jamaica.svg;Seleção Jamaicana
+Q239528;commons;Flag of Singapore.svg;Seleção Singapurense
+Q239535;commons;Flag of Benin.svg;Seleção Beninense
+Q242845;commons;Flag of Uganda.svg;Seleção Ugandense
+Q244728;commons;Flag of Tanzania.svg;Seleção Tanzaniana
+Q254231;commons;Flag of Mozambique.svg;Seleção Moçambicana
+Q270682;commons;Flag of Sudan.svg;Seleção Sudanesa
+Q318922;commons;Flag of Malaysia.svg;Seleção Malaia
+Q327100;commons;Flag of Zimbabwe.svg;Seleção Zimbabuense
+Q387301;commons;Flag of Liberia.svg;Seleção Liberiana
+Q44270;commons;Flag of Burkina Faso.svg;Seleção Burquinense
+Q47233;commons;Flag of the Dominican Republic.svg;Seleção Dominicana
+Q487321;commons;Flag of Uzbekistan.svg;Seleção Uzbeque
+Q497334;commons;Unofficial flag of Guadeloupe (local).svg;Seleção Guadalupense
+Q497653;commons;Flag of Bermuda.svg;Seleção Bermudense
+Q172969;espn;493;Shakhtar Donetsk
+Q173009;espn;2290;Estrela Vermelha
+Q290940;espn;18479;São Caetano
+Q179075;espn;440;Dínamo de Kiev
+Q522566;espn;9968;Brasiliense
+Q788363;espn;10265;Bangu
+Q172803;espn;597;Dínamo Zagreb
+Q283545;espn;7135;Al-Sadd
+Q188656;espn;541;Partizan
+Q646135;espn;131582;New York Cosmos
+Q136433;espn;10834;CSKA Sófia
+Q193481;espn;433;Sparta Praga
+Q429630;espn;8364;Al-Jazira
+Q660764;espn;18465;Juventus-SP
+Q1422177;espn;18466;Paulista
+Q208396;espn;622;Ferencváros
+Q193749;espn;555;Legia Warszawa
+Q204881;espn;2720;Malmö
+Q223566;espn;10207;Al-Ahly
+Q48879;espn;387;Bradford City
+Q1139095;espn;8625;Wydad Casablanca
+Q1581586;espn;4786;Madureira
+Q181216;espn;489;Hajduk Split
+Q194393;espn;494;Slavia Praga
+Q19598;espn;340;Notts County
+Q201006;espn;498;Dínamo Tbilisi
+Q2911646;espn;17317;Botafogo-PB
+Q509801;espn;5496;Rampla Juniors
+Q876568;espn;3730;MVV
+Q1056948;espn;12008;Al-Duhail
+Q19634;espn;341;Swindon Town
+Q19637;espn;345;Tranmere Rovers
+Q201567;espn;2556;IFK Göteborg
+Q44897;espn;8377;Espérance de Tunis
+Q520066;espn;8365;Al-Wasl
+Q1703589;espn;17131;Caxias
+Q192253;espn;521;Slovan Bratislava
+Q19573;espn;354;Bury
+Q329607;espn;8544;IFK Norrköping
+Q513549;espn;17325;Nacional-AM
+Q757425;espn;11667;Celaya
+Q1053786;espn;131688;Central Español
+Q131378;espn;2497;APOEL
+Q19601;espn;332;Oldham Athletic
+Q1972199;espn;17361;Tampa Bay Rowdies
+Q204237;espn;2496;Dínamo Bucareste
+Q207462;espn;8095;Metalist Kharkiv
+Q207501;espn;7825;Vojvodina
+Q219929;espn;2494;Željezničar
+Q223728;espn;524;Maccabi Tel Aviv
+Q3277715;espn;18932;XV de Jaú
+Q698702;espn;11485;Admira Wacker
+Q812720;espn;7128;Al Ain
+Q124007617;espn;3746;Sturm Graz
+Q1500900;espn;8931;Correcaminos
+Q157463;espn;18741;Saarbrücken
+Q179658;espn;484;Steaua Bucareste
+Q207503;espn;535;Helsingborgs IF
+Q2508225;espn;7389;São José-RS
+Q2631312;espn;18571;XV de Piracicaba
+Q3277878;espn;18538;Audax
+Q3813348;espn;18565;Comercial
+Q784965;espn;7084;Mamelodi Sundowns
+Q1022910;espn;9999;Boston River
+Q111516;espn;17850;Phoenix Rising
+Q141688;espn;2550;Anorthosis Famagusta
+Q155186;espn;9865;Carl Zeiss Jena
+Q186785;espn;438;Rosenborg
+Q208584;espn;502;HJK
+Q221602;espn;994;AIK
+Q459218;espn;3929;FC Spartak Trnava
+Q48925;espn;308;Bristol Rovers
+Q48945;espn;353;Northampton Town
+Q685182;espn;991;Beerschot
+Q9408;espn;280;Barnet
+Q1024474;espn;5493;Miramar Misiones
+Q1132418;espn;11312;Martigues
+Q1281608;espn;7080;Supersport United
+Q129673;espn;7120;Ulsan Hyundai
+Q13363064;espn;500;NK Olimpija Ljubljana
+Q144190;espn;490;Levski Sofia
+Q16838020;espn;8089;CS Universitatea Craiova
+Q169985;espn;9693;Pohang Steelers
+Q18509;espn;351;Cambridge United
+Q190943;espn;488;Wisła Kraków
+Q19575;espn;322;Carlisle United
+Q19595;espn;309;Leyton Orient
+Q19615;espn;313;Scunthorpe United
+Q19626;espn;302;Shrewsbury Town
+Q2656570;espn;900;Boavista-RJ
+Q271349;espn;6743;Åtvidabergs FF
+Q286409;espn;18963;Inter de Limeira
+Q297906;espn;131552;Örgryte
+Q306787;espn;2936;Östers
+Q318969;espn;2988;Rijeka
+Q38781;espn;612;Torpedo Kutaisi
+Q460724;espn;2495;Hammarby
+Q47965;espn;321;Torquay United
+Q48948;espn;348;Port Vale
+Q48951;espn;310;Southend United
+Q762353;espn;7388;Novo Hamburgo
+Q868582;espn;858;Saprissa
+Q875169;espn;271;FC Den Bosch
+Q971671;espn;10131;Tampico Madero
+Q1023193;espn;10126;Club Irapuato
+Q1023205;espn;7242;Motagua
+Q1023208;espn;884;Olimpia (Honduras)
+Q1024337;espn;7257;Comunicaciones
+Q1045524;espn;6915;Montedio Yamagata
+Q1103101;espn;5495;Plaza Colonia
+Q1140767;espn;20856;Degerfors
+Q18519;espn;314;Lincoln City
+Q18523;espn;635;Newport County
+Q1879895;espn;5268;Trujillanos
+Q194170;espn;6733;Aktobe
+Q205998;espn;5260;CFR Cluj
+Q208552;espn;2715;Molde
+Q210530;espn;619;Maribor
+Q214374;espn;987;Lillestrøm
+Q219264;espn;7822;Budućnost Podgorica
+Q221671;espn;594;Slovan Liberec
+Q223264;espn;8102;Trenčín
+Q228839;espn;9789;Zulia
+Q2291116;espn;19244;Fußballclub Wacker Innsbruck
+Q2306468;espn;6196;ASA
+Q239663;espn;551;FK Sarajevo
+Q240783;espn;617;Omonia
+Q2667613;espn;18396;Democrata-GV
+Q291447;espn;4039;AEK Larnaca
+Q2980003;espn;17671;San Lorenzo (Paraguai)
+Q3058503;espn;18942;Comercial-MS
+Q309025;espn;6175;Lokomotiv Sofia
+Q3293573;espn;17373;Barranquilla Fútbol Club
+Q3345324;espn;6087;Nova Iguaçu
+Q335190;espn;560;FK Vardar
+Q391789;espn;8222;GAIS
+Q39183;espn;18835;Zlín
+Q392310;espn;4411;LASK Linz
+Q420594;espn;2528;Kairat
+Q425599;espn;7922;Jablonec
+Q428047;espn;525;Apollon Limassol
+Q48939;espn;324;Exeter City
+Q48941;espn;3891;Fleetwood Town
+Q48954;espn;315;York City
+Q607939;espn;7085;Orlando Pirates
+Q636315;espn;3775;Helmond Sport
+Q7011361;espn;18128;Água Santa
+Q719677;espn;4726;Cerrito
+Q725332;espn;3010;GIF Sundsvall
+Q738876;espn;567;Osijek
+Q754307;espn;17520;Zorya Luhansk
+Q845772;espn;2551;Partizani Tirana
+Q986529;espn;13083;Hapoel Be'er Sheva
+Q1022941;espn;10161;Talleres (RE)
+Q1023199;espn;10000;Deportivo Maldonado
+Q1023201;espn;7249;Marathón
+Q10282853;espn;18958;Floresta
+Q1046939;espn;249;Raith Rovers
+Q1051147;espn;2227;Enyimba
+Q1124841;espn;2952;Lokomotiv Plovdiv
+Q1200878;espn;18562;Desportivo Brasil
+Q128897;espn;20710;Borac Banja Luka
+Q131583124;espn;131655;FC Cajamarca
+Q1322654;espn;2057;Alajuelense
+Q1339086;espn;13018;Ludogorets Razgrad
+Q1345161;espn;2500;Airdrieonians
+Q1387757;espn;4902;Treze
+Q1458264;espn;6762;Portuguesa (Venezuela)
+Q1512943;espn;17807;Shooting Stars
+Q1526515;espn;15106;Muangthong United
+Q1536543;espn;7998;Tampines Rovers
+Q1570578;espn;10124;Venados
+Q1579411;espn;7245;Real España
+Q16243716;espn;18851;Bengaluru
+Q16839398;espn;18003;Goa
+Q16842784;espn;17997;Kerala Blaster
+Q17024689;espn;17514;Mineros de Zacatecas
+Q17442894;espn;22281;Pafos
+Q1835695;espn;17739;Persatuan Bolasepak Selangor
+Q18515;espn;386;Grimsby Town
+Q18526;espn;400;Stockport County
+Q1857213;espn;9460;Uberlândia
+Q1899447;espn;7082;Maritzburg United
+Q19592;espn;323;Hartlepool United
+Q19984972;espn;18159;Miami FC
+Q2017405;espn;20655;Real Santa Cruz
+Q203976;espn;2564;Shamrock Rovers
+Q2046312;espn;17740;Pahang
+Q208574;espn;5238;Rabotnički
+Q210768;espn;614;Sheriff Tiraspol
+Q211477;espn;2539;Dínamo Minsk
+Q2129100;espn;611;Maccabi Haifa
+Q213161;espn;8287;Čukarički
+Q2229157;espn;7057;De Treffers
+Q223360;espn;6229;Karpaty Lviv
+Q223727;espn;5218;Beitar Jerusalem
+Q2305609;espn;7155;Chelmsford City
+Q2317584;espn;13;Los Andes
+Q2333719;espn;17352;Estudiantes (BA)
+Q2337706;espn;18188;Aparecidense
+Q2341011;espn;18134;Portuguesa-RJ
+Q244317;espn;2493;Pyunik
+Q244874;espn;7601;Sligo Rovers
+Q247731;espn;7081;Kaizer Chiefs
+Q252065;espn;7138;Buriram United
+Q25238665;espn;7100;Cape Town City
+Q2539734;espn;7229;FAS
+Q2567648;espn;17372;Boca Juniors de Cali
+Q2587703;espn;17319;Rio Branco-AC
+Q260559;espn;7944;Örebro
+Q2663087;espn;4908;Moto Club
+Q2759870;espn;10743;Clube de Gimnasia y Tiro
+Q2857911;espn;18424;Anápolis
+Q30964198;espn;21633;Dnipro-1
+Q328332;espn;6758;Mladá Boleslav
+Q339560;espn;18597;Hearts of Oak
+Q3493085;espn;19206;San Antonio Unido
+Q385518;espn;609;Sigma Olomouc
+Q4352413;espn;17760;Ratchaburi Mitr Phol
+Q4430615;espn;17733;Bali United
+Q476880;espn;3885;FC Lahti
+Q48851;espn;3802;AFC Wimbledon
+Q48935;espn;343;Chesterfield
+Q506224;espn;8591;Tre Fiori
+Q5136479;espn;18941;Linense
+Q5136483;espn;18900;Patrocinense
+Q5136486;espn;18519;Penapolense
+Q5136497;espn;17130;Aimoré
+Q5253709;espn;1011;Delfín
+Q52942;espn;2990;Lech Poznań
+Q5399137;espn;7391;São Luiz
+Q5399139;espn;18499;Taubaté
+Q55613461;espn;19411;Hartford Athletic
+Q57048077;espn;19298;TS Galaxy
+Q580378;espn;17757;Port
+Q584858;espn;3017;Halmstads BK
+Q591339;espn;7759;Differdange
+Q6023905;espn;17360;Indy Eleven
+Q6062228;espn;20041;Ümraniye
+Q60762002;espn;20774;Mohun Bagan Super Giant
+Q612015;espn;6219;Ceilândia
+Q639723;espn;7834;BK Häcken
+Q643434;espn;6216;Slavia Sofia
+Q644157;espn;3052;Kalmar
+Q659780;espn;21846;Grazer AK
+Q6661327;espn;7915;Llaneros
+Q668112;espn;9657;Piast Gliwice
+Q674632;espn;4935;Ypiranga de Erechim
+Q683480;espn;17318;Caldense
+Q687712;espn;4910;Villa Nova
+Q6957264;espn;18511;Nacional-SP
+Q699746;espn;6907;TSV Hartberg
+Q72521;espn;17689;Johor DT
+Q754339;espn;8221;Brommapojkarna
+Q7579610;espn;11991;Sportivo Belgrano
+Q772725;espn;7833;Dinamo Brest
+Q793241;espn;248;Ayr United
+Q806495;espn;7522;Bangkok United
+Q80722063;espn;20654;Palmaflor
+Q8206935;espn;19685;Estudiantes de Río Cuarto
+Q841152;espn;12502;Hobro IK
+Q843097;espn;21933;Hvidovre IF
+Q847499;espn;18327;Slovácko
+Q852753;espn;422;Queen's Park
+Q854890;espn;406;Queen of the South
+Q867876;espn;411;Greenock Morton
+Q9426;espn;285;Stevenage
+Q944876;espn;6009;Lecco
+Q131215;commons;SK Rapid Wien Logo.svg;Rapid Viena
+Q463147;commons;America Football Club (Rio de Janeiro, Brazil) logo.svg;America
+Q982889;commons;Racing Club de France-logo.svg;RC Paris
+Q645684;commons;Escudo del Club Atlético Bella Vista.png;Bella Vista
+Q131209;commons;FK Austria Wien logo.svg;Austria Viena
+Q1906646;commons;Marília Atlético Clube.svg;Marília
+Q2584065;commons;AA Portuguesa (Santos).png;Portuguesa Santista
+Q1199965;commons;FK Dukla Praha logo.png;Dukla Praga
+Q1474354;commons;Stade francais club logo.png;Stade Français
+Q133520;commons;Gremio Prudente Emblem.svg;Grêmio Barueri
+Q155218;commons;Logo of Rot-Weiss Essen.svg;Rot-Weiss Essen
+Q157464;commons;Logo KFC Uerdingen 05.svg;Bayer Uerdingen
+Q812723;commons;AL Nasr SC Logo.png;Al-Nasr
+Q1969520;commons;Rio Branco Esporte Clube logo.svg;Rio Branco-SP
+Q2506413;commons;Esporte Clube Pelotas.svg;Pelotas
+Q291471;commons;AEL Limassol logo.svg;AEL Limassol
+Q29390;commons;Logo of ACR Messina.svg;Messina
+Q392091;commons;Escudo Institución Atlética Sud América.png;Sud América
+Q478766;commons;DWS Amsterdam (logo, 60s).svg;DWS
+Q1024482;commons;Logo Club Sportif Sfaxien.png;CS Sfaxien
+Q2312558;commons;Rwdmolenbeek.svg;RWD Molenbeek
+Q749603;commons;São José simbolo.png;São José-SP
+Q153535;commons;Alemannia Aachen 2010.svg;Alemannia Aachen
+Q161554;commons;Chemnitzer FC Logo.svg;Chemnitzer
+Q162317;commons;Logo 1. FC Lokomotive Leipzig.svg;Lokomotive Leipzig
+Q2508289;commons;Logo Rio Branco.svg;Rio Branco-ES
+Q2667793;commons;Ferroviario.png;Ferroviário
+Q2844832;commons;America FC-SJ (A1) - SP.svg;América-SP
+Q2868235;commons;AD Cabofriense - RJ.svg;Cabofriense
+Q329471;commons;FC Baník Ostrava (logo).svg;Baník Ostrava
+Q483152;commons;Jeonbuk Hyundai Motors FC logotype.png;Jeonbuk Hyundai Motors
+Q818698;commons;Logo of FK Velez Mostar.png;Velež Mostar
+Q854141;commons;HFC Haarlem (logo).svg;HFC Haarlem
+Q111634;commons;CA Ypiranga (SP).svg;Ypiranga
+Q1191661;commons;2017 cdeoficial shield.png;Deportivo Español
+Q159930;commons;Berliner Fußballclub Dynamo.svg;Dínamo Berlim
+Q170105;commons;Stuttgarter Kickers Logo.svg;Stuttgarter Kickers
+Q170134;commons;Svwaldhof.svg;Waldhof Mannheim
+Q300355;commons;Dresdner-sc-1898.svg;Dresdner SC
+Q374254;commons;BeroeLogo.png;Beroe
+Q5577626;commons;Escudo Goianésia EC.png;Goianésia
+Q581990;commons;WienerAC-Logo.svg;Wiener AC
+Q639560;commons;Tennis Borussia Berlin logo.svg;Tennis Borussia Berlin
+Q671621;commons;Operario Futebol Clube-MS.svg;Operário-MS
+Q1026324;commons;Chietifc1922.png;S.S. Chieti Calcio
+Q1102938;commons;Logo Club Africain officiel.png;Club Africain
+Q1151202;commons;AudaxRioDeJaneiroEsporteClube.png;Audax Rio
+Q1270141;commons;AS FAR logo.png;FAR Rabat
+Q16334;commons;Logo Casale Calcio 2023.png;Casale
+Q166496;commons;Étoile Carouge FC 2023 logo.png;Étoile Carouge
+Q170107;commons;Logo of FC Rot-Weiß Erfurt.svg;Rot-Weiß Erfurt
+Q176795;commons;Karşıyaka Spor Kulübü (logo).png;Karşıyaka
+Q2017456;commons;Sandiego sockers logo.png;San Diego Sockers
+Q219935;commons;Zonguldakspor png.png;Zonguldak Kömürspor
+Q222837;commons;AC Arles-Avignon logo.png;Arles-Avignon
+Q22866;commons;SV Austria Salzburg Logo.png;Austria Salzburg
+Q2451080;commons;Mackenzie logo.png;Mackenzie College
+Q255296;commons;Vasas SC (Logo).svg;Vasas
+Q2634936;commons;Central cordoba rosario emblema.png;Central Córdoba
+Q2662116;commons;Campo Grande AC - RJ.svg;Campo Grande
+Q266962;commons;Wiener Sport-Club Logo 2017.svg;Wiener Sport-Club
+Q2739373;commons;Clube Esportivo Bento Gonçalves logo.svg;Esportivo
+Q3058500;commons;EC Internacional de Lages - SC.svg;Inter de Lages
+Q3097773;commons;Uniao Barbarense FC.png;União Barbarense
+Q310608;commons;SC Fortuna Koeln Logo 2013–2019, 2026–.svg;Fortuna Köln
+Q345142;commons;LKS Lodz.png;ŁKS Łódź
+Q4191365;commons;FK Zenit St Peterburg.svg;Zenit-2
+Q427491;commons;Skn logo farbe web.png;St. Pölten
+Q5260770;commons;Cd wanka.png;Deportivo Wanka
+Q574298;commons;MC Oran - logo.png;MC Oran
+Q622430;commons;Djurgardens IF logo.svg;Djurgårdens IF
+Q629344;commons;FC Blauw-Wit Amsterdam.svg;Blauw-Wit Amsterdam
+Q665893;commons;FSV Salmrohr.svg;Salmrohr
+Q679638;commons;CRB logo2023.png;CR Belouizdad
+Q690082;commons;UGS F.C. Crest.png;Urania Genève Sport
+Q776901;commons;Escudo Club Atlético Basáñez.png;Basañez
+Q862218;commons;Logo JS Kabylie.svg;JS Kabylie
+Q934780;commons;Pécsi Mecsek FC (logo).svg;Pécsi Mecsek
+Q959103;commons;Logo Club Français - 1931.svg;Club Français
+Q1022919;commons;CA Hermann Aichinger - 02 - (Ibirama - SC).svg;Atlético de Ibirama
+Q1044425;commons;North Carolina Football Club logo (1 star).png;Carolina RailHawks
+Q1103097;commons;Waterschei.PNG;K. Waterschei S.V. Thor Genk
+Q11336634;commons;HIFK-Jalkapallo.svg;HIFK
+Q1274277;commons;EC Pinheiros parana logo.svg;Pinheiros-PR
+Q1322550;commons;FC Petrolul Ploiești.svg;Petrolul Ploieşti
+Q1387308;commons;Limoges Football Logo.png;Limoges Football
+Q1534448;commons;Goiania EC.svg;Goiânia
+Q155452;commons;TuS Koblenz.svg;TuS Koblenz
+Q157352;commons;FSV Frankfurt 1899.svg;FSV Frankfurt
+Q162258;commons;1. FC Kattowitz.png;1. FC Kattowitz
+Q162342;commons;1.FC Neubrandenburg 04.svg;1. FC Neubrandenburg 04
+Q163467;commons;1. Simmeringer SC Logo.svg;1. Simmeringer
+Q172247;commons;Fc Schaffhausen.svg;Schaffhausen
+Q1785447;commons;Sambenedettese100.png;Società Sportiva Sambenedettese Calcio
+Q1847803;commons;Club Sport Unión Huaral.png;Unión Huaral
+Q2000763;commons;Herb radomiaka 300dpi.png;Radomiak Radom
+Q2019465;commons;Baltimore bays logo.png;Baltimore Bays
+Q2067179;commons;AA Alagoinhas - BA.svg;Atlético de Alagoinhas
+Q212819;commons;Vålerenga Oslo logo.svg;Vålerenga Fotball
+Q224597;commons;Pas Tehran FC.png;Pas
+Q249652;commons;Liga de Loja.png;LDU Loja
+Q255270;commons;SC Hakoah Wien (Logo).svg;Hakoah Wien
+Q2565662;commons;CA Metropolitano (Blumenau - SC).svg;Metropolitano
+Q2592343;commons;Emblem Peñarol.png;Central Uruguay Railway Cricket Club
+Q262569;commons;Poloniawarszawa1.svg;Polónia Varsóvia
+Q2667700;commons;Fluminense-de-feira.png;Fluminense de Feira
+Q276346;commons;Etofclogo2025.png;Győri ETO
+Q2877667;commons;GE Bage.svg;Bagé
+Q289289;commons;Logo AC Legnano.svg;A.C. Legnano
+Q2979845;commons;Defensor Lima.svg;Club Atletico Defensor Lima 1931
+Q2980357;commons;ClubeNáuticoMarcílioDias.png;Marcílio Dias
+Q30309373;commons;Səbail Futbol Klubu (logo).svg;Səbail
+Q3050412;commons;Galícia Esporte Clube logo.svg;Galícia
+Q3097832;commons;Escudo-rio-branco-paranagua.png;Rio Branco-PR
+Q316855;commons;Hallescher FC Logo 2012.svg;Hallescher FC
+Q3174125;commons;Tuna Luso 1903.svg;Tuna Luso
+Q322780;commons;Esporte Clube Pinheiros.svg;SC Germânia
+Q32358;commons;Tractor-logo.svg;Tractor Sazi
+Q323871;commons;PSV Chemnitz Logo.svg;Chemnitzer PSV
+Q3323135;commons;Grand Ouest Association Lyonnaise Football Club (logo).svg;Monts
+Q3543861;commons;Esporte Clube Cruzeiro (Porto Alegre) logo.png;Cruzeiro-RS
+Q429468;commons;Logo FC Baden.svg;FC Baden
+Q447191;commons;Altınordu Futbol Kulübü (logo).svg;Altınordu
+Q477830;commons;JK Narva Trans.png;FC Narva Trans
+Q5036028;commons;Capivariano FC.png;Capivariano
+Q5136477;commons;JacareíFC.svg;São José dos Campos
+Q5299159;commons;Dos Hermanas Club de Fútbol (logo).svg;Dos Hermanas
+Q537301;commons;TSV Havelse logo.svg;Havelse
+Q55075000;commons;Valour FC logo V mark.png;Valour
+Q578721;commons;Club Coronel Bolognesi (logo).svg;Bolognesi
+Q595792;commons;FC Stahl Linz 2014.svg;Linz
+Q603133;commons;Szombathelyi Haladas FC.svg;Szombathelyi Haladás
+Q665999;commons;Escudo de Estudiantil Porteño.png;Club Atlético Estudiantil Porteño
+Q6669096;commons;Loma negra logo.png;Club Social y Deportivo Loma Negra
+Q680770;commons;UTA Arad logo.svg;FC UTA Arad
+Q695008;commons;FC Viktoria Köln 1904 Logo.svg;Viktoria Köln
+Q699732;commons;Vereinslogo SK Vorwärts Steyr.svg;Vorwärts Steyr
+Q725916;commons;NKIstra1961 logo.svg;Istra 1961
+Q738886;commons;FK Teplice logo.svg;Teplice
+Q7814159;commons;ToledoEC2026.png;Toledo
+Q782983;commons;SAIPA-wiki.png;Saipa
+Q808788;commons;GD Fabril (Barreiro).svg;CUF
+Q819367;commons;SSV Reutlingen 05.svg;Reutlingen
+Q819400;commons;SV Meppen Logo 2022.svg;Meppen
+Q332668;nenhum;;La Equidad
+Q1514387;nenhum;;Simba
+Q482406;nenhum;;Anyang LG Cheetahs
+Q994811;espn;2790;Red Bull Salzburg

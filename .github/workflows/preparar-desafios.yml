@@ -27,6 +27,9 @@ jobs:
           node-version: 22
       - name: Preparar os desafios
         run: node robo/preparar-desafios.js
+      - name: Baixar os escudos que faltam
+        run: node robo/atualizar-escudos.js
+        continue-on-error: true # sem escudo novo, a tela mostra o nome do time
       - name: Testes
         run: npm test
       - name: Guardar mudanças
@@ -35,7 +38,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add dados/companheiros
+          git add dados/companheiros img/times
           git diff --cached --quiet || git commit -m "dados: desafios $(date -u +%F)"
           git pull --rebase origin "$RAMO"
           git push origin HEAD:"$RAMO"
