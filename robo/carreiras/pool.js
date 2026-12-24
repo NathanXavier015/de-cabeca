@@ -25,7 +25,8 @@ const contar = (s) => s.split(/\s+/).length;
  * Santos"). Sem ela, o título do artigo; e se ele for o nome de registro, o inglês costuma trazer o apelido.
  */
 export function nomeDeFutebol({ nomeDaFicha = null, brasileiro = false, titulo = null, ptbr = null, pt = null, en = null }) {
-  if (brasileiro && nomeDaFicha && contar(nomeDaFicha) <= 3) return semParenteses(nomeDaFicha);
+  const doArtigo = titulo ? contar(semParenteses(titulo)) : Infinity;
+  if (brasileiro && nomeDaFicha && contar(nomeDaFicha) <= Math.min(3, doArtigo)) return semParenteses(nomeDaFicha);
   const base = titulo ?? ptbr ?? pt ?? en;
   if (!base) return null;
   const nome = semParenteses(base);

@@ -11,6 +11,8 @@ test('nome de futebol: o título em português, sem o registro completo', () => 
   assert.equal(nomeDeFutebol({ titulo: null, ptbr: null, pt: null, en: 'Joe Bloggs' }), 'Joe Bloggs');
   assert.equal(nomeDeFutebol({ titulo: null }), null);
   assert.equal(nomeDeFutebol({ nomeDaFicha: 'Pedro', brasileiro: true, titulo: 'Pedro Guilherme Abreu dos Santos', en: 'Pedro Guilherme' }), 'Pedro');
+  assert.equal(nomeDeFutebol({ nomeDaFicha: 'Edvaldo dos Santos', brasileiro: true, titulo: 'Baiaco (futebolista)' }), 'Baiaco', 'às vezes a ficha é que traz o nome de registro');
+  assert.equal(nomeDeFutebol({ nomeDaFicha: 'Renato Gaúcho', brasileiro: true, titulo: 'Renato Portaluppi' }), 'Renato Gaúcho');
   assert.equal(nomeDeFutebol({ nomeDaFicha: 'Messi', brasileiro: false, titulo: 'Lionel Messi', en: 'Lionel Messi' }), 'Lionel Messi');
 });
 test('time adulto, seleção ou nenhum dos dois', () => {
