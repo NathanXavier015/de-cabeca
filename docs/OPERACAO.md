@@ -66,9 +66,10 @@ Em repositórios públicos o GitHub desliga os agendamentos após 60 dias sem at
 Usada pelo próximo jogo do hub, o do jogador misterioso. O workflow "Atualizar carreiras" (`.github/workflows/atualizar-carreiras.yml`) roda no dia 6 de cada mês e executa `node robo/atualizar-carreiras.js`. O desenho completo está em `docs/superpowers/specs/2026-12-23-base-de-carreiras-design.md`.
 
 ## O que ele consulta
-1. **Wikidata**: jogadores, clubes, anos, jogos, torneios e prêmios de seleção.
-2. **Dumps da Wikimedia**: páginas de prêmio (em inglês; em português para o futebol brasileiro) e leituras da Wikipédia em português. Usa o `bzip2` do sistema.
+1. **Wikidata**: quem são os jogadores, nomes, torneios e prêmios de seleção, e carreiras que faltam na Wikipédia.
+2. **Dumps da Wikimedia**: a ficha de cada jogador (clubes, anos e jogos), as páginas de prêmio (em inglês; em português para o futebol brasileiro) e as leituras da Wikipédia em português. Usa o `bzip2` do sistema.
 3. **ESPN**: elencos por temporada, de 2003 em diante. Temporada encerrada é coletada uma vez só; as duas mais recentes, todo mês.
+4. **Escalações do outro robô** (`dados/brutos/`): quem entrou em campo pelos clubes brasileiros, de 2006 em diante.
 
 Os arquivos ficam em `dados/carreiras/`. `pool.json`, `jogadores.json` e `times.json` são o resultado; `leitura.json` e `espn/` guardam o que já foi coletado. Não edite nenhum deles à mão: a próxima execução refaz tudo.
 
@@ -79,11 +80,12 @@ Edite `dados/carreiras/excecoes.csv`, uma linha por ajuste. O id do jogador é o
 - `renomear;Q123;Fred;motivo`: nome mostrado no jogo.
 - `separar;Q123;Q456;motivo`: estes dois não foram companheiros.
 
-Data ou clube errado se corrige melhor na origem, em wikidata.org: qualquer pessoa pode editar, e a base pega a mudança no mês seguinte. Depois de mexer no arquivo, rode o workflow em Actions, "Atualizar carreiras", "Run workflow".
+Data ou clube errado se corrige melhor na origem, na ficha do jogador na Wikipédia (em português para brasileiros, em inglês para os demais): qualquer pessoa pode editar, e a base pega a mudança no mês seguinte. Depois de mexer no arquivo, rode o workflow em Actions, "Atualizar carreiras", "Run workflow".
 
 ## Quando falha
 Nada é gravado, a base publicada continua no ar e o GitHub avisa por e-mail. As mensagens mais prováveis:
 - `Wikidata falhou` ou `Wikimedia falhou`: instabilidade. Rode de novo mais tarde.
 - `página não encontrada: X`: a Wikipédia apagou ou renomeou uma página de prêmio. Ajuste o título em `robo/carreiras/config.js`.
 - `nenhum premiado em X`: a página mudou de formato. Veja `secoes`, `ignorar` e `corrido` do prêmio no mesmo arquivo.
+- `Só N de M jogadores com ficha na Wikipédia`: o nome do modelo da ficha mudou. Ajuste `FICHAS` em `robo/carreiras/ficha.js`.
 - `A pool encolheu de N para M`: mais de 10% dos jogadores sumiram de uma vez, sinal de fonte quebrada. Se a queda for esperada (você apertou um corte), apague `dados/carreiras/pool.json` antes de rodar.

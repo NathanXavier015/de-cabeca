@@ -49,25 +49,26 @@ Prêmio de técnico não conta.
 
 **Mínimo de carreira.** Só entra na pool quem tem presença confirmada em pelo menos 3 times adultos. Isso tira celebridades com ficha de "futebolista" (Jason Statham, O. J. Simpson) e técnicos sem carreira relevante de jogador.
 
-**Passagens.** Vêm do Wikidata (clube, anos, jogos). Regras, medidas contra as escalações reais dos 12 clubes brasileiros:
-- pelo menos 10 jogos pelo clube. Sem o número de jogos, só se a ESPN confirmar;
+**Passagens.** Vêm da ficha lateral do jogador na Wikipédia: a em português para brasileiros, a em inglês para os demais. O que falta em uma se completa com a outra e com o Wikidata (clube, anos, jogos). O Wikidata sozinho não serve: em 2026, Bruno Henrique aparecia nele sem o Flamengo, e Pedro, sem datas. Regras:
+- pelo menos 10 jogos pelo clube. Sem o número de jogos, só se as escalações confirmarem ou se ele ficou duas temporadas inteiras;
 - a presença é por temporada, no calendário do clube (ano civil ou europeu);
-- temporada coberta por outro clube que começou depois (empréstimo, venda) sai; se o outro clube só encosta no ano, ela vira **parcial**;
-- dois jogadores são companheiros se há uma temporada em que um tem presença inteira e o outro, ao menos parcial;
-- passagem europeia que começa e termina no mesmo ano pode ser de qualquer das duas temporadas: só vale com quem esteve nas duas.
+- temporada coberta por outro clube que começou depois (empréstimo, venda) sai. No ano da troca, a presença é **parcial** se houver outra fonte que confirme, ou se a passagem foi de um ano só; senão, é **dúvida**;
+- dois jogadores são companheiros se há uma temporada em que um tem presença inteira e o outro, ao menos parcial, ou se há duas temporadas em comum com dúvida.
 
 **Seleção.** Companheiros são os convocados para o mesmo torneio. Sem torneio em comum, os dois precisam de 10 jogos e de 3 anos em comum.
 
-**Conferência na ESPN.** Elencos por temporada, com jogos, de 2003 em diante (em várias ligas, só mais tarde). Jogos maiores que zero confirmam a temporada. A ausência só derruba a temporada se o jogador continuava no clube na seguinte, porque a ESPN omite quem saiu no meio do ano. Nas ligas que trocaram de calendário no período (Argentina, Uruguai e Rússia), a ausência nunca derruba.
+**Conferência com as escalações do Escalações.** Nos clubes que ele cobre, de 2006 em diante, elas mandam: quem entrou em campo conta, quem não entrou cai. Quem jogou só em uma metade do ano tem presença parcial.
+
+**Conferência na ESPN.** Elencos por temporada, com jogos, de 2003 em diante (em várias ligas, só mais tarde). Jogos maiores que zero confirmam a temporada. A ausência derruba a temporada se o jogador continuava no clube na seguinte; se era a última, só deixa a dúvida, porque a ESPN omite quem saiu no meio do ano. Contrato sem data de saída termina quando o jogador some do elenco. Nas ligas que trocaram de calendário no período (Argentina, Uruguai e Rússia), a ausência nunca derruba.
 
 ## Abordagens consideradas
 
-1. **Wikidata como base, ESPN como conferência (escolhida).** Cobre todas as épocas, é livre (CC0) e a ESPN corrige os casos recentes.
-2. Só Wikidata: mais simples, mas deixa passar contratados que não jogaram (Coutinho na Inter de 2008).
+1. **Ficha da Wikipédia, com o Wikidata de reserva e as escalações como conferência (escolhida).** É a fonte que o dono já usa à mão, cobre todas as épocas e é livre.
+2. Só Wikidata: foi a primeira versão. Mais simples, mas faltavam passagens inteiras de jogadores atuais do Brasil.
 3. Só ESPN: não existe antes de 2001 e tem buracos de clubes e temporadas.
 4. Página de cada temporada na Wikipédia: formato diferente por clube e ano. Descartada.
 
-Para os prêmios, a cópia mensal oficial da Wikipédia (dumps) em vez da API, que limita pedidos de servidores em nuvem.
+Para os prêmios e as fichas, a cópia mensal oficial da Wikipédia (dumps) em vez da API, que limita pedidos de servidores em nuvem.
 
 ## Restrições
 
