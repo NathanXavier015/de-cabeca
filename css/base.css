@@ -113,6 +113,11 @@ a { color: var(--accent); text-underline-offset: 2px; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 select { border: 1px solid var(--line); background: var(--surface); padding: 7px 10px; border-radius: 999px; cursor: pointer; }
 
+/* Texto que não deu para copiar sozinho, e o recado de copiado */
+.texto-copiar { width: 100%; margin: 0; resize: vertical; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: 14px/1.45 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.copiado { margin: 0; font-size: 14px; font-weight: 600; color: var(--accent); }
+.copiado:empty { display: none; }
+
 /* Texto corrido (páginas como "Sobre os dados") */
 .texto { max-width: 70ch; font-size: 16px; line-height: 1.55; }
 .texto h2 { margin-top: 36px; }

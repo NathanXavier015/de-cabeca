@@ -1,4 +1,5 @@
 // Montagem de um desafio: o misterioso, o modo e uma pista por time, escolhida no elenco de cada temporada.
+import { compartilhar, copiar, temFolha } from '../comum/compartilhar.js';
 import { formatarTemporadas } from '../comum/formato.js';
 import { criarRecado, escapar } from '../comum/tela.js';
 import { escreverCodigo, MAXIMO_DE_PISTAS, MINIMO_DE_PISTAS } from './codigo.js';
@@ -6,7 +7,6 @@ import { textoDoConvite } from './compartilhar.js';
 import { companheirosNoTime, marcarRepetidos, NIVEIS, outrasRespostas } from './criacao.js';
 import { linkDaWikipedia, nomeComLink, nomeEmHtml, nomeInteiro } from './pessoa.js';
 import { montarBusca } from './ui-busca.js';
-import { ligarCompartilhar } from './ui-fim.js';
 
 const TODAS = '';
 const OUTROS_ESCUDOS = 4; // quantos cabem ao lado da estrela no celular
@@ -173,7 +173,9 @@ export function montarCriacao(raiz, { busca, carreiras, escudos, fotos, carregar
     for (const [id, texto, rotulo] of [['copiar-link', textoDoConvite(codigo), 'link'], ['copiar-codigo', codigo, 'código']]) {
       const botao = $(`#${id}`).cloneNode();
       $(`#${id}`).replaceWith(botao);
-      ligarCompartilhar({ botao, caixa: $('#caixa-link'), avisar: criarRecado($('#copiado')), texto, rotulo, celular: id === 'copiar-link' });
+      const folha = id === 'copiar-link' && temFolha();
+      botao.textContent = folha ? 'Compartilhar' : `Copiar ${rotulo}`;
+      botao.addEventListener('click', () => (folha ? compartilhar : copiar)({ texto, caixa: $('#caixa-link'), avisar: criarRecado($('#copiado')) }));
     }
   }
   function desenhar() {

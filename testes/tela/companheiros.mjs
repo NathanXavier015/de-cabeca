@@ -19,6 +19,10 @@ const chutar = async (page, texto) => { await page.locator('#jogador').fill(text
 const abertas = (page) => page.locator('.pista:not(.fechada)').count();
 const texto = (page, seletor) => page.locator(seletor).innerText();
 const semRolagemLateral = async (page) => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'rolagem lateral');
+const recado = (page, esperado) => page.waitForFunction((t) => document.querySelector('#recado').innerText === t, esperado, { timeout: 3000 })
+  .catch(async () => assert.equal(await texto(page, '#recado'), esperado));
+const marcas = (page, linha) => page.locator('.palpite').nth(linha).locator('.sinal').evaluateAll((l) => l.map((e) => `${e.innerText.trim()[0]}${e.dataset.v}`).join(' '));
+const casas = (page) => page.locator('.ingresso .casa').evaluateAll((l) => l.map((e) => e.dataset.tipo).join(' '));
 const registro = (o = {}) => ({ resposta: 'Q1', lances: ['Q2', null], resultado: null, noDia: true, ...o });
 const acertou = { acertou: true, pista: 3, ajuda: false, chutes: 2 };
 
@@ -30,7 +34,12 @@ async function acertarNaTerceira(browser, url) {
     assert.match(await texto(page, '.pista >> nth=0'), /^1\s*Anthony Martial$/);
     assert.equal(await page.locator('#pistas').getByText('Manchester United').count(), 0, 'o clube fica escondido');
     await chutar(page, 'bruno f');
-    assert.equal(await page.locator('#recado[aria-live="polite"]').innerText(), 'Bruno Fernandes não é ele. Pista 2: Ricardo Quaresma.');
+    assert.equal(await page.locator('#recado[aria-live="polite"]').count(), 1);
+    await recado(page, 'Bom palpite! Bruno Fernandes jogou com Anthony Martial, mas não é ele. Pista 2: Ricardo Quaresma.');
+    assert.equal(await marcas(page, 0), '1sim');
+    assert.match(await texto(page, '.palpite >> nth=0'), /^Bruno Fernandes\s+1[\s\S]*Bom palpite$/);
+    assert.equal(await page.locator('.palpite .foto img').count(), 1);
+    assert.equal(await page.locator('#chutes').getByText('Manchester United').count(), 0, 'o clube só aparece no fim');
     assert.equal(await page.locator('.pista.nova').innerText().then((t) => /Quaresma/.test(t)), true);
     await chutar(page, 'Bruno Fernandes');
     assert.equal(await texto(page, '#recado'), 'Bruno Fernandes você já chutou.');
@@ -42,7 +51,8 @@ async function acertarNaTerceira(browser, url) {
     assert.equal(await texto(page, '#pular'), 'Pular e ver a próxima pista');
     await page.locator('#pular').click();
     assert.equal(await abertas(page), 3);
-    assert.match(await texto(page, '#chutes'), /Bruno Fernandes\s*pulou/);
+    assert.deepEqual((await page.locator('#chutes .palpite, #chutes .pulou').allInnerTexts()).map((l) => l.trim().split('\n')[0]), ['Pulou', 'Bruno Fernandes'], 'o mais novo em cima');
+    assert.equal(await marcas(page, 0), '1sim', 'a marca vale pelas pistas abertas na hora do chute');
     await semRolagemLateral(page);
     await chutar(page, 'casem');
     assert.equal(await texto(page, 'h1'), 'ERA O CASEMIRO!');
@@ -59,12 +69,21 @@ async function acertarNaTerceira(browser, url) {
     assert.deepEqual([await texto(page, '#sequencia'), await texto(page, '#melhor')], ['1', '1']);
     assert.match(await texto(page, '#por-pista .agora'), /3ª pista\s*1/);
     await semRolagemLateral(page);
+    assert.match(await texto(page, '.ingresso'), /Companheiros[\s\S]*5 de janeiro de 2027[\s\S]*Acertei na\s+3ª pista[\s\S]*Desafio\s+nº 36\s+Chutes\s+2\s+Sequência\s+1/i);
+    assert.equal(await casas(page), 'quase pulo acerto vazia vazia');
+    assert.ok(!/Casemiro|Martial/.test(await texto(page, '.ingresso')), 'o ingresso não entrega nada');
+    const resultado = 'De Cabeça · Companheiros nº 36\nAcertei na 3ª pista 🟧🟥🟩⬜⬜\nhttps://nathanxavier015.github.io/de-cabeca/companheiros/#dia=2027-01-05';
+    assert.equal(await page.locator('main').getByText('🟩').count(), 0, 'nada de texto cru na tela');
     await page.locator('#copiar').click();
     await page.locator('#copiado').filter({ hasText: 'Copiado' }).waitFor();
-    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'De Cabeça · Companheiros nº 36\nAcertei na 3ª pista 🟥🟥🟩⬜⬜\nhttps://nathanxavier015.github.io/de-cabeca/companheiros/#dia=2027-01-05');
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), resultado);
+    assert.equal(await page.locator('#whatsapp').getAttribute('href'), `https://wa.me/?text=${encodeURIComponent(resultado)}`);
+    assert.deepEqual((await page.locator('#chutes .palpite b').allInnerTexts()), ['Bruno Fernandes', 'Casemiro'], 'no fim, na ordem em que foram feitos');
+    assert.match(await texto(page, '#chutes .palpite >> nth=0'), /Bom palpite[\s\S]*Anthony Martial\s*Manchester United/);
     await page.reload();
     await page.locator('#como-foi').waitFor();
     assert.equal(await texto(page, 'h1'), 'ERA O CASEMIRO!', 'recarregar mostra o fim');
+    await page.locator('.casa[data-tipo="quase"]').waitFor();
     await page.locator('.ligacoes a').first().click();
     await page.locator('.olho').filter({ hasText: /nº 35/i }).waitFor();
     assert.equal(await abertas(page), 1);
@@ -147,11 +166,15 @@ async function semLista(browser, url) {
 async function perderTudo(browser, url) {
   const { contexto, page, erros } = await entrar(browser, url, { viewport: CELULAR });
   for (const quem of ['bruno', 'modri', 'kroos', 'james']) await chutar(page, quem);
+  await recado(page, 'James Rodríguez não é ele: nunca jogou com nenhum deles. Pista 5: Cícero.');
   assert.equal(await abertas(page), 5);
   assert.equal(await texto(page, '#pular'), 'Pular e ver os clubes');
   assert.equal(await page.locator('.clube').count(), 0);
   await chutar(page, 'danilo');
-  assert.equal(await texto(page, '#recado'), 'Danilo não é ele. Última chance, agora com os clubes.');
+  await recado(page, 'Danilo não é ele: bate com 3 das 5 pistas. Última chance, agora com os clubes.');
+  assert.deepEqual([await marcas(page, 0), await marcas(page, 2), await marcas(page, 3)], ['1nao 2sim 3sim 4sim 5nao', '1nao 2nao 3sim', '1nao 2nao']);
+  assert.match(await texto(page, '.palpite >> nth=0'), /Bate com 3 de 5/);
+  assert.equal(await page.locator('.sinal').first().getAttribute('title'), 'Nunca jogou com Anthony Martial');
   assert.deepEqual(await page.locator('.clube img').evaluateAll((l) => l.map((i) => i.alt)), ['Manchester United', 'Porto', 'Real Madrid', 'Seleção Brasileira']);
   assert.deepEqual((await page.locator('.clube').allInnerTexts()).map((t) => t.trim()), ['', '', '', '', 'São Paulo'], 'o escudo no lugar do nome; sem imagem, o nome');
   assert.equal(await page.locator('main a[href*="wiki"]').count(), 0, 'a Wikipédia entregaria os clubes');
@@ -166,8 +189,97 @@ async function perderTudo(browser, url) {
   await chutar(page, 'marcelo');
   assert.equal(await texto(page, 'h1'), 'ERA O CASEMIRO.');
   assert.equal(await texto(page, '#como-foi'), 'Não foi dessa vez.');
-  assert.match(await texto(page, '#texto-compartilhar'), /Não acertei 🟥🟥🟥🟥🟥🟥/);
+  assert.match(await texto(page, '.ingresso'), /Não acertei/i);
+  assert.equal(await casas(page), 'quase erro erro erro erro erro');
+  assert.match(decodeURIComponent(await page.locator('#whatsapp').getAttribute('href')), /Não acertei 🟧🟥🟥🟥🟥🟥/);
   assert.equal(await texto(page, '#sequencia'), '0');
+  assert.deepEqual(erros, []);
+  await contexto.close();
+}
+
+// Sem carreiras.json (ou sem os times), o jogo segue como antes, sem as marcas.
+async function semCarreiras(browser, url) {
+  const { contexto, page } = await abrir(browser, CELULAR);
+  await page.route('**/dados/companheiros/carreiras.json', (r) => r.fulfill({ status: 500, body: '' }));
+  await page.clock.install({ time: new Date(HOJE) });
+  await page.goto(pagina(url));
+  await page.locator('#titulo').waitFor();
+  await chutar(page, 'bruno');
+  await recado(page, 'Bruno Fernandes não é ele. Pista 2: Ricardo Quaresma.');
+  assert.deepEqual([await page.locator('.palpite').count(), await page.locator('.sinal').count()], [1, 0]);
+  await chutar(page, 'marcelo');
+  await page.locator('.palpite').nth(1).waitFor();
+  assert.equal(await page.locator('.palpite').first().locator('.foto img').count(), 0, 'o misterioso está na foto do chute: escondida');
+  await contexto.close();
+}
+
+// Rede lenta: a pista abre na hora, e o recado não espera para sempre.
+async function redeLenta(browser, url) {
+  const { contexto, page, erros } = await abrir(browser, CELULAR);
+  let soltar;
+  const espera = new Promise((ok) => { soltar = ok; });
+  await page.route('**/dados/companheiros/times/*.json', async (r) => { await espera; await r.continue(); });
+  await page.clock.install({ time: new Date(HOJE) });
+  await page.goto(pagina(url));
+  await page.locator('#jogador').waitFor();
+  await chutar(page, 'bruno');
+  assert.equal(await abertas(page), 2);
+  await recado(page, 'Bruno Fernandes não é ele. Pista 2: Ricardo Quaresma.');
+  soltar();
+  await page.locator('.sinal[data-v="sim"]').waitFor();
+  assert.deepEqual(erros, []);
+  await contexto.close();
+}
+
+// As marcas de um resultado chegam quando a pessoa já está em outro dia: não mexem na tela nova.
+async function trocarDeDiaAntesDasMarcas(browser, url) {
+  const fim = (lances) => registro({ lances, resultado: { ...acertou, pista: lances.length, chutes: lances.length } });
+  const { contexto, page, erros } = await abrir(browser, CELULAR);
+  let soltar;
+  const espera = new Promise((ok) => { soltar = ok; });
+  await page.route('**/dados/companheiros/times/*.json', async (r) => { await espera; await r.continue(); });
+  await page.clock.install({ time: new Date(HOJE) });
+  await page.addInitScript((v) => localStorage.setItem('decabeca:companheiros', v), JSON.stringify({ '2027-01-05': fim(['Q2', 'Q1']), '2027-01-04': fim(['Q1']) }));
+  await page.goto(pagina(url));
+  await page.locator('.ligacoes a').first().click();
+  await page.locator('.olho').filter({ hasText: /nº 35/i }).waitFor();
+  const chegou = page.waitForResponse('**/times/Q101.json');
+  soltar();
+  await chegou;
+  await page.waitForTimeout(150);
+  assert.match(decodeURIComponent(await page.locator('#whatsapp').getAttribute('href')), /nº 35\n[\s\S]*dia=2027-01-04$/);
+  assert.deepEqual(erros, []);
+  await contexto.close();
+}
+
+async function compartilharNoCelular(browser, url) {
+  const { contexto, page, erros } = await abrir(browser, CELULAR, { hasTouch: true, isMobile: true });
+  await page.addInitScript(() => {
+    window.enviados = [];
+    navigator.canShare = () => true;
+    navigator.share = async (d) => { window.enviados.push({ texto: d.text, arquivos: (d.files ?? []).map((f) => `${f.name} ${f.type} ${f.size > 10000}`) }); };
+  });
+  await page.clock.install({ time: new Date(HOJE) });
+  await page.goto(pagina(url));
+  await page.locator('#jogador').waitFor();
+  await chutar(page, 'casemiro');
+  await page.locator('#compartilhar').click();
+  assert.equal(await texto(page, '#copiar'), 'Copiar');
+  await page.locator('#imagem').click();
+  const janela = page.locator('dialog#dialogo-imagem');
+  const pronto = () => page.locator('#baixar[href^="blob:"]').waitFor({ state: 'attached' });
+  const tamanho = () => janela.locator('canvas').evaluate((c) => [c.width, c.height]);
+  await pronto();
+  assert.deepEqual(await tamanho(), [1080, 1920]);
+  await janela.locator('[data-formato="post"]').click();
+  await pronto();
+  assert.deepEqual(await tamanho(), [1080, 1350]);
+  await semRolagemLateral(page);
+  await janela.locator('#compartilhar-imagem').click();
+  await page.waitForFunction(() => window.enviados.length === 2);
+  const enviados = await page.evaluate(() => window.enviados);
+  assert.match(enviados[0].texto, /Acertei na 1ª pista 🟩⬜⬜⬜⬜\nhttps/);
+  assert.deepEqual(enviados[1], { texto: enviados[0].texto, arquivos: ['de-cabeca-companheiros-36.png image/png true'] });
   assert.deepEqual(erros, []);
   await contexto.close();
 }
@@ -186,6 +298,8 @@ async function desafioCorrigido(browser, url) {
   const antigo = (o) => ({ '2027-01-05': registro({ resposta: 'Q99', ...o }) });
   const a = await entrar(browser, url, { guardado: antigo({ resultado: acertou }) });
   assert.equal(await texto(a.page, '#trocado'), 'Este desafio foi corrigido depois que você jogou. Seu resultado continua valendo.');
+  assert.equal(await casas(a.page), 'erro erro acerto vazia vazia');
+  assert.equal(await a.page.locator('#chutes').count(), 0, 'os chutes eram de outro desafio');
   await a.contexto.close();
   const b = await entrar(browser, url, { guardado: antigo() });
   assert.equal(await abertas(b.page), 1, 'quem estava no meio recomeça');
@@ -216,7 +330,7 @@ async function sugestoes(browser, url) {
   assert.equal(await abertas(page), 2);
   await campo.fill('kro');
   await page.locator('[role="option"]').click();
-  assert.match(await texto(page, '#recado'), /Toni Kroos não é ele/);
+  await page.locator('#recado', { hasText: 'Toni Kroos não é ele' }).waitFor();
   assert.deepEqual(erros, []);
   await contexto.close();
 }
@@ -280,4 +394,4 @@ async function semDados(browser, url) {
   await contexto.close();
 }
 
-await rodar('companheiros', 8787, [acertarNaTerceira, fotos, celularEstreito, semLista, perderTudo, continuar, desafioCorrigido, sugestoes, anteriores, viradaDoDia, semDados]);
+await rodar('companheiros', 8787, [acertarNaTerceira, fotos, celularEstreito, semLista, perderTudo, semCarreiras, redeLenta, trocarDeDiaAntesDasMarcas, compartilharNoCelular, continuar, desafioCorrigido, sugestoes, anteriores, viradaDoDia, semDados]);

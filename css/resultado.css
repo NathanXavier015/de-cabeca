@@ -1,0 +1,103 @@
+/* Resumo do fim de jogo, igual nos dois jogos: ingresso, botões de compartilhar e janela da imagem. Usa os tokens de base.css. */
+.resultado { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 20px 28px; align-items: center; }
+.ao-lado { display: grid; gap: 10px; }
+.ao-lado > p { margin: 0; }
+.ao-lado h2 { margin: 0 0 -4px; font-size: 30px; }
+@media (max-width: 720px) { .resultado { grid-template-columns: minmax(0, 1fr); } }
+
+/* O ingresso tem as cores do gramado nos dois temas, as mesmas da imagem */
+.ingresso {
+  --claro: #F4F8F3; --suave: rgba(244, 248, 243, .78); --verde: #8FE8B2; --fio: rgba(244, 248, 243, .34);
+  position: relative; container-type: inline-size; overflow: hidden; border-radius: 16px; color: var(--claro);
+  background:
+    radial-gradient(circle at 100% 38%, transparent 118px, rgba(255, 255, 255, .1) 119px 121px, transparent 122px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .035) 0 44px, transparent 44px 88px),
+    linear-gradient(170deg, #0E7A46, #0A6B3C 45%, #064527);
+}
+.ingresso-corpo { padding: 16px 22px 20px; }
+.ingresso-topo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; margin: 0; font-size: 13.5px; color: var(--suave); }
+.ingresso-topo b { color: var(--verde); font-weight: 600; }
+
+/* Picote: tracejado com um furo em cada ponta, da cor da página */
+.canhoto { position: relative; display: flex; margin: 0; padding: 13px 22px 14px; border-top: 2px dashed var(--fio); background: rgba(2, 30, 17, .3); }
+.canhoto::before, .canhoto::after { content: ''; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: var(--bg); }
+.canhoto::before { left: -11px; }
+.canhoto::after { right: -11px; }
+.canhoto div { flex: 1; min-width: 0; }
+.canhoto div + div { padding-left: 14px; border-left: 1px solid rgba(244, 248, 243, .18); }
+.canhoto dt { font-size: 13px; line-height: 1.2; color: var(--suave); }
+.canhoto dd { margin: 1px 0 0; font-family: var(--display); font-weight: 800; font-size: 27px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+
+/* Companheiros: a manchete e uma casa por pista */
+.manchete { margin: 22px 0 16px; font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1; color: var(--suave); }
+.manchete b { display: block; font-weight: 800; font-size: clamp(50px, 15cqi, 78px); line-height: .92; letter-spacing: -.01em; text-transform: uppercase; color: var(--claro); text-wrap: balance; }
+.casas { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; margin: 0; padding: 0; }
+.casa { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 9px; background: rgba(2, 30, 17, .5); color: #FF9C91; font-family: var(--display); font-weight: 800; font-size: 22px; }
+.casa .icone { width: 26px; height: 26px; stroke-width: 3; }
+.casa[data-tipo="quase"] { background: #FFB454; color: #3A2200; }
+.casa[data-tipo="pulo"] { color: var(--suave); }
+.casa[data-tipo="acerto"] { background: var(--verde); color: #04351F; }
+.casa[data-tipo="ajuda"] { background: #F2C94C; color: #3A2B00; }
+.casa[data-tipo="vazia"] { background: transparent; box-shadow: inset 0 0 0 2px var(--fio); color: var(--suave); }
+@container (max-width: 330px) { .casas { gap: 5px; } .casa { width: 40px; height: 40px; } }
+
+/* Escalações: o placar e uma fileira de casas por temporada */
+.placar-ingresso { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 20px; margin: 16px 0 18px; }
+.do-clube { display: flex; align-items: center; gap: 12px; margin: 0; font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1.05; color: var(--suave); }
+.do-clube b { display: block; font-weight: 800; font-size: 30px; text-transform: uppercase; color: var(--claro); }
+.do-clube img { flex: none; width: 58px; height: 58px; padding: 9px; border-radius: 50%; object-fit: contain; background: #FBFCFA; }
+.placar { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(76px, 23cqi, 124px); line-height: .8; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.placar small { font-size: .4em; letter-spacing: 0; color: var(--suave); }
+.temporadas { display: grid; gap: 5px 26px; list-style: none; margin: 0; padding: 0; }
+.temporadas li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 8px; align-items: center; }
+.temporadas b { font-family: var(--display); font-weight: 700; font-size: 18px; line-height: 1; color: var(--suave); font-variant-numeric: tabular-nums; }
+.temporadas span { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; }
+.temporadas i { height: 20px; border-radius: 4px; background: rgba(2, 30, 17, .42); }
+.temporadas i.ok { background: var(--verde); }
+.temporadas.muitas { grid-auto-flow: column; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--metade), auto); }
+.temporadas.muitas li { grid-template-columns: 34px minmax(0, 1fr); gap: 6px; }
+.temporadas.muitas span { gap: 2px; }
+.temporadas.muitas i { height: 15px; border-radius: 2px; }
+.temporadas.muitas b { font-size: 16px; }
+@container (max-width: 420px) { .temporadas.muitas { column-gap: 14px; } .temporadas.muitas li { grid-template-columns: 30px minmax(0, 1fr); gap: 4px; } .temporadas.muitas b { font-size: 14.5px; } }
+
+@container (min-width: 620px) {
+  .escalado { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 34px; align-items: center; margin-top: 18px; }
+  .placar-ingresso { flex-direction: column; align-items: flex-start; gap: 20px; margin: 0 0 4px; }
+  .temporadas:not(.muitas) { gap: 7px; }
+  .temporadas:not(.muitas) i { height: 27px; }
+}
+
+/* As casas viram uma a uma quando a partida acaba */
+.agora .casa, .agora .temporadas li { animation: casa-vira .32s cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: calc(140ms + var(--k) * 65ms); }
+@keyframes casa-vira { from { opacity: 0; transform: scaleY(.2); } }
+@media (prefers-reduced-motion: reduce) { .agora .casa, .agora .temporadas li { animation: none; } }
+
+/* Botões: um principal e os outros como uma bandeja */
+.icone { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.principal { width: 100%; min-height: 50px; font-size: 17px; gap: 9px; }
+.acoes-menores { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.acao { display: grid; justify-items: center; align-content: center; gap: 5px; min-height: 66px; padding: 8px 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--fg); font: 600 14px/1.1 var(--body); text-decoration: none; cursor: pointer; }
+.acao:hover { border-color: var(--fg); }
+.acao .icone { width: 24px; height: 24px; color: var(--accent); }
+.de-novo { display: grid; gap: 8px; margin-top: 4px; padding-top: 14px; border-top: 1px solid var(--line); }
+@media (max-width: 720px) { .de-novo { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } .de-novo .btn { padding-inline: 10px; } }
+
+/* Janela da imagem: prévia no canvas, formato, baixar e compartilhar */
+.dlg { width: min(480px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); overflow: auto; margin: auto; padding: 16px 18px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--fg); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.dlg::backdrop { background: rgba(6, 20, 12, .6); }
+.dlg-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dlg h2 { margin: 0; }
+.dlg-fechar { border: 0; background: transparent; font-size: 28px; line-height: 1; width: 40px; height: 40px; border-radius: 999px; cursor: pointer; color: var(--muted); }
+.dlg-fechar:hover { color: var(--fg); background: var(--sunk); }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+.seg button { flex: 1; border: 0; background: transparent; padding: 7px 8px; cursor: pointer; font-size: 13.5px; font-weight: 600; }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.seg button:focus-visible { outline-offset: -2px; }
+.dlg-previa { display: flex; justify-content: center; margin-top: 12px; background: var(--sunk); border-radius: 10px; padding: 10px; }
+.dlg-previa canvas { display: block; width: auto; height: auto; max-width: 100%; max-height: min(52vh, 480px); border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
+.dlg-status { margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+.dlg-status:empty { display: none; }
+.dlg-principal { display: flex; width: 100%; margin-top: 10px; }
+.dlg-principal[hidden] { display: none; }
+.dlg a[aria-disabled="true"] { opacity: .5; cursor: progress; pointer-events: none; }

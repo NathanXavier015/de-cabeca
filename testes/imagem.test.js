@@ -1,7 +1,9 @@
 // testes/imagem.test.js
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { FORMATOS, linhasDoResumo, nomeDoArquivo } from '../js/escalacoes/imagem.js';
+import { FORMATOS } from '../js/comum/desenho.js';
+import { nomeDoArquivo } from '../js/escalacoes/compartilhar.js';
+import { linhasDoResumo } from '../js/escalacoes/imagem.js';
 import { analisar } from '../js/escalacoes/analise.js';
 import { jogoPadrao } from './apoio/jogo.js';
 

@@ -50,6 +50,13 @@ export function criarAvaliador({ carreiras, times }) {
   };
 }
 
+/** As marcas de cada chute errado, contra as pistas que estavam abertas quando ele foi feito. @returns {Promise<Map<string, Object[]|null>>} */
+export async function avaliarLances({ lances, desafio, modo }, avaliar) {
+  const { resposta, pistas } = desafio;
+  const pares = lances.map((id, k) => [id, pistas.slice(0, abertasNoLance(k, pistas.length, modo))]).filter(([id]) => id !== null && id !== resposta.id);
+  return new Map(await Promise.all(pares.map(async ([id, abertas]) => [id, await avaliar(id, abertas)])));
+}
+
 const contar = (marcas) => Object.fromEntries(['sim', 'talvez', 'nao'].map((v) => [v, marcas.filter((m) => m.v === v).length]));
 
 /** @returns {'bom'|'parte'|'nada'|'talvez'|null} */
@@ -73,10 +80,10 @@ export function resumoDaNota(marcas) {
   }[notaDe(marcas)];
 }
 
-/** A frase completa, para o recado logo depois do chute. */
+/** A frase completa, para o recado logo depois do chute. @param {string[]} pistas  os nomes; as fechadas, depois das abertas, não contam */
 export function fraseDoPalpite(nome, pistas, marcas) {
   if (!marcas) return `${nome} não é ele.`;
-  const quais = (v) => pistas.filter((_, k) => marcas[k].v === v);
+  const quais = (v) => pistas.filter((_, k) => marcas[k]?.v === v);
   const [sim, talvez, nao] = [quais('sim'), quais('talvez'), quais('nao')];
   const poucas = marcas.length <= NOMES_NA_FRASE;
   const negar = nao.length > 2 ? 'nunca jogou com nenhum deles' : `nunca jogou com ${nao.join(' nem com ')}`;

@@ -1,8 +1,13 @@
 // Tela da partida: pistas, campo de chute, pular e o que já foi tentado.
 import { criarRecado, escapar } from '../comum/tela.js';
 import { entregaAResposta } from './fotos.js';
+import { avaliarLances, fraseDoPalpite } from './palpite.js';
 import { nomeEmHtml, nomeInteiro } from './pessoa.js';
 import { montarBusca } from './ui-busca.js';
+import { listaDeChutes } from './ui-palpites.js';
+
+const ESPERA_DO_PALPITE_MS = 900; // rede lenta: o recado sai sem o palpite, e as marcas chegam depois
+const noPrazo = (promessa) => Promise.race([promessa, new Promise((ok) => setTimeout(ok, ESPERA_DO_PALPITE_MS, null))]);
 
 // O escudo no lugar do nome; quem não reconhece toca nele e lê. Sem imagem, o nome.
 function clube(p, k, { escudos, escrito }) {
@@ -26,9 +31,10 @@ function textoDoPulo(partida) {
 /**
  * Monta a partida dentro de `raiz` (substitui o conteúdo).
  * @param {HTMLElement} raiz
- * @param {{ olho: string, desafio: Object, partida: Object, busca: Object, escudos: Object, fotos: Object, aoMudar: () => void, aoTerminar: () => void }} o
+ * @param {{ olho: string, desafio: Object, partida: Object, busca: Object, escudos: Object, fotos: Object, avaliar: Function, aoMudar: () => void, aoTerminar: () => void }} o
+ *   avaliar: criarAvaliador()
  */
-export function montarPartida(raiz, { olho, desafio, partida, busca, escudos, fotos, aoMudar, aoTerminar }) {
+export function montarPartida(raiz, { olho, desafio, partida, busca, escudos, fotos, avaliar, aoMudar, aoTerminar }) {
   raiz.innerHTML = `
     <p class="olho">${escapar(olho)}</p>
     <h1 id="titulo">Quem jogou com todos eles?</h1>
@@ -40,30 +46,47 @@ export function montarPartida(raiz, { olho, desafio, partida, busca, escudos, fo
     <div id="busca"></div>
     <p id="recado" class="recado" aria-live="polite"></p>
     <button type="button" id="pular" class="btn"></button>
-    <p id="chutes" class="chutes"></p>`;
+    <section id="chutes" class="chutes" aria-label="Seus chutes"></section>`;
   const $ = (seletor) => raiz.querySelector(seletor);
   const avisar = criarRecado($('#recado'));
-  const nome = (id) => { const p = busca.pessoa(id); return p ? nomeInteiro(p) : 'Alguém'; };
+  const pessoa = (id) => busca.pessoa(id) ?? { id, nome: 'Alguém' };
+  const nome = (id) => nomeInteiro(pessoa(id));
+  const lista = $('#chutes');
+  const marcas = new Map(); // chute -> marcas contra as pistas abertas; null = sem os dados
   const escritos = new Set(); // pistas com o nome do clube à vista
 
   // Com o misterioso junto na foto, ela só aparece no fim.
-  const foto = (p) => fotos.quadro(p, { largura: 250, amplia: true, esconder: fotos.tem(p) && entregaAResposta(fotos.codigo(p), desafio.resposta, p) });
+  const esconder = (p) => fotos.tem(p) && entregaAResposta(fotos.codigo(p), desafio.resposta, p);
+  const foto = (p) => fotos.quadro(p, { largura: 250, amplia: true, esconder: esconder(p) });
+
+  const desenharChutes = () => { lista.innerHTML = listaDeChutes({ lances: partida.lances(), desafio, marcas, pessoa, foto: (p) => fotos.quadro(p, { esconder: esconder(p) }) }); };
+  async function conferir() {
+    for (const [id, m] of await avaliarLances({ lances: partida.lances(), desafio, modo: partida.modo }, avaliar)) marcas.set(id, m);
+    desenharChutes();
+  }
 
   function desenhar(nova = -1) {
     const clubes = partida.clubesVisiveis();
     $('#pistas').innerHTML = desafio.pistas.map((p, k) => linhaDaPista(p, k, { aberta: k < partida.visiveis(), clubes, nova: k === nova, escudos, escrito: escritos.has(k), foto: foto(p) })).join('');
     $('#dica-escudos').hidden = !clubes || !desafio.pistas.some((p) => escudos.tem(p.idTime));
     $('#pular').textContent = textoDoPulo(partida);
-    const feitos = partida.lances().map((id) => (id === null ? '<li class="pulou">pulou</li>' : `<li>${escapar(nome(id))}</li>`));
-    $('#chutes').innerHTML = feitos.length ? `<span class="muted">Até agora:</span> <ul>${feitos.join('')}</ul>` : '';
+    desenharChutes();
   }
 
-  // Depois de um erro ou de um pulo: salva, mostra o que abriu e conta para o leitor de tela.
-  function seguir(antes, comeco) {
+  // Depois de um erro ou de um pulo: salva, mostra o que abriu, confere o chute e conta para o leitor de tela.
+  async function seguir(antes, chute = null) {
     aoMudar();
     if (partida.encerrada()) return aoTerminar();
     const abriu = partida.visiveis() > antes.visiveis ? partida.visiveis() - 1 : -1;
     desenhar(abriu);
+    let comeco = '';
+    if (chute) {
+      const ate = partida.lances().length;
+      avisar('');
+      await noPrazo(conferir());
+      if (partida.lances().length !== ate) return; // já houve outro lance: vale o recado dele
+      comeco = `${fraseDoPalpite(nome(chute), desafio.pistas.map(nomeInteiro), marcas.get(chute) ?? null)} `;
+    }
     const chutes = partida.lances().filter(Boolean).length;
     if (abriu >= 0) avisar(`${comeco}Pista ${abriu + 1}: ${nomeInteiro(desafio.pistas[abriu])}.`, 'erro');
     else if (!antes.clubes && partida.clubesVisiveis()) avisar(`${comeco}${partida.modo === 'todas' ? 'Agora com os clubes.' : 'Última chance, agora com os clubes.'}`, 'ajuda');
@@ -81,7 +104,7 @@ export function montarPartida(raiz, { olho, desafio, partida, busca, escudos, fo
       const r = partida.chutar(id);
       if (r === 'repetido') avisar(`${nome(id)} você já chutou.`, 'aviso');
       else if (r === 'pista') avisar(`${nome(id)} é uma das pistas.`, 'aviso');
-      else seguir(antes, `${nome(id)} não é ele. `);
+      else seguir(antes, id);
       if (!partida.encerrada()) campo.focar();
     },
     aoFalhar(tipo, texto) {
@@ -100,9 +123,11 @@ export function montarPartida(raiz, { olho, desafio, partida, busca, escudos, fo
     if (partida.ultimaChance() && !confirm('Desistir e ver quem era?')) return;
     const antes = retrato();
     partida.pular();
-    seguir(antes, '');
+    seguir(antes);
   });
 
   desenhar();
+  avaliar(null, []); // já baixa a lista de carreiras, para o primeiro chute não esperar
+  if (partida.lances().some(Boolean)) conferir();
   campo.focar();
 }

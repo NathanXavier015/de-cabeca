@@ -110,12 +110,8 @@
 /* Escolha: recorde pessoal no período escolhido */
 .recorde-escolha { margin: 0; font-weight: 600; color: var(--accent); }
 
-/* Fim: placar, percentual, motivo e recorde */
-.placar-fim { display: flex; gap: 10px 36px; align-items: flex-end; flex-wrap: wrap; margin-top: 8px; }
-.placar-fim .grande { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(64px, 11vw, 110px); line-height: .85; font-variant-numeric: tabular-nums; }
-.placar-fim .grande small { font-size: .45em; color: var(--muted); }
-.placar-texto p { margin: 0; }
-.placar-texto .pct { font-family: var(--display); font-weight: 800; font-size: 28px; line-height: 1.1; }
+/* Fim: recorde, ao lado do ingresso */
+#tela-fim .resultado { margin-top: 24px; }
 .recorde { font-weight: 600; }
 .recorde:empty { display: none; }
 .recorde.novo { color: var(--accent); }
@@ -162,37 +158,10 @@
 .curiosidades { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 22px; }
 .curiosidades li { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; }
 
-/* Fim: compartilhar */
-.share { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
-@media (max-width: 720px) { .share { grid-template-columns: minmax(0, 1fr); } }
-.share pre, .texto-copiar { margin: 0; font: 14px/1.35 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
-.texto-copiar { width: 100%; resize: vertical; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
-.share .acoes { display: flex; flex-direction: column; gap: 8px; min-width: 200px; }
-.copiado { margin: 0; font-size: 13.5px; color: var(--muted); max-width: 26ch; }
-.copiado:empty { display: none; }
-
 /* Fim: gabarito (mesmos cartões da partida; esquecidos em vermelho) */
 .temporada h3.ano { margin: 0; }
 .vaga.errou { background: linear-gradient(90deg, color-mix(in srgb, var(--neg) 12%, transparent), transparent 70%); }
 .vaga.errou .nome { color: var(--neg); font-weight: 400; }
 
-/* Fim: diálogo da imagem de resumo (prévia no canvas, formato, baixar e compartilhar) */
-.dlg { width: min(480px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); overflow: auto; margin: auto; padding: 16px 18px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--fg); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
-.dlg::backdrop { background: rgba(6, 20, 12, .6); }
-.dlg-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.dlg h2 { margin: 0; }
-.dlg-fechar { border: 0; background: transparent; font-size: 28px; line-height: 1; width: 40px; height: 40px; border-radius: 999px; cursor: pointer; color: var(--muted); }
-.dlg-fechar:hover { color: var(--fg); background: var(--sunk); }
-.seg { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-top: 10px; }
-.seg button { flex: 1; border: 0; background: transparent; padding: 7px 8px; cursor: pointer; font-size: 13.5px; font-weight: 600; }
-.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
-.seg button:focus-visible { outline-offset: -2px; }
-.dlg-previa { display: flex; justify-content: center; margin-top: 12px; background: var(--sunk); border-radius: 10px; padding: 10px; }
-.dlg-previa canvas { display: block; width: auto; height: auto; max-width: 100%; max-height: min(52vh, 480px); border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
-.dlg-status { margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--muted); }
-.dlg-status:empty { display: none; }
-.dlg-principal { display: flex; width: 100%; margin-top: 10px; }
-.dlg-principal[hidden] { display: none; }
-.dlg a[aria-disabled="true"] { opacity: .5; cursor: progress; pointer-events: none; }
 .detalhe { font-size: .78em; font-weight: 400; color: var(--muted); }
 .vaga .nome .detalhe { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.25; }

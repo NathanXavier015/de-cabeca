@@ -26,12 +26,16 @@ export function casas({ acertou, pista, ajuda, chutes }, total, modo = 'uma', si
   ];
 }
 
-/** Como a pessoa foi, em poucas palavras e sem entregar a resposta. */
-export function manchete({ acertou, pista, ajuda, chutes }, modo = 'uma') {
-  if (modo !== 'todas') return acertou ? (ajuda ? 'Acertei com ajuda' : `Acertei na ${pista}ª pista`) : 'Não acertei';
-  if (acertou) return `Acertei no ${chutes}º chute${ajuda ? ', com ajuda' : ''}`;
-  return chutes ? `Não acertei em ${chutes} ${chutes === 1 ? 'chute' : 'chutes'}` : 'Não acertei';
+/** Como a pessoa foi, sem entregar a resposta: o começo e a parte que se destaca. */
+export function partesDaManchete({ acertou, pista, ajuda, chutes }, modo = 'uma') {
+  if (modo === 'todas') {
+    if (acertou) return ['Acertei no', `${chutes}º chute${ajuda ? ', com ajuda' : ''}`];
+    return chutes ? ['Não acertei em', `${chutes} ${chutes === 1 ? 'chute' : 'chutes'}`] : ['', 'Não acertei'];
+  }
+  if (!acertou) return ['', 'Não acertei'];
+  return ajuda ? ['Acertei com', 'ajuda'] : ['Acertei na', `${pista}ª pista`];
 }
+export const manchete = (resultado, modo) => partesDaManchete(resultado, modo).join(' ').trim();
 
 /**
  * @param {{ n?: number, data?: string, codigo?: string, modo?: 'uma'|'todas', total: number, resultado: Object, sinais?: string[] }} o

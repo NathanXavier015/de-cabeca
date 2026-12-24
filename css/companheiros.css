@@ -78,11 +78,31 @@ button.foto:hover { border-color: var(--accent); }
 .recado { margin: 10px 0; min-height: 34px; padding: 6px 12px; border-radius: 6px; font-weight: 600; background: var(--sunk); width: fit-content; max-width: 100%; }
 .recado:empty { visibility: hidden; }
 .recado[data-tipo="aviso"], .recado[data-tipo="ajuda"] { background: var(--warn-soft); color: var(--warn); }
-.chutes { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 14px; }
+/* Seus chutes: quem foi e, para cada pista aberta na hora, se jogou com ela */
 .chutes:empty { display: none; }
-.chutes ul { list-style: none; display: contents; }
-.chutes li { padding: 3px 10px; border-radius: 999px; background: var(--sunk); text-decoration: line-through; text-decoration-color: var(--neg); }
-.chutes li.pulou { text-decoration: none; color: var(--muted); }
+.palpites { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.palpites > li { border-top: 1px solid var(--line); }
+.palpites .pulou { padding: 6px 0 6px 62px; font-size: 14px; color: var(--muted); }
+.palpite { display: grid; grid-template-columns: 50px auto minmax(0, 1fr); gap: 3px 12px; align-items: center; padding: 9px 0; }
+.palpite .foto { grid-row: span 2; width: 50px; height: 50px; }
+.palpite .quem { grid-column: 2 / -1; line-height: 1.15; overflow-wrap: anywhere; }
+.palpite .quem b { font-family: var(--display); font-weight: 700; font-size: 20px; }
+.palpite .quem small { color: var(--muted); font-size: 13.5px; }
+.sinais { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.sinal { display: flex; align-items: center; gap: 1px; height: 24px; padding: 0 5px 0 6px; border-radius: 6px; font: 700 15px/1 var(--display); font-variant-numeric: tabular-nums; }
+.sinal .icone { width: 14px; height: 14px; stroke-width: 3.4; }
+.sinal[data-v="sim"] { background: var(--accent); color: var(--bg); }
+.sinal[data-v="nao"] { background: var(--sunk); color: var(--neg); }
+.sinal[data-v="talvez"] { background: var(--warn-soft); color: var(--warn); }
+.veredito { font-size: 14px; line-height: 1.25; color: var(--muted); }
+.palpite:not(:has(.sinais)) .veredito { grid-column: 2 / -1; }
+.palpite:is([data-nota="bom"], [data-nota="certo"]) .veredito { color: var(--accent); font-weight: 600; }
+.onde-jogaram { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; margin: 4px 0 0; padding: 0; font-size: 14px; }
+.onde-jogaram li { display: flex; align-items: center; gap: 6px; line-height: 1.2; }
+.onde-jogaram .escudo { width: 20px; height: 20px; }
+.onde-jogaram small { font-size: 1em; color: var(--muted); }
+.legenda .icone { width: 13px; height: 13px; vertical-align: -1px; stroke-width: 3; }
+@media (max-width: 420px) { .palpite:has(.sinal:nth-child(4)) .foto { grid-row: span 3; } .palpite:has(.sinal:nth-child(4)) :is(.sinais, .veredito) { grid-column: 2 / -1; } }
 
 /* Avisos */
 .aviso, .aviso-novo { margin: 14px 0 0; background: var(--warn-soft); border-left: 4px solid var(--warn); padding: 10px 14px; border-radius: 6px; }
@@ -94,12 +114,6 @@ button.foto:hover { border-color: var(--accent); }
 .reveladas .juntos { grid-column: 4; grid-row: 1 / span 2; font-family: var(--display); font-weight: 700; font-size: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 359px) { .reveladas .pista:has(.juntos:not(:empty)) :is(.num, .cracha) { grid-row: 1 / span 3; } .reveladas .juntos { grid-column: 3; grid-row: 3; font-size: 17px; } }
 .nota { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
-.share { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 18px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
-@media (max-width: 560px) { .share { grid-template-columns: minmax(0, 1fr); } .share .btn { width: 100%; } }
-.share pre, .texto-copiar { margin: 0; font: 14px/1.45 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
-.texto-copiar { width: 100%; resize: vertical; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
-.copiado { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); }
-.copiado:empty { display: none; }
 .numeros { display: flex; gap: 12px 36px; margin: 0 0 12px; }
 .numeros div { display: flex; flex-direction: column-reverse; }
 .numeros dt { color: var(--muted); font-size: 14px; }

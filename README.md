@@ -7,7 +7,7 @@ Jogos de memória sobre futebol, direto no navegador:
 
 **Jogue em https://nathanxavier015.github.io/de-cabeca/**
 
-O site é estático (HTML, CSS e JavaScript puros, sem build e sem dependências) e roda no GitHub Pages. No Escalações, o resultado pode ser copiado como texto ou salvo como imagem, e o link com `#clube=...&de=...&ate=...` abre o mesmo desafio para outra pessoa. No Companheiros, `#dia=AAAA-MM-DD` abre um dia e `#desafio=...` abre um desafio criado: o código leva o desafio inteiro, sem servidor.
+O site é estático (HTML, CSS e JavaScript puros, sem build e sem dependências) e roda no GitHub Pages. Nos dois jogos, o resultado vira um ingresso que pode ser copiado como texto, mandado pelo WhatsApp ou salvo como imagem (`js/comum/ui-resultado.js`). No Escalações, o link com `#clube=...&de=...&ate=...` abre o mesmo desafio para outra pessoa. No Companheiros, `#dia=AAAA-MM-DD` abre um dia e `#desafio=...` abre um desafio criado: o código leva o desafio inteiro, sem servidor.
 
 ## Como os dados funcionam
 
@@ -44,7 +44,7 @@ A prévia do link (`img/og.png`) e o ícone do iOS (`apple-touch-icon.png`) são
 - Especificação: [docs/superpowers/specs/2026-12-10-de-cabeca-design.md](docs/superpowers/specs/2026-12-10-de-cabeca-design.md)
 - Plano de implementação: [docs/superpowers/plans/2026-12-10-de-cabeca.md](docs/superpowers/plans/2026-12-10-de-cabeca.md)
 - Base de carreiras: [especificação](docs/superpowers/specs/2026-12-23-base-de-carreiras-design.md) e [plano](docs/superpowers/plans/2026-12-23-base-de-carreiras.md)
-- Companheiros: [desafio diário](docs/superpowers/specs/2026-12-24-companheiros-design.md), [desafio criado](docs/superpowers/specs/2026-12-24-criar-desafio-design.md), [escudos e apelidos](docs/superpowers/specs/2026-12-24-visual-companheiros-design.md), [fotos](docs/superpowers/specs/2026-12-24-fotos-companheiros-design.md) e [plano](docs/superpowers/plans/2026-12-24-companheiros.md)
+- Companheiros: [desafio diário](docs/superpowers/specs/2026-12-24-companheiros-design.md), [desafio criado](docs/superpowers/specs/2026-12-24-criar-desafio-design.md), [escudos e apelidos](docs/superpowers/specs/2026-12-24-visual-companheiros-design.md), [fotos](docs/superpowers/specs/2026-12-24-fotos-companheiros-design.md), [marcas nos chutes e ingresso](docs/superpowers/specs/2026-12-24-palpites-e-ingresso-design.md) e [plano](docs/superpowers/plans/2026-12-24-companheiros.md)
 - Operação dos robôs: [docs/OPERACAO.md](docs/OPERACAO.md)
 
 ## Créditos e licenças

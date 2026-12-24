@@ -20,3 +20,6 @@ export function textoCompartilhar(resultado, clube, endereco = ENDERECO) {
     linkDoDesafio(resultado, endereco),
   ].join('\n');
 }
+
+/** Nome do PNG: de-cabeca-escalacoes-CAM-2016-2018.png */
+export const nomeDoArquivo = ({ sigla, de, ate }) => `de-cabeca-escalacoes-${sigla}-${de}-${ate}.png`;

@@ -162,10 +162,12 @@ async function criarEJogar(browser, url) {
       assert.deepEqual(await pistas(page), montadas, 'todas de uma vez');
       assert.equal(await texto(page, '#pular'), 'Ver os clubes');
       for (const quem of ['bruno', 'modri', 'kroos']) await chutar(page, quem);
-      assert.equal(await texto(page, '#recado'), 'Toni Kroos não é ele. 3 chutes até agora.');
+      await page.locator('#recado', { hasText: 'Toni Kroos não é ele: nunca jogou com nenhum deles. 3 chutes até agora.' }).waitFor();
+      assert.match(await texto(page, '.palpite >> nth=2'), /Bruno Fernandes[\s\S]*Bate com 1 de 3/, 'com tudo aberto, todas as pistas contam');
       await chutar(page, 'casemiro');
       assert.match(await texto(page, '#como-foi'), /acertou no 4º chute/);
-      assert.match(await texto(page, '#texto-compartilhar'), /desafio de um amigo\nAcertei no 4º chute 🟥🟥🟥🟩\nhttps/);
+      assert.match(await texto(page, '.ingresso'), /Desafio de um amigo[\s\S]*Acertei no\s+4º chute[\s\S]*Pistas\s+3\s+Chutes\s+4/i);
+      assert.match(decodeURIComponent(await page.locator('#whatsapp').getAttribute('href')), /desafio de um amigo\nAcertei no 4º chute 🟥🟥🟥🟩\nhttps/);
     }
     assert.equal(await texto(page, 'h1'), 'ERA O CASEMIRO!');
     assert.match(umaLinha(await texto(page, '#pistas')), /São Paulo · 2011 e 2012/);

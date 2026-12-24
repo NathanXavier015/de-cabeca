@@ -3,10 +3,11 @@ import { criarBusca } from './busca.js';
 import { escreverCodigo, lerCodigo } from './codigo.js';
 import { textoCompartilhar } from './compartilhar.js';
 import { montarDesafio } from './criacao.js';
-import { carregarCredito, carregarDia, carregarEscudos, carregarFotos, carregarIndice, carregarNomes, carregarTimes } from './dados.js';
+import { carregarCarreiras, carregarCredito, carregarDia, carregarEscudos, carregarFotos, carregarIndice, carregarNomes, carregarTimes } from './dados.js';
 import { dataPorExtenso, hojeEmBrasilia, somarDias } from './dias.js';
 import { criarFotos } from './fotos.js';
 import { CHAVE_DOS_CRIADOS, criarHistorico, resumir } from './historico.js';
+import { criarAvaliador } from './palpite.js';
 import { criarPartida } from './partida.js';
 import { comApelidos, criarEscudos } from './pessoa.js';
 import { escreverRota, lerRota } from './rota.js';
@@ -24,6 +25,7 @@ const avisoNovo = document.getElementById('aviso-novo');
 const historico = criarHistorico();
 const historicoDosCriados = criarHistorico(undefined, CHAVE_DOS_CRIADOS);
 const base = Promise.all([carregarIndice(), carregarNomes(), carregarEscudos(), carregarFotos()]);
+const avaliar = criarAvaliador({ carreiras: () => carregarCarreiras(), times: (ids) => carregarTimes(ids) });
 base.catch(() => {}); // o erro aparece em abrir()
 
 let hoje = hojeEmBrasilia();
@@ -38,25 +40,28 @@ function telaDoDia({ desafio, data, primeiro }) {
   const trocado = antigo !== null && antigo.resposta !== desafio.resposta.id;
   const terminado = antigo?.resultado ? antigo : null;
 
-  function fim(resultado, focar) {
+  function fim(resultado, lances, focar) {
     const anterior = somarDias(data, -1);
+    const resumo = resumir(historico.todos(), hoje);
     montarFim(tela, {
-      olho, desafio, resultado, escudos, fotos, modo: 'uma', focar,
+      olho, desafio, resultado, lances, pessoa: busca.pessoa, escudos, fotos, avaliar, modo: 'uma', focar, resumo,
+      selo: dataPorExtenso(data),
+      canhoto: [['Desafio', `nº ${desafio.n}`], ['Chutes', `${resultado.chutes}`], ...(resumo.sequencia ? [['Sequência', `${resumo.sequencia}`]] : [])],
+      arquivo: `de-cabeca-companheiros-${desafio.n}.png`,
       trocado: trocado && terminado !== null,
-      resumo: resumir(historico.todos(), hoje),
-      texto: textoCompartilhar({ n: desafio.n, data, total: desafio.pistas.length, resultado }),
+      texto: (sinais) => textoCompartilhar({ n: desafio.n, data, total: desafio.pistas.length, resultado, sinais }),
       ligacoes: [
         ...(anterior >= primeiro ? [{ href: escreverRota({ tela: 'dia', data: anterior }), texto: data === hoje ? 'Jogar o de ontem' : 'Jogar o dia anterior' }] : []),
         { href: '#anteriores', texto: 'Todos os anteriores' },
       ],
     });
   }
-  if (terminado) return fim(terminado.resultado, false);
+  if (terminado) return fim(terminado.resultado, trocado ? [] : terminado.lances, false);
 
   const noDia = data === hoje;
   const partida = criarPartida(desafio, trocado ? [] : antigo?.lances);
   const guardar = () => historico.guardar(data, { resposta: desafio.resposta.id, lances: partida.lances(), resultado: partida.resultado(), noDia });
-  montarPartida(tela, { olho, desafio, partida, busca, escudos, fotos, aoMudar: guardar, aoTerminar: () => fim(partida.resultado(), true) });
+  montarPartida(tela, { olho, desafio, partida, busca, escudos, fotos, avaliar, aoMudar: guardar, aoTerminar: () => fim(partida.resultado(), partida.lances(), true) });
 }
 
 // Desafio que um amigo montou: fica guardado à parte, sem mexer na sequência do diário.
@@ -64,15 +69,16 @@ function telaDoCriado(desafio, codigo) {
   const olho = 'Desafio de um amigo';
   const { modo } = desafio;
   const fim = (resultado, focar) => montarFim(tela, {
-    olho, desafio, resultado, escudos, fotos, modo, focar, trocado: false, resumo: null,
-    texto: textoCompartilhar({ codigo, modo, total: desafio.pistas.length, resultado }),
+    olho, desafio, resultado, lances: partida.lances(), pessoa: busca.pessoa, escudos, fotos, avaliar, modo, focar, trocado: false, resumo: null,
+    selo: olho, canhoto: [['Pistas', `${desafio.pistas.length}`], ['Chutes', `${resultado.chutes}`]], arquivo: 'de-cabeca-companheiros-desafio.png',
+    texto: (sinais) => textoCompartilhar({ codigo, modo, total: desafio.pistas.length, resultado, sinais }),
     ligacoes: [{ href: 'criar.html', texto: 'Criar o meu desafio' }, { href: escreverRota({ tela: 'dia', data: hoje }), texto: 'Jogar o desafio de hoje' }],
   });
   const antigo = historicoDosCriados.ler(codigo);
   const partida = criarPartida(desafio, antigo?.lances, modo);
   if (partida.encerrada()) return fim(partida.resultado(), false);
   montarPartida(tela, {
-    olho, desafio, partida, busca, escudos, fotos,
+    olho, desafio, partida, busca, escudos, fotos, avaliar,
     aoMudar: () => historicoDosCriados.guardar(codigo, { resposta: desafio.resposta.id, lances: partida.lances(), resultado: partida.resultado(), noDia: false }),
     aoTerminar: () => fim(partida.resultado(), true),
   });

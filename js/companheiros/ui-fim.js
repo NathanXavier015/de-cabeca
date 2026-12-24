@@ -1,6 +1,16 @@
-// Fim da partida: quem era, de onde vem cada pista, sequência e compartilhar.
-import { criarRecado, escapar } from '../comum/tela.js';
+// Fim da partida: quem era, de onde vem cada pista, o ingresso para compartilhar, os chutes e o histórico.
+import { icone } from '../comum/icones.js';
+import { escapar } from '../comum/tela.js';
+import { acoesDoResultado, ingresso, ligarResultado } from '../comum/ui-resultado.js';
+import { casas, partesDaManchete, sinaisDosLances } from './compartilhar.js';
+import { avaliarLances, notaDe } from './palpite.js';
 import { enderecoNaWikipedia, nomeComLink, nomeInteiro } from './pessoa.js';
+import { listaDeChutes } from './ui-palpites.js';
+
+const CASAS = {
+  erro: ['errado', 'errou'], quase: ['errado', 'bom palpite, mas errou'], pulo: ['pulo', 'pulou'],
+  acerto: ['certo', 'acertou'], ajuda: ['ajuda', 'acertou com ajuda dos clubes'], vazia: [null, 'não precisou'],
+};
 
 const jogos = (p) => (p.jogos ? `${p.exato ? '' : '~'}${p.jogos} ${p.jogos === 1 ? 'jogo' : 'jogos'}` : '');
 
@@ -8,6 +18,18 @@ function comoFoi({ acertou, pista, ajuda, chutes }, modo) {
   if (!acertou) return 'Não foi dessa vez.';
   if (modo === 'todas') return `Você acertou no ${chutes}º chute${ajuda ? ', com ajuda dos clubes' : ''}.`;
   return ajuda ? 'Você acertou na última chance, com ajuda dos clubes.' : `Você acertou na ${pista}ª pista.`;
+}
+
+const casa = (tipo, k, rotulo) => `<li class="casa" data-tipo="${tipo}" style="--k: ${k}">${CASAS[tipo][0] ? icone(CASAS[tipo][0]) : `<span aria-hidden="true">${k + 1}</span>`}<span class="so-leitor">${rotulo} ${k + 1}: ${CASAS[tipo][1]}.</span></li>`;
+
+function ingressoDaPartida({ selo, canhoto, resultado, total, modo, sinais }) {
+  const [comeco, destaque] = partesDaManchete(resultado, modo);
+  const lista = casas(resultado, total, modo, sinais);
+  return ingresso({
+    jogo: 'Companheiros', selo, canhoto,
+    corpo: `<p class="manchete">${comeco ? `${comeco} ` : ''}<b>${destaque}</b></p>
+      ${lista.length ? `<ol class="casas">${lista.map((tipo, k) => casa(tipo, k, modo === 'todas' ? 'Chute' : k < total ? 'Pista' : 'Última chance,')).join('')}</ol>` : ''}`,
+  });
 }
 
 function estatisticas({ sequencia, melhor, porPista, ajuda, erros }, resultado) {
@@ -28,11 +50,17 @@ function estatisticas({ sequencia, melhor, porPista, ajuda, erros }, resultado) 
 /**
  * Monta o fim dentro de `raiz` (substitui o conteúdo).
  * @param {HTMLElement} raiz
- * @param {{ olho: string, desafio: Object, resultado: Object, escudos: Object, fotos: Object, modo: 'uma'|'todas', resumo: Object|null, trocado: boolean, texto: string,
- *   ligacoes: { href: string, texto: string }[], focar: boolean }} o  resumo null = não conta para a sequência (desafio criado)
+ * @param {{ olho: string, desafio: Object, resultado: Object, lances: (string|null)[], pessoa: (id: string) => Object|null, escudos: Object, fotos: Object, avaliar: Function,
+ *   modo: 'uma'|'todas', resumo: Object|null, trocado: boolean, selo: string, canhoto: [string, string][], arquivo: string, texto: (sinais: string[]) => string,
+ *   ligacoes: { href: string, texto: string }[], focar: boolean }} o
+ *   resumo null = não conta para a sequência (desafio criado); lances vazio = eram de outro desafio (trocado); arquivo: nome do PNG
  */
-export function montarFim(raiz, { olho, desafio, resultado, escudos, fotos, modo, resumo, trocado, texto, ligacoes, focar }) {
+export function montarFim(raiz, { olho, desafio, resultado, lances, pessoa, escudos, fotos, avaliar, modo, resumo, trocado, selo, canhoto, arquivo, texto, ligacoes, focar }) {
   const { resposta, pistas } = desafio;
+  const total = pistas.length;
+  let marcas = new Map();
+  const sinais = () => (lances.length ? sinaisDosLances(lances, new Map([...marcas].map(([id, m]) => [id, notaDe(m)])), modo) : []);
+  const oIngresso = () => ingressoDaPartida({ selo, canhoto, resultado, total, modo, sinais: sinais() });
   raiz.innerHTML = `
     <p class="olho">${escapar(olho)}</p>
     <div class="revelado">${fotos.tem(resposta) ? fotos.quadro(resposta, { largura: 330, amplia: true }) : ''}<div>
@@ -48,44 +76,29 @@ export function montarFim(raiz, { olho, desafio, resultado, escudos, fotos, modo
         <span class="juntos">${jogos(p)}</span></li>`).join('')}
     </ol>
     ${pistas.some((p) => p.jogos && !p.exato) ? '<p class="nota">Jogos em que os dois estiveram no mesmo time. O ~ marca <a href="sobre.html#jogos">estimativa</a>. Os nomes levam à Wikipédia.</p>' : '<p class="nota">Jogos em que os dois entraram em campo pelo mesmo time. Os nomes levam à Wikipédia.</p>'}
-    <h2>Compartilhe</h2>
-    <div class="share">
-      <div id="caixa-texto"><pre id="texto-compartilhar">${escapar(texto)}</pre></div>
-      <div class="acoes"><button type="button" id="copiar" class="btn primary"></button><p id="copiado" class="copiado" aria-live="polite"></p></div>
+    <h2>Mostre para os amigos</h2>
+    <div class="resultado${focar ? ' agora' : ''}">
+      <div id="ingresso">${oIngresso()}</div>
+      <div class="ao-lado"><p class="muted">O ingresso conta como você foi, sem entregar a resposta.</p>${acoesDoResultado()}</div>
     </div>
+    ${lances.some((id) => id && id !== resposta.id) ? '<section id="chutes" class="chutes" aria-label="Seus chutes"></section>' : ''}
     ${resumo ? estatisticas(resumo, resultado) : ''}
     <p class="ligacoes">${ligacoes.map((l) => `<a class="btn" href="${escapar(l.href)}">${escapar(l.texto)}</a>`).join('')}</p>`;
   const $ = (seletor) => raiz.querySelector(seletor);
-  ligarCompartilhar({ botao: $('#copiar'), caixa: $('#caixa-texto'), avisar: criarRecado($('#copiado')), texto, rotulo: 'resultado' });
-  if (focar) $('#titulo').focus({ preventScroll: true });
-}
-
-/** Botão que abre o "compartilhar" do celular, ou copia; se o navegador não deixar, mostra o texto para copiar à mão. */
-export function ligarCompartilhar({ botao, caixa, avisar, texto, rotulo, celular: podeAbrir = true }) {
-  const celular = podeAbrir && matchMedia('(pointer: coarse)').matches && typeof navigator.share === 'function';
-  botao.textContent = celular ? 'Compartilhar' : `Copiar ${rotulo}`;
-  botao.addEventListener('click', async () => {
-    if (celular) {
-      try {
-        return await navigator.share({ text: texto });
-      } catch (e) {
-        if (e?.name === 'AbortError') return; // a pessoa fechou
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(texto);
-      avisar('Copiado! É só colar.');
-    } catch {
-      const area = document.createElement('textarea');
-      area.className = 'texto-copiar';
-      area.readOnly = true;
-      area.rows = texto.split('\n').length + 1;
-      area.value = texto;
-      area.setAttribute('aria-label', 'Texto para copiar');
-      caixa.replaceChildren(area);
-      area.focus();
-      area.select();
-      avisar('Selecionado: copie o texto.');
-    }
+  const envio = ligarResultado(raiz, {
+    texto: () => texto(sinais()), titulo: 'De Cabeça · Companheiros',
+    desenho: { carregar: () => import('./imagem.js'), arquivo: () => arquivo, dados: () => ({ selo, canhoto, partes: partesDaManchete(resultado, modo), casas: casas(resultado, total, modo, sinais()) }) },
   });
+  const [chutes, lugarDoIngresso] = [$('#chutes'), $('#ingresso')];
+  const desenharChutes = () => { chutes.innerHTML = listaDeChutes({ lances, desafio, marcas, pessoa: (id) => (id === resposta.id ? resposta : pessoa(id) ?? { id, nome: 'Alguém' }), foto: (p) => fotos.quadro(p), escudos }); };
+  if (chutes) {
+    desenharChutes();
+    avaliarLances({ lances, desafio, modo }, avaliar).then((prontas) => {
+      marcas = prontas;
+      desenharChutes();
+      lugarDoIngresso.innerHTML = oIngresso();
+      envio.atualizar();
+    });
+  }
+  if (focar) $('#titulo').focus({ preventScroll: true });
 }

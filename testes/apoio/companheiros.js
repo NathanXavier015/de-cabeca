@@ -62,7 +62,7 @@ export const COM_ESCUDO = ['Q101', 'Q102', 'Q103', 'Q104'];
 /** Pepe (Q6) não tem foto; a do Oscar (Q14) cita o misterioso, e a do Zidane Iqbal vem no arquivo do time. */
 export const fotosDeTeste = () => ({
   Q1: '11Casemiro_2022.jpg', Q2: '22Bruno.jpg', Q5: '55Martial.jpg', Q8: '88Danilo.jpg', Q11: 'aaPaulinho_1.jpg', Q12: 'bbPaulinho_2.jpg|200',
-  Q13: '13Quaresma.jpg|300', Q14: '14Oscar_and_Casemiro.jpg', Q15: '15Nao_abre.jpg',
+  Q9: '99Marcelo_and_Casemiro.jpg', Q13: '13Quaresma.jpg|300', Q14: '14Oscar_and_Casemiro.jpg', Q15: '15Nao_abre.jpg',
 });
 export const carreirasDeTeste = () => {
   const c = {};

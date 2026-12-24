@@ -14,15 +14,23 @@ async function fimDeJogo(browser, url) {
   page.once('dialog', (d) => d.accept());
   await page.locator('#desistir').click();
   await page.locator('#tela-fim:not([hidden])').waitFor();
-  assert.deepEqual([await page.locator('#placar-final').innerText(), await page.locator('#percentual').innerText(), await page.locator('#motivo').innerText()], ['12 / 33', '36%', 'Você desistiu']);
+  assert.deepEqual([await page.locator('#placar-final').innerText(), await page.locator('#percentual').innerText(), await page.locator('#motivo').textContent()], ['12 / 33', '36%', 'Você desistiu']);
   assert.equal(await page.locator('#grafico-temporadas .coluna').count(), 3);
   assert.equal(await page.locator('#esquecidos li').count(), 6);
   assert.match(await page.locator('#esquecidos li').first().innerText(), /Leonardo Silva.*13\.500 min/s);
   assert.equal(await page.locator('#gabarito .vaga.errou').count(), 21);
   assert.equal(await page.locator('#gabarito .vaga.acertou').count(), 12);
   assert.equal(await page.locator('#recorde').innerText(), 'Primeiro recorde neste período.');
+  const ingresso = page.locator('.ingresso');
+  assert.match(await ingresso.innerText(), /Escalações[\s\S]*Atlético-MG\s+2016–2018[\s\S]*12 \/ 33[\s\S]*Acerto\s+36%\s+Tempo\s+\d:\d\d/i);
+  assert.deepEqual(await ingresso.locator('.temporadas li').evaluateAll((l) => l.map((e) => [e.getAttribute('aria-label'), e.querySelectorAll('i').length, e.querySelectorAll('i.ok').length])),
+    [['2016: 4 de 11', 11, 4], ['2017: 5 de 11', 11, 5], ['2018: 3 de 11', 11, 3]]);
+  assert.ok(await page.evaluate(() => document.querySelector('.ingresso').getBoundingClientRect().bottom + scrollY < innerHeight), 'o resultado e os botões aparecem sem rolar');
   await page.locator('#copiar').click();
-  assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^De Cabeça · Escalações\nAtlético-MG 2016–2018 · 12\/33 \(36%\)/);
+  await page.locator('#copiado', { hasText: 'Copiado' }).waitFor();
+  const copiado = await page.evaluate(() => navigator.clipboard.readText());
+  assert.match(copiado, /^De Cabeça · Escalações\nAtlético-MG 2016–2018 · 12\/33 \(36%\)/);
+  assert.equal(await page.locator('#whatsapp').getAttribute('href'), `https://wa.me/?text=${encodeURIComponent(copiado)}`);
   await page.locator('#jogar-de-novo').click();
   await page.locator('#tela-partida:not([hidden])').waitFor();
   assert.equal(await page.locator('#placar').innerText(), '0 / 33');
@@ -48,7 +56,7 @@ async function semCopiarNemGuardar(browser, url) {
   await page.locator('#tela-fim:not([hidden])').waitFor();
   assert.equal(await page.locator('#recorde').innerText(), '');
   await page.locator('#copiar').click();
-  const caixa = page.locator('textarea#texto-compartilhar');
+  const caixa = page.locator('textarea.texto-copiar');
   await caixa.waitFor();
   assert.match(await caixa.inputValue(), /^De Cabeça · Escalações\nAtlético-MG 2016–2018 · 0\/33 \(0%\)/);
   assert.ok(await caixa.evaluate((el) => el === document.activeElement && el.selectionEnd - el.selectionStart === el.value.length));

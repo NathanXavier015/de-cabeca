@@ -1,21 +1,9 @@
 // Imagem de resumo da partida (Canvas 2D), nos formatos story e post: marca, escudo, clube e período,
 // placar, percentual e tempo, gráfico de acertos por temporada, destaques e endereço do site.
-// Roda no navegador; FORMATOS, linhasDoResumo e nomeDoArquivo também rodam no Node (testes).
-import { ENDERECO, clubePorSigla } from '../config.js';
+// Roda no navegador; linhasDoResumo também roda no Node (testes).
+import { clubePorSigla } from '../config.js';
+import { carregarFontes, COR, CORPO, escrever, fonte, FORMATOS, fundo, marca, retangulo, rodape, titulo } from '../comum/desenho.js';
 import { formatarTempo } from '../comum/formato.js';
-
-export const FORMATOS = { story: { w: 1080, h: 1920 }, post: { w: 1080, h: 1350 } };
-
-// Mesmas cores da imagem do Maiores do Brasil (gramado em degradê, texto quase branco).
-const COR = {
-  topo: '#0E7A46', meio: '#0A6B3C', fundo: '#04351F',
-  texto: '#F4F8F3', suave: 'rgba(244,248,243,.74)', fraco: 'rgba(244,248,243,.5)',
-  linha: 'rgba(255,255,255,.08)', painel: 'rgba(2,30,17,.42)', trilho: 'rgba(255,255,255,.07)',
-  verde: '#8FE8B2', ruim: '#FF9C91', disco: '#FBFCFA',
-};
-const COND = '"Barlow Condensed", "Arial Narrow", sans-serif';
-const CORPO = '"Barlow", system-ui, sans-serif';
-const fonte = (peso, tam, familia = COND) => `${peso} ${tam}px ${familia}`;
 
 // Medidas de cada formato. O gráfico fica com a altura que sobra entre o placar e os destaques.
 const LAYOUTS = {
@@ -38,17 +26,6 @@ export function linhasDoResumo(analise, clube) {
   return linhas;
 }
 
-/** Nome do PNG: de-cabeca-escalacoes-CAM-2016-2018.png */
-export const nomeDoArquivo = ({ sigla, de, ate }) => `de-cabeca-escalacoes-${sigla}-${de}-${ate}.png`;
-
-async function carregarFontes() {
-  if (typeof document === 'undefined' || !document.fonts?.load) return;
-  await Promise.allSettled([
-    document.fonts.load(fonte(800, 100)), document.fonts.load(fonte(700, 100)),
-    document.fonts.load(fonte(500, 40, CORPO)), document.fonts.load(fonte(700, 40, CORPO)),
-  ]);
-}
-
 // Escudo do clube (img/escudos/); null se não houver ou falhar, e aí a imagem segue sem ele.
 const escudos = new Map();
 function carregarEscudo(sigla) {
@@ -63,60 +40,6 @@ function carregarEscudo(sigla) {
     }));
   }
   return escudos.get(arquivo);
-}
-
-// Texto que cabe em `largura`: diminui a fonte até `min`; se ainda não couber, corta com reticências.
-function escrever(ctx, texto, x, y, { largura = Infinity, peso = 700, max = 40, min = 24, familia = COND, cor = COR.texto, alinhar = 'left' } = {}) {
-  let tam = max;
-  ctx.font = fonte(peso, tam, familia);
-  while (tam > min && ctx.measureText(texto).width > largura) ctx.font = fonte(peso, --tam, familia);
-  let t = texto;
-  if (ctx.measureText(t).width > largura) {
-    while (t.length > 1 && ctx.measureText(`${t}…`).width > largura) t = t.slice(0, -1);
-    t = `${t.trimEnd()}…`;
-  }
-  ctx.fillStyle = cor;
-  ctx.textAlign = alinhar;
-  ctx.textBaseline = 'alphabetic';
-  ctx.fillText(t, x, y);
-  return tam;
-}
-
-function retangulo(ctx, x, y, w, h, r) {
-  ctx.beginPath();
-  if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
-  else ctx.rect(x, y, w, h);
-}
-
-// Degradê do gramado, faixas de grama cortada e a moldura do campo.
-function fundo(ctx, w, h) {
-  const g = ctx.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, COR.topo);
-  g.addColorStop(0.45, COR.meio);
-  g.addColorStop(1, COR.fundo);
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = 'rgba(255,255,255,.022)';
-  for (let y = 0; y < h; y += 240) ctx.fillRect(0, y, w, 120);
-  ctx.strokeStyle = COR.linha;
-  ctx.lineWidth = 4;
-  ctx.strokeRect(34, 34, w - 68, h - 68);
-}
-
-// "DE CABEÇA · ESCALAÇÕES", espaçado, com "Escalações" em verde-claro.
-function marca(ctx, w, y, tam) {
-  ctx.save();
-  if ('letterSpacing' in ctx) ctx.letterSpacing = `${Math.round(tam * 0.16)}px`;
-  ctx.font = fonte(700, tam);
-  const a = 'DE CABEÇA · ';
-  const b = 'ESCALAÇÕES';
-  const x = (w - ctx.measureText(a + b).width) / 2;
-  ctx.textAlign = 'left';
-  ctx.fillStyle = COR.texto;
-  ctx.fillText(a, x, y);
-  ctx.fillStyle = COR.verde;
-  ctx.fillText(b, x + ctx.measureText(a).width, y);
-  ctx.restore();
 }
 
 function escudo(ctx, img, cx, cy, r) {
@@ -156,13 +79,6 @@ function placar(ctx, acertos, total, cx, y, tam) {
   ctx.font = fonte(800, tamB);
   ctx.fillStyle = COR.suave;
   ctx.fillText(b, x + la + 8, y);
-}
-
-function titulo(ctx, texto, x, y, tam) {
-  ctx.save();
-  if ('letterSpacing' in ctx) ctx.letterSpacing = '4px';
-  escrever(ctx, texto, x, y, { peso: 700, max: tam, min: tam, cor: COR.verde });
-  ctx.restore();
 }
 
 // Gráfico de colunas: uma por temporada, com acertos em cima e o ano embaixo. Mais temporadas, colunas mais finas.
@@ -234,24 +150,13 @@ function destaques(ctx, linhas, x, y, w, layout) {
   });
 }
 
-function rodape(ctx, w, y, m) {
-  ctx.font = fonte(500, 30, CORPO);
-  const a = 'Jogue em ';
-  const la = ctx.measureText(a).width;
-  ctx.font = fonte(700, 32, CORPO);
-  const lb = ctx.measureText(ENDERECO).width;
-  const x = Math.max(m, (w - la - lb) / 2);
-  escrever(ctx, a, x, y, { peso: 500, familia: CORPO, max: 30, min: 30, cor: COR.suave });
-  escrever(ctx, ENDERECO, x + la, y, { peso: 700, familia: CORPO, max: 32, min: 22, cor: COR.verde, largura: w - 2 * m - la });
-}
-
 /**
  * Desenha a imagem de resumo em `canvas` (redimensiona para o formato).
  * @param {HTMLCanvasElement} canvas
  * @param {'story'|'post'} formato
  * @param {{ resultado: Object, analise: Object, clube: Object }} dados
  */
-export async function desenharResumo(canvas, formato, { resultado, analise, clube }) {
+export async function desenhar(canvas, formato, { resultado, analise, clube }) {
   const chave = Object.hasOwn(FORMATOS, formato) ? formato : 'story';
   const { w, h } = FORMATOS[chave];
   const layout = LAYOUTS[chave];
@@ -262,7 +167,7 @@ export async function desenharResumo(canvas, formato, { resultado, analise, club
   const ctx = canvas.getContext('2d');
   const { m } = layout;
   fundo(ctx, w, h);
-  marca(ctx, w, layout.marca, layout.marca2);
+  marca(ctx, w, layout.marca, layout.marca2, 'Escalações');
   escudo(ctx, img, w / 2, layout.cyEscudo, layout.raio);
   escrever(ctx, `${clube.nome} ${periodoDe(resultado)}`.toUpperCase(), w / 2, layout.yNome,
     { peso: 800, max: layout.nome, min: 36, largura: w - 2 * m, alinhar: 'center' });
@@ -279,17 +184,4 @@ export async function desenharResumo(canvas, formato, { resultado, analise, club
   grafico(ctx, analise.porTemporada, m, layout.topoGrafico, w - 2 * m, fimGrafico - layout.topoGrafico, layout);
   if (linhas.length) destaques(ctx, linhas, m, yLinhas, w - 2 * m, layout);
   rodape(ctx, w, yRodape, m);
-}
-
-/** Gera o PNG do resumo no formato pedido, já com o nome de arquivo. */
-export async function gerarArquivo(formato, dados) {
-  const canvas = document.createElement('canvas');
-  await desenharResumo(canvas, formato, dados);
-  return arquivoDoCanvas(canvas, dados);
-}
-
-/** PNG de um canvas já desenhado (o diálogo usa o da prévia, sem desenhar duas vezes). */
-export async function arquivoDoCanvas(canvas, { resultado, clube }) {
-  const blob = await new Promise((ok, falha) => canvas.toBlob((b) => (b ? ok(b) : falha(new Error('canvas vazio'))), 'image/png'));
-  return new File([blob], nomeDoArquivo({ sigla: clube.sigla, de: resultado.de, ate: resultado.ate }), { type: 'image/png' });
 }

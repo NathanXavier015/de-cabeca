@@ -62,7 +62,7 @@ async function compartilharImagem(browser, url) {
   await page.addInitScript(() => {
     window.__compartilhado = null;
     navigator.canShare = (d) => Array.isArray(d?.files) && d.files.length > 0;
-    navigator.share = async (d) => { window.__compartilhado = { nome: d.files[0].name, tipo: d.files[0].type, tamanho: d.files[0].size }; };
+    navigator.share = async (d) => { window.__compartilhado = { nome: d.files[0].name, tipo: d.files[0].type, tamanho: d.files[0].size, texto: d.text }; };
   });
   await page.goto(`${base(url)}escalacoes/#clube=CAM&de=2016&ate=2018`);
   await page.locator('#jogar:not([disabled])').click();
@@ -79,6 +79,7 @@ async function compartilharImagem(browser, url) {
   assert.equal(enviado.nome, 'de-cabeca-escalacoes-CAM-2016-2018.png');
   assert.equal(enviado.tipo, 'image/png');
   assert.ok(enviado.tamanho > 10_000);
+  assert.match(enviado.texto, /escalacoes\/#clube=CAM&de=2016&ate=2018$/, 'o link vai junto');
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 390));
   assert.deepEqual(erros, []);
   await contexto.close();
