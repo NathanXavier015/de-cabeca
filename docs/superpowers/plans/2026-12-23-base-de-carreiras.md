@@ -4,7 +4,7 @@
 
 **Goal:** Publicar em `dados/carreiras/` a pool de jogadores conhecidos e quem jogou com quem, com um robô mensal que a mantém.
 
-**Architecture:** `robo/atualizar-carreiras.js` coleta (Wikidata, dumps da Wikimedia, ESPN), transforma com módulos puros em `robo/carreiras/` e só grava no fim, se tudo deu certo. A regra "foram companheiros" mora em `js/comum/companheiros.js`, usada pelo robô e pelo site.
+**Architecture:** `robo/atualizar-carreiras.js` coleta (dumps da Wikimedia, Wikidata, ESPN), transforma com módulos puros em `robo/carreiras/` e só grava no fim, se tudo deu certo. A regra "foram companheiros" mora em `js/comum/companheiros.js`, usada pelo robô e pelo site.
 
 **Tech Stack:** Node 22 (`fetch`, `zlib`, `node:test`), `bzip2` do sistema, GitHub Actions.
 
@@ -93,3 +93,12 @@ espn/<liga>.json { [temporada]: { [idTime]: { n: nome, j: { [idAtleta]: jogos } 
 - [ ] Rodar de verdade. Fatos conferidos em `carreiras-dados.test.js`: Ronaldinho com Victor e Marcos Rocha no Atlético-MG e com Gilberto Silva na seleção; não com Busquets, Piqué ou Riquelme no Barcelona; Coutinho e Ibrahimović não na Inter; Aubameyang e Ronaldinho não no Milan.
 - [ ] Comparar com as escalações reais dos 13 clubes do Escalações. Meta: 95% dos pares na mesma temporada.
 - [ ] Workflow mensal, documentação, commit e push.
+
+### Task 8: Ficha da Wikipédia como fonte das passagens (acrescentada durante a execução)
+
+A comparação da Task 7 mostrou que o Wikidata não tem muitas passagens recentes do futebol brasileiro (201 de 325 presenças reais no Flamengo desde 2015). A ficha do artigo tem.
+
+**Files:** `robo/carreiras/ficha.js` (lê a ficha e escolhe a fonte), `robo/carreiras/fichas.js` (coleta e troca títulos por ids), `robo/carreiras/dump.js` (blocos vizinhos num pedido só, extração na hora), `robo/carreiras/conferencia.js` (`somarEscalacoes`).
+
+- [ ] Testes: campos numerados e listas com `<br>`; modelo `{{Futebol X}}`; empréstimo; time B, base e feminino ficam de fora; brasileiro usa a ficha em português; escalações reais mandam nos 13 clubes; nome usual dos times sem repetição.
+- [ ] Refazer a comparação primeiro sem usar as escalações como prova, para medir a regra geral.
