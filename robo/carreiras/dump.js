@@ -177,20 +177,14 @@ export function criarDump({ wiki, pasta, buscar, esperar }) {
       return new Map([...new Set(titulos)].filter((t) => resultado.has(t)).map((t) => [t, resultado.get(t)]));
     },
 
-    /** título de redirecionamento -> título atual, só dos pedidos que são redirecionamento. */
+    /** título de redirecionamento -> título atual, só dos pedidos que são redirecionamento. Um salto: cadeias a Wikipédia desfaz sozinha. */
     async resolver(titulos) {
-      const atual = new Map([...new Set(titulos)].map((t) => [t, t]));
-      for (let k = 0; k < SALTOS; k++) {
-        const abertos = new Set(k === 0 ? atual.values() : [...atual].filter(([t, d]) => t !== d).map(([, d]) => d));
-        await localizar(abertos);
-        const tituloDoId = new Map([...abertos].filter((t) => achados.has(t)).map((t) => [achados.get(t).id, t]));
-        const troca = new Map();
-        await percorrerRedirecionamentos((id, destino) => { if (tituloDoId.has(id)) troca.set(tituloDoId.get(id), destino); });
-        let mudou = false;
-        for (const [t, d] of atual) if (troca.has(d)) { atual.set(t, troca.get(d)); mudou = true; }
-        if (!mudou || k === 1) break; // cadeia de mais de dois saltos não existe na prática: os robôs da Wikipédia desfazem
-      }
-      return new Map([...atual].filter(([t, d]) => t !== d));
+      const pedidos = new Set(titulos);
+      await localizar(pedidos);
+      const tituloDoId = new Map([...pedidos].filter((t) => achados.has(t)).map((t) => [achados.get(t).id, t]));
+      const atual = new Map();
+      await percorrerRedirecionamentos((id, destino) => { if (tituloDoId.has(id)) atual.set(tituloDoId.get(id), destino); });
+      return new Map([...pedidos].filter((t) => atual.has(t)).map((t) => [t, atual.get(t)]));
     },
 
     /** título de redirecionamento -> destino, para todos os que levam a um dos títulos dados. */

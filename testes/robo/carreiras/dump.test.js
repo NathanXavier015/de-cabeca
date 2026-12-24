@@ -45,7 +45,7 @@ test('página que virou redirecionamento, mesmo em cadeia, traz o texto do desti
 test('resolver: título antigo -> atual; título que não é redirecionamento fica de fora', async () => {
   const { dump } = dumpFalso();
   assert.deepEqual([...await dump.resolver(['Antigo', 'Kaká Leite', 'Prêmio A', "D'Alessandro (velho)"])],
-    [['Antigo', 'Prêmio B'], ['Kaká Leite', 'Kaká'], ["D'Alessandro (velho)", "Andrés D'Alessandro"]]);
+    [['Antigo', 'Meio'], ['Kaká Leite', 'Kaká'], ["D'Alessandro (velho)", "Andrés D'Alessandro"]]);
 });
 test('apontamPara: todos os títulos que levam a um artigo', async () => {
   const { dump } = dumpFalso();
