@@ -42,6 +42,16 @@ test('ninguém volta em menos de um ano, a não ser marcado pelo dono', () => {
     visto.set(id, datas[k]);
   });
 });
+test('todo time das carreiras tem o seu elenco, em arquivo pequeno', () => {
+  const carreiras = Object.entries(ler('carreiras.json'));
+  const arquivos = new Map(readdirSync(new URL('times/', pasta)).map((f) => [f.slice(0, -5), ler(`times/${f}`)]));
+  for (const [id, meus] of carreiras) {
+    assert.ok(nomes.has(id), id);
+    for (const t of meus) assert.ok(arquivos.get(t)?.jogadores[id], `${id} em ${t}`);
+  }
+  assert.ok(carreiras.length > 3500 && arquivos.size > 1000);
+  for (const id of arquivos.keys()) assert.ok(statSync(new URL(`times/${id}.json`, pasta)).size < 90_000, id);
+});
 test('a lista de nomes é leve e distingue todo mundo', () => {
   assert.ok(statSync(new URL('nomes.json', pasta)).size < 500_000);
   const chaves = [...nomes.values()].map(([, nome, nasc, , detalhe]) => `${nome} ${nasc} ${detalhe ?? ''}`);

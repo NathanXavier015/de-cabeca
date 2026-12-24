@@ -57,6 +57,17 @@ test('resposta antiga que saiu da pool continua na lista de chutes', () => {
   rodar(raiz);
   assert.deepEqual(ler(raiz, 'nomes.json').jogadores.at(-1), ['X', 'Jogador X', 1980, [], null]);
 });
+test('grava o elenco de cada time e apaga o de time que sumiu', () => {
+  const raiz = pastaNova();
+  rodar(raiz);
+  assert.equal(ler(raiz, 'times/T1.json').jogadores.F1[0], 'Jogador F1');
+  assert.deepEqual(ler(raiz, 'carreiras.json').F1, ['T1']);
+  const m = mundo();
+  delete m.base.jogadores.F1.p.T1;
+  gravarBase(raiz, m);
+  rodar(raiz);
+  assert.deepEqual(readdirSync(join(raiz, 'dados', 'companheiros', 'times')).sort(), ['S.json', 'T2.json', 'T3.json', 'T4.json', 'T5.json', 'T6.json']);
+});
 test('erro no ajuste: nada é gravado', () => {
   const raiz = pastaNova({ ajustes: 'marcar;2027-01-01;F1;' });
   assert.throws(() => rodar(raiz), /inválida/);
