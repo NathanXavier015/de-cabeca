@@ -1,0 +1,13 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { carregarDia, carregarIndice, carregarNomes } from '../../js/companheiros/dados.js';
+import { embaralhar } from '../../js/companheiros/embaralho.js';
+
+const site = (arquivos) => async (url) => (url in arquivos ? { ok: true, json: async () => arquivos[url] } : { ok: false, status: 404 });
+test('lê o índice, os nomes e o desafio do dia', async () => {
+  const buscar = site({ 'b/indice.json': { primeiro: 'x' }, 'b/nomes.json': { jogadores: [['A']] }, 'b/dias/2027-01-05.json': { d: embaralhar({ n: 36 }) } });
+  assert.deepEqual(await carregarIndice(buscar, 'b/'), { primeiro: 'x' });
+  assert.deepEqual(await carregarNomes(buscar, 'b/'), [['A']]);
+  assert.deepEqual(await carregarDia('2027-01-05', buscar, 'b/'), { n: 36 });
+  await assert.rejects(carregarDia('2027-01-06', buscar, 'b/'), /dados indisponíveis/);
+});
