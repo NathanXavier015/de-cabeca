@@ -2,6 +2,8 @@
 import { JOGOS_MINIMOS } from './presenca.js';
 
 const VOTOS_MINIMOS = 3;
+const PARTIDAS_SUFICIENTES = 20;
+const TEMPORADAS_SEM_NUMERO = 2; // sem o número de jogos, quem ficou duas temporadas inteiras quase certamente jogou
 const ELENCO_COMPLETO = 11; // com menos gente em campo que isso, o elenco da ESPN está pela metade e não prova ausência
 
 const palavras = (s) => new Set(s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3));
@@ -60,7 +62,7 @@ export function ligarTimes(elencos, atletas, passagens) {
   const ligados = new Map();
   for (const [chave, urna] of votos) {
     const [primeiro, segundo] = [...urna].sort((a, b) => b[1] - a[1]);
-    if (primeiro && primeiro[1] >= VOTOS_MINIMOS && primeiro[1] > eleitores.get(chave) / 2 && primeiro[1] > (segundo?.[1] ?? 0)) ligados.set(chave, primeiro[0]);
+    if (primeiro && primeiro[1] >= VOTOS_MINIMOS && primeiro[1] > eleitores.get(chave) / 3 && primeiro[1] > (segundo?.[1] ?? 0)) ligados.set(chave, primeiro[0]);
   }
   return ligados;
 }
@@ -84,29 +86,54 @@ export function montarProvas(elencos, atletas, times, provaAusencia = () => true
       jogosDe.set(k, Math.max(jogosDe.get(k) ?? 0, n));
     }
   }
-  return { jogosDe, completos, comFicha };
+  return { jogosDe, completos, comFicha, reais: new Set(), emCampo: new Map() };
+}
+
+/**
+ * Soma às provas as escalações de um clube num ano (as do Escalações, com todas as competições). São a prova mais forte:
+ * dizem quem entrou em campo, então valem também para quem saiu no meio do ano.
+ * @param {{ time: string, ano: number, partidas: { data: string, atletas: string[] }[] }} temporada
+ */
+export function somarEscalacoes(provas, { time, ano, partidas }, atletas) {
+  if (partidas.length < PARTIDAS_SUFICIENTES) return;
+  provas.reais.add(`${time} ${ano}`);
+  const meio = [...partidas].sort((a, b) => (a.data < b.data ? -1 : 1))[Math.floor(partidas.length / 2)].data;
+  for (const { data, atletas: emCampo } of partidas) {
+    for (const idAtleta of emCampo) {
+      const q = atletas.get(idAtleta);
+      if (!q) continue;
+      const k = `${q} ${time} ${ano}`;
+      const v = provas.emCampo.get(k) ?? provas.emCampo.set(k, { jogos: 0, antes: false, depois: false }).get(k);
+      v.jogos++;
+      v[data < meio ? 'antes' : 'depois'] = true;
+    }
+  }
 }
 
 /**
  * Presença conferida: temporada -> peso.
  * @param {Map<number, { peso: number, jogos: number|null, continua: boolean }>} presencas  presencasDoClube(...)
  */
-export function conferir(presencas, jogador, time, { jogosDe, completos, comFicha }) {
-  const jogou = (temporada) => (jogosDe.get(`${jogador} ${time} ${temporada}`) ?? 0) > 0;
-  const confirmadas = [...presencas.keys()].filter(jogou);
+export function conferir(presencas, jogador, time, { jogosDe, completos, comFicha, reais, emCampo }) {
+  const chave = (temporada) => `${jogador} ${time} ${temporada}`;
+  const vistos = (temporada) => (reais.has(`${time} ${temporada}`) ? emCampo.get(chave(temporada))?.jogos ?? 0 : jogosDe.get(chave(temporada)) ?? 0);
+  const temporadas = [...presencas];
+  const totalVisto = temporadas.reduce((soma, [t]) => soma + vistos(t), 0);
+  const ficou = temporadas.filter(([, p]) => p.peso === 2).length >= TEMPORADAS_SEM_NUMERO;
+  const temFicha = comFicha.has(jogador);
   const saida = new Map();
-  for (const [temporada, { peso, jogos, continua }] of presencas) {
-    if (jogos !== null && jogos < JOGOS_MINIMOS) continue;
-    const confirmada = confirmadas.includes(temporada);
-    if (jogos === null && !confirmada) continue;
-    if (peso < 1) {
-      if (confirmadas.length === 0) saida.set(temporada, peso);
-      else if (confirmada) saida.set(temporada, 1);
+  for (const [temporada, { peso, jogos, continua }] of temporadas) {
+    if (Math.max(jogos ?? 0, totalVisto) < JOGOS_MINIMOS && !(jogos === null && ficou)) continue;
+    if (temFicha && reais.has(`${time} ${temporada}`)) {
+      const v = emCampo.get(chave(temporada));
+      if (v) saida.set(temporada, v.antes && v.depois ? 2 : 1);
       continue;
     }
-    // A ESPN omite quem saiu no meio do ano; por isso a ausência só vale para quem seguiu no clube depois.
-    if (!confirmada && continua && comFicha.has(jogador) && completos.has(`${time} ${temporada}`)) continue;
-    saida.set(temporada, peso);
+    const semRegistro = temFicha && completos.has(`${time} ${temporada}`) && vistos(temporada) === 0;
+    if (vistos(temporada) > 0) saida.set(temporada, Math.max(peso, 1));
+    // A ESPN omite quem saiu no meio do ano: para quem não seguiu no clube, a falta no elenco só deixa a dúvida.
+    else if (!semRegistro) saida.set(temporada, peso);
+    else if (peso >= 1 && !continua) saida.set(temporada, peso === 2 ? 0.5 : peso);
   }
   return saida;
 }

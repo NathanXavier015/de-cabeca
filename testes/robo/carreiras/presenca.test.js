@@ -17,20 +17,22 @@ test('europeu: a saída no meio do ano fecha a temporada anterior', () => {
   assert.equal(presenca([p('A', 2003, 2008)]), '2003-2007');
   assert.equal(presenca([p('A', 2003, 2008), p('B', 2008, 2010)]), '2003-2007');
 });
-test('ano civil: troca de clube no mesmo ano deixa o ano parcial', () => {
+test('ano civil: no ano da troca de clube fica a dúvida; passagem de um ano só é certa, mas parcial', () => {
   assert.equal(presenca([p('A', 2012, 2014)], 'ano'), '2012-2014');
-  assert.equal(presenca([p('A', 2012, 2014), p('B', 2014, 2016)], 'ano'), '2012-2013,2014*');
-  assert.equal(presenca([p('B', 2010, 2012), p('A', 2012, 2014)], 'ano'), '2012*,2013-2014');
+  assert.equal(presenca([p('A', 2012, 2014), p('B', 2014, 2016)], 'ano'), '2012-2013,2014?');
+  assert.equal(presenca([p('B', 2010, 2012), p('A', 2012, 2014)], 'ano'), '2012?,2013-2014');
   assert.equal(presenca([p('A', 2012, 2012), p('B', 2012, 2012)], 'ano'), '2012*');
 });
 test('empréstimo tira do clube dono a temporada coberta', () => {
   assert.equal(presenca([p('A', 1999, 2005), p('B', 2003, 2004)]), '1999-2002,2004');
-  assert.equal(presenca([p('A', 2010, 2015), p('B', 2011, 2013)], 'ano'), '2010,2011*,2013*,2014-2015');
-  assert.equal(presenca([p('A', 2010, 2013), p('B', 2011, 2011)]), '2010-2011*,2012');
+  assert.equal(presenca([p('A', 2010, 2015), p('B', 2011, 2013)], 'ano'), '2010,2011?,2013?,2014-2015');
+  assert.equal(presenca([p('A', 2010, 2013), p('B', 2011, 2011)]), '2010-2011?,2012');
 });
 test('quem recebe o empréstimo não perde nada para o clube dono', () => {
   assert.equal(presenca([p('B', 1999, 2005), p('A', 2003, 2004)]), '2003');
   assert.equal(presenca([p('B', 2010, 2015), p('A', 2012, 2012)], 'ano'), '2012');
+  assert.equal(presenca([p('B', 2010, 2012), p('A', 2010, 2012, { emprestimo: true })]), '2010-2011');
+  assert.equal(presenca([p('B', 2010, 2012, { emprestimo: true }), p('A', 2010, 2012)]), '');
 });
 test('venda antes do fim do contrato registrado (Riquelme no Barcelona)', () => {
   assert.equal(presenca([p('A', 2002, 2005), p('B', 2003, 2007)]), '2002');
@@ -43,7 +45,8 @@ test('europeu: um ano só pode ser de qualquer das duas temporadas', () => {
 test('mês conhecido: chegada em janeiro e saída em dezembro contam em parte', () => {
   assert.equal(presenca([p('A', 2008, 2010, { mesIni: 7, mesFim: 12 })]), '2008-2009,2010*');
   assert.equal(presenca([p('A', 2008, 2010, { mesIni: 1, mesFim: 6 })]), '2007*,2008-2009');
-  assert.equal(presenca([p('A', 2012, 2014, { mesFim: 1 })], 'ano'), '2012-2013');
+  assert.equal(presenca([p('A', 2012, 2014, { mesFim: 2 })], 'ano'), '2012-2013');
+  assert.equal(presenca([p('A', 2012, 2014, { mesFim: 7 }), p('B', 2014, 2016)], 'ano'), '2012-2013,2014*');
   assert.equal(presenca([p('A', 2012, 2014, { mesIni: 8, mesFim: 6 })], 'ano'), '2012*,2013,2014*');
 });
 test('sem data de saída: vai até o clube seguinte, até hoje se ainda joga, ou só a primeira temporada', () => {

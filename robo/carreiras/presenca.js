@@ -3,7 +3,7 @@
 //
 // Pesos: 2 = temporada inteira; 1 = parte dela; 0,5 = pode ter sido essa ou a vizinha (ver js/comum/companheiros.js).
 // Medido contra as escalações reais: no ano em que o jogador troca de clube, ele atuou em 61% a 79% dos casos; nos
-// demais, em mais de 92%. Por isso o ano da troca é parcial.
+// demais, em mais de 92%. Por isso o ano da troca fica em dúvida, a menos que se saiba o mês.
 
 export const JOGOS_MINIMOS = 10;
 const IDADE_ATIVA = 36;
@@ -33,9 +33,9 @@ function temporadasDaPassagem(s, calendario) {
   const t = new Map();
   if (calendario === 'ano') {
     for (let a = s.ini; a <= s.fim; a++) t.set(a, 2);
-    if (s.mesIni >= 7) t.set(s.ini, 1);
-    if (s.mesFim === 1 && s.fim > s.ini) t.delete(s.fim);
-    else if (s.mesFim !== null && s.mesFim <= 6) t.set(s.fim, 1);
+    if (s.mesIni >= 4) t.set(s.ini, 1);
+    if (s.mesFim !== null && s.mesFim <= 2 && s.fim > s.ini) t.delete(s.fim); // saiu antes de a temporada engrenar
+    else if (s.mesFim !== null && s.mesFim <= 10) t.set(s.fim, 1);
     return t;
   }
   if (s.ini === s.fim) {
@@ -60,7 +60,7 @@ function ocupa(outro, temporada, calendario) {
 
 /**
  * Presença de um jogador num clube.
- * @param {Object[]} passagens  todas as do jogador: { time, ini, fim, mesIni, mesFim, jogos }
+ * @param {Object[]} passagens  todas as do jogador: { time, ini, fim, mesIni, mesFim, jogos, emprestimo? }
  * @param {string} time
  * @param {{ calendario: 'ano'|'europa', clubes: { has(id: string): boolean }, hoje: number, nascimento: number|null }} opcoes
  *   `clubes` = clubes adultos (sem seleções nem categorias de base)
@@ -77,13 +77,14 @@ export function presencasDoClube(passagens, time, { calendario, clubes, hoje, na
     if (fim < crua.ini) continue;
     const s = { ...crua, fim };
     // Clube que tirou o jogador daqui (começou depois, ou junto e acabou antes) e clube de onde ele veio no mesmo ano.
-    const depois = outros.filter((t) => t.ini > s.ini || (t.ini === s.ini && t.fim <= s.fim));
+    const depois = outros.filter((t) => t.ini > s.ini || (t.ini === s.ini && (t.emprestimo || t.fim <= s.fim) && !(s.emprestimo && !t.emprestimo)));
     const antes = outros.filter((t) => t.ini < s.ini && t.fim === s.ini && t.fim < s.fim);
     for (const [temporada, inicial] of temporadasDaPassagem(s, calendario)) {
       const ocupada = Math.max(0, ...depois.map((t) => ocupa(t, temporada, calendario)));
       if (ocupada === 2) continue;
-      const chegando = calendario === 'ano' && antes.some((t) => t.fim === temporada);
-      const peso = ocupada === 1 || chegando ? Math.min(inicial, 1) : inicial;
+      const dividida = ocupada === 1 || (calendario === 'ano' && antes.some((t) => t.fim === temporada));
+      // Dividida com outro clube: com o mês, ou numa passagem de um ano só, sabe-se que esteve lá; senão, é dúvida.
+      const peso = !dividida || inicial < 2 ? inicial : s.ini === s.fim ? 1 : 0.5;
       const anterior = resultado.get(temporada);
       if (anterior && anterior.peso >= peso) continue;
       const ultima = calendario === 'ano' ? s.fim : s.fim - 1;

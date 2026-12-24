@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ligarAtletas, ligarTimes, montarProvas, conferir } from '../../../robo/carreiras/conferencia.js';
+import { ligarAtletas, ligarTimes, montarProvas, somarEscalacoes, conferir } from '../../../robo/carreiras/conferencia.js';
 
 const perfis = new Map([
   ['Q1', { nomes: ['Ronaldinho Gaúcho', 'Ronaldinho'], nascimento: '1980-03-21' }],
@@ -36,14 +36,18 @@ const cheio = Object.fromEntries(Array.from({ length: 14 }, (_, k) => [100 + k, 
 const provasDe = (j) => montarProvas({ 'esp.1': { 2003: { 83: { n: 'B', j: { ...cheio, ...j } } }, 2004: { 83: { n: 'B', j: { 1: 5 } } } } }, new Map([['1', 'A'], ['2', 'B']]), new Map([['esp.1 83', 'T1']]));
 const presenca = (peso, jogos, continua) => new Map([[2003, { peso, jogos, continua }]]);
 
-test('jogos na ESPN confirmam a passagem sem número de jogos', () => {
-  assert.deepEqual([...conferir(presenca(2, null, true), 'A', 'T1', provasDe({ 1: 7 }))], [[2003, 2]]);
-  assert.deepEqual([...conferir(presenca(2, null, true), 'A', 'T1', provasDe({}))], []);
+test('passagem sem número de jogos: vale com 10 jogos na ESPN ou com duas temporadas inteiras', () => {
+  assert.deepEqual([...conferir(presenca(2, null, true), 'A', 'T1', provasDe({ 1: 12 }))], [[2003, 2]]);
+  assert.deepEqual([...conferir(presenca(2, null, true), 'A', 'T1', provasDe({ 1: 7 }))], []);
+  assert.deepEqual([...conferir(presenca(2, null, false), 'A', 'T1', provasDe({}))], []);
+  const antiga = new Map([[1980, { peso: 2, jogos: null, continua: true }], [1981, { peso: 2, jogos: null, continua: false }]]);
+  assert.deepEqual([...conferir(antiga, 'A', 'T1', provasDe({}))], [[1980, 2], [1981, 2]]);
 });
 test('ausência derruba só quem continuava no clube e tem ficha na ESPN', () => {
   assert.deepEqual([...conferir(presenca(2, 40, true), 'A', 'T1', provasDe({}))], []);
   assert.deepEqual([...conferir(presenca(2, 40, true), 'A', 'T1', provasDe({ 1: 0 }))], []);
-  assert.deepEqual([...conferir(presenca(2, 40, false), 'A', 'T1', provasDe({}))], [[2003, 2]], 'pode ter saído no meio do ano');
+  assert.deepEqual([...conferir(presenca(2, 40, false), 'A', 'T1', provasDe({}))], [[2003, 0.5]], 'pode ter saído no meio do ano: fica a dúvida');
+  assert.deepEqual([...conferir(presenca(0.5, 40, false), 'A', 'T1', provasDe({}))], [], 'dúvida sem confirmação cai');
   assert.deepEqual([...conferir(presenca(2, 40, true), 'Z', 'T1', provasDe({}))], [[2003, 2]], 'sem ficha na ESPN, a ausência não diz nada');
 });
 test('elenco incompleto da ESPN não prova ausência', () => {
@@ -55,6 +59,25 @@ test('menos de 10 jogos pelo clube não conta, nem confirmado', () => {
 });
 test('dúvida entre duas temporadas: a que tem jogos vence', () => {
   const m = new Map([[2002, { peso: 0.5, jogos: 12, continua: true }], [2003, { peso: 0.5, jogos: 12, continua: false }]]);
-  assert.deepEqual([...conferir(m, 'A', 'T1', provasDe({ 1: 12 }))], [[2003, 1]]);
+  assert.deepEqual([...conferir(m, 'A', 'T1', provasDe({ 1: 12 }))], [[2002, 0.5], [2003, 1]], 'a dúvida que sobra, sozinha, não junta ninguém');
   assert.deepEqual([...conferir(m, 'A', 'T9', provasDe({ 1: 12 }))], [[2002, 0.5], [2003, 0.5]]);
+});
+
+test('escalações reais mandam: jogou, conta; não jogou, cai; metade do ano, parcial', () => {
+  const cenario = (jogos) => {
+    const provas = provasDe({ 1: 30 });
+    somarEscalacoes(provas, { time: 'T1', ano: 2003, partidas: Array.from({ length: 20 }, (_, k) => ({ data: `2003-${String(1 + Math.floor(k / 2)).padStart(2, '0')}-01`, atletas: jogos(k) })) }, new Map([['1', 'A'], ['2', 'B']]));
+    return provas;
+  };
+  const m = (jogos = 40) => presenca(2, jogos, true);
+  assert.deepEqual([...conferir(m(), 'A', 'T1', cenario(() => ['1']))], [[2003, 2]]);
+  assert.deepEqual([...conferir(m(), 'A', 'T1', cenario((k) => (k < 6 ? ['1'] : [])))], [[2003, 1]], 'saiu no meio do ano');
+  assert.deepEqual([...conferir(m(), 'A', 'T1', cenario(() => ['2']))], [], 'a ESPN dava 30 jogos, mas ele não entrou em nenhum');
+  assert.deepEqual([...conferir(m(null), 'A', 'T1', cenario((k) => (k % 2 ? ['1'] : [])))], [[2003, 2]], '10 jogos vistos bastam');
+  assert.deepEqual([...conferir(m(), 'Z', 'T1', cenario(() => ['1']))], [[2003, 2]], 'sem ficha na ESPN, nada muda');
+});
+test('ano com poucas partidas guardadas não prova nada', () => {
+  const provas = provasDe({});
+  somarEscalacoes(provas, { time: 'T1', ano: 2005, partidas: [{ data: '2005-05-01', atletas: ['2'] }] }, new Map([['1', 'A'], ['2', 'B']]));
+  assert.deepEqual([...conferir(new Map([[2005, { peso: 2, jogos: 40, continua: true }]]), 'A', 'T1', provas)], [[2005, 2]]);
 });

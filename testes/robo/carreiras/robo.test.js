@@ -7,20 +7,24 @@ import { atualizarCarreiras, coletarPremios } from '../../../robo/atualizar-carr
 
 const p = (time, ini, fim, jogos = 40) => ({ time, ini, fim, mesIni: null, mesFim: null, jogos });
 const passagens = new Map([['Q1', [p('T1', 2000, 2002), p('T2', 2002, 2004), p('T3', 2004, 2006)]], ['Q2', [p('T1', 2000, 2003), p('T2', 2003, 2006), p('T3', 2006, 2008)]]]);
+const ficha = (...clubes) => `{{Infobox football biography${clubes.map(([t, anos], k) => `|years${k + 1}=${anos}|clubs${k + 1}=[[${t}]]|caps${k + 1}=40`).join('')}}}`;
+const FICHAS = { Craque: ficha(['T1', '2000–2002'], ['T2', '2002–2004'], ['T3', '2004–2006']), Parceiro: ficha(['T1', '2000–2003'], ['T2', '2003–2006'], ['T3', '2006–2008']) };
 function fontes(extra = {}) {
   return {
     wikidata: {
       universo: async () => new Map([['Q1', { titulo: 'Craque', idiomas: 50 }], ['Q2', { titulo: 'Parceiro', idiomas: 20 }]]),
       perfis: async (ids) => new Map(ids.map((q) => [q, { ptbr: null, pt: null, en: null, ano: 1980, nascimento: null }])),
       passagens: async () => passagens,
+      brasileiros: async () => new Set(),
+      titulosEmIngles: async () => new Map([['Q1', 'Craque'], ['Q2', 'Parceiro']]),
       torneios: async () => new Map(),
       times: async (ids) => new Map(ids.map((t) => [t, { ptbr: `Clube ${t}`, pt: null, en: null, pais: 'Q29' }])),
       apelidos: async () => new Map(),
       idsEspn: async () => new Map(),
       convocados: async () => ({ brasil: ['Q2'], campeoes: [] }),
-      porTitulos: async (_w, titulos) => new Map(titulos.filter((t) => t === 'Craque').map((t) => [t, 'Q1'])),
+      porTitulos: async (_w, titulos, { futebolistas = true } = {}) => new Map(titulos.filter((t) => (futebolistas ? t === 'Craque' : /^T\d$/.test(t))).map((t) => [t, futebolistas ? 'Q1' : t])),
     },
-    dumps: { pt: { apontamPara: async () => new Map([['Craque Antigo', 'Craque']]), paginas: async () => new Map([['Prêmio', '| [[Craque]]']]), resolver: async () => new Map() }, en: null },
+    dumps: { pt: { apontamPara: async () => new Map([['Craque Antigo', 'Craque']]), paginas: async (titulos, extrair = (t) => t) => new Map(titulos.filter((t) => t === 'Prêmio').map((t) => [t, extrair('| [[Craque]]')])), resolver: async () => new Map() }, en: { paginas: async (titulos, extrair) => new Map(titulos.map((t) => [t, extrair(FICHAS[t])])), resolver: async () => new Map() } },
     linhasDaNoite: async () => ['pt Craque_Antigo 5 0', 'pt.m Parceiro 2 0'],
     espn: { temporadas: async () => [], timesDaTemporada: async () => [], elenco: async () => ({ nome: null, atletas: [] }) },
     premios: [{ codigo: 'premio', wiki: 'pt', paginas: ['Prêmio'] }],
@@ -79,4 +83,11 @@ test('premiado fora do universo entra nele', async () => {
   f.wikidata.universo = async () => new Map([['Q2', { titulo: 'Parceiro', idiomas: 20 }]]);
   await atualizarCarreiras(opcoes(raiz, f));
   assert.ok(ler(raiz, 'pool.json').jogadores.some((j) => j.id === 'Q1'));
+});
+test('quase ninguém com ficha na Wikipédia: a leitura quebrou, nada é gravado', async () => {
+  const raiz = pastaNova();
+  const f = fontes();
+  f.dumps.en.paginas = async () => new Map();
+  await assert.rejects(atualizarCarreiras(opcoes(raiz, f)), /Só 0 de 2 jogadores com ficha/);
+  assert.equal(existsSync(join(raiz, 'dados', 'carreiras', 'pool.json')), false);
 });

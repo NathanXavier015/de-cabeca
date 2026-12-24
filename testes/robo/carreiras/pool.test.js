@@ -51,6 +51,7 @@ const mundo = (extra = {}) => ({
   apelidos: new Map([['A', ['O Craque', 'Craque A']]]),
   leitura: { noites: ['n'], jogadores: { A: [5, 10], C: [4, 9], B: [3, 8] } },
   premios: { D: ['bola-de-prata'], B: ['chuteira-de-ouro'] },
+  fichas: new Map(), brasileiros: new Set(), escalacoes: [],
   elencos: {}, atletas: {}, anotados: new Map(),
   excecoes: lerExcecoes(''),
   cortes: { lidos: 2, recentes: 1, famosos: 1, times: 3, pista: 3000 },
@@ -94,4 +95,8 @@ test('convocados do mesmo torneio na ESPN são companheiros de seleção mesmo c
   assert.equal(jogadores.jogadores.B.p.S, undefined, 'dois votos com jogos não bastam para ligar a seleção');
   m.elencos['fifa.world'][2002][205].j[2] = 1;
   assert.equal(montarPool(m).jogadores.jogadores.B.p.S, 's:fifa.world-2002');
+});
+test('a ficha da Wikipédia vale mais que o Wikidata', () => {
+  const { jogadores } = montarPool(mundo({ fichas: new Map([['B', { en: [p('T1', 2001, 2003)], pt: [] }]]) }));
+  assert.equal(jogadores.jogadores.B.p.T1, '2001-2002');
 });

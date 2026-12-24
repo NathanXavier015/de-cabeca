@@ -1,7 +1,8 @@
 // Monta os arquivos publicados: quem está na pool, onde cada jogador esteve e quantas pistas isso rende.
 import { companheirosDe, criarElencos, maximoDePistas } from '../../js/comum/companheiros.js';
-import { ligarAtletas, ligarTimes, montarProvas, conferir } from './conferencia.js';
+import { ligarAtletas, ligarTimes, montarProvas, somarEscalacoes, conferir } from './conferencia.js';
 import { FAMOSOS_NO_MUNDO, LIDOS_NO_BRASIL, LIDOS_RECENTES, LIGAS_ESPN, PISTA_CONHECIDA, TIMES_MINIMOS, TORNEIOS_ESPN } from './config.js';
+import { unirPassagens } from './ficha.js';
 import { ordenar } from './leitura.js';
 import { calendarioDe, escreverPresenca, presencaNaSelecao, presencasDoClube } from './presenca.js';
 
@@ -37,8 +38,9 @@ export function nomeDeTime({ ptbr = null, pt = null, en = null }, tipo, espn = n
 }
 
 /**
- * @param {Object} d  tudo o que foi coletado: { hoje, universo, perfis, passagens, torneios, times, apelidos, leitura, premios,
- *   elencos, atletas, anotados, excecoes, cortes? }  (premios: { id: motivos[] }; anotados: id da ESPN -> id do Wikidata)
+ * @param {Object} d  tudo o que foi coletado: { hoje, universo, perfis, fichas, brasileiros, passagens, torneios, times, apelidos,
+ *   leitura, premios, elencos, atletas, anotados, escalacoes, excecoes, cortes? }. premios: { id: motivos[] }; anotados: id da
+ *   ESPN -> id do Wikidata; escalacoes: [{ clube: 'bra.1 7632', ano, partidas: [{ data, atletas }] }]
  * @returns {{ pool: Object, jogadores: Object, times: Object }}  conteúdo de pool.json, jogadores.json e times.json
  */
 export function montarPool(d) {
@@ -48,10 +50,12 @@ export function montarPool(d) {
   const clubes = { has: (t) => tipos.get(t) === 'clube' };
   const nomeDe = (q) => d.excecoes.nomes.get(q) ?? nomeDeFutebol({ ...d.universo.get(q), ...d.perfis.get(q) }) ?? q;
 
+  const passagens = new Map([...d.universo.keys()].map((q) => [q, unirPassagens({ ...d.fichas.get(q), wikidata: d.passagens.get(q), brasileiro: d.brasileiros.has(q) })]));
+
   // ---- Conferência com a ESPN ----
   const fichas = new Map([...d.perfis].map(([q, p]) => [q, { nomes: [d.universo.get(q)?.titulo, p.ptbr, p.pt, p.en], nascimento: p.nascimento }]));
   const atletas = ligarAtletas(d.atletas, fichas, d.anotados);
-  const timesEspn = ligarTimes(d.elencos, atletas, d.passagens);
+  const timesEspn = ligarTimes(d.elencos, atletas, passagens);
   const ligaPorSlug = new Map(LIGAS_ESPN.map((l) => [l.slug, l]));
   const calendarioDaLiga = new Map();
   const nomeEspn = new Map();
@@ -63,6 +67,7 @@ export function montarPool(d) {
   }
   const semTorneios = Object.fromEntries(Object.entries(d.elencos).filter(([slug]) => !TORNEIOS_ESPN.includes(slug)));
   const provas = montarProvas(semTorneios, atletas, timesEspn, (slug) => ligaPorSlug.get(slug)?.ausencia !== false);
+  for (const { clube, ano: temporada, partidas } of d.escalacoes) if (timesEspn.has(clube)) somarEscalacoes(provas, { time: timesEspn.get(clube), ano: temporada, partidas }, atletas);
   const convocacoes = new Map(); // "jogador time" -> torneios na ESPN
   for (const slug of TORNEIOS_ESPN) {
     for (const [edicao, times] of Object.entries(d.elencos[slug] ?? {})) {
@@ -79,18 +84,18 @@ export function montarPool(d) {
 
   // ---- Onde cada um esteve ----
   const presencas = new Map();
-  for (const [q, passagens] of d.passagens) {
+  for (const [q, minhas] of passagens) {
     const nascimento = d.perfis.get(q)?.ano ?? null;
     const p = {};
-    for (const time of new Set(passagens.map((s) => s.time))) {
+    for (const time of new Set(minhas.map((s) => s.time))) {
       const tipo = tipos.get(time);
       if (!tipo) continue;
       let texto;
       if (tipo === 'selecao') {
-        texto = presencaNaSelecao(passagens, time, { torneios: [...(d.torneios.get(q) ?? []), ...(convocacoes.get(`${q} ${time}`) ?? [])], hoje: ano, nascimento });
+        texto = presencaNaSelecao(minhas, time, { torneios: [...(d.torneios.get(q) ?? []), ...(convocacoes.get(`${q} ${time}`) ?? [])], hoje: ano, nascimento });
       } else {
         const calendario = calendarioDe({ pais: d.times.get(time).pais, liga: calendarioDaLiga.get(time) });
-        texto = escreverPresenca(conferir(presencasDoClube(passagens, time, { calendario, clubes, hoje: ano, nascimento }), q, time, provas));
+        texto = escreverPresenca(conferir(presencasDoClube(minhas, time, { calendario, clubes, hoje: ano, nascimento }), q, time, provas));
       }
       if (texto) p[time] = texto;
     }

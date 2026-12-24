@@ -5,11 +5,13 @@ import { dirname, join } from 'node:path';
 import { Readable } from 'node:stream';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createGunzip } from 'node:zlib';
+import { CLUBES } from '../js/config.js';
 import { criarCliente } from './espn.js';
 import { CAMPEAO_DO_MUNDO, COPA_BRASIL, LIGAS_ESPN, QUEDA_MAXIMA, TORNEIOS_ESPN, premios as listaDePremios } from './carreiras/config.js';
 import { cadaLinha, criarDump, criarPedido } from './carreiras/dump.js';
 import { coletarElencos } from './carreiras/elencos.js';
 import { lerExcecoes } from './carreiras/excecoes.js';
+import { coletarFichas } from './carreiras/fichas.js';
 import { acrescentar, enderecoDaNoite, leituraVazia, noitesAte, somarNoite } from './carreiras/leitura.js';
 import { montarPool } from './carreiras/pool.js';
 import { criarWikidata } from './carreiras/wikidata.js';
@@ -55,6 +57,20 @@ async function atualizarLeitura({ leitura, universo, dumps, linhasDaNoite, hoje,
   return leitura;
 }
 
+// Quem entrou em campo pelos clubes do Escalações, partida a partida (dados/brutos/, coletado pelo outro robô).
+function lerEscalacoes(raiz) {
+  const escalacoes = [];
+  for (const { sigla, espn } of CLUBES) {
+    const pasta = join(raiz, 'dados', 'brutos', sigla);
+    if (!existsSync(pasta)) continue;
+    for (const arquivo of readdirSync(pasta).filter((f) => /^\d{4}\.json$/.test(f))) {
+      const { ano, partidas } = JSON.parse(readFileSync(join(pasta, arquivo), 'utf8'));
+      escalacoes.push({ clube: `bra.1 ${espn}`, ano, partidas: Object.values(partidas).map((p) => ({ data: p.data, atletas: p.jogadores.filter((j) => j.tit || (j.ent ?? null) !== null).map((j) => j.id) })) });
+    }
+  }
+  return escalacoes;
+}
+
 // Um registro por linha: o arquivo continua compacto e o git mostra só quem mudou.
 const emLinhas = (obj) => `{\n${Object.entries(obj).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n')}\n}`;
 const lista = (itens) => `[\n${itens.map((i) => JSON.stringify(i)).join(',\n')}\n]`;
@@ -88,17 +104,21 @@ export async function atualizarCarreiras({ raiz, fontes, hoje, minimoDoUniverso 
   const ids = [...universo.keys()];
   const perfis = await wikidata.perfis(ids);
   const passagens = await wikidata.passagens(ids);
+  const brasileiros = await wikidata.brasileiros();
+  const fichas = await coletarFichas({ wikidata, dumps, universo, brasileiros, avisar });
+  const comFicha = [...fichas.values()].filter((f) => f.en.length || f.pt.length).length;
+  if (comFicha < universo.size / 2) throw new Error(`Só ${comFicha} de ${universo.size} jogadores com ficha na Wikipédia; nada foi gravado`);
   const torneios = await wikidata.torneios(ids);
-  const times = await wikidata.times([...new Set([...passagens.values()].flat().map((s) => s.time))]);
+  const times = await wikidata.times([...new Set([...passagens.values(), ...[...fichas.values()].flatMap((f) => [f.en, f.pt])].flat().map((s) => s.time))]);
   const anotados = await wikidata.idsEspn();
-  avisar(`Passagens: ${[...passagens.values()].flat().length} em ${times.size} times`);
+  avisar(`${comFicha} jogadores com ficha, ${times.size} times`);
 
   const espnDir = join(pasta, 'espn');
   const guardados = { elencos: {}, atletas: ler('espn/atletas.json', {}) };
   if (existsSync(espnDir)) for (const f of readdirSync(espnDir)) if (f !== 'atletas.json' && f.endsWith('.json')) guardados.elencos[f.slice(0, -5)] = ler(`espn/${f}`, {});
   const { elencos, atletas } = await coletarElencos({ cliente: espn, guardados, ligas: LIGAS_ESPN, torneios: TORNEIOS_ESPN, anoAtual: Number(hoje.slice(0, 4)), avisar });
 
-  const dados = { hoje, universo, perfis, passagens, torneios, times, apelidos: new Map(), leitura, premios: ganhadores, elencos, atletas, anotados, excecoes };
+  const dados = { hoje, universo, perfis, fichas, brasileiros, escalacoes: lerEscalacoes(raiz), passagens, torneios, times, apelidos: new Map(), leitura, premios: ganhadores, elencos, atletas, anotados, excecoes };
   dados.apelidos = await wikidata.apelidos(montarPool(dados).pool.jogadores.map((j) => j.id));
   const { pool, jogadores, times: timesPublicados } = montarPool(dados);
 
