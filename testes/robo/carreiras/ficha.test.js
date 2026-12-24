@@ -95,3 +95,7 @@ test('rótulo: o nome curto que a ficha ou o modelo mostra para o time', () => {
   assert.equal(modeloDeClube('[[Clube de Regatas do Flamengo|{{{1|Flamengo}}}]]').rotulo, 'Flamengo');
   assert.equal(modeloDeClube('{{Bandeira|X}} [[Sport Lisboa e Benfica|<span>Benfica</span>]]').rotulo, 'Benfica');
 });
+test('time que só a outra ficha traz entra se houver jogos suficientes; o que só o Wikidata traz, não', () => {
+  const pt = [p('T1', 2000, 2002, 50)], en = [p('T1', 2000, 2002, 10), p('S', 2001, 2006, 40), p('T5', 2003, 2003, 2)], wikidata = [p('T9', 2004, 2005, 80)];
+  assert.deepEqual(unirPassagens({ en, pt, wikidata, brasileiro: true }).map((x) => x.time), ['T1', 'S']);
+});

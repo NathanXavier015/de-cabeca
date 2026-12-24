@@ -1,6 +1,7 @@
 // A ficha lateral do jogador na Wikipédia: clubes, anos e jogos. É a fonte principal das passagens, porque o Wikidata tem
 // buracos (em 2026, Bruno Henrique aparecia sem o Flamengo, e Pedro, sem datas).
 import { copiar } from './dump.js';
+import { JOGOS_MINIMOS } from './presenca.js';
 
 // Campos numerados ("ano1", "clube1", "jogos1") e, nas fichas antigas em português, listas separadas por <br>.
 const FICHAS = {
@@ -128,12 +129,15 @@ export function lerFicha(texto, wiki) {
 /**
  * Escolhe a fonte das passagens de um jogador e completa com as outras o que ela não traz (jogos e meses).
  * Brasileiros: a ficha em português, que soma os jogos por estaduais. Os demais: a ficha em inglês.
+ * Time que só a outra ficha traz também entra, se houver jogos suficientes (às vezes falta a seleção em uma delas).
  */
 export function unirPassagens({ en = [], pt = [], wikidata = [], brasileiro }) {
   const ordem = (brasileiro ? [pt, en, wikidata] : [en, pt, wikidata]);
   const principal = ordem.find((l) => l.length > 0) ?? [];
   const outras = ordem.filter((l) => l !== principal).flat();
-  return principal.map((s) => {
+  const temNaPrincipal = new Set(principal.map((s) => s.time));
+  const soNaOutraFicha = (principal === pt ? en : principal === en ? pt : []).filter((s) => !temNaPrincipal.has(s.time) && s.jogos >= JOGOS_MINIMOS);
+  return [...principal, ...soNaOutraFicha].map((s) => {
     const mesmas = outras.filter((o) => o.time === s.time && o.ini !== null && Math.abs(o.ini - s.ini) <= 1);
     return {
       ...s,
