@@ -12,6 +12,7 @@ test('nome de futebol: o título em português, sem o registro completo', () => 
   assert.equal(nomeDeFutebol({ titulo: null }), null);
   assert.equal(nomeDeFutebol({ nomeDaFicha: 'Pedro', brasileiro: true, titulo: 'Pedro Guilherme Abreu dos Santos', en: 'Pedro Guilherme' }), 'Pedro');
   assert.equal(nomeDeFutebol({ nomeDaFicha: 'Edvaldo dos Santos', brasileiro: true, titulo: 'Baiaco (futebolista)' }), 'Baiaco', 'às vezes a ficha é que traz o nome de registro');
+  assert.equal(nomeDeFutebol({ nomeDaFicha: 'Gerson Santos Putin', brasileiro: true, titulo: 'Gerson Santos da Silva', en: 'Gerson (footballer, born 1997)' }), 'Gerson', 'ficha vandalizada: o inglês, mais curto, vence');
   assert.equal(nomeDeFutebol({ nomeDaFicha: 'Renato Gaúcho', brasileiro: true, titulo: 'Renato Portaluppi' }), 'Renato Gaúcho');
   assert.equal(nomeDeFutebol({ nomeDaFicha: 'Messi', brasileiro: false, titulo: 'Lionel Messi', en: 'Lionel Messi' }), 'Lionel Messi');
 });
@@ -113,4 +114,10 @@ test('dois times com o mesmo nome usual: o menos comum ganha o país', () => {
   assert.equal(new Set(nomes).size, nomes.length);
   assert.equal(times.T2.nome, 'Nacional', 'o time com mais jogadores da pool fica com o nome simples');
   assert.deepEqual([times.T1.nome, times.T3.nome], ['Nacional (Uruguai)', 'Nacional (Portugal)']);
+});
+test('exceção "ignorar": nem pool, nem companheiro', () => {
+  const { pool, jogadores } = montarPool(mundo({ excecoes: lerExcecoes('ignorar;B;;jogador de futsal') }));
+  assert.equal(jogadores.jogadores.B, undefined);
+  assert.ok(!pool.jogadores.some((j) => j.id === 'B'));
+  assert.ok(jogadores.jogadores.A);
 });

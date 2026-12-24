@@ -77,6 +77,7 @@ Os arquivos ficam em `dados/carreiras/`. `pool.json`, `jogadores.json` e `times.
 Edite `dados/carreiras/excecoes.csv`, uma linha por ajuste. O id do jogador é o `Q...` no endereço da página dele em wikidata.org.
 - `incluir;Q123;;motivo`: entra na pool mesmo sem fama, prêmio ou 3 times.
 - `excluir;Q123;;motivo`: sai da pool, mas continua podendo ser companheiro.
+- `ignorar;Q123;;motivo`: sai da base inteira, nem companheiro (jogador de futsal, por exemplo).
 - `renomear;Q123;Fred;motivo`: nome mostrado no jogo.
 - `separar;Q123;Q456;motivo`: estes dois não foram companheiros.
 

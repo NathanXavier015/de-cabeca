@@ -28,8 +28,7 @@ const contar = (s) => s.split(/\s+/).length;
  */
 export function nomeDeFutebol({ nomeDaFicha = null, brasileiro = false, titulo = null, ptbr = null, pt = null, en = null }) {
   const doArtigo = titulo ? contar(semParenteses(titulo)) : Infinity;
-  if (brasileiro && nomeDaFicha && contar(nomeDaFicha) <= Math.min(3, doArtigo)) return semParenteses(nomeDaFicha);
-  const base = titulo ?? ptbr ?? pt ?? en;
+  const base = brasileiro && nomeDaFicha && contar(nomeDaFicha) <= Math.min(3, doArtigo) ? nomeDaFicha : titulo ?? ptbr ?? pt ?? en;
   if (!base) return null;
   const nome = semParenteses(base);
   const ingles = en ? semParenteses(en) : null;
@@ -107,6 +106,7 @@ export function montarPool(d) {
   // ---- Onde cada um esteve ----
   const presencas = new Map();
   for (const [q, minhas] of passagens) {
+    if (d.excecoes.ignorar.has(q)) continue;
     const nascimento = d.perfis.get(q)?.ano ?? null;
     const p = {};
     for (const time of new Set(minhas.map((s) => s.time))) {

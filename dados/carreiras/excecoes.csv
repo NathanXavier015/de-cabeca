@@ -1,6 +1,8 @@
 # Ajustes manuais da base de carreiras. O jogador e o segundo jogador são ids do Wikidata (o Q... no endereço da página dele em wikidata.org).
 #   incluir;Q...;;motivo          entra na pool mesmo sem fama, prêmio ou 3 times
 #   excluir;Q...;;motivo          sai da pool (continua podendo ser companheiro)
+#   ignorar;Q...;;motivo          sai da base inteira: nem na pool, nem como companheiro (jogador de futsal, por exemplo)
 #   renomear;Q...;Nome;motivo     nome mostrado no jogo
 #   separar;Q...;Q...;motivo      estes dois não foram companheiros
 acao;jogador;valor;motivo
+ignorar;Q919942;;Falcão do futsal: a ficha mistura times de futsal e de campo
