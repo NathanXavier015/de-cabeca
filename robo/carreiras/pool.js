@@ -20,8 +20,12 @@ export function tipoDoTime({ ptbr, pt, en } = {}) {
 const semParenteses = (s) => s.replace(/\s*\([^)]*\)\s*$/, '').trim();
 const contar = (s) => s.split(/\s+/).length;
 
-/** Os títulos em português às vezes são o nome de registro ("Frederico Chaves Guedes"); nesses casos o inglês traz o apelido. */
-export function nomeDeFutebol({ titulo = null, ptbr = null, pt = null, en = null }) {
+/**
+ * O nome por que o jogador é conhecido. Para brasileiros, o da ficha em português ("Pedro", e não "Pedro Guilherme Abreu dos
+ * Santos"). Sem ela, o título do artigo; e se ele for o nome de registro, o inglês costuma trazer o apelido.
+ */
+export function nomeDeFutebol({ nomeDaFicha = null, brasileiro = false, titulo = null, ptbr = null, pt = null, en = null }) {
+  if (brasileiro && nomeDaFicha && contar(nomeDaFicha) <= 3) return semParenteses(nomeDaFicha);
   const base = titulo ?? ptbr ?? pt ?? en;
   if (!base) return null;
   const nome = semParenteses(base);
@@ -48,7 +52,7 @@ export function montarPool(d) {
   const ano = Number(d.hoje.slice(0, 4));
   const tipos = new Map([...d.times].map(([t, r]) => [t, tipoDoTime(r)]));
   const clubes = { has: (t) => tipos.get(t) === 'clube' };
-  const nomeDe = (q) => d.excecoes.nomes.get(q) ?? nomeDeFutebol({ ...d.universo.get(q), ...d.perfis.get(q) }) ?? q;
+  const nomeDe = (q) => d.excecoes.nomes.get(q) ?? nomeDeFutebol({ ...d.universo.get(q), ...d.perfis.get(q), nomeDaFicha: d.fichas.get(q)?.nome, brasileiro: d.brasileiros.has(q) }) ?? q;
 
   const passagens = new Map([...d.universo.keys()].map((q) => [q, unirPassagens({ ...d.fichas.get(q), wikidata: d.passagens.get(q), brasileiro: d.brasileiros.has(q) })]));
 
@@ -136,7 +140,7 @@ export function montarPool(d) {
     const conhecidos = companheirosDe(q, base, elencos).map(({ time, ids }) => ({ time, ids: ids.filter((x) => membros.has(x) || jogadores[x].f <= cortes.pista) }));
     const nome = nomeDe(q);
     const { ptbr, pt, en, ano: nasc } = d.perfis.get(q) ?? {};
-    const outros = [d.universo.get(q)?.titulo, ptbr, pt, en, ...(d.apelidos.get(q) ?? [])].filter(Boolean).map(semParenteses);
+    const outros = [d.fichas.get(q)?.nome, d.universo.get(q)?.titulo, ptbr, pt, en, ...(d.apelidos.get(q) ?? [])].filter(Boolean).map(semParenteses);
     return { id: q, nome, nasc: nasc ?? null, outros: [...new Set(outros)].filter((n) => n && n !== nome), motivos: motivos.get(q), pistas: maximoDePistas(conhecidos) };
   });
 

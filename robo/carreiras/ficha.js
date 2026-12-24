@@ -2,16 +2,27 @@
 // buracos (em 2026, Bruno Henrique aparecia sem o Flamengo, e Pedro, sem datas).
 import { copiar } from './dump.js';
 
+// Campos numerados ("ano1", "clube1", "jogos1") e, nas fichas antigas em português, listas separadas por <br>.
 const FICHAS = {
-  en: { nome: /\{\{\s*infobox (?:football|soccer)[^|}\n]*/i, campos: [['years', 'clubs', 'caps'], ['nationalyears', 'nationalteam', 'nationalcaps']] },
-  pt: { nome: /\{\{\s*info\/futebol[^|}\n]*/i, campos: [['ano', 'clube', 'jogos'], ['seleção-ano', 'seleção', 'seleção-jogos']] },
+  en: {
+    modelo: /\{\{\s*infobox (?:football|soccer)[^|}\n]*/i,
+    nome: 'name',
+    numerados: [['years', 'clubs', 'caps'], ['nationalyears', 'nationalteam', 'nationalcaps']],
+    listas: [],
+  },
+  pt: {
+    modelo: /\{\{\s*info\/(?:futebol|treinador)[^|}\n]*/i,
+    nome: 'nome',
+    numerados: [['ano', 'clube', 'jogos'], ['seleção-ano', 'seleção', 'seleção-jogos']],
+    listas: [['ano', 'clubes', 'jogos(golos)'], ['anoselecao', 'selecaonacional', 'partidasselecao']],
+  },
 };
-const EMPRESTIMO = /→|\((?:on )?loan|\(emp/i;
-const TIME_B = /\]\]\s*(?:B|C|II|III|reserves?|youth|U-?\d+)\b/i;
+const EMPRESTIMO = /→|\{\{\s*(?:seta|emp) fut|\((?:on )?loan|\(emp/i;
+const TIME_B = /(?:\]\]|\}\})\s*(?:<small>\s*|\{\{pequeno\|)?\(?(?:B|C|II|III|reserves?|youth|juvenil|feminino|(?:U|sub)-?\s?\d+)\b/i;
 
 // Parâmetros da ficha: corta em "|" só fora de links e de modelos internos.
-function parametros(texto, nome) {
-  const inicio = nome.exec(texto);
+function parametros(texto, modelo) {
+  const inicio = modelo.exec(texto);
   const p = new Map();
   if (!inicio) return p;
   let i = inicio.index + inicio[0].length;
@@ -70,31 +81,45 @@ const primeiroArtigo = (texto) => {
 /** Artigo do clube a que um modelo como {{Futebol Flamengo}} leva. */
 export const modeloDeClube = primeiroArtigo;
 
+const separar = (lista) => (lista ?? '').replace(/(?:\s*<br\s*\/?>\s*)+$/i, '').split(/<br\s*\/?>/i);
+
+function* linhasDaFicha(p, { numerados, listas }) {
+  for (const [anos, time, partidas] of numerados) {
+    for (let k = 1; k <= 60; k++) if (p.get(`${time}${k}`)) yield { anos: p.get(`${anos}${k}`), clube: p.get(`${time}${k}`), partidas: p.get(`${partidas}${k}`) };
+  }
+  for (const [anos, time, partidas] of listas) {
+    const [a, t, j] = [separar(p.get(anos)), separar(p.get(time)), separar(p.get(partidas))];
+    if (a.length !== t.length) continue; // não dá para saber que ano é de que clube
+    for (let k = 0; k < t.length; k++) yield { anos: a[k], clube: t[k], partidas: j.length === t.length ? j[k] : undefined };
+  }
+}
+
+const textoPuro = (s) => s.replace(/\{\{[^{}|]*\|([^{}|]*)\}\}/g, '$1').replace(/<[^>]*>/g, ' ').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1').replace(/'{2,}|\{\{[^{}]*\}\}/g, '').replace(/\s+/g, ' ').trim();
+
 /**
- * Passagens da ficha. `alvo` é o título do artigo do time ou, em português, do modelo ("Predefinição:Futebol Flamengo").
+ * Nome de futebol e passagens da ficha. `alvo` é o título do artigo do time ou, em português, o do modelo
+ * ("Predefinição:Futebol Flamengo").
  * @param {string} texto  wikitexto do artigo
  * @param {'en'|'pt'} wiki
- * @returns {{ alvo: string, ini: number, fim: number|null, jogos: number|null, emprestimo: boolean }[]}
+ * @returns {{ nome: string|null, passagens: { alvo: string, ini: number, fim: number|null, jogos: number|null, emprestimo: boolean }[] }}
  */
 export function lerFicha(texto, wiki) {
-  const { nome, campos } = FICHAS[wiki];
-  const inicio = texto.search(nome);
-  if (inicio < 0) return [];
+  const ficha = FICHAS[wiki];
+  const inicio = texto.search(ficha.modelo);
+  if (inicio < 0) return { nome: null, passagens: [] };
   // A ficha vem no começo do artigo; 40 mil caracteres sobram, e limpar o artigo inteiro seria lento.
   const limpo = texto.slice(inicio, inicio + 40000).replace(/<!--[\s\S]*?-->/g, '').replace(/<ref[^>]*\/>/gi, '').replace(/<ref[\s\S]*?<\/ref>/gi, '');
-  const p = parametros(limpo, nome);
+  const p = parametros(limpo, ficha.modelo);
   const passagens = [];
-  for (const [anos, time, partidas] of campos) {
-    for (let k = 1; k <= 60; k++) {
-      const clube = p.get(`${time}${k}`);
-      if (!clube || !p.get(`${anos}${k}`) || TIME_B.test(clube)) continue;
-      const modelo = wiki === 'pt' ? /\{\{\s*(Futebol [^|{}]+)/i.exec(clube) : null;
-      const alvo = primeiroArtigo(clube) ?? (modelo ? copiar(`Predefinição:F${modelo[1].trim().slice(1)}`) : null);
-      if (!alvo) continue;
-      for (const { ini, fim } of periodos(p.get(`${anos}${k}`))) passagens.push({ alvo, ini, fim, jogos: jogos(p.get(`${partidas}${k}`)), emprestimo: EMPRESTIMO.test(clube) });
-    }
+  for (const { anos, clube, partidas } of linhasDaFicha(p, ficha)) {
+    if (!anos || TIME_B.test(clube)) continue;
+    const modelo = wiki === 'pt' ? /\{\{\s*(Futebol [^|{}]+)/i.exec(clube) : null;
+    const alvo = primeiroArtigo(clube) ?? (modelo ? copiar(`Predefinição:F${modelo[1].trim().slice(1)}`) : null);
+    if (!alvo) continue;
+    for (const { ini, fim } of periodos(anos)) passagens.push({ alvo, ini, fim, jogos: jogos(partidas), emprestimo: EMPRESTIMO.test(clube) });
   }
-  return passagens;
+  const nome = textoPuro(p.get(ficha.nome) ?? '');
+  return { nome: nome ? copiar(nome) : null, passagens };
 }
 
 /**

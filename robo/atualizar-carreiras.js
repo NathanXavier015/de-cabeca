@@ -105,7 +105,7 @@ export async function atualizarCarreiras({ raiz, fontes, hoje, minimoDoUniverso 
   const perfis = await wikidata.perfis(ids);
   const passagens = await wikidata.passagens(ids);
   const brasileiros = await wikidata.brasileiros();
-  const fichas = await coletarFichas({ wikidata, dumps, universo, brasileiros, avisar });
+  const fichas = await coletarFichas({ wikidata, dumps, universo, avisar });
   const comFicha = [...fichas.values()].filter((f) => f.en.length || f.pt.length).length;
   if (comFicha < universo.size / 2) throw new Error(`Só ${comFicha} de ${universo.size} jogadores com ficha na Wikipédia; nada foi gravado`);
   const torneios = await wikidata.torneios(ids);

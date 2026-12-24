@@ -18,7 +18,7 @@ test('ficha em inglês: clubes, empréstimo, seleção; base e texto fora da fic
 | nationalyears1 = 1997–2008 | nationalteam1 = [[Argentina national football team|Argentina]] | nationalcaps1 = 51
 }}
 Later [[Other]] {{Infobox football biography | years1 = 1950 | clubs1 = [[Z]]}}`;
-  assert.deepEqual(lerFicha(texto, 'en'), [
+  assert.deepEqual(lerFicha(texto, 'en').passagens, [
     s('Boca Juniors', 1996, 2002, 151), s('FC Barcelona', 2002, 2005, 30), s('Villarreal CF', 2003, 2005, 68, true),
     s('Argentinos Juniors', 2014, 2014, null), s('Clube Y', 2016, null, null), s('Argentina national football team', 1997, 2008, 51)]);
 });
@@ -34,10 +34,10 @@ test('ficha em português: o clube vem num modelo', () => {
 |seleção1 = [[Seleção Brasileira de Futebol|Brasil]]
 |seleção-jogos1 = 2
 }}`;
-  assert.deepEqual(lerFicha(texto, 'pt'), [s('Predefinição:Futebol Uberlândia', 2012, 2013, 17, true), s('Predefinição:Futebol Flamengo', 2019, null, 396), s('Seleção Brasileira de Futebol', 2019, 2019, 2)]);
+  assert.deepEqual(lerFicha(texto, 'pt').passagens, [s('Predefinição:Futebol Uberlândia', 2012, 2013, 17, true), s('Predefinição:Futebol Flamengo', 2019, null, 396), s('Seleção Brasileira de Futebol', 2019, 2019, 2)]);
 });
 test('dois períodos no mesmo campo; time B escrito fora do link; virada do século', () => {
-  const f = (anos, clube = '[[X]]') => lerFicha(`{{Infobox football biography|years1=${anos}|clubs1=${clube}|caps1=20}}`, 'en').map((x) => [x.ini, x.fim]);
+  const f = (anos, clube = '[[X]]') => lerFicha(`{{Infobox football biography|years1=${anos}|clubs1=${clube}|caps1=20}}`, 'en').passagens.map((x) => [x.ini, x.fim]);
   assert.deepEqual(f('1999–2000, 2003–2004'), [[1999, 2000], [2003, 2004]]);
   assert.deepEqual(f('1999–00'), [[1999, 2000]]);
   assert.deepEqual(f('2010–present'), [[2010, null]]);
@@ -45,8 +45,26 @@ test('dois períodos no mesmo campo; time B escrito fora do link; virada do séc
   assert.deepEqual(f('?'), []);
 });
 test('sem ficha de futebolista: lista vazia', () => {
-  assert.deepEqual(lerFicha('{{Infobox person|name=x}} texto', 'en'), []);
-  assert.deepEqual(lerFicha('', 'pt'), []);
+  assert.deepEqual(lerFicha('{{Infobox person|name=x}} texto', 'en'), { nome: null, passagens: [] });
+  assert.deepEqual(lerFicha('', 'pt'), { nome: null, passagens: [] });
+});
+test('ficha antiga em português: listas separadas por <br>, também na ficha de treinador', () => {
+  const texto = `{{Info/Treinador de futebol
+|nome = {{center|''Dida''}}
+|jovemanos = 1990–1991 |jovemclubes = [[Vitória]]
+|ano = 1994–1999<br />1999<br/>2012<br>2013
+|clubes = [[Cruzeiro Esporte Clube|Cruzeiro]]<br />{{seta fut}} [[FC Lugano|Lugano]] {{emp fut}}<br/>{{Futebol Portuguesa}}<br>{{Futebol Santos}} {{pequeno|sub-20}}
+|jogos(golos) = {{0|0}}209 {{0|000}}(0)<br /><br/>{{0|00}}32 {{0|000}}(0)<br>5
+|anoselecao = 1995–2006 |selecaonacional = [[Seleção Brasileira de Futebol|Brasil]] |partidasselecao = {{0|00}}92 {{0|000}}(0)
+|treinadoranos = 2020 |treinadorclubes = {{Futebol Milan}}
+}}`;
+  assert.deepEqual(lerFicha(texto, 'pt'), { nome: 'Dida', passagens: [s('Cruzeiro Esporte Clube', 1994, 1999, 209), s('FC Lugano', 1999, 1999, null, true), s('Predefinição:Futebol Portuguesa', 2012, 2012, 32), s('Seleção Brasileira de Futebol', 1995, 2006, 92)] });
+});
+test('listas desencontradas: anos e clubes que não casam um a um são ignorados; jogos viram desconhecidos', () => {
+  const f = (anos, clubes, jogos) => lerFicha(`{{Info/Futebolista|ano=${anos}|clubes=${clubes}|jogos(golos)=${jogos}}}`, 'pt').passagens.map((x) => [x.alvo, x.jogos]);
+  assert.deepEqual(f('2000<br>2001', '[[A]]', '1'), []);
+  assert.deepEqual(f('2000<br>2001', '[[A]]<br>[[B]]', '10'), [['A', null], ['B', null]]);
+  assert.deepEqual(f('2000<br>2001<br>', '[[A]]<br>[[B]]', '10<br>20'), [['A', 10], ['B', 20]]);
 });
 test('modelo de clube: o artigo para onde aponta', () => {
   assert.equal(modeloDeClube('[[Clube de Regatas do Flamengo|{{{1|Flamengo}}}]]<noinclude>[[Categoria:X]]</noinclude>'), 'Clube de Regatas do Flamengo');

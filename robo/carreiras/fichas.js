@@ -13,21 +13,26 @@ async function idsDosTimes(wiki, alvos, { wikidata, dump }) {
 }
 
 /**
- * @param {Object} o  { wikidata, dumps: { pt, en }, universo: Map<id, { titulo }>, brasileiros: Set<id> }
- * @returns {Promise<Map<string, { en: Object[], pt: Object[] }>>}  passagens no formato de wikidata.passagens, mais `emprestimo`
+ * @param {Object} o  { wikidata, dumps: { pt, en }, universo: Map<id, { titulo }> }
+ * @returns {Promise<Map<string, { en: Object[], pt: Object[], nome: string|null }>>}  passagens no formato de wikidata.passagens,
+ *   mais `emprestimo`; `nome` é o nome de futebol da ficha em português
  */
-export async function coletarFichas({ wikidata, dumps, universo, brasileiros, avisar = () => {} }) {
+export async function coletarFichas({ wikidata, dumps, universo, avisar = () => {} }) {
   const titulosEn = await wikidata.titulosEmIngles([...universo.keys()]);
   const ler = async (wiki, titulos) => {
     const fichas = await dumps[wiki].paginas([...titulos.values()], (texto) => lerFicha(texto, wiki));
-    const alvos = new Set([...fichas.values()].flat().map((s) => s.alvo));
+    const alvos = new Set([...fichas.values()].flatMap((f) => f.passagens).map((s) => s.alvo));
     const times = await idsDosTimes(wiki, alvos, { wikidata, dump: dumps[wiki] });
     avisar(`Fichas (${wiki}): ${fichas.size} artigos, ${times.size} de ${alvos.size} times reconhecidos`);
-    return new Map([...titulos].map(([q, titulo]) => [q, (fichas.get(titulo) ?? []).filter((s) => times.has(s.alvo))
-      .map((s) => ({ time: times.get(s.alvo), ini: s.ini, fim: s.fim, mesIni: null, mesFim: null, jogos: s.jogos, emprestimo: s.emprestimo }))]));
+    return new Map([...titulos].filter(([, titulo]) => fichas.has(titulo)).map(([q, titulo]) => {
+      const { nome, passagens } = fichas.get(titulo);
+      return [q, { nome, passagens: passagens.filter((s) => times.has(s.alvo))
+        .map((s) => ({ time: times.get(s.alvo), ini: s.ini, fim: s.fim, mesIni: null, mesFim: null, jogos: s.jogos, emprestimo: s.emprestimo })) }];
+    }));
   };
   const en = await ler('en', titulosEn);
-  const titulosPt = new Map([...universo].filter(([q, u]) => u.titulo && (brasileiros.has(q) || !en.get(q)?.length)).map(([q, u]) => [q, u.titulo]));
-  const pt = await ler('pt', titulosPt);
-  return new Map([...universo.keys()].filter((q) => en.has(q) || pt.has(q)).map((q) => [q, { en: en.get(q) ?? [], pt: pt.get(q) ?? [] }]));
+  const pt = await ler('pt', new Map([...universo].filter(([, u]) => u.titulo).map(([q, u]) => [q, u.titulo])));
+  return new Map([...universo.keys()].filter((q) => en.has(q) || pt.has(q)).map((q) => [q, {
+    en: en.get(q)?.passagens ?? [], pt: pt.get(q)?.passagens ?? [], nome: pt.get(q)?.nome ?? null,
+  }]));
 }
