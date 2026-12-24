@@ -17,7 +17,7 @@ Usa a base de carreiras (`2026-12-23-base-de-carreiras-design.md`).
 
 ## Fora do escopo (agora)
 
-- **Criador de desafios.** Vem depois, com desenho próprio. Ficam reservados para ele os cinco níveis de pista (Muito difícil a Muito fácil, por jogos juntos e fama) e as outras ideias do dono.
+- **Sala multiplayer e código curto**, que exigem um serviço externo. A criação de desafios por link entrou junto, com desenho próprio: `2026-12-24-criar-desafio-design.md`.
 - Ranking entre pessoas (exige servidor), imagem de compartilhar, prévia de link própria, escudos.
 
 ## Antiobjetivos
@@ -115,7 +115,7 @@ A raiz deixa de redirecionar e mostra os dois jogos, com o nome, uma frase e, no
 
 ## Mudanças na base de carreiras
 
-- **`dados/carreiras/jogos.json`**: jogos de cada jogador da pool por time e temporada, já com a escolha entre ESPN e ficha. O criador de desafios também vai usar.
+- **`dados/carreiras/jogos.json`**: jogos de cada jogador por time e temporada, já com a escolha entre ESPN e ficha.
 - **Posição** (goleiro ou não), do Wikidata, em `pool.json`. Já existe para 4.052 dos 4.078 da pool; sem posição, vale como jogador de linha.
 - **Calendário** do time (ano civil ou europeu), em `times.json`.
 - **Reconhecer mais gente na ESPN:** passa a valer também o nome da ficha e nome de duas letras. Hoje Jô, Marinho e Dodô não são reconhecidos nas escalações, embora tenham jogado.

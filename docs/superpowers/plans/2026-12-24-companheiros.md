@@ -8,7 +8,7 @@
 
 **Tech Stack:** HTML, CSS e JavaScript puros; Node 22 (`node:test`); Playwright já instalado, só nos testes de tela; GitHub Actions.
 
-**Spec:** `docs/superpowers/specs/2026-12-24-companheiros-design.md`
+**Spec:** `docs/superpowers/specs/2026-12-24-companheiros-design.md` e `docs/superpowers/specs/2026-12-24-criar-desafio-design.md`
 
 ## Global Constraints
 
@@ -22,7 +22,8 @@
 ## Contratos de dados
 
 ```text
-dados/carreiras/jogos.json  { atualizado_em, jogadores: { [Q da pool]: { [time]: Clube | Selecao } } }
+dados/carreiras/jogos.json  { atualizado_em, jogadores: { [Q]: { [time]: Clube | Selecao } } }       todos os de jogadores.json
+dados/carreiras/torneios.json { [codigo]: 'Copa do Mundo de 2002' }
   Clube    { [temporada]: 27.4 | "1f3a" }   número = estimativa; texto = hexadecimal, bit k = entrou na partida k daquele clube e ano
   Selecao  7.2                              jogos por ano
 pool.json   ganha goleiro: true (só nos goleiros)       times.json  ganha calendario: 'ano' | 'europa'
@@ -34,7 +35,11 @@ dados/companheiros/indice.json           { primeiro, ultimo }
 dados/companheiros/nomes.json            { jogadores: [[id, nome, nasc, outros[], detalhe|null]] }   por fama
 localStorage 'decabeca:companheiros'     { [data]: Registro }
 Registro    { resposta: Q, lances: (Q|null)[], resultado: Resultado|null, noDia: boolean }   null = pulou
-Resultado   { acertou, pista: 1..5|null, ajuda: boolean }
+Resultado   { acertou, pista: 1..5|null, ajuda: boolean, chutes: int }
+dados/companheiros/times/Q….json         { nome, selecao, calendario, torneios: { [codigo]: nome }, jogadores: { [Q]: [nome, nasc, presenca, jogos|null, 0|1|2, detalhe?] } }
+                                          0 = fora da pool, 1 = da pool, 2 = famoso; `jogos` como em jogos.json
+dados/companheiros/carreiras.json        { [Q da pool]: [Q do time] }
+codigo      base64url de: versão, modo, resposta, (pista, time)…, conferência; embaralhado
 ```
 
 ## Review Focus
@@ -90,7 +95,7 @@ clube({ presenca: '2003', en: [] })                                             
 jogosPorAnoNaSelecao({ time: 'S', fichas: { en: [{ ...stint(1999, 2008, 90), time: 'S' }] }, hoje: 2026 })  // 9
 ```
 
-  `docs/OPERACAO.md` cita `jogos.json` entre os resultados. E em `pool.test.js` / `robo.test.js`: `jogos.jogadores` só tem gente da pool; `goleiro: true` só no goleiro; `times.T1.calendario === 'europa'`, `times.S.calendario === 'ano'`; `jogos.json` é gravado.
+  `docs/OPERACAO.md` cita `jogos.json` entre os resultados. E em `pool.test.js` / `robo.test.js`: `jogos.jogadores` cobre todos os publicados; `torneios.json` junta a mesma edição vinda da ESPN e do Wikidata no mesmo nome; `goleiro: true` só no goleiro; `times.T1.calendario === 'europa'`, `times.S.calendario === 'ano'`; `jogos.json` é gravado.
 - [ ] **Step 2:** `node --test testes/robo/carreiras/*.test.js` → FAIL
 - [ ] **Step 3: Implementar.** A conta de `jogosNoClube`:
 
@@ -141,7 +146,7 @@ formatarTemporadas([1999], 'europa') === '1999/00'
 ```js
 faixa(RONALDINHO, 'Victor', GALO, 60, 75, true); faixa('Neymar', 'Paulo Henrique Ganso', SANTOS, 110, 135, true);
 faixa(RONALDINHO, 'Vágner Love', FLAMENGO, 10, 19, true); faixa(RONALDINHO, 'Xavi', BARCELONA, 110, 170, false);
-// jogos.json até 2 MB; Dida e Rogério Ceni goleiros, Neymar não; Jô com jogos exatos no Galo
+// Dida e Rogério Ceni goleiros, Neymar não; Jô com jogos exatos no Galo
 ```
 
 - [ ] **Step 6:** `npm test` → PASS; o número de jogadores na pool varia menos de 1%
@@ -291,7 +296,29 @@ Seus chutes: ✗ Bruno Fernandes · pulou
 - [ ] **Step 4:** → `companheiros: OK`
 - [ ] **Step 5: Commit** `Companheiros: dias anteriores e aviso do desafio novo`
 
-### Task 11: Página inicial, sobre os dados e fechamento
+### Task 11: Dados e regras da criação
+
+**Files:** Create `js/companheiros/{codigo,criacao}.js`, `robo/companheiros/elencos.js`, `testes/companheiros/{codigo,criacao}.test.js`, `testes/robo/companheiros/elencos.test.js`; Modify `robo/preparar-desafios.js`, `js/companheiros/{partida,historico,compartilhar,dados,rota}.js` e os testes deles
+
+**Interfaces:** Produces:
+- `montarElencos({ pool, base, times, jogos, torneios }) → { times: { [Q]: TimeJson }, carreiras }`, gravado por `prepararDesafios` só no que mudou (arquivo de time que sumiu é apagado).
+- `escreverCodigo({ modo: 'uma'|'todas', resposta: Q, pistas: [{ id, time }] }) → string` · `lerCodigo(texto) → objeto | null` (aceita o link inteiro).
+- `companheirosNoTime(misterioso, time: TimeJson & { id }) → { id, nome, nasc, detalhe?, n, exato, temporadas, torneios, nivel }[]` · `nivelDaPista({ n, selecao, conhecido }) → 0..5` · `montarDesafio(codigo, times: Map) → Desafio & { modo, codigo }` (ou `Error('fora da base')`) · `outrasRespostas(codigo, times) → Pessoa[]`.
+- `criarPartida(desafio, lances, modo = 'uma')`: em `'todas'`, chute errado não encerra, `pular()` mostra os clubes e, na segunda vez, desiste; `clubesVisiveis()`.
+
+- [ ] **Step 1: Testes que falham:** ida e volta do código com 3 e 5 pistas nos dois modos; uma letra trocada ou cortada → `null`; o texto não contém os ids; níveis nos limites 2/3, 19/20 e 39/40 (metade na seleção); só aparece quem jogou junto, com as temporadas certas; dupla que deixou de valer → pista sem período; `outrasRespostas` acha o segundo; modo `'todas'`: acerto no 4º chute → `{ acertou: true, pista: null, ajuda: false, chutes: 4 }` e o texto `Acertei no 4º chute 🟥🟥🟥🟩`.
+- [ ] **Step 2:** → FAIL · **Step 3: Implementar** com `criarJuntos` e `conviveram` · **Step 4:** `npm test` → PASS
+- [ ] **Step 5: Gerar os arquivos** e conferir: todo time de `carreiras.json` tem arquivo, e cada arquivo tem até 60 KB.
+- [ ] **Step 6: Commit** `Companheiros: elencos por time e o código do desafio criado`
+
+### Task 12: Telas de criar e de jogar o desafio criado
+
+**Files:** Create `companheiros/criar.html`, `js/companheiros/{criar,ui-criar}.js`, `css/criar.css`, `testes/tela/criar.mjs` (porta 8789); Modify `js/companheiros/{app,ui-partida,ui-fim}.js`, `companheiros/index.html`
+
+- [ ] **Step 1: Testes de tela que falham:** escolher o misterioso, abrir um time, trocar a temporada, escolher 3 pistas; o time usado fica bloqueado e volta quando a pista sai; mover pista; aviso de resposta dupla; "Copiar link" só com 3 pistas; o link abre a partida com as mesmas pistas, nos dois modos; no modo "todas", quatro chutes e o fim com "4º chute"; código colado no campo abre o desafio, e código estragado avisa "Esse código está incompleto ou errado."; nada disso muda a sequência do diário; 390 px sem rolagem lateral.
+- [ ] **Step 2:** → FALHOU · **Step 3: Implementar** · **Step 4:** → `criar: OK`, olhando as telas claro e escuro · **Step 5: Commit** `Companheiros: criar o próprio desafio e mandar por link`
+
+### Task 13: Página inicial, sobre os dados e fechamento
 
 **Files:** Modify `index.html`, `404.html`, `escalacoes/{index,sobre}.html` (link "Jogos"), `ferramentas/conferir-ao-vivo.mjs`, `README.md`, `docs/OPERACAO.md`, `testes/tela/{publicacao,sobre}.mjs`; Create `css/inicio.css`, `js/inicio.js`, `companheiros/sobre.html`, `testes/tela/inicio.mjs` (porta 8788)
 
@@ -303,3 +330,9 @@ Seus chutes: ✗ Bruno Fernandes · pulou
 - [ ] **Step 3: Implementar.** `conferir-ao-vivo.mjs` passa a conferir a raiz, os dois jogos e a primeira pista do dia.
 - [ ] **Step 4:** `npm test` → PASS e `npm run tela` → todas `OK`
 - [ ] **Step 5: Commit** `Página inicial com os dois jogos e a página sobre os dados do Companheiros`
+
+### Task 14: Publicar (autorizado pelo dono em 24/12)
+
+- [ ] Revisão do conjunto, `npm test` e `npm run tela` verdes no ramo.
+- [ ] Juntar em `main` sem reescrever história, trazendo antes o que os robôs tiverem gravado lá.
+- [ ] Esperar o GitHub Pages e rodar `node ferramentas/conferir-ao-vivo.mjs https://nathanxavier015.github.io/de-cabeca/`.
