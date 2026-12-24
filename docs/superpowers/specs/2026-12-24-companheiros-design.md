@@ -44,7 +44,7 @@ Usa a base de carreiras (`2026-12-23-base-de-carreiras-design.md`).
 
 ## Regras do desafio
 
-**Misterioso.** Está na pool e entre os 1.000 mais lidos no Brasil, e rende pelo menos 4 pistas pelas regras abaixo. Hoje são 459. Não se repete em 365 dias; depois pode voltar, com outras pistas.
+**Misterioso.** Está na pool e entre os 1.000 mais lidos no Brasil, e rende pelo menos 4 pistas pelas regras abaixo. Hoje são cerca de 450. Não se repete em 365 dias; depois pode voltar, com outras pistas.
 
 Ficam de fora grandes nomes de poucos times ou de quem a base conhece poucos companheiros: Pelé (Santos, Cosmos e Seleção), Zico, Rogério Ceni. Eles continuam podendo ser pista.
 
@@ -60,15 +60,17 @@ Ficam de fora grandes nomes de poucos times ou de quem a base conhece poucos com
 **Jogos juntos.** Soma das temporadas em comum:
 - **exato** nos 13 clubes do Escalações, de 2006 em diante: partidas em que os dois entraram em campo. Só quando os dois foram reconhecidos nas escalações daquele clube; senão, estimativa;
 - **estimado** no resto: jogos de um × jogos do outro ÷ 38 na temporada (ou ÷ o maior dos dois, se passar de 38). Os jogos de cada um vêm da ESPN ou da ficha da Wikipédia, divididos pelas temporadas da passagem;
-- na seleção, a mesma conta com os jogos por ano e 13 partidas por ano.
+- na seleção, a mesma conta com os jogos por ano e 13 partidas por ano;
+- toda estimativa é multiplicada por **1,1**, o ajuste que melhor aproxima a conta das escalações reais;
+- temporada em que não é certo que os dois estavam no clube só entra se não houver outra.
 
-Medido contra as escalações reais de 2008 a 2025, com os jogadores reconhecidos nelas: das duplas de famosos com 20 jogos estimados ou mais, 0,1% nunca jogaram juntas (0,3% usando só as fichas, o caso das décadas antigas) e 88% jogaram mesmo 20 ou mais (84% só com as fichas). As fichas antigas não têm como ser conferidas e podem ser piores.
+Medido contra as escalações reais de 2008 a 2025, com os jogadores reconhecidos nelas: das duplas de famosos com 20 jogos estimados ou mais, 0,1% nunca jogaram juntas (0,3% usando só as fichas, o caso das décadas antigas) e 92% jogaram mesmo 20 ou mais (84% só com as fichas). As fichas antigas não têm como ser conferidas e podem ser piores.
 
-**Período.** As temporadas em que os dois estavam no clube: "2014/15" no calendário europeu, "2011 e 2012" no de ano civil. Se houve intervalo, aparecem os dois trechos. Na seleção, os anos em comum.
+**Período.** As mesmas temporadas da conta acima: "2014/15" no calendário europeu, "2011 e 2012" no de ano civil, "2011 a 2015" a partir de três seguidas. Se houve intervalo, aparecem os dois trechos. Na seleção, os anos em comum.
 
 ## Partida
 
-1. A tela mostra a data, o número do desafio e a primeira pista: nome e ano de nascimento (há vários Júnior, Oscar e Danilo).
+1. A tela mostra a data, o número do desafio e a primeira pista: nome e ano de nascimento (há vários Júnior, Oscar e Danilo). Quando nem o ano separa (há dois Paulinho de 1988), entra também o nome completo.
 2. A pessoa digita e escolhe em uma lista que filtra a pool, com o ano de nascimento. Vale o mesmo tratamento de acento e apelido do Escalações. Enter aceita quando só um nome combina.
 3. Errou, ou tocou em "Pular", aparece a próxima pista.
 4. Errou ou pulou com todas abertas: **última chance**, com o clube de cada pista à vista.
@@ -105,7 +107,7 @@ A raiz deixa de redirecionar e mostra os dois jogos, com o nome, uma frase e, no
 
 `robo/preparar-desafios.js`, em workflow próprio, toda semana. Só lê arquivos do repositório: não depende de nenhuma fonte externa. Mantém **60 dias** prontos à frente, então aguenta 8 semanas de falhas. Roda os testes antes do commit e usa o mesmo grupo de concorrência dos outros robôs.
 
-- **Dia publicado não muda.** O robô só cria dias que faltam. As exceções vêm do arquivo de ajustes.
+- **Dia que já chegou não muda**, salvo pelo arquivo de ajustes. O robô cria os dias que faltam e só refaz um dia futuro, que ninguém jogou ainda, se a base corrigida mostrar uma pista errada ou uma segunda resposta.
 - `dados/companheiros/ajustes.csv`, para o dono (opcional):
   - `marcar;2027-01-29;Q178649;aniversário do Romário`: usa esse jogador nesse dia, se for um dia futuro. Vale mais que o prazo de 365 dias e substitui o que já estava preparado. Se ele não rende 4 pistas com resposta única, o robô falha dizendo por quê;
   - `trocar;2027-02-03;Q123;pista errada`: refaz o desafio daquele dia se a resposta ainda for esse jogador. Antes, corrige-se a base (`excecoes.csv`). Quem já tinha jogado o dia mantém o resultado.
