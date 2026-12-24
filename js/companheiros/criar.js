@@ -1,10 +1,26 @@
-// Tela de criar um desafio: carrega os nomes e as carreiras e liga a montagem ao endereço (recarregar não perde o que foi feito).
+// Tela de criar um desafio: carrega os nomes e as carreiras e guarda a montagem na aba, para recarregar não perder o que foi feito.
+// Ela não vai para o endereço: quem copiasse a barra em vez do link entregaria a resposta.
 import { criarBusca } from './busca.js';
-import { lerCodigo } from './codigo.js';
 import { carregarCarreiras, carregarNomes, carregarTimes } from './dados.js';
 import { montarCriacao } from './ui-criar.js';
 
+const CHAVE = 'decabeca:companheiros:montagem';
 const MENSAGEM_ERRO_DADOS = 'Não foi possível carregar os jogadores. Confira a conexão e recarregue a página.';
+
+function lerMontagem() {
+  try {
+    const m = JSON.parse(sessionStorage.getItem(CHAVE));
+    return typeof m?.resposta === 'string' && Array.isArray(m.pistas) ? m : null;
+  } catch {
+    return null;
+  }
+}
+function guardarMontagem(montagem) {
+  try {
+    if (montagem) sessionStorage.setItem(CHAVE, JSON.stringify(montagem));
+    else sessionStorage.removeItem(CHAVE);
+  } catch { /* sem armazenamento, só se perde ao recarregar */ }
+}
 
 function falhou() {
   const erro = document.getElementById('erro-dados');
@@ -18,8 +34,8 @@ try {
     busca: criarBusca(nomes),
     carreiras,
     carregarTimes: (ids) => carregarTimes(ids),
-    inicial: lerCodigo(location.hash),
-    aoMudar: (codigo) => history.replaceState(null, '', codigo ? `#desafio=${codigo}` : location.pathname),
+    inicial: lerMontagem(),
+    aoMudar: guardarMontagem,
     aoFalhar: falhou,
   });
 } catch {

@@ -33,7 +33,7 @@ function prepararTimes(misterioso, arquivos) {
  * Monta a criação dentro de `raiz`.
  * @param {HTMLElement} raiz
  * @param {{ busca: Object, carreiras: Object, carregarTimes: (ids: string[]) => Promise<Map>, inicial: Object|null,
- *   aoMudar: (codigo: string|null) => void, aoFalhar: () => void }} o  inicial = desafio já lido do endereço
+ *   aoMudar: (montagem: Object|null) => void, aoFalhar: () => void }} o  montagem e inicial = { modo, resposta, pistas: { id, time }[] }
  */
 export function montarCriacao(raiz, { busca, carreiras, carregarTimes, inicial, aoMudar, aoFalhar }) {
   raiz.innerHTML = `
@@ -151,7 +151,7 @@ export function montarCriacao(raiz, { busca, carreiras, carregarTimes, inicial, 
       ? `Cuidado: ${emLista(outras.length > 4 ? [...outras.slice(0, 3), `mais ${outras.length - 3}`] : outras)} também ${outras.length === 1 ? 'jogou' : 'jogaram'} com todos eles, nesses mesmos times. Só ${misterioso.nome} vale como resposta.` : '';
     $('#faltam').textContent = falta > 0 ? `${falta === 1 ? 'Falta 1 pista' : `Faltam ${falta} pistas`} para o link ficar pronto.` : '';
     $('#mandar').hidden = !codigo;
-    aoMudar(codigo);
+    aoMudar({ modo: modo(), resposta: misterioso.id, pistas: pistas.map(({ id, time }) => ({ id, time })) });
     if (!codigo) return;
     $('#codigo').textContent = codigo;
     $('#testar').href = `./#desafio=${codigo}`;
@@ -210,7 +210,7 @@ export function montarCriacao(raiz, { busca, carreiras, carregarTimes, inicial, 
 
   pedirMisterioso();
   if (inicial && busca.pessoa(inicial.resposta)) {
-    $(`input[name="modo"][value="${inicial.modo}"]`).checked = true;
+    $(`input[name="modo"][value="${inicial.modo === 'todas' ? 'todas' : 'uma'}"]`).checked = true;
     escolherMisterioso(inicial.resposta, inicial.pistas);
   }
 }

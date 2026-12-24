@@ -71,11 +71,17 @@ async function montar(browser, url) {
     await semRolagemLateral(page);
 
     const montadas = await pistas(page);
+    assert.equal(new URL(page.url()).hash, '', 'o endereço da barra não entrega a resposta');
     await page.reload();
     await page.locator('#montagem:not([hidden])').waitFor();
     assert.deepEqual(await pistas(page), montadas, 'recarregar não perde a montagem');
     await page.locator('#trocar').click();
     assert.equal(await page.locator('#montagem').isVisible(), false);
+    await misterioso(page);
+    await por(page, 'Porto', 'Quaresma');
+    await page.reload();
+    await page.locator('#montagem:not([hidden])').waitFor();
+    assert.deepEqual(await pistas(page), ['Ricardo Quaresma'], 'vale também para a montagem pela metade');
     assert.deepEqual(erros, []);
     await contexto.close();
   }
