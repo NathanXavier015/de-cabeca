@@ -6,17 +6,19 @@ import { extname, join, normalize } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { clubeDeTeste, indiceDeTeste } from '../apoio/clube.js';
+import { arquivosDeTeste } from '../apoio/companheiros.js';
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url));
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.csv': 'text/csv; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2' };
 
-// /dados/ nunca vem da pasta dados/ (que muda a cada coleta): só o índice e o clube de teste (testes/apoio/clube.js).
+// /dados/ nunca vem da pasta dados/ (que muda a cada coleta): só os dados de teste (testes/apoio/).
 const DADOS_DE_TESTE = {
   '/dados/indice.json': () => JSON.stringify(indiceDeTeste()),
   '/dados/ultima-execucao.json': () => JSON.stringify({ quando: '2026-12-16', alterados: [] }),
   '/dados/clubes/CAM.json': () => JSON.stringify(clubeDeTeste()),
+  ...Object.fromEntries(Object.entries(arquivosDeTeste()).map(([nome, v]) => [`/dados/companheiros/${nome}`, () => JSON.stringify(v)])),
 };
 
 // Servidor estático da raiz do projeto, com /dados/ vindo dos dados de teste.

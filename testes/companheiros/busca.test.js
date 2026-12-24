@@ -13,6 +13,8 @@ const JOGADORES = [
   ['P1', 'Paulinho', 1988, [], 'José Paulo Bezerra'],
   ['P2', 'Paulinho', 1988, [], 'Paulo Luiz Santos'],
   ['KAN', "N'Golo Kanté", 1991, [], null],
+  ['MES', 'Lionel Messi', 1987, [], null],
+  ['MSS', 'Junior Messias', 1991, [], null],
 ];
 const busca = criarBusca(JOGADORES);
 const achados = (texto, limite) => busca.sugerir(texto, limite).map((p) => p.id);
@@ -39,6 +41,8 @@ test('Enter sem escolher na lista', () => {
   assert.deepEqual(busca.resolver('Fred'), { tipo: 'ok', id: 'FRED' }, 'o nome inteiro vale mais que Frederico');
   assert.deepEqual(busca.resolver('Paulinho'), { tipo: 'ambiguo', id: null });
   assert.deepEqual(busca.resolver('cris'), { tipo: 'ok', id: 'CR7' }, 'só um combina');
+  assert.deepEqual(busca.resolver('Messi'), { tipo: 'ok', id: 'MES' }, 'a palavra inteira vale mais que Messias');
+  assert.deepEqual(busca.resolver('Roberto'), { tipo: 'ok', id: 'ZE' });
   assert.deepEqual(busca.resolver('ro'), { tipo: 'ambiguo', id: null });
   assert.deepEqual(busca.resolver('xyz'), { tipo: 'nenhum', id: null });
   assert.deepEqual(busca.resolver('  '), { tipo: 'vazio', id: null });

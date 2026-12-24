@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Companheiros · De Cabeça</title>
+<meta name="description" content="Descubra o jogador misterioso do dia pelos companheiros de carreira dele, cada um de um clube ou seleção diferente.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="De Cabeça">
+<meta property="og:title" content="De Cabeça · Companheiros">
+<meta property="og:description" content="Quem jogou com todos eles? Um jogador misterioso por dia, e as pistas são os companheiros de carreira dele.">
+<meta property="og:url" content="https://nathanxavier015.github.io/de-cabeca/companheiros/">
+<meta property="og:image" content="https://nathanxavier015.github.io/de-cabeca/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#F7F9F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1310" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../fontes/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/companheiros.css">
+<link rel="preload" href="../dados/companheiros/indice.json" as="fetch" crossorigin>
+<link rel="preload" href="../dados/companheiros/nomes.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="../js/companheiros/app.js">
+<link rel="modulepreload" href="../js/companheiros/ui-partida.js">
+<link rel="modulepreload" href="../js/companheiros/ui-busca.js">
+<link rel="modulepreload" href="../js/companheiros/partida.js">
+<link rel="modulepreload" href="../js/companheiros/busca.js">
+</head>
+<body>
+<div class="wrap estreita">
+  <header class="topo">
+    <a class="marca" href="./">De Cabeça <small>Companheiros</small></a>
+    <nav aria-label="Site"><a href="../">Jogos</a><a href="#anteriores">Anteriores</a><a href="sobre.html">Sobre</a></nav>
+  </header>
+
+  <main id="app">
+    <p id="erro-dados" role="alert" hidden></p>
+    <p id="aviso-novo" class="aviso-novo" role="status" hidden>Chegou o desafio novo. <button type="button" id="ir-novo" class="btn">Jogar o de hoje</button></p>
+    <section id="tela" aria-labelledby="titulo"></section>
+  </main>
+
+  <footer class="rodape">
+    <p>Dados: Wikipédia (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br">CC BY-SA 4.0</a>), Wikidata e ESPN. <a href="sobre.html">De onde vêm e onde erram</a>.</p>
+  </footer>
+</div>
+<script type="module" src="../js/companheiros/app.js"></script>
+</body>
+</html>

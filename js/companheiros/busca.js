@@ -36,7 +36,10 @@ export function criarBusca(jogadores) {
       const normal = normalizar(texto);
       if (!normal) return { tipo: 'vazio', id: null };
       const exatos = lista.filter((j) => j.inteiros.has(junto(normal)));
-      const servem = exatos.length ? exatos : achar(normal);
+      const achados = exatos.length ? exatos : achar(normal);
+      // "messi" também é o começo de Messias: a palavra inteira desempata.
+      const inteira = achados.filter((j) => [j.principal, ...j.demais].some((p) => `${p} `.includes(` ${normal} `)));
+      const servem = inteira.length ? inteira : achados;
       if (servem.length === 1) return { tipo: 'ok', id: servem[0].pessoa.id };
       return { tipo: servem.length ? 'ambiguo' : 'nenhum', id: null };
     },

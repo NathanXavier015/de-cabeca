@@ -1,0 +1,98 @@
+// Companheiros: abre o desafio do endereço (ou o de hoje), guarda cada lance e avisa quando o dia vira.
+import { criarBusca } from './busca.js';
+import { textoCompartilhar } from './compartilhar.js';
+import { carregarDia, carregarIndice, carregarNomes } from './dados.js';
+import { dataPorExtenso, hojeEmBrasilia, somarDias } from './dias.js';
+import { criarHistorico, resumir } from './historico.js';
+import { criarPartida } from './partida.js';
+import { escreverRota, lerRota } from './rota.js';
+import { montarAnteriores } from './ui-anteriores.js';
+import { montarFim } from './ui-fim.js';
+import { montarPartida } from './ui-partida.js';
+
+const MENSAGEM_ERRO_DADOS = 'Não foi possível carregar o desafio. Confira a conexão e recarregue a página.';
+const CONFERIR_O_DIA_MS = 60000;
+
+const tela = document.getElementById('tela');
+const erro = document.getElementById('erro-dados');
+const avisoNovo = document.getElementById('aviso-novo');
+const historico = criarHistorico();
+const base = Promise.all([carregarIndice(), carregarNomes()]);
+base.catch(() => {}); // o erro aparece em abrir()
+
+let hoje = hojeEmBrasilia();
+let vez = 0; // só a última tela pedida aparece
+let busca = null;
+
+function telaDoDia({ desafio, data, primeiro }) {
+  const olho = `Jogo 2 · ${dataPorExtenso(data)} · nº ${desafio.n}`;
+  const antigo = historico.ler(data);
+  const trocado = antigo !== null && antigo.resposta !== desafio.resposta.id;
+  const terminado = antigo?.resultado ? antigo : null;
+
+  function fim(resultado, focar) {
+    const anterior = somarDias(data, -1);
+    montarFim(tela, {
+      olho, desafio, resultado, modo: 'uma', focar,
+      trocado: trocado && terminado !== null,
+      resumo: resumir(historico.todos(), hoje),
+      texto: textoCompartilhar({ n: desafio.n, data, total: desafio.pistas.length, resultado }),
+      ligacoes: [
+        ...(anterior >= primeiro ? [{ href: escreverRota({ tela: 'dia', data: anterior }), texto: data === hoje ? 'Jogar o de ontem' : 'Jogar o dia anterior' }] : []),
+        { href: '#anteriores', texto: 'Todos os anteriores' },
+      ],
+    });
+  }
+  if (terminado) return fim(terminado.resultado, false);
+
+  const noDia = data === hoje;
+  const partida = criarPartida(desafio, trocado ? [] : antigo?.lances);
+  const guardar = () => historico.guardar(data, { resposta: desafio.resposta.id, lances: partida.lances(), resultado: partida.resultado(), noDia });
+  montarPartida(tela, { olho, desafio, partida, busca, aoMudar: guardar, aoTerminar: () => fim(partida.resultado(), true) });
+}
+
+function semDesafio() {
+  tela.innerHTML = `<p class="olho">Jogo 2 · Companheiros</p><h1 id="titulo">O desafio de hoje ainda não saiu</h1>
+    <p class="intro">Volte mais tarde. Enquanto isso, os outros dias continuam abertos.</p>
+    <p class="ligacoes"><a class="btn primary" href="#anteriores">Ver os anteriores</a></p>`;
+}
+
+async function abrir() {
+  const minha = ++vez;
+  try {
+    const [{ primeiro, ultimo }, nomes] = await base;
+    busca ??= criarBusca(nomes);
+    const rota = lerRota(location.hash, { hoje, primeiro });
+    const desafio = rota.tela === 'dia' && rota.data <= ultimo ? await carregarDia(rota.data) : null;
+    if (minha !== vez) return;
+    erro.hidden = true;
+    if (rota.data === hoje) avisoNovo.hidden = true;
+    if (rota.tela === 'anteriores') montarAnteriores(tela, { hoje, primeiro, ultimo, registros: historico.todos() });
+    else if (desafio) telaDoDia({ desafio, data: rota.data, primeiro });
+    else semDesafio();
+    scrollTo(0, 0);
+  } catch {
+    if (minha !== vez) return;
+    tela.replaceChildren();
+    erro.textContent = MENSAGEM_ERRO_DADOS;
+    erro.hidden = false;
+  }
+}
+
+// Meia-noite com a página aberta: a partida segue, e um aviso leva ao desafio novo.
+function conferirDia() {
+  const agora = hojeEmBrasilia();
+  if (agora === hoje) return;
+  hoje = agora;
+  avisoNovo.hidden = false;
+}
+setInterval(conferirDia, CONFERIR_O_DIA_MS);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) conferirDia(); });
+document.getElementById('ir-novo').addEventListener('click', () => {
+  const rota = escreverRota({ tela: 'dia', data: hoje });
+  if (location.hash === rota) abrir();
+  else location.hash = rota;
+});
+
+addEventListener('hashchange', abrir);
+abrir();
