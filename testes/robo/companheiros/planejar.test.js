@@ -5,12 +5,13 @@ import { planejar } from '../../../robo/companheiros/planejar.js';
 
 // Sorteio de mentira: 500 jogadores; quem está em `ruins` não rende desafio, quem está em `caidos` deixou de valer.
 const HOJE = '2026-12-24';
-function sorteio({ quantos = 500, ruins = [], caidos = [] } = {}) {
+function sorteio({ quantos = 500, ruins = [], caidos = [], completaveis = [] } = {}) {
   return {
     misteriosos: Array.from({ length: quantos }, (_, k) => `Q${k}`),
     pessoa: (id) => (/^Q\d+$/.test(id) ? { id, nome: `Nome ${id}` } : null),
     montar: (id, semente) => (ruins.includes(id) ? { erro: 'só 3 times com pista possível' } : { resposta: { id }, pistas: [semente] }),
     vale: (d) => !caidos.includes(d.resposta.id),
+    completar: (d) => (completaveis.includes(d.resposta.id) ? { ...d, pistas: ['nova', ...d.pistas] } : d),
   };
 }
 const ajustes = ({ marcar = [], trocar = [] } = {}) => ({ marcar: new Map(marcar), trocar: new Map(trocar.map(([d, ids]) => [d, new Set(ids)])) });
@@ -49,6 +50,13 @@ test('dia que já chegou não muda; dia futuro com pista errada é refeito', () 
   const novos = rodar({ sorteio: { caidos: [passado, hoje, futuro], ruins: [futuro] }, resto: { existentes: prontos } });
   assert.deepEqual([...novos.keys()], ['2027-01-10']);
   assert.notEqual(quem(novos, '2027-01-10'), futuro);
+});
+test('dia futuro ganha a pista que faltava; o que já chegou, não', () => {
+  const prontos = rodar();
+  const completaveis = ['2026-12-10', HOJE, '2027-01-10', '2027-01-29'].map((d) => quem(prontos, d));
+  const novos = rodar({ sorteio: { completaveis }, ajustes: { marcar: [['2027-01-29', completaveis[3]]] }, resto: { existentes: prontos } });
+  assert.deepEqual([...novos.keys()].sort(), ['2027-01-10', '2027-01-29']);
+  assert.deepEqual(novos.get('2027-01-10'), { ...prontos.get('2027-01-10'), pistas: ['nova', '2027-01-10'] });
 });
 test('marcar: vale no dia futuro, e tira o jogador do outro dia em que estava', () => {
   const prontos = rodar();

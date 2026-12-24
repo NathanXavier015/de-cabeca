@@ -1,5 +1,7 @@
 // testes/tela/companheiros.mjs — uso: node testes/tela/companheiros.mjs (porta 8787)
 import assert from 'node:assert/strict';
+import { embaralhar } from '../../js/companheiros/embaralho.js';
+import { desafioDeTeste } from '../apoio/companheiros.js';
 import { abrir, rodar } from './apoio.mjs';
 
 const CELULAR = { width: 390, height: 844 };
@@ -306,6 +308,45 @@ async function desafioCorrigido(browser, url) {
   await b.contexto.close();
 }
 
+// O desafio do dia 5 tinha quatro pistas e ganhou a do Martial.
+async function desafioCompletado(browser, url) {
+  const comAntigo = async (guardado) => {
+    const { contexto, page, erros } = await abrir(browser, COMPUTADOR);
+    await page.clock.install({ time: new Date(HOJE) });
+    await page.route('**/dias/2027-01-05.json', (r) => r.fulfill({ json: { d: embaralhar({ ...desafioDeTeste('2027-01-05'), acrescentada: 'Q101' }) } }));
+    if (guardado) await page.addInitScript((v) => { if (!localStorage.getItem('decabeca:companheiros')) localStorage.setItem('decabeca:companheiros', v); }, JSON.stringify({ '2027-01-05': guardado }));
+    await page.goto(pagina(url));
+    await page.locator('#titulo').waitFor();
+    return { contexto, page, erros };
+  };
+  const aviso = 'Depois que você começou, este desafio ganhou mais uma pista: Anthony Martial (Manchester United). Seu resultado continua valendo.';
+  const jogou = await comAntigo(registro({ lances: ['Q8', 'Q1'], resultado: { ...acertou, pista: 2 } }));
+  assert.equal(await texto(jogou.page, '#ganhou'), aviso);
+  assert.equal(await jogou.page.locator('.pista').count(), 4, 'vê as pistas que teve');
+  await jogou.page.locator('.sinal').first().waitFor();
+  assert.equal(await marcas(jogou.page, 0), '1sim', 'Danilo x Quaresma, a primeira pista de então');
+  assert.equal(await casas(jogou.page), 'quase acerto vazia vazia');
+  assert.deepEqual(jogou.erros, []);
+  await jogou.contexto.close();
+  const noMeio = await comAntigo(registro({ lances: ['Q8'] }));
+  assert.equal(await texto(noMeio.page, '.pista:not(.fechada) >> nth=0').then((t) => /Quaresma/.test(t)), true);
+  assert.equal(await noMeio.page.locator('.pista').count(), 4, 'continua de onde parou');
+  await chutar(noMeio.page, 'casem');
+  assert.equal(await texto(noMeio.page, '#ganhou'), aviso);
+  await noMeio.page.reload();
+  assert.equal(await texto(noMeio.page, '#ganhou'), aviso, 'recarregar não muda');
+  await noMeio.contexto.close();
+  const novo = await comAntigo();
+  assert.equal(await novo.page.locator('.pista').count(), 5);
+  assert.match(await texto(novo.page, '.pista >> nth=0'), /Anthony Martial/);
+  await chutar(novo.page, 'casem');
+  await novo.page.reload();
+  await novo.page.locator('.ingresso').waitFor();
+  assert.equal(await novo.page.locator('.pista').count(), 5);
+  assert.equal(await novo.page.locator('#ganhou').count(), 0);
+  await novo.contexto.close();
+}
+
 async function sugestoes(browser, url) {
   const { contexto, page, erros } = await entrar(browser, url);
   const campo = page.getByRole('combobox', { name: 'Quem é o jogador misterioso?' });
@@ -394,4 +435,4 @@ async function semDados(browser, url) {
   await contexto.close();
 }
 
-await rodar('companheiros', 8787, [acertarNaTerceira, fotos, celularEstreito, semLista, perderTudo, semCarreiras, redeLenta, trocarDeDiaAntesDasMarcas, compartilharNoCelular, continuar, desafioCorrigido, sugestoes, anteriores, viradaDoDia, semDados]);
+await rodar('companheiros', 8787, [acertarNaTerceira, fotos, celularEstreito, semLista, perderTudo, semCarreiras, redeLenta, trocarDeDiaAntesDasMarcas, compartilharNoCelular, continuar, desafioCorrigido, desafioCompletado, sugestoes, anteriores, viradaDoDia, semDados]);

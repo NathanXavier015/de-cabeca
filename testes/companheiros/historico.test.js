@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { criarHistorico, resumir } from '../../js/companheiros/historico.js';
+import { comoComecou, criarHistorico, resumir } from '../../js/companheiros/historico.js';
 
 const CHAVE = 'decabeca:companheiros';
 const armazem = (inicial = {}) => {
@@ -55,4 +55,16 @@ test('sequência de dias seguidos com acerto', () => {
 test('quantas vezes acertou em cada pista', () => {
   const r = resumir({ '2026-12-01': acerto(1), '2026-12-03': acerto(3), '2026-12-05': acerto(3, false), '2026-12-07': acerto(null), '2026-12-09': erro, '2026-12-11': registro(), lixo: acerto(1) }, '2027-01-05');
   assert.deepEqual([r.porPista, r.ajuda, r.erros], [{ 1: 1, 2: 0, 3: 2, 4: 0, 5: 0 }, 1, 1]);
+});
+test('quem começou antes de o desafio ganhar uma pista continua com as de antes', () => {
+  const pistas = ['T5', 'T1', 'T2', 'T3', 'T4'].map((idTime) => ({ idTime }));
+  const ganhou = { resposta: { id: 'Q1' }, pistas, acrescentada: 'T5' };
+  const times = (registro, desafio = ganhou) => comoComecou(desafio, registro).pistas.map((p) => p.idTime).join(' ');
+  assert.equal(times(null), 'T5 T1 T2 T3 T4', 'quem chega agora joga com as cinco');
+  assert.equal(times({ resposta: 'Q1', lances: ['Q9'] }), 'T1 T2 T3 T4', 'registro de antes da mudança');
+  assert.equal(times({ resposta: 'Q1', lances: ['Q9'], pistas: 4 }), 'T1 T2 T3 T4');
+  assert.equal(times({ resposta: 'Q1', lances: ['Q9'], pistas: 5 }), 'T5 T1 T2 T3 T4');
+  assert.equal(times({ resposta: 'Q2', lances: ['Q9'] }), 'T5 T1 T2 T3 T4', 'era outro jogador');
+  const { acrescentada, ...igual } = ganhou;
+  assert.equal(times({ resposta: 'Q1', lances: ['Q9'] }, igual), 'T5 T1 T2 T3 T4', 'desafio que nunca mudou');
 });

@@ -14,13 +14,22 @@ export function planejar({ existentes, hoje, ajustes, sorteio, dias = DIAS_PRONT
   const novos = new Map();
   const completo = (data, desafio) => ({ n: numeroDoDia(data), data, ...desafio });
 
+  // Dia que ainda não chegou e ficou com quatro pistas ganha a quinta assim que a base tiver uma.
+  const completarSeDer = (data, pronto) => {
+    const desafio = sorteio.completar(pronto);
+    if (desafio !== pronto) novos.set(data, desafio);
+  };
+
   // Marcados pelo dono. Os de depois do último dia já são conferidos e ficam reservados.
   const quem = new Map(); // data -> misterioso já decidido
   const marcados = new Map([...ajustes.marcar].filter(([data]) => data > hoje));
   for (const [data, id] of marcados) {
     quem.set(data, id);
     const pronto = existentes.get(data);
-    if (pronto?.resposta.id === id && sorteio.vale(pronto)) continue;
+    if (pronto?.resposta.id === id && sorteio.vale(pronto)) {
+      if (data <= ultimo) completarSeDer(data, pronto);
+      continue;
+    }
     const pessoa = sorteio.pessoa(id);
     const desafio = pessoa ? sorteio.montar(id, data) : { erro: 'não está na base' };
     if (desafio.erro) throw new Error(`ajustes.csv: ${pessoa?.nome ?? id} em ${data}: ${desafio.erro}`);
@@ -35,7 +44,10 @@ export function planejar({ existentes, hoje, ajustes, sorteio, dias = DIAS_PRONT
     const trocado = ajustes.trocar.get(data)?.has(pronto?.resposta.id);
     const caiu = pronto && data > hoje && (pertoDe(pronto.resposta.id, data, marcados) || !sorteio.vale(pronto));
     if (!pronto || trocado || caiu) faltam.push(data);
-    else quem.set(data, pronto.resposta.id);
+    else {
+      quem.set(data, pronto.resposta.id);
+      if (data > hoje) completarSeDer(data, pronto);
+    }
   }
 
   for (const data of faltam) {

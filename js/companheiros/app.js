@@ -6,7 +6,7 @@ import { montarDesafio } from './criacao.js';
 import { carregarCarreiras, carregarCredito, carregarDia, carregarEscudos, carregarFotos, carregarIndice, carregarNomes, carregarTimes } from './dados.js';
 import { dataPorExtenso, hojeEmBrasilia, somarDias } from './dias.js';
 import { criarFotos } from './fotos.js';
-import { CHAVE_DOS_CRIADOS, criarHistorico, resumir } from './historico.js';
+import { CHAVE_DOS_CRIADOS, comoComecou, criarHistorico, resumir } from './historico.js';
 import { criarAvaliador } from './palpite.js';
 import { criarPartida } from './partida.js';
 import { comApelidos, criarEscudos } from './pessoa.js';
@@ -34,9 +34,11 @@ let busca = null;
 let escudos = null;
 let fotos = null;
 
-function telaDoDia({ desafio, data, primeiro }) {
-  const olho = `Jogo 2 · ${dataPorExtenso(data)} · nº ${desafio.n}`;
+function telaDoDia({ desafio: deAgora, data, primeiro }) {
   const antigo = historico.ler(data);
+  const desafio = comoComecou(deAgora, antigo);
+  const ganhou = desafio === deAgora ? null : deAgora.pistas.find((p) => p.idTime === deAgora.acrescentada);
+  const olho = `Jogo 2 · ${dataPorExtenso(data)} · nº ${desafio.n}`;
   const trocado = antigo !== null && antigo.resposta !== desafio.resposta.id;
   const terminado = antigo?.resultado ? antigo : null;
 
@@ -48,7 +50,7 @@ function telaDoDia({ desafio, data, primeiro }) {
       selo: dataPorExtenso(data),
       canhoto: [['Desafio', `nº ${desafio.n}`], ['Chutes', `${resultado.chutes}`], ...(resumo.sequencia ? [['Sequência', `${resumo.sequencia}`]] : [])],
       arquivo: `de-cabeca-companheiros-${desafio.n}.png`,
-      trocado: trocado && terminado !== null,
+      trocado: trocado && terminado !== null, ganhou,
       texto: (sinais) => textoCompartilhar({ n: desafio.n, data, total: desafio.pistas.length, resultado, sinais }),
       ligacoes: [
         ...(anterior >= primeiro ? [{ href: escreverRota({ tela: 'dia', data: anterior }), texto: data === hoje ? 'Jogar o de ontem' : 'Jogar o dia anterior' }] : []),
@@ -60,7 +62,7 @@ function telaDoDia({ desafio, data, primeiro }) {
 
   const noDia = data === hoje;
   const partida = criarPartida(desafio, trocado ? [] : antigo?.lances);
-  const guardar = () => historico.guardar(data, { resposta: desafio.resposta.id, lances: partida.lances(), resultado: partida.resultado(), noDia });
+  const guardar = () => historico.guardar(data, { resposta: desafio.resposta.id, lances: partida.lances(), resultado: partida.resultado(), noDia, pistas: desafio.pistas.length });
   montarPartida(tela, { olho, desafio, partida, busca, escudos, fotos, avaliar, aoMudar: guardar, aoTerminar: () => fim(partida.resultado(), partida.lances(), true) });
 }
 

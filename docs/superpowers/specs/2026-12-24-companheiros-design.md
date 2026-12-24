@@ -48,10 +48,14 @@ Usa a base de carreiras (`2026-12-23-base-de-carreiras-design.md`).
 
 Ficam de fora grandes nomes de poucos times ou de quem a base conhece poucos companheiros: Pelé (Santos, Cosmos e Seleção), Zico, Rogério Ceni. Eles continuam podendo ser pista.
 
-**Pistas.** 5, ou 4 quando não há mais times. Cada uma é de um clube ou seleção diferente, e ninguém aparece duas vezes. Uma pista precisa:
+**Pistas.** 5, ou 4 quando não há mais times (ver "Quinta pista"). Cada uma é de um clube ou seleção diferente, e ninguém aparece duas vezes. Uma pista precisa:
 - estar na lista de famosos (mais lidos no Brasil, lidos recentemente ou famosos no mundo: 1.133 pessoas);
 - ter pelo menos **20 jogos juntos** no clube, ou **10** na seleção;
 - não ser goleiro, se o misterioso for goleiro: os dois nunca estão em campo ao mesmo tempo.
+
+**Quinta pista.** Pedido do dono em 24/12/2026, ao ver o Neilton com 4: metade dos dias ficava assim. Se quatro times cumprem a regra acima e não há um quinto, entra o famoso de outro clube com mais jogos juntos, desde que tenha **10 a 19**. Ele nunca é a última pista nem ajuda a chegar às quatro obrigatórias. De 84 dias preparados, os de 4 pistas caíram de 40 para 18. Medido nas escalações reais, entre famosos com 10 a 19 jogos estimados, 0,8% nunca jogaram juntos (2,5% só com as fichas).
+
+Um dia futuro com 4 pistas ganha a quinta sozinho quando a base passa a ter uma. Os 5 dias já publicados foram completados à mão, uma vez, e trazem `acrescentada` (o time da pista nova): quem já tinha começado continua com as 4 de antes e vê um aviso no fim.
 
 **Ordem.** A última é, entre todos os companheiros que cumprem isso, o de mais jogos juntos; ele representa o clube dele. As outras são sorteadas e aparecem de menos jogos para mais.
 

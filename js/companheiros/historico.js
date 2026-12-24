@@ -12,7 +12,7 @@ const registroValido = (r) => objeto(r) && typeof r.resposta === 'string'
 
 /**
  * Registros por chave: a data, no desafio diário; o código, nos criados.
- * Registro: { resposta, lances, resultado: Resultado|null, noDia: boolean }
+ * Registro: { resposta, lances, resultado: Resultado|null, noDia: boolean, pistas?: number }  pistas: quantas o desafio tinha
  */
 export function criarHistorico(armazenamento = localStoragePadrao(), chaveGeral = CHAVE_DO_DIA) {
   let memoria = {};
@@ -40,6 +40,13 @@ export function criarHistorico(armazenamento = localStoragePadrao(), chaveGeral 
       }
     },
   };
+}
+
+/** O desafio como estava quando a pessoa começou: `acrescentada` é o time da pista que um dia já publicado ganhou depois. */
+export function comoComecou(desafio, registro) {
+  if (!desafio.acrescentada || registro?.resposta !== desafio.resposta.id) return desafio;
+  const antes = desafio.pistas.filter((p) => p.idTime !== desafio.acrescentada);
+  return (registro.pistas ?? antes.length) === antes.length ? { ...desafio, pistas: antes } : desafio;
 }
 
 /** Sequência atual, melhor sequência e em que pista costuma acertar. A sequência só conta desafio jogado no próprio dia. */

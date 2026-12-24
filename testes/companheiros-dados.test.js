@@ -28,9 +28,12 @@ test('cada desafio segue as regras', () => {
     assert.equal(new Set([d.resposta.id, ...d.pistas.map((p) => p.id)]).size, d.pistas.length + 1, `${onde}: alguém repetido`);
     d.pistas.forEach((p, n) => {
       assert.ok(p.nome && p.time && p.periodo, onde);
-      assert.ok(p.jogos >= (times[p.idTime]?.selecao ? 10 : 20) || !times[p.idTime], `${onde}: ${p.nome} com ${p.jogos} jogos`);
+      assert.ok(p.jogos >= 10 || !times[p.idTime], `${onde}: ${p.nome} com ${p.jogos} jogos`);
       if (n) assert.ok(p.jogos >= d.pistas[n - 1].jogos, `${onde}: fora de ordem`);
     });
+    const fracas = d.pistas.filter((p) => times[p.idTime] && !times[p.idTime].selecao && p.jogos < 20);
+    assert.ok(fracas.length <= d.pistas.length - 4 && !fracas.includes(d.pistas.at(-1)), `${onde}: menos de 20 jogos no clube, só a pista que completa as cinco`);
+    if (d.acrescentada) assert.ok(d.pistas.length === 5 && d.pistas.some((p) => p.idTime === d.acrescentada), `${onde}: pista acrescentada`);
     assert.ok(nomes.has(d.resposta.id), `${onde}: a resposta não está na lista de chutes`);
   });
 });

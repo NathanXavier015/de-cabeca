@@ -131,6 +131,6 @@ Para ler o que está preparado sem estragar a surpresa de ninguém, use `node fe
 - `fotos.csv, linha N inválida`: confira ação, id e nome do arquivo.
 - `As fotos caíram de N para M`: o Wikidata ou o QLever responderam pela metade. Nada foi gravado; rode de novo mais tarde.
 - `ajustes.csv, linha N inválida`: confira ação, data (AAAA-MM-DD) e id.
-- `Fulano em AAAA-MM-DD: só 3 times com pista possível`: ele não rende um desafio (precisa de 4 times com companheiro famoso e 20 jogos juntos). Marque outro.
+- `Fulano em AAAA-MM-DD: só 3 times com pista possível`: ele não rende um desafio (precisa de 4 times com companheiro famoso e 20 jogos juntos; a regra mais leve, de 10 a 19, só vale para a quinta pista). Marque outro.
 - `Fulano em AAAA-MM-DD: sem resposta única`: outro jogador passou pelos mesmos times que ele. Marque outro.
 - `sem jogador livre para AAAA-MM-DD`: a base encolheu demais. Confira a última execução de "Atualizar carreiras".

@@ -51,11 +51,12 @@ function estatisticas({ sequencia, melhor, porPista, ajuda, erros }, resultado) 
  * Monta o fim dentro de `raiz` (substitui o conteúdo).
  * @param {HTMLElement} raiz
  * @param {{ olho: string, desafio: Object, resultado: Object, lances: (string|null)[], pessoa: (id: string) => Object|null, escudos: Object, fotos: Object, avaliar: Function,
- *   modo: 'uma'|'todas', resumo: Object|null, trocado: boolean, selo: string, canhoto: [string, string][], arquivo: string, texto: (sinais: string[]) => string,
+ *   modo: 'uma'|'todas', resumo: Object|null, trocado: boolean, ganhou?: Object|null, selo: string, canhoto: [string, string][], arquivo: string, texto: (sinais: string[]) => string,
  *   ligacoes: { href: string, texto: string }[], focar: boolean }} o
+ *   ganhou: a pista que o desafio recebeu depois que a pessoa começou
  *   resumo null = não conta para a sequência (desafio criado); lances vazio = eram de outro desafio (trocado); arquivo: nome do PNG
  */
-export function montarFim(raiz, { olho, desafio, resultado, lances, pessoa, escudos, fotos, avaliar, modo, resumo, trocado, selo, canhoto, arquivo, texto, ligacoes, focar }) {
+export function montarFim(raiz, { olho, desafio, resultado, lances, pessoa, escudos, fotos, avaliar, modo, resumo, trocado, ganhou = null, selo, canhoto, arquivo, texto, ligacoes, focar }) {
   const { resposta, pistas } = desafio;
   const total = pistas.length;
   let marcas = new Map();
@@ -69,6 +70,7 @@ export function montarFim(raiz, { olho, desafio, resultado, lances, pessoa, escu
     <p><a id="wikipedia" href="${enderecoNaWikipedia(escapar(resposta.id))}" target="_blank" rel="noopener">Conheça a carreira dele na Wikipédia</a></p>
     </div></div>
     ${trocado ? '<p class="aviso" id="trocado">Este desafio foi corrigido depois que você jogou. Seu resultado continua valendo.</p>' : ''}
+    ${ganhou ? `<p class="aviso" id="ganhou">Depois que você começou, este desafio ganhou mais uma pista: ${escapar(nomeInteiro(ganhou))} (${escapar(ganhou.time)}). Seu resultado continua valendo.</p>` : ''}
     <ol class="pistas reveladas" id="pistas">${pistas.map((p, k) => `
       <li class="pista"><span class="num">${k + 1}</span><span class="cracha">${fotos.quadro(p, { largura: 250, amplia: true })}${escudos.imagem(p.idTime, '')}</span>
         <span class="quem">${nomeComLink(p)}</span>

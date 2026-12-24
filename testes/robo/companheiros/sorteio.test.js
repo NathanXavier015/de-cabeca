@@ -53,6 +53,49 @@ test('com quatro times, quatro pistas; com três, não dá', () => {
   assert.equal(montar(mundo({ clubes: 3 })).pistas.length, 4);
   assert.deepEqual(montar(mundo({ clubes: 3, selecao: false })), { erro: 'só 3 times com pista possível' });
 });
+// Quatro clubes na regra normal e, no T5, F5 com `porAno` jogos em cada um dos dois anos (7 dá 15 juntos).
+function quaseCinco(porAno = 7, o = {}) {
+  const m = mundo({ clubes: 5, selecao: false, ...o });
+  m.jogos.jogadores.F5.T5 = { 2008: porAno, 2009: porAno };
+  return m;
+}
+test('faltando a quinta, vale um famoso com 10 a 19 jogos juntos: o que tiver mais', () => {
+  const m = quaseCinco();
+  m.por('MENOS', { T5: '2008-2009' }, { T5: { 2008: 5, 2009: 5 } });
+  m.por('SEM_FAMA', { T5: '2008-2009' }, { T5: { 2008: 8, 2009: 8 } }, { motivos: ['bola-de-prata'] });
+  for (const d of varias(m)) {
+    assert.deepEqual([ids(d)[0], ids(d).at(-1), d.pistas.length], ['F5', 'F3', 5]);
+    assert.deepEqual([d.pistas[0].time, d.pistas[0].jogos], ['Time T5', 15]);
+  }
+  assert.equal(montar(quaseCinco(4)).pistas.length, 4, 'com 9 jogos, não');
+  assert.deepEqual(montar(quaseCinco(7, { clubes: 5 })).pistas.map((p) => p.jogos >= 20), [false, true, true, true, true]);
+});
+test('a pista mais fraca só completa: não serve para chegar a quatro nem entra no lugar de outra', () => {
+  const tres = quaseCinco();
+  delete tres.base.jogadores.X.p.T1;
+  assert.deepEqual(montar(tres), { erro: 'só 3 times com pista possível' });
+  const seis = quaseCinco(7, { clubes: 6 });
+  assert.ok(varias(seis).every((d) => d.pistas.length === 5 && !ids(d).includes('F5')));
+});
+test('completar um desafio pronto não mexe nas pistas que ele já tinha', () => {
+  const antes = montar(quaseCinco(4));
+  const s = criarSorteio(quaseCinco());
+  const depois = s.completar(antes);
+  assert.deepEqual(depois.pistas.slice(1), antes.pistas);
+  assert.equal(depois.pistas[0].id, 'F5');
+  assert.equal(s.completar(depois), depois, 'com cinco, fica como está');
+  assert.equal(criarSorteio(quaseCinco(4)).completar(antes), antes, 'sem quinta possível, também');
+});
+test('desafio pronto com uma pista de 10 a 19 jogos vale; com duas, não', () => {
+  const d = montar(quaseCinco());
+  const vale = (m) => criarSorteio(m).vale(d);
+  assert.equal(vale(quaseCinco()), true);
+  assert.equal(vale(quaseCinco(4)), false, 'caiu para menos de 10');
+  const outra = quaseCinco();
+  outra.jogos.jogadores.F1.T1 = { 2000: 7, 2001: 7 };
+  assert.equal(vale(outra), false);
+  assert.equal(criarSorteio(outra).vale({ ...d, pistas: d.pistas.slice(1) }), false, 'com quatro, todas na regra normal');
+});
 test('outro jogador que serviria de resposta elimina a combinação', () => {
   const m = mundo();
   const { p } = m.base.jogadores.X;
