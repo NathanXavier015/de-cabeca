@@ -35,7 +35,7 @@ test('nome de time: o da ESPN quando há; seleção sem "de Futebol"', () => {
 });
 test('exceções: lê ações conhecidas e recusa linha inválida dizendo qual', () => {
   const e = lerExcecoes('﻿# comentário\nacao;jogador;valor;motivo\nincluir;Q1;;faltava\nexcluir;Q2;;é outro\nrenomear;Q3;Fred;\nseparar;Q4;Q5;nunca jogaram juntos\n');
-  assert.deepEqual(e, { incluir: new Set(['Q1']), excluir: new Set(['Q2']), nomes: new Map([['Q3', 'Fred']]), separados: ['Q4|Q5'] });
+  assert.deepEqual(e, { incluir: new Set(['Q1']), excluir: new Set(['Q2']), ignorar: new Set(), nomes: new Map([['Q3', 'Fred']]), separados: ['Q4|Q5'] });
   assert.throws(() => lerExcecoes('apagar;Q1;;'), /linha 1/);
   assert.throws(() => lerExcecoes('separar;Q1;;'), /linha 1/);
 });
