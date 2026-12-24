@@ -4,5 +4,35 @@
 #   ignorar;Q...;;motivo          sai da base inteira: nem na pool, nem como companheiro (jogador de futsal, por exemplo)
 #   renomear;Q...;Nome;motivo     nome mostrado no jogo
 #   separar;Q...;Q...;motivo      estes dois não foram companheiros
+#   juntar;Q...;Q...;motivo       o primeiro time é o mesmo clube que o segundo (o Wikidata separa as fundações de um clube refundado)
 acao;jogador;valor;motivo
 ignorar;Q919942;;Falcão do futsal: a ficha mistura times de futsal e de campo
+ignorar;Q2629156;;Ricardinho do futsal
+ignorar;Q558525;;Neto do futsal
+ignorar;Q4008529;;Vander Carioca, do futsal
+renomear;Q18617137;Gerson;o nome em inglês estava vandalizado no Wikidata
+renomear;Q993248;Goleiro Bruno;a ficha traz o nome de registro
+renomear;Q6298297;Paulinho;a ficha traz o nome de registro
+renomear;Q122087599;Gilberto;a ficha traz o nome de registro
+juntar;Q9163330;Q10275179;Lemense
+juntar;Q972741;Q6502565;Fort Lauderdale Strikers
+juntar;Q2313851;Q6502565;Fort Lauderdale Strikers
+juntar;Q575370;Q1095113;San Jose Earthquakes
+juntar;Q953046;Q19828435;Minnesota United
+juntar;Q56542463;Q8643;Vicenza
+juntar;Q108457563;Q838134;Estrela da Amadora
+juntar;Q4115694;Q10292312;Novorizontino
+juntar;Q65973164;Q240438;Alania Vladikavkaz
+juntar;Q13405481;Q646135;New York Cosmos
+juntar;Q7413720;Q2017456;San Diego Sockers
+juntar;Q16849292;Q2017456;San Diego Sockers
+juntar;Q289029;Q20706646;Ancona
+juntar;Q1052781;Q757425;Celaya
+juntar;Q3930989;Q2099236;Colorado Foxes
+juntar;Q1138386;Q1031200;Portland Timbers
+juntar;Q961300;Q19577553;Philadelphia Fury
+juntar;Q1046445;Q1972199;Tampa Bay Rowdies
+juntar;Q16858470;Q2273722;Tulsa Roughnecks
+juntar;Q2091731;Q632511;Seattle Sounders
+juntar;Q956200;Q632511;Seattle Sounders
+juntar;Q196107;Q1090574;Vancouver Whitecaps

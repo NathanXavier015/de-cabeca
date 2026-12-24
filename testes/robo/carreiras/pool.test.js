@@ -30,7 +30,7 @@ test('time adulto, seleção ou nenhum dos dois', () => {
   assert.equal(de('San Diego Sockers', ['football club']), 'clube');
   for (const [en, tipos, esportes] of [['Vasco da Gama', ['human']], ['Vasco da Gama', ['rowing club']], ['Volta Redonda', ['municipality of Brazil', 'big city']], ['Nacional', ['Wikimedia disambiguation page']], ['Inter FS', ['futsal club'], ['futsal']], ['Brazil national beach soccer team', ['national beach soccer team'], ['beach soccer']], ['Jong AZ', ['association football team', 'reserve team'], ['association football']], ['Tiradentes', ["women's association football team"], ['association football']]]) assert.equal(de(en, tipos, esportes), null, `${en}: ${tipos}`);
   assert.equal(de('Atlético Levante UD', ['association football club'], ['association football'], 'Levante B'), null, 'o nome usual diz que é o time B');
-  for (const en of ["Ghana A' national football team", 'Turkey A2 national football team', 'England national association football C team', 'Algeria military national football team', 'Silesia national football team']) assert.equal(de(en, ['national association football team']), null, en);
+  for (const en of ["Ghana A' national football team", 'Turkey A2 national football team', 'England national association football C team', 'Algeria military national football team', 'Silesia national football team', 'Seleção Russa-2 de Futebol']) assert.equal(de(en, ['national association football team']), null, en);
   assert.equal(tipoDoTime({ pt: 'Seleção Paulista de Futebol' }), null, 'seleção estadual');
 });
 test('nome de time: o da ESPN quando há; seleção sem "de Futebol"', () => {
@@ -41,12 +41,13 @@ test('nome de time: o da ESPN quando há; seleção sem "de Futebol"', () => {
   assert.equal(nomeDeTime({ ptbr: 'Seleção de Futebol dos Estados Unidos' }, 'selecao'), 'Seleção dos Estados Unidos');
   assert.equal(nomeDeTime({ pt: 'Selecção Angolana de Futebol' }, 'selecao'), 'Seleção Angolana');
   assert.equal(nomeDeTime({ pt: 'Seleção da CEI de Futebol' }, 'selecao'), 'Seleção da CEI');
+  assert.equal(nomeDeTime({ en: '33 FC' }, 'clube'), '33 FC', 'sem letras, o nome inteiro');
   assert.equal(nomeDeTime({ pt: 'Manchester City Football Club' }, 'clube'), 'Manchester City');
   assert.equal(nomeDeTime({ en: 'A.C. Milan' }, 'clube'), 'A.C. Milan');
 });
 test('exceções: lê ações conhecidas e recusa linha inválida dizendo qual', () => {
-  const e = lerExcecoes('﻿# comentário\nacao;jogador;valor;motivo\nincluir;Q1;;faltava\nexcluir;Q2;;é outro\nrenomear;Q3;Fred;\nseparar;Q4;Q5;nunca jogaram juntos\n');
-  assert.deepEqual(e, { incluir: new Set(['Q1']), excluir: new Set(['Q2']), ignorar: new Set(), nomes: new Map([['Q3', 'Fred']]), separados: ['Q4|Q5'] });
+  const e = lerExcecoes('﻿# comentário\nacao;jogador;valor;motivo\nincluir;Q1;;faltava\nexcluir;Q2;;é outro\nrenomear;Q3;Fred;\nseparar;Q4;Q5;nunca jogaram juntos\njuntar;Q6;Q7;mesmo clube\n');
+  assert.deepEqual(e, { incluir: new Set(['Q1']), excluir: new Set(['Q2']), ignorar: new Set(), nomes: new Map([['Q3', 'Fred']]), times: new Map([['Q6', 'Q7']]), separados: ['Q4|Q5'] });
   assert.throws(() => lerExcecoes('apagar;Q1;;'), /linha 1/);
   assert.throws(() => lerExcecoes('separar;Q1;;'), /linha 1/);
 });
@@ -132,4 +133,26 @@ test('exceção "ignorar": nem pool, nem companheiro', () => {
   assert.equal(jogadores.jogadores.B, undefined);
   assert.ok(!pool.jogadores.some((j) => j.id === 'B'));
   assert.ok(jogadores.jogadores.A);
+});
+test('juntar: dois itens do mesmo clube no Wikidata viram um só', () => {
+  const m = mundo();
+  const [time] = Object.keys(montarPool(mundo()).jogadores.jogadores.A.p).filter((t) => m.times.get(t) && !/sele/i.test(m.times.get(t).pt ?? ''));
+  const trocar = (l) => l?.map((s) => (s.time === time ? { ...s, time: 'REPETIDO' } : s));
+  m.passagens.set('A', trocar(m.passagens.get('A')));
+  m.times.set('REPETIDO', m.times.get(time));
+  assert.ok('REPETIDO' in montarPool(m).jogadores.jogadores.A.p);
+  const { jogadores } = montarPool({ ...m, excecoes: lerExcecoes(`juntar;REPETIDO;${time};mesmo clube`) });
+  assert.deepEqual(jogadores.jogadores.A.p, montarPool(mundo()).jogadores.jogadores.A.p);
+});
+test('escalação com id que o elenco da ESPN não tem: o nome guardado na partida identifica o jogador', () => {
+  const m = mundo();
+  const elencos = { 'esp.1': { 2002: { 7: { n: 'Clube Dois', j: { 1: 30, 2: 30, 3: 30 } } } } };
+  const atletas = { 1: ['Craque A', null], 2: ['Craque C', null], 3: ['Julio Cesar', null] };
+  const partidas = Array.from({ length: 24 }, (_, k) => ({ data: `2003-${String(1 + Math.floor(k / 2)).padStart(2, '0')}-01`, atletas: ['2', '3', '77'] }));
+  const escalacoes = [{ clube: 'esp.1 7', nome: 'Dois', ano: 2003, partidas, nomes: { 77: 'Bruxo' } }];
+  m.perfis.get('A').pt = 'Bruxo';
+  const anotados = new Map([['1', 'A'], ['2', 'C'], ['3', 'D']]);
+  const presencaDe = (e) => montarPool({ ...m, elencos, atletas, anotados, escalacoes: e }).jogadores.jogadores.A.p.T2;
+  assert.equal(presencaDe(escalacoes), '2002-2003');
+  assert.equal(presencaDe([{ ...escalacoes[0], nomes: {} }]), '2002', 'sem o nome, parece que ele não jogou');
 });

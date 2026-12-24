@@ -11,7 +11,7 @@ const CORTES = { lidos: LIDOS_NO_BRASIL, recentes: LIDOS_RECENTES, famosos: FAMO
 const NAO_ADULTO = /under[- ]?\d+|\bsub[- ]?\d+|\bU-?\d\d\b|\byouth\b|\bjuniors? team\b|olympic|ol[ií]mpic|academy|reserves?\b|\bwomen|\bfemin|\bB$|\sC$| II$|castilla|atl[eè]tic$|sevilla atl[eé]tico|juvenil|\bamateur|\bB national\b|\bB team\b/i;
 const OUTRO_ESPORTE = /futsal|beach|\bareia\b|arena soccer|women|reserve team|rowing/i;
 // Seleções regionais, B e militares só fazem amistosos.
-const SEM_PAIS = /catal|\bbasque|\bbasca|euskal|andalu|breton|cors[ie]|galeg|galicia|\bsard|silesia|resto do mundo|europa\b|carioca|paulista|milita|\bA['’]|\bA2\b|\bC team\b|-2$/i;
+const SEM_PAIS = /catal|\bbasque|\bbasca|euskal|andalu|breton|cors[ie]|galeg|galicia|\bsard|silesia|resto do mundo|europa\b|carioca|paulista|milita|\bA['’]|\bA2\b|\bC team\b|-2\b/i;
 
 /**
  * 'clube', 'selecao' ou null (categoria de base, time B, feminino, outro esporte, ou item que nem time é: cidade, pessoa).
@@ -48,7 +48,8 @@ const GENERICO = /\s+(football club|futebol clube|f\.?c\.?|c\.?f\.?|a\.?f\.?c\.?
 export function nomeDeTime({ ptbr = null, pt = null, en = null }, tipo, { doHub = null, usual = null, espn = null } = {}) {
   const rotulo = semParenteses(ptbr ?? pt ?? en);
   if (tipo === 'selecao') return rotulo.replace(/\s+de futebol(?:\s+masculino)?/i, '').replace(/^selec?ção (d[aeo]s? )?(\p{L})/iu, (_, de, l) => `Seleção ${de?.toLowerCase() ?? ''}${l.toUpperCase()}`);
-  return doHub ?? usual ?? espn ?? rotulo.replace(GENERICO, '');
+  const curto = rotulo.replace(GENERICO, '');
+  return doHub ?? usual ?? espn ?? (/\p{L}/u.test(curto) ? curto : rotulo);
 }
 
 // Cada time com um nome só dele: entre os de mesmo nome, o de mais jogadores na pool fica com o simples, e os outros ganham o
@@ -70,7 +71,7 @@ function nomesDosTimes(times, { simples, pais, inteiro, jogadores }) {
 /**
  * @param {Object} d  tudo o que foi coletado: { hoje, universo, perfis, fichas, nomes, brasileiros, passagens, torneios, times, apelidos,
  *   leitura, premios, elencos, atletas, anotados, escalacoes, excecoes, cortes? }. premios: { id: motivos[] }; anotados: id da
- *   ESPN -> id do Wikidata; escalacoes: [{ clube: 'bra.1 7632', nome, ano, partidas: [{ data, atletas }] }]
+ *   ESPN -> id do Wikidata; escalacoes: [{ clube: 'bra.1 7632', nome, ano, partidas: [{ data, atletas }], nomes: { id: nome } }]
  * @returns {{ pool: Object, jogadores: Object, times: Object }}  conteúdo de pool.json, jogadores.json e times.json
  */
 export function montarPool(d) {
@@ -80,7 +81,11 @@ export function montarPool(d) {
   const clubes = { has: (t) => tipos.get(t) === 'clube' };
   const nomeDe = (q) => d.excecoes.nomes.get(q) ?? nomeDeFutebol({ ...d.universo.get(q), ...d.perfis.get(q), nomeDaFicha: d.fichas.get(q)?.nome, brasileiro: d.brasileiros.has(q) }) ?? q;
 
-  const passagens = new Map([...d.universo.keys()].map((q) => [q, unirPassagens({ ...d.fichas.get(q), wikidata: d.passagens.get(q), brasileiro: d.brasileiros.has(q) })]));
+  const noTimeCerto = (lista) => lista?.map((s) => (d.excecoes.times.has(s.time) ? { ...s, time: d.excecoes.times.get(s.time) } : s));
+  const passagens = new Map([...d.universo.keys()].map((q) => {
+    const { en, pt } = d.fichas.get(q) ?? {};
+    return [q, unirPassagens({ en: noTimeCerto(en), pt: noTimeCerto(pt), wikidata: noTimeCerto(d.passagens.get(q)), brasileiro: d.brasileiros.has(q) })];
+  }));
 
   // ---- Conferência com a ESPN ----
   const fichas = new Map([...d.perfis].map(([q, p]) => [q, { nomes: [d.universo.get(q)?.titulo, p.ptbr, p.pt, p.en], nascimento: p.nascimento }]));
@@ -90,7 +95,8 @@ export function montarPool(d) {
     ...Object.entries(d.elencos).flatMap(([slug, anos]) => Object.entries(anos).flatMap(([a, times]) => Object.entries(times).map(([id, { j }]) => ({ clube: `${slug} ${id}`, ano: Number(a), ids: Object.keys(j).filter((x) => j[x] > 0) })))),
     ...d.escalacoes.map(({ clube, ano: a, partidas }) => ({ clube, ano: a, ids: [...new Set(partidas.flatMap((p) => p.atletas.map(String)))] })),
   ].filter((e) => timesEspn.has(e.clube)).map((e) => ({ ...e, time: timesEspn.get(e.clube) }));
-  const atletas = ligarPeloClube({ elencos: quemJogou, atletas: d.atletas, ligados: pelaData, passagens, perfis: fichas });
+  const cadastro = { ...Object.fromEntries(d.escalacoes.flatMap(({ nomes = {} }) => Object.entries(nomes).map(([id, n]) => [id, [n, null]]))), ...d.atletas };
+  const atletas = ligarPeloClube({ elencos: quemJogou, atletas: cadastro, ligados: pelaData, passagens, perfis: fichas });
   const ligaPorSlug = new Map(LIGAS_ESPN.map((l) => [l.slug, l]));
   const calendarioDaLiga = new Map();
   const nomeEspn = new Map();

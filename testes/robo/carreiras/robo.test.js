@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { atualizarCarreiras, coletarPremios } from '../../../robo/atualizar-carreiras.js';
+import { atualizarCarreiras, coletarPremios, lerEscalacoes } from '../../../robo/atualizar-carreiras.js';
 
 const p = (time, ini, fim, jogos = 40) => ({ time, ini, fim, mesIni: null, mesFim: null, jogos });
 const passagens = new Map([['Q1', [p('T1', 2000, 2002), p('T2', 2002, 2004), p('T3', 2004, 2006)]], ['Q2', [p('T1', 2000, 2003), p('T2', 2003, 2006), p('T3', 2006, 2008)]]]);
@@ -90,4 +90,11 @@ test('quase ninguém com ficha na Wikipédia: a leitura quebrou, nada é gravado
   f.dumps.en.paginas = async () => new Map();
   await assert.rejects(atualizarCarreiras(opcoes(raiz, f)), /Só 0 de 2 jogadores com ficha/);
   assert.equal(existsSync(join(raiz, 'dados', 'carreiras', 'pool.json')), false);
+});
+test('escalações do outro robô: só quem entrou em campo, com o nome', () => {
+  const raiz = mkdtempSync(join(tmpdir(), 'escalacoes-'));
+  mkdirSync(join(raiz, 'dados', 'brutos', 'CAM'), { recursive: true });
+  writeFileSync(join(raiz, 'dados', 'brutos', 'CAM', '2013.json'), JSON.stringify({ ano: 2013, partidas: { 9: { data: '2013-07-24', jogadores: [{ id: '1', nome: 'Victor', tit: true }, { id: '2', nome: 'Alecsandro', tit: false, ent: 46 }, { id: '3', nome: 'Giovanni', tit: false }] } } }));
+  const [e] = lerEscalacoes(raiz);
+  assert.deepEqual([e.nome, e.ano, e.partidas, e.nomes], ['Atlético-MG', 2013, [{ data: '2013-07-24', atletas: ['1', '2'] }], { 1: 'Victor', 2: 'Alecsandro' }]);
 });

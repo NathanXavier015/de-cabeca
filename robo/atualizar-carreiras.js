@@ -65,7 +65,12 @@ export function lerEscalacoes(raiz) {
     if (!existsSync(pasta)) continue;
     for (const arquivo of readdirSync(pasta).filter((f) => /^\d{4}\.json$/.test(f))) {
       const { ano, partidas } = JSON.parse(readFileSync(join(pasta, arquivo), 'utf8'));
-      escalacoes.push({ clube: `bra.1 ${espn}`, nome, ano, partidas: Object.values(partidas).map((p) => ({ data: p.data, atletas: p.jogadores.filter((j) => j.tit || (j.ent ?? null) !== null).map((j) => j.id) })) });
+      const jogos = Object.values(partidas).map(({ data, jogadores }) => ({ data, emCampo: jogadores.filter((j) => j.tit || (j.ent ?? null) !== null) }));
+      escalacoes.push({
+        clube: `bra.1 ${espn}`, nome, ano,
+        partidas: jogos.map(({ data, emCampo }) => ({ data, atletas: emCampo.map((j) => j.id) })),
+        nomes: Object.fromEntries(jogos.flatMap(({ emCampo }) => emCampo.map((j) => [j.id, j.nome]))),
+      });
     }
   }
   return escalacoes;
