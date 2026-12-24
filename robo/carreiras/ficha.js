@@ -31,7 +31,8 @@ function parametros(texto, modelo) {
   let atual = '';
   const guardar = () => {
     const igual = atual.indexOf('=');
-    if (igual > 0) p.set(atual.slice(0, igual).trim().toLowerCase(), atual.slice(igual + 1).trim());
+    if (igual > 0) p.set(atual.slice(0, igual).trim().toLowerCase().replace(/_/g, ''), // national_team1 = nationalteam1
+      atual.slice(igual + 1).trim());
     atual = '';
   };
   for (; i < texto.length; i++) {
@@ -87,16 +88,19 @@ function primeiroLink(texto) {
 /** Artigo e nome curto do clube a que um modelo como {{Futebol Flamengo}} leva: { alvo, rotulo } ou null. */
 export const modeloDeClube = primeiroLink;
 
+const SELECAO_DE_BASE = /ol[ií]mpic|olympic|\bsub[- ]?\d+|under[- ]?\d+|\bU-?\d\d\b/i;
+
 const separar = (lista) => (lista ?? '').replace(/(?:\s*<br\s*\/?>\s*)+$/i, '').split(/<br\s*\/?>/i);
 
 function* linhasDaFicha(p, { numerados, listas }) {
   for (const [anos, time, partidas] of numerados) {
-    for (let k = 1; k <= 60; k++) if (p.get(`${time}${k}`)) yield { anos: p.get(`${anos}${k}`), clube: p.get(`${time}${k}`), partidas: p.get(`${partidas}${k}`) };
+    const selecao = /^(?:national|sele)/.test(time);
+    for (let k = 1; k <= 60; k++) if (p.get(`${time}${k}`)) yield { selecao, anos: p.get(`${anos}${k}`), clube: p.get(`${time}${k}`), partidas: p.get(`${partidas}${k}`) };
   }
   for (const [anos, time, partidas] of listas) {
     const [a, t, j] = [separar(p.get(anos)), separar(p.get(time)), separar(p.get(partidas))];
     if (a.length !== t.length) continue; // não dá para saber que ano é de que clube
-    for (let k = 0; k < t.length; k++) yield { anos: a[k], clube: t[k], partidas: j.length === t.length ? j[k] : undefined };
+    for (let k = 0; k < t.length; k++) yield { selecao: time === 'selecaonacional', anos: a[k], clube: t[k], partidas: j.length === t.length ? j[k] : undefined };
   }
 }
 
@@ -115,10 +119,11 @@ export function lerFicha(texto, wiki) {
   const limpo = texto.slice(inicio, inicio + 40000).replace(/<!--[\s\S]*?-->/g, '').replace(/<ref[^>]*\/>/gi, '').replace(/<ref[\s\S]*?<\/ref>/gi, '');
   const p = parametros(limpo, ficha.modelo);
   const passagens = [];
-  for (const { anos, clube, partidas } of linhasDaFicha(p, ficha)) {
-    if (!anos || TIME_B.test(clube)) continue;
-    const modelo = wiki === 'pt' ? /\{\{\s*(Futebol [^|{}]+)/i.exec(clube) : null;
-    const time = primeiroLink(clube) ?? (modelo ? { alvo: copiar(`Predefinição:F${modelo[1].trim().slice(1)}`), rotulo: null } : null);
+  for (const { selecao, anos, clube, partidas } of linhasDaFicha(p, ficha)) {
+    if (!anos || TIME_B.test(clube) || (selecao && SELECAO_DE_BASE.test(clube))) continue;
+    // {{Futebol Santos}} ou, para seleções, {{BRAf|sb}}
+    const modelo = wiki === 'pt' ? (selecao ? /\{\{\s*([A-Z]{3}f)(?=\s*[|}])/ : /\{\{\s*(Futebol [^|{}]+)/i).exec(clube) : null;
+    const time = primeiroLink(clube) ?? (modelo ? { alvo: copiar(`Predefinição:${modelo[1][0].toUpperCase()}${modelo[1].trim().slice(1)}`), rotulo: null } : null);
     if (!time) continue;
     for (const { ini, fim } of periodos(anos)) passagens.push({ ...time, ini, fim, jogos: jogos(partidas), emprestimo: EMPRESTIMO.test(clube) });
   }

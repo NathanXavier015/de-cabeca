@@ -99,3 +99,17 @@ test('time que só a outra ficha traz entra se houver jogos suficientes; o que s
   const pt = [p('T1', 2000, 2002, 50)], en = [p('T1', 2000, 2002, 10), p('S', 2001, 2006, 40), p('T5', 2003, 2003, 2)], wikidata = [p('T9', 2004, 2005, 80)];
   assert.deepEqual(unirPassagens({ en, pt, wikidata, brasileiro: true }).map((x) => x.time), ['T1', 'S']);
 });
+test('seleção: campos com sublinhado em inglês; modelo de bandeira em português; olímpica e de base ficam de fora', () => {
+  const en = `{{Infobox football biography
+| years1 = 1998–2001 | clubs1 = [[Grêmio FBPA|Grêmio]] | caps1 = 89
+| national_years1 = 1999 | national_team1 = [[Brazil national under-20 football team|Brazil U20]] | national_caps1 = 5
+| national_years2 = 1999–2013 | national_team2 = [[Brazil national football team|Brazil]] | national_caps2 = 97
+| national_team_update = 1 May 2020
+}}`;
+  assert.deepEqual(lerFicha(en, 'en').passagens.filter((x) => /Brazil/.test(x.alvo) && !/under/.test(x.alvo)), [s('Brazil national football team', 1999, 2013, 97)]);
+  const pt = (time) => lerFicha(`{{Info/Futebol|seleção-ano1=1999–2013|seleção1=${time}|seleção-jogos1=97}}`, 'pt').passagens;
+  assert.deepEqual(pt('{{BRAf|sb}}'), [s('Predefinição:BRAf', 1999, 2013, 97)]);
+  assert.deepEqual(pt('{{BRAf}} {{pequeno|Sub-20}}'), []);
+  assert.deepEqual(pt('[[Seleção Brasileira de Futebol|Brasil]] [[Futebol nos Jogos Olímpicos de Verão de 1996|Olímpico]]'), []);
+  assert.deepEqual(pt('[[Seleção Brasileira de Futebol|Brasil Sub-23]]'), []);
+});
