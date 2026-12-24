@@ -6,7 +6,9 @@ const PARTIDAS_SUFICIENTES = 20;
 const TEMPORADAS_SEM_NUMERO = 2; // sem o número de jogos, quem ficou duas temporadas inteiras quase certamente jogou
 const ELENCO_COMPLETO = 11; // com menos gente em campo que isso, o elenco da ESPN está pela metade e não prova ausência
 
-const palavras = (s) => new Set(s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3));
+// Duas letras bastam (Jô, Zé); as partículas não identificam ninguém.
+const PARTICULAS = new Set(['de', 'da', 'do', 'di', 'du', 'el', 'la', 'le', 'al', 'jr']);
+const palavras = (s) => new Set(s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 2 && !PARTICULAS.has(w)));
 
 /**
  * id da ESPN -> id do Wikidata. Exige a mesma data de nascimento e uma palavra do nome em comum.
@@ -124,13 +126,12 @@ export function somarEscalacoes(provas, { time, ano, partidas }, atletas) {
   if (partidas.length < PARTIDAS_SUFICIENTES) return;
   provas.reais.add(`${time} ${ano}`);
   const meio = [...partidas].sort((a, b) => (a.data < b.data ? -1 : 1))[Math.floor(partidas.length / 2)].data;
-  for (const { data, atletas: emCampo } of partidas) {
-    for (const idAtleta of emCampo) {
-      const q = atletas.get(idAtleta);
-      if (!q) continue;
+  for (const [n, { data, atletas: emCampo }] of partidas.entries()) {
+    for (const q of new Set(emCampo.map((id) => atletas.get(id)).filter(Boolean))) {
       const k = `${q} ${time} ${ano}`;
-      const v = provas.emCampo.get(k) ?? provas.emCampo.set(k, { jogos: 0, antes: false, depois: false }).get(k);
+      const v = provas.emCampo.get(k) ?? provas.emCampo.set(k, { jogos: 0, partidas: [], antes: false, depois: false }).get(k);
       v.jogos++;
+      v.partidas.push(n);
       v[data < meio ? 'antes' : 'depois'] = true;
     }
   }

@@ -88,7 +88,7 @@ export function montarPool(d) {
   }));
 
   // ---- Conferência com a ESPN ----
-  const fichas = new Map([...d.perfis].map(([q, p]) => [q, { nomes: [d.universo.get(q)?.titulo, p.ptbr, p.pt, p.en], nascimento: p.nascimento }]));
+  const fichas = new Map([...d.perfis].map(([q, p]) => [q, { nomes: [d.universo.get(q)?.titulo, p.ptbr, p.pt, p.en, d.fichas.get(q)?.nome], nascimento: p.nascimento }]));
   const pelaData = ligarAtletas(d.atletas, fichas, d.anotados);
   const timesEspn = ligarTimes(d.elencos, pelaData, passagens);
   const quemJogou = [

@@ -156,3 +156,15 @@ test('escalação com id que o elenco da ESPN não tem: o nome guardado na parti
   assert.equal(presencaDe(escalacoes), '2002-2003');
   assert.equal(presencaDe([{ ...escalacoes[0], nomes: {} }]), '2002', 'sem o nome, parece que ele não jogou');
 });
+test('o nome da ficha identifica o jogador na ESPN', () => {
+  const m = mundo();
+  m.perfis.set('A', { ...m.perfis.get('A'), nascimento: '1980-02-06' });
+  m.universo.set('A', { titulo: 'José Rodolfo Pires Ribeiro', idiomas: 50 });
+  const j = Object.fromEntries(Array.from({ length: 12 }, (_, k) => [100 + k, 20]));
+  const elencos = { 'esp.1': { 2002: { 7: { n: 'Dois', j: { ...j, 2: 30, 3: 30, 4: 30 } } }, 2003: { 7: { n: 'Dois', j: { ...j, 1: 25 } } } } };
+  m.passagens.set('B', [...m.passagens.get('B'), p('T2', 2002, 2004)]);
+  const espn = { elencos, atletas: { 1: ['Dodo', '1980-02-06'], 2: ['b', null], 3: ['c', null], 4: ['d', null] }, anotados: new Map([['2', 'B'], ['3', 'C'], ['4', 'D']]) };
+  const presenca = (nome) => montarPool({ ...m, ...espn, fichas: new Map([['A', { nome, en: m.passagens.get('A'), pt: [] }]]) }).jogadores.jogadores.A.p.T2;
+  assert.equal(presenca('Dodô'), '2003', 'com ficha na ESPN, a falta no elenco completo de 2002 conta');
+  assert.equal(presenca(undefined), '2002-2003');
+});

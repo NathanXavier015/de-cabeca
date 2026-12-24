@@ -104,3 +104,14 @@ test('contrato sem data de saída: depois de sumir do elenco, só volta se apare
   const aberto = new Map([2003, 2004, 2005, 2006, 2007].map((t) => [t, { peso: 2, jogos: 60, continua: t < 2007 }]));
   assert.deepEqual([...conferir(aberto, 'A', 'T1', provas)], [[2003, 2]], '2005 e 2007 não têm elenco na ESPN, mas ele já tinha sumido');
 });
+test('nome de duas letras também identifica; partícula não', () => {
+  const quem = new Map([['Q1', { nomes: ['Jô'], nascimento: '1987-03-20' }], ['Q2', { nomes: ['Zé de Tal'], nascimento: '1990-01-01' }]]);
+  assert.deepEqual([...ligarAtletas({ 1: ['Jo', '1987-03-20'], 2: ['Fulano de Souza', '1990-01-01'] }, quem, new Map())], [['1', 'Q1']]);
+});
+test('as escalações guardam em que partidas cada um entrou', () => {
+  const provas = montarProvas({}, new Map([['1', 'A']]), new Map());
+  const partidas = Array.from({ length: 20 }, (_, k) => ({ data: '2003-05-01', atletas: k % 2 ? [] : ['1', '7'] }));
+  somarEscalacoes(provas, { time: 'T1', ano: 2003, partidas }, new Map([['1', 'A'], ['7', 'A']])); // duas fichas da mesma pessoa
+  assert.deepEqual(provas.emCampo.get('A T1 2003').partidas, [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]);
+  assert.equal(provas.emCampo.get('A T1 2003').jogos, 10);
+});
