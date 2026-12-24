@@ -4,7 +4,7 @@
 const CHAVE = 'decabeca:recordes';
 
 // Em alguns navegadores, só ler `localStorage` já lança (SecurityError).
-function localStoragePadrao() {
+export function localStoragePadrao() {
   try {
     return globalThis.localStorage;
   } catch {
