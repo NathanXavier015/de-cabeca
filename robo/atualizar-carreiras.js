@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 import { Readable, pipeline } from 'node:stream';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createGunzip } from 'node:zlib';
+import { normalizar } from '../js/comum/nomes.js';
 import { CLUBES } from '../js/config.js';
 import { criarCliente } from './espn.js';
 import { CAMPEAO_DO_MUNDO, COPA_BRASIL, LIGAS_ESPN, QUEDA_MAXIMA, TORNEIOS_ESPN, premios as listaDePremios } from './carreiras/config.js';
@@ -76,6 +77,8 @@ export function lerEscalacoes(raiz) {
   return escalacoes;
 }
 
+const comNomeRepetido = (jogadores) => [...Map.groupBy(Object.entries(jogadores), ([, j]) => normalizar(j.n)).values()].filter((g) => g.length > 1).flat().map(([q]) => q);
+
 // Um registro por linha: o arquivo continua compacto e o git mostra só quem mudou.
 const emLinhas = (obj) => `{\n${Object.entries(obj).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n')}\n}`;
 const lista = (itens) => `[\n${itens.map((i) => JSON.stringify(i)).join(',\n')}\n]`;
@@ -124,9 +127,12 @@ export async function atualizarCarreiras({ raiz, fontes, hoje, minimoDoUniverso 
   const { elencos, atletas } = await coletarElencos({ cliente: espn, guardados, ligas: LIGAS_ESPN, torneios: TORNEIOS_ESPN, anoAtual: Number(hoje.slice(0, 4)), avisar });
 
   const dados = { hoje, universo, perfis, fichas, nomes, brasileiros, escalacoes: lerEscalacoes(raiz), passagens, torneios, times, apelidos: new Map(), edicoes: await wikidata.edicoes(), leitura, premios: ganhadores, elencos, atletas, anotados, excecoes };
-  const daPool = montarPool(dados).pool.jogadores.map((j) => j.id);
+  const primeira = montarPool(dados);
+  const daPool = primeira.pool.jogadores.map((j) => j.id);
   dados.apelidos = await wikidata.apelidos(daPool);
   dados.goleiros = await wikidata.goleiros(daPool);
+  const { nomes: registro, paises } = await wikidata.registros(comNomeRepetido(primeira.jogadores.jogadores));
+  Object.assign(dados, { registro, paises });
   const { pool, jogadores, times: timesPublicados, jogos, torneios: nomesDosTorneios } = montarPool(dados);
 
   const antes = ler('pool.json', { jogadores: [] }).jogadores.length;

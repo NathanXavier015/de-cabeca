@@ -35,14 +35,13 @@ test('carreiras: os times em que cada um da pool teve companheiro', () => {
   assert.equal(carreiras.SOZINHO, undefined);
   assert.equal(times.T7, undefined, 'time sem dupla nenhuma não tem arquivo');
 });
-test('xará da pool leva o nome completo; dupla separada à mão vai junto', () => {
+test('xará leva o apelido; dupla separada à mão vai junto', () => {
   const m = mundo();
-  m.pool.find((j) => j.id === 'F1').nome = 'Jogador X';
-  m.pool.find((j) => j.id === 'F1').outros = ['Fulano de Tal'];
+  m.base.jogadores.F1.c = 'Fulano';
   m.base.separados = ['X|F1', 'X|F2'];
   m.por('OUTRO', { T1: '2000' }, {}, { naPool: false });
   const { times } = montar(m);
-  assert.equal(times.T1.jogadores.F1[5], 'Fulano de Tal');
+  assert.equal(times.T1.jogadores.F1[5], 'Fulano');
   assert.deepEqual(times.T1.separados, ['X|F1']);
   assert.equal('separados' in times.T3, false);
 });

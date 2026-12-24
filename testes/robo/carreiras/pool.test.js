@@ -46,8 +46,8 @@ test('nome de time: o da ESPN quando há; seleção sem "de Futebol"', () => {
   assert.equal(nomeDeTime({ en: 'A.C. Milan' }, 'clube'), 'A.C. Milan');
 });
 test('exceções: lê ações conhecidas e recusa linha inválida dizendo qual', () => {
-  const e = lerExcecoes('﻿# comentário\nacao;jogador;valor;motivo\nincluir;Q1;;faltava\nexcluir;Q2;;é outro\nrenomear;Q3;Fred;\nseparar;Q4;Q5;nunca jogaram juntos\njuntar;Q6;Q7;mesmo clube\n');
-  assert.deepEqual(e, { incluir: new Set(['Q1']), excluir: new Set(['Q2']), ignorar: new Set(), nomes: new Map([['Q3', 'Fred']]), times: new Map([['Q6', 'Q7']]), separados: ['Q4|Q5'] });
+  const e = lerExcecoes('﻿# comentário\nacao;jogador;valor;motivo\nincluir;Q1;;faltava\nexcluir;Q2;;é outro\nrenomear;Q3;Fred;\nseparar;Q4;Q5;nunca jogaram juntos\njuntar;Q6;Q7;mesmo clube\napelido;Q8;Fenômeno;\n');
+  assert.deepEqual(e, { incluir: new Set(['Q1']), excluir: new Set(['Q2']), ignorar: new Set(), nomes: new Map([['Q3', 'Fred']]), apelidos: new Map([['Q8', 'Fenômeno']]), times: new Map([['Q6', 'Q7']]), separados: ['Q4|Q5'] });
   assert.throws(() => lerExcecoes('apagar;Q1;;'), /linha 1/);
   assert.throws(() => lerExcecoes('separar;Q1;;'), /linha 1/);
 });
@@ -127,6 +127,21 @@ test('dois times com o mesmo nome usual: o menos comum ganha o país', () => {
   assert.equal(times.T2.nome, 'Nacional', 'o time com mais jogadores da pool fica com o nome simples');
   assert.deepEqual([times.T1.nome, times.T3.nome], ['Nacional (Uruguai)', 'Nacional (Portugal)']);
   assert.ok(nomes.every((n) => !/Q\d/.test(n)));
+});
+test('o time leva o código dele na ESPN, que dá o escudo', () => {
+  const m = mundo();
+  m.elencos = { 'esp.1': { 2002: { 7: { n: 'Dois', j: { 1: 5, 2: 5, 3: 5, 4: 5 } } } } };
+  m.atletas = { 1: ['a', null], 2: ['b', null], 3: ['c', null], 4: ['d', null] };
+  m.anotados = new Map([['1', 'A'], ['2', 'B'], ['3', 'C'], ['4', 'D']]);
+  const { times } = montarPool(m);
+  assert.equal(times.T2.espn, '7');
+  assert.ok(!('espn' in times.T1));
+});
+test('nome repetido leva um complemento; o escrito à mão vence', () => {
+  const m = mundo({ excecoes: lerExcecoes('renomear;A;Dudu;\nrenomear;D;Dudu;\napelido;D;Cearense;'), registro: new Map([['A', ['Eduardo Pereira Rodrigues']]]) });
+  const { jogadores: { jogadores } } = montarPool(m);
+  assert.deepEqual([jogadores.A.n, jogadores.A.c, jogadores.D.c], ['Dudu', 'Eduardo Rodrigues', 'Cearense']);
+  assert.ok(!('c' in jogadores.B));
 });
 test('exceção "ignorar": nem pool, nem companheiro', () => {
   const { pool, jogadores } = montarPool(mundo({ excecoes: lerExcecoes('ignorar;B;;jogador de futsal') }));

@@ -233,6 +233,21 @@ export function criarWikidata({
       return new Map(linhas.map((l) => [texto(l, 'e'), id(texto(l, 'q'))]).filter(([, q]) => q));
     },
 
+    /** De quem divide o nome com outro: { nomes: id -> nomes de registro e apelidos; paises: id -> país } */
+    async registros(ids) {
+      const linhas = await emLotes('nomes de registro', ids, (lote) => `SELECT ?q ?n ?p WHERE { VALUES ?q { ${valores(lote)} }
+ { ?q wdt:P1477|wdt:P1559|wdt:P742 ?n } UNION { ?q skos:altLabel ?n . FILTER(LANG(?n) IN ("pt", "pt-br", "es", "en")) }
+ UNION { ?q wdt:P1532|wdt:P27 ?pais . ?pais rdfs:label ?p . FILTER(LANG(?p) = "pt") } }`);
+      const [nomes, paises] = [new Map(), new Map()];
+      for (const l of linhas) {
+        const q = id(texto(l, 'q'));
+        const [n, p] = [texto(l, 'n'), texto(l, 'p')];
+        if (n) nomes.set(q, [...(nomes.get(q) ?? []), n]);
+        if (p && !paises.has(q)) paises.set(q, p);
+      }
+      return { nomes, paises };
+    },
+
     /** id -> outros nomes em português ("Fenômeno", "Reizinho do Parque") */
     async apelidos(ids) {
       const linhas = await emLotes('apelidos', ids, (lote) => `SELECT ?q ?n WHERE { VALUES ?q { ${valores(lote)} }

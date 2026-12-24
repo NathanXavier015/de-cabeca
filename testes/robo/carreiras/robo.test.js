@@ -20,6 +20,7 @@ function fontes(extra = {}) {
       torneios: async () => new Map(),
       times: async (ids) => new Map(ids.map((t) => [t, { ptbr: `Clube ${t}`, pt: null, en: null, pais: 'Q29' }])),
       apelidos: async () => new Map(),
+      registros: async () => ({ nomes: new Map(), paises: new Map() }),
       goleiros: async () => new Set(['Q2']),
       edicoes: async () => new Map(),
       idsEspn: async () => new Map(),

@@ -1,6 +1,7 @@
 // Monta os arquivos publicados: quem está na pool, onde cada jogador esteve e quantas pistas isso rende.
 import { companheirosDe, criarElencos, lerSelecao, maximoDePistas } from '../../js/comum/companheiros.js';
 import { ligarAtletas, ligarPeloClube, ligarTimes, montarProvas, somarEscalacoes, conferir } from './conferencia.js';
+import { montarComplementos } from './complementos.js';
 import { FAMOSOS_NO_MUNDO, LIDOS_NO_BRASIL, LIDOS_RECENTES, LIGAS_ESPN, PISTA_CONHECIDA, TIMES_MINIMOS, TORNEIOS_ESPN } from './config.js';
 import { unirPassagens } from './ficha.js';
 import { jogosNoClube, jogosPorAnoNaSelecao } from './jogos.js';
@@ -72,7 +73,7 @@ function nomesDosTimes(times, { simples, pais, inteiro, jogadores }) {
 
 /**
  * @param {Object} d  tudo o que foi coletado: { hoje, universo, perfis, fichas, nomes, brasileiros, passagens, torneios, times, apelidos,
- *   leitura, premios, elencos, atletas, anotados, escalacoes, excecoes, cortes?, goleiros?, edicoes? }. premios: { id: motivos[] }; anotados: id da
+ *   leitura, premios, elencos, atletas, anotados, escalacoes, excecoes, cortes?, goleiros?, edicoes?, registro?, paises? }. premios: { id: motivos[] }; anotados: id da
  *   ESPN -> id do Wikidata; escalacoes: [{ clube: 'bra.1 7632', nome, ano, partidas: [{ data, atletas }], nomes: { id: nome } }]
  * @returns {{ pool: Object, jogadores: Object, times: Object, jogos: Object, torneios: Object }}  conteúdo dos arquivos de mesmo nome
  */
@@ -100,11 +101,14 @@ export function montarPool(d) {
   const ligaPorSlug = new Map(LIGAS_ESPN.map((l) => [l.slug, l]));
   const calendarioDaLiga = new Map();
   const nomeEspn = new Map();
+  const idEspn = new Map();
   for (const [chave, time] of timesEspn) {
     const [slug, idTime] = chave.split(' ');
     if (ligaPorSlug.has(slug)) calendarioDaLiga.set(time, ligaPorSlug.get(slug).calendario);
     const nomes = Object.entries(d.elencos[slug]).sort((a, b) => b[0] - a[0]).map(([, times]) => times[idTime]?.n).filter(Boolean);
     if (nomes.length && !nomeEspn.has(time)) nomeEspn.set(time, nomes[0]);
+    // Dois códigos para o mesmo time: vale o da liga em que ele tem mais temporadas.
+    if (idTime && nomes.length > (idEspn.get(time)?.n ?? 0)) idEspn.set(time, { id: idTime, n: nomes.length });
   }
   const semTorneios = Object.fromEntries(Object.entries(d.elencos).filter(([slug]) => !TORNEIOS_ESPN.includes(slug)));
   const provas = montarProvas(semTorneios, atletas, timesEspn, (slug) => ligaPorSlug.get(slug)?.ausencia !== false);
@@ -182,6 +186,14 @@ export function montarPool(d) {
     return { id: q, nome, nasc: nasc ?? null, outros: [...new Set(outros)].filter((n) => n && n !== nome), motivos: motivos.get(q), pistas: maximoDePistas(conhecidos), ...(d.goleiros?.has(q) && { goleiro: true }) };
   });
 
+  const daPool = new Map(pool.map((j) => [j.id, j]));
+  const complementos = montarComplementos(Object.keys(jogadores).map((q) => {
+    const { ptbr, pt, en } = d.perfis.get(q) ?? {};
+    const outros = [...(daPool.get(q)?.outros ?? [d.fichas.get(q)?.nome, d.universo.get(q)?.titulo, ptbr, pt, en]), ...(d.registro?.get(q) ?? [])];
+    return { id: q, nome: jogadores[q].n, outros: outros.filter(Boolean), naPool: daPool.has(q) };
+  }), { aMao: d.excecoes.apelidos, paises: d.paises });
+  for (const [q, c] of complementos) jogadores[q].c = c;
+
   const doHub = new Map(d.escalacoes.map((e) => [timesEspn.get(e.clube), e.nome]));
   const nomes = nomesDosTimes([...timesDaPool], {
     simples: (t) => nomeDeTime(d.times.get(t), tipos.get(t), { doHub: doHub.get(t), usual: d.nomes.get(t), espn: nomeEspn.get(t) }),
@@ -189,7 +201,7 @@ export function montarPool(d) {
     inteiro: (t) => d.times.get(t).ptbr ?? d.times.get(t).pt ?? d.times.get(t).en,
     jogadores: (t) => pool.filter((p) => base.jogadores[p.id]?.p?.[t]).length,
   });
-  const times = Object.fromEntries([...timesDaPool].sort().map((t) => [t, { nome: nomes.get(t), selecao: tipos.get(t) === 'selecao', calendario: calendario(t) }]));
+  const times = Object.fromEntries([...timesDaPool].sort().map((t) => [t, { nome: nomes.get(t), selecao: tipos.get(t) === 'selecao', calendario: calendario(t), ...(idEspn.has(t) && { espn: idEspn.get(t).id }) }]));
 
   // ---- Jogos por temporada e nome dos torneios ----
   const jogos = {};

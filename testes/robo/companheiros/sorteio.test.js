@@ -61,15 +61,16 @@ test('outro jogador que serviria de resposta elimina a combinação', () => {
   m.por('IGUAL', p, {});
   assert.deepEqual(montar(m), { erro: 'sem resposta única' });
 });
-test('mesmo nome e mesmo ano: entra o nome completo', () => {
+test('nome repetido leva o apelido ou o sobrenome que a base traz', () => {
   const m = mundo();
-  m.por('P1', {}, {}, { nome: 'Paulinho', nasc: 1988, outros: ['Zé Paulinho', 'José Paulo Bezerra'] });
-  m.por('P2', {}, {}, { nome: 'Paulinho', nasc: 1988, outros: ['Paulo Henrique'] });
-  m.por('P3', {}, {}, { nome: 'Paulinho', nasc: 2000, outros: ['Paulo de Tal'] });
+  m.por('P1', {}, {}, { nome: 'Paulinho', nasc: 1988 });
+  m.por('P2', {}, {}, { nome: 'Paulinho', nasc: 2000, naPool: false });
+  m.base.jogadores.P1.c = 'José Bezerra';
+  m.base.jogadores.P2.c = 'Paulo Sampaio';
   const s = criarSorteio(m);
-  assert.deepEqual(s.pessoa('P1'), { id: 'P1', nome: 'Paulinho', nasc: 1988, detalhe: 'José Paulo Bezerra' });
-  assert.equal(s.pessoa('P2').detalhe, 'Paulo Henrique');
-  assert.ok(!('detalhe' in s.pessoa('P3')));
+  assert.deepEqual(s.pessoa('P1'), { id: 'P1', nome: 'Paulinho', nasc: 1988, detalhe: 'José Bezerra' });
+  assert.deepEqual(s.pessoa('P2'), { id: 'P2', nome: 'Paulinho', nasc: 2000, detalhe: 'Paulo Sampaio' });
+  assert.ok(!('detalhe' in s.pessoa('X')));
   assert.equal(s.pessoa('NINGUEM'), null);
 });
 test('quem pode ser o misterioso: os mais lidos no Brasil', () => {

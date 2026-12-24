@@ -33,17 +33,13 @@ export function misturarLista(lista, acaso) {
 
 export const ehFamoso = (jogador) => jogador.motivos.some((m) => FAMA.has(m));
 
-/** Quem é, para mostrar na tela. `detalhe` (o nome completo) só quando outro da pool tem o mesmo nome e ano. */
+/** Quem é, para mostrar na tela. `detalhe` (apelido ou sobrenome) só quando outro jogador tem o mesmo nome. */
 export function criarPessoas(pool, base) {
-  const chave = (j) => `${j.nome} ${j.nasc}`;
-  const vezes = new Map();
-  for (const j of pool) vezes.set(chave(j), (vezes.get(chave(j)) ?? 0) + 1);
   const daPool = new Map(pool.map((j) => [j.id, j]));
   return (id) => {
-    const j = daPool.get(id);
-    if (!j) return base.jogadores[id] ? { id, nome: base.jogadores[id].n, nasc: base.jogadores[id].a } : null;
-    const completo = vezes.get(chave(j)) > 1 ? j.outros.reduce((a, b) => (b.length > a.length ? b : a), '') : '';
-    return { id, nome: j.nome, nasc: j.nasc, ...(completo && { detalhe: completo }) };
+    const { n, a, c } = base.jogadores[id] ?? {};
+    const j = daPool.get(id) ?? (n ? { nome: n, nasc: a } : null);
+    return j && { id, nome: j.nome, nasc: j.nasc, ...(c && { detalhe: c }) };
   };
 }
 

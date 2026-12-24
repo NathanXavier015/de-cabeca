@@ -9,7 +9,7 @@ const GOLEIRO = 4;
 /**
  * @param {{ pool: Object[], base: Object, times: Object, jogos: Object, torneios: Object }} dados
  * @returns {{ times: { [id: string]: Object }, carreiras: { [id: string]: string[] } }}
- *   jogador no arquivo do time: [nome, nascimento, presença, jogos|null, fama (0 fora da pool, 1 na pool, 2 famoso; +4 goleiro), nome completo?]
+ *   jogador no arquivo do time: [nome, nascimento, presença, jogos|null, fama (0 fora da pool, 1 na pool, 2 famoso; +4 goleiro), apelido ou sobrenome?]
  */
 export function montarElencos({ pool, base, times, jogos, torneios }) {
   const elencos = criarElencos(base.jogadores);

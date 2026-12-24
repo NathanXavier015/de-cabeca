@@ -3,6 +3,7 @@
 #   excluir;Q...;;motivo          sai da pool (continua podendo ser companheiro)
 #   ignorar;Q...;;motivo          sai da base inteira: nem na pool, nem como companheiro (jogador de futsal, por exemplo)
 #   renomear;Q...;Nome;motivo     nome mostrado no jogo
+#   apelido;Q...;Apelido;motivo   o que aparece ao lado do nome quando dois jogadores famosos têm o mesmo nome (nunca o time: entregaria a resposta)
 #   separar;Q...;Q...;motivo      estes dois não foram companheiros
 #   juntar;Q...;Q...;motivo       o primeiro time é o mesmo clube que o segundo (o Wikidata separa as fundações de um clube refundado)
 acao;jogador;valor;motivo
@@ -36,3 +37,39 @@ juntar;Q16858470;Q2273722;Tulsa Roughnecks
 juntar;Q2091731;Q632511;Seattle Sounders
 juntar;Q956200;Q632511;Seattle Sounders
 juntar;Q196107;Q1090574;Vancouver Whitecaps
+apelido;Q529207;Fenômeno;
+apelido;Q2308830;Craque Neto;
+apelido;Q892981;Zampier;
+apelido;Q26517;uruguaio;
+apelido;Q270367;espanhol;
+apelido;Q28736721;colombiano;
+apelido;Q312772;Chaves Guedes;
+apelido;Q965448;Rodrigues dos Santos;
+apelido;Q714500;Bernardi;
+apelido;Q311641;Denílson Show;
+apelido;Q677923;Lopes Maciel;
+apelido;Q213401;Pereira da Silva;
+apelido;Q507815;de Souza;
+apelido;Q216142;Dias da Costa;
+apelido;Q280306;Canhotinha de Ouro;
+apelido;Q174926;Márcio Rafael;
+apelido;Q455611;Alcântara;
+apelido;Q437329;Luiz da Silva;
+apelido;Q311424;Maestro;
+apelido;Q1990849;Jenílson de Souza;
+apelido;Q163750;Jorge Amorim;
+apelido;Q3810078;Jorge Frello;
+apelido;Q467194;Coração Valente;
+apelido;Q72886;Pozzi;
+apelido;Q2579383;Loureiro;
+apelido;Q1839524;Monteiro;
+apelido;Q189184;Pereira da Silva;
+apelido;Q3612926;Boi Bandido;
+apelido;Q23874378;Gustagol;
+apelido;Q2321775;Super Zé;
+apelido;Q22717;anos 1950;
+apelido;Q62162;anos 1980;
+apelido;Q357421;Hoyos;
+apelido;Q124853;inglês;
+apelido;Q211868;jamaicano;
+apelido;Q3275904;Dibu;
