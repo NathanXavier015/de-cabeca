@@ -23,12 +23,11 @@
 Passagem   { time: Q, ini: ano, fim: ano|null, mesIni, mesFim: 1..12|null, jogos: int|null }     // Wikidata, crua
 Presenca   texto: "2003-2007,2010*,2009?"  inteira, parcial (*), dúvida (?); temporada = ano em que começa
 Selecao    texto: "s1999-2013:Q47735,Q37285"  anos em campo e torneios; "s:Q47735" quando só há torneio
-Jogador    { n: nome, a: ano de nascimento|null, f: posição na fama|null, p: { [time]: Presenca|Selecao } }
+Jogador    { n: nome, a: ano de nascimento|null, f: posição na fama (1 = mais lido no Brasil), p: { [time]: Presenca|Selecao } }
 jogadores.json { atualizado_em, separados: ["Qa|Qb"], jogadores: { [Q]: Jogador } }
 pool.json  { atualizado_em, jogadores: [{ id, nome, nasc, outros: string[], motivos: string[], pistas: int }] }   // por fama
 times.json { [Q]: { nome, selecao: boolean } }
 leitura.json { noites: string[], jogadores: { [Q]: [somaDosLogs, ...últimas 6 noites] } }
-premios.json { [Q]: string[] }
 espn/<liga>.json { [temporada]: { [idTime]: { n: nome, j: { [idAtleta]: jogos } } } }      espn/atletas.json { [id]: [nome, nascimento] }
 ```
 
@@ -88,9 +87,9 @@ espn/<liga>.json { [temporada]: { [idTime]: { n: nome, j: { [idAtleta]: jogos } 
 
 ### Task 7: Robô, coleta real, workflow e documentação
 
-**Files:** Create `robo/atualizar-carreiras.js`, `.github/workflows/atualizar-carreiras.yml`, `ferramentas/validar-carreiras.mjs`, `testes/carreiras-dados.test.js`; Modify `package.json`, `README.md`, `docs/OPERACAO.md`, `testes/workflows.test.js`
+**Files:** Create `robo/atualizar-carreiras.js`, `.github/workflows/atualizar-carreiras.yml`, `testes/carreiras-dados.test.js`; Modify `package.json`, `README.md`, `docs/OPERACAO.md`, `testes/workflows.test.js`
 
 - [ ] Testes do robô com fontes falsas: grava os arquivos; universo vazio aborta sem gravar; pool 10% menor aborta.
 - [ ] Rodar de verdade. Fatos conferidos em `carreiras-dados.test.js`: Ronaldinho com Victor e Marcos Rocha no Atlético-MG e com Gilberto Silva na seleção; não com Busquets, Piqué ou Riquelme no Barcelona; Coutinho e Ibrahimović não na Inter; Aubameyang e Ronaldinho não no Milan.
-- [ ] `ferramentas/validar-carreiras.mjs` compara com as escalações reais. Meta: 95% dos pares na mesma temporada.
+- [ ] Comparar com as escalações reais dos 13 clubes do Escalações. Meta: 95% dos pares na mesma temporada.
 - [ ] Workflow mensal, documentação, commit e push.

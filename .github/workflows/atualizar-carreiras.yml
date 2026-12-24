@@ -1,0 +1,41 @@
+name: Atualizar carreiras
+
+on:
+  schedule:
+    # Dia 6: a cópia mensal da Wikipédia (dia 1º) já saiu.
+    - cron: '43 7 6 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# O mesmo grupo do "Atualizar dados": os dois fazem commit no mesmo ramo, então rodam um por vez.
+concurrency:
+  group: atualizar-dados
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Coletar e montar a base
+        run: node robo/atualizar-carreiras.js
+      - name: Testes
+        run: npm test
+      - name: Guardar mudanças
+        env:
+          RAMO: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add dados/carreiras
+          git diff --cached --quiet || git commit -m "dados: carreiras $(date -u +%F)"
+          git pull --rebase origin "$RAMO"
+          git push origin HEAD:"$RAMO"

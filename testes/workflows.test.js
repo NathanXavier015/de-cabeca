@@ -19,3 +19,10 @@ test('testes em cada envio', () => {
   const y = ler('testes.yml');
   assert.ok(y.includes('push') && y.includes('pull_request') && y.includes('npm test'));
 });
+test('robô mensal das carreiras: mesma fila do outro, testes antes do commit', () => {
+  const y = ler('atualizar-carreiras.yml');
+  for (const trecho of ["cron: '43 7 6 * *'", 'workflow_dispatch', 'contents: write', 'group: atualizar-dados', 'cancel-in-progress: false', 'node-version: 22', 'node robo/atualizar-carreiras.js', 'ref: ${{ github.event.repository.default_branch }}', 'git add dados/carreiras'])
+    assert.ok(y.includes(trecho), trecho);
+  assert.ok(y.indexOf('npm test') < y.indexOf('git commit'), 'testes antes do commit');
+  assert.ok(y.includes('git pull --rebase origin "$RAMO"') && y.includes('git push origin HEAD:"$RAMO"'));
+});

@@ -58,7 +58,7 @@ Prêmio de técnico não conta.
 
 **Seleção.** Companheiros são os convocados para o mesmo torneio. Sem torneio em comum, os dois precisam de 10 jogos e de 3 anos em comum.
 
-**Conferência na ESPN.** Elencos por temporada, com jogos, de cerca de 2001 em diante. Jogos maiores que zero confirmam a temporada. A ausência só derruba a temporada se o jogador continuava no clube na seguinte, porque a ESPN omite quem saiu no meio do ano.
+**Conferência na ESPN.** Elencos por temporada, com jogos, de 2003 em diante (em várias ligas, só mais tarde). Jogos maiores que zero confirmam a temporada. A ausência só derruba a temporada se o jogador continuava no clube na seguinte, porque a ESPN omite quem saiu no meio do ano. Nas ligas que trocaram de calendário no período (Argentina, Uruguai e Rússia), a ausência nunca derruba.
 
 ## Abordagens consideradas
 
@@ -78,7 +78,7 @@ As do projeto: sem pacotes, sem build, Node 22, tudo em português, nada pago. O
 - `pool.json`: jogadores da pool, nomes aceitos, motivos da entrada e quantas pistas de times diferentes cada um rende.
 - `jogadores.json`: todos os jogadores com presença em times da pool e as presenças deles. O site calcula os companheiros a partir daqui, com o mesmo código do robô (`js/comum/companheiros.js`).
 - `times.json`: nome e tipo (clube ou seleção).
-- `leitura.json`, `premios.json` e `espn/`: o que foi coletado, para não consultar de novo o que não muda.
+- `leitura.json` e `espn/`: o que foi coletado, para não consultar de novo o que não muda. Os prêmios são relidos inteiros a cada mês.
 - `excecoes.csv`: ajustes manuais: incluir, excluir, renomear e separar um par.
 
 ## Operação
