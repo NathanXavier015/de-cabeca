@@ -24,6 +24,11 @@ export function textoCompartilhar({ n, data, codigo, modo = 'uma', total, result
   return [
     codigo ? 'De Cabeça · Companheiros, desafio de um amigo' : `De Cabeça · Companheiros nº ${n}`,
     modo === 'todas' ? resumoDosChutes(resultado) : resumoDasPistas(resultado, total),
-    `https://${endereco}/companheiros/${escreverRota(codigo ? { tela: 'desafio', codigo } : { tela: 'dia', data })}`,
+    codigo ? linkDoCodigo(codigo, endereco) : `https://${endereco}/companheiros/${escreverRota({ tela: 'dia', data })}`,
   ].join('\n');
 }
+
+export const linkDoCodigo = (codigo, endereco = ENDERECO) => `https://${endereco}/companheiros/${escreverRota({ tela: 'desafio', codigo })}`;
+
+/** Mensagem de quem criou o desafio para os amigos. */
+export const textoDoConvite = (codigo, endereco = ENDERECO) => `De Cabeça · Companheiros\nEscolhi um jogador. Descubra quem é pelos companheiros dele:\n${linkDoCodigo(codigo, endereco)}`;

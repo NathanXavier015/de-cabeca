@@ -16,3 +16,17 @@ export const carregarNomes = async (buscar = fetch, base = BASE) => (await ler(`
 
 /** O desafio de um dia: { n, data, resposta, pistas } */
 export const carregarDia = async (data, buscar = fetch, base = BASE) => desembaralhar((await ler(`${base}dias/${data}.json`, buscar)).d);
+
+/** Os times de cada jogador da pool: { Q: [time] }. Só a tela de criar precisa. */
+export const carregarCarreiras = (buscar = fetch, base = BASE) => ler(`${base}carreiras.json`, buscar);
+
+/** Os arquivos dos times pedidos, por id. Time que saiu da base (404) fica de fora. */
+export async function carregarTimes(ids, buscar = fetch, base = BASE) {
+  const pares = await Promise.all([...new Set(ids)].map(async (id) => {
+    const resposta = await buscar(`${base}times/${id}.json`);
+    if (resposta.status === 404) return null;
+    if (!resposta.ok) throw new Error('dados indisponíveis');
+    return [id, await resposta.json()];
+  }));
+  return new Map(pares.filter(Boolean));
+}

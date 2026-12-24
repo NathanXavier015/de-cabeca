@@ -19,7 +19,7 @@ const chutar = async (page, texto) => { await page.locator('#jogador').fill(text
 const abertas = (page) => page.locator('.pista:not(.fechada)').count();
 const texto = (page, seletor) => page.locator(seletor).innerText();
 const semRolagemLateral = async (page) => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'rolagem lateral');
-const registro = (o = {}) => ({ resposta: 'CAS', lances: ['BRU', null], resultado: null, noDia: true, ...o });
+const registro = (o = {}) => ({ resposta: 'Q1', lances: ['Q2', null], resultado: null, noDia: true, ...o });
 const acertou = { acertou: true, pista: 3, ajuda: false, chutes: 2 };
 
 async function acertarNaTerceira(browser, url) {
@@ -100,7 +100,7 @@ async function continuar(browser, url) {
 }
 
 async function desafioCorrigido(browser, url) {
-  const antigo = (o) => ({ '2027-01-05': registro({ resposta: 'OUTRO', ...o }) });
+  const antigo = (o) => ({ '2027-01-05': registro({ resposta: 'Q99', ...o }) });
   const a = await entrar(browser, url, { guardado: antigo({ resultado: acertou }) });
   assert.equal(await texto(a.page, '#trocado'), 'Este desafio foi corrigido depois que você jogou. Seu resultado continua valendo.');
   await a.contexto.close();

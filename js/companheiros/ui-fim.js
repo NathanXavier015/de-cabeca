@@ -58,8 +58,8 @@ export function montarFim(raiz, { olho, desafio, resultado, modo, resumo, trocad
 }
 
 /** Botão que abre o "compartilhar" do celular, ou copia; se o navegador não deixar, mostra o texto para copiar à mão. */
-export function ligarCompartilhar({ botao, caixa, avisar, texto, rotulo }) {
-  const celular = matchMedia('(pointer: coarse)').matches && typeof navigator.share === 'function';
+export function ligarCompartilhar({ botao, caixa, avisar, texto, rotulo, celular: podeAbrir = true }) {
+  const celular = podeAbrir && matchMedia('(pointer: coarse)').matches && typeof navigator.share === 'function';
   botao.textContent = celular ? 'Compartilhar' : `Copiar ${rotulo}`;
   botao.addEventListener('click', async () => {
     if (celular) {
