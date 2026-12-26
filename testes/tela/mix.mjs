@@ -262,4 +262,152 @@ async function filaVazia(browser, url) {
   await contexto.close();
 }
 
-rodar('mix', 8792, [jogarComDica, guardarADica, toqueNoVazio, dicaPeloTeclado, ampliar, selecoes, imagemQueNaoVem, dadosQueNaoVem, celularEstreito, temaEscuro, semArmazenamento, viradaDoDia, filaVazia]);
+const resultado = (o = {}) => ({ achados: 1, total: 4, erros: 6, dica: false, completo: false, desistiu: false, ...o });
+const casas = (page) => page.locator('.ingresso .casa[data-tipo="acerto"]').count();
+
+async function perder(browser, url) {
+  for (const viewport of [CELULAR, COMPUTADOR]) {
+    const { contexto, page, erros: doConsole } = await entrar(browser, url, { viewport, opcoes: { permissions: ['clipboard-read', 'clipboard-write'] } });
+    const pedidos = [];
+    page.on('request', (r) => pedidos.push(r.url()));
+    for (const t of ['porto', 'benfica', 'santos', 'milan', 'ajax', 'boca']) await chutar(page, t);
+    assert.equal(await page.locator('#jogador').count(), 1, 'cinco erros ainda não encerram');
+    await chutar(page, 'galo');
+    assert.equal(await texto(page, 'h1'), 'VOCÊ ACHOU 1 DE 4');
+    assert.equal(await texto(page, '#legenda'), 'Manchester United', 'os que faltaram acendem um a um');
+    assert.equal(await aceso(page), true);
+    await page.clock.runFor(950);
+    assert.equal(await texto(page, '#legenda'), 'Real Madrid');
+    await page.getByRole('button', { name: 'Pular' }).click();
+    assert.equal(await texto(page, '#legenda'), 'Toque em um time ou em uma peça para ver de onde veio.');
+    assert.equal(await aceso(page), false);
+    const linhas = (await page.locator('.gabarito button').allInnerTexts()).map((t) => t.split('\n').map((x) => x.trim()).filter(Boolean).join(' | '));
+    assert.deepEqual(linhas, ['Manchester United | a base | Faltou', 'Porto | os dois dragões | Achou', 'Real Madrid | a coroa | Faltou', 'São Paulo | as letras | Faltou']);
+    await semRolagemLateral(page);
+
+    assert.equal(pedidos.filter((u) => u.includes('/img/mix/escudos/Q102')).length, 0, 'escudo grande só depois do toque');
+    await page.locator('.gabarito button', { hasText: 'Porto' }).click();
+    await page.locator('#origem canvas').nth(1).waitFor();
+    assert.deepEqual([await texto(page, '#origem h2'), await texto(page, '#origem .olho')], ['PORTO', 'OS DOIS DRAGÕES']);
+    assert.equal(await page.locator('#origem canvas:visible').count(), 2);
+    await semRolagemLateral(page);
+    await page.locator('#origem').getByRole('button', { name: 'Escudo inteiro' }).click();
+    assert.equal(await page.locator('#origem canvas:visible').count(), 1);
+    await page.locator('#origem').getByRole('button', { name: 'Só a parte usada' }).click();
+    assert.equal(await page.locator('#origem canvas:visible').count(), 2);
+    await page.locator('#origem').getByRole('button', { name: 'Próximo' }).click();
+    assert.equal(await texto(page, '#origem h2'), 'REAL MADRID');
+    await page.locator('#origem').getByRole('button', { name: 'Anterior' }).click();
+    assert.equal(await texto(page, '#origem h2'), 'PORTO');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('#origem').isVisible(), false);
+    await tocarNoMix(page, 0.5, 0.78);
+    assert.equal(await texto(page, '#origem h2'), 'SÃO PAULO', 'tocar na peça também abre');
+    await page.keyboard.press('Escape');
+
+    assert.match(await texto(page, '.ingresso'), /Mix de escudos[\s\S]*5 de janeiro de 2027[\s\S]*6 erros[\s\S]*Mix\s+nº 7\s+Dica\s+Não\s+Sequência\s+1/i);
+    assert.ok(!/ 4\b|de 4/.test(await texto(page, '.ingresso')), 'o ingresso não traz o total');
+    assert.equal(await casas(page), 3);
+    assert.deepEqual(await page.locator('.numeros dd').allInnerTexts(), ['1', '1', '0', '0', '25%']);
+    await page.locator('#copiar').click();
+    await page.locator('#copiado').filter({ hasText: 'Copiado' }).waitFor();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'De Cabeça · Mix de escudos nº 7\n🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ 6 erros, sem dica\nhttps://nathanxavier015.github.io/de-cabeca/mix/#dia=2027-01-05');
+    await page.reload();
+    await page.locator('.gabarito').waitFor();
+    assert.equal(await aceso(page), false, 'reabrir não anima');
+    assert.equal(await page.getByRole('button', { name: 'Pular' }).isVisible(), false);
+    await page.locator('.ligacoes a').first().click();
+    await page.locator('.olho').filter({ hasText: /nº 6/i }).waitFor();
+    assert.deepEqual(doConsole, []);
+    await contexto.close();
+  }
+}
+
+async function completar(browser, url) {
+  const { contexto, page, erros: doConsole } = await entrar(browser, url, { viewport: CELULAR });
+  for (const t of ['porto', 'manchester', 'real madrid', 'são paulo']) await chutar(page, t);
+  assert.equal(await texto(page, 'h1'), 'VOCÊ ACHOU TODOS!');
+  assert.equal(await aceso(page), true, 'festa: as peças acendem em sequência');
+  await page.clock.runFor(1500);
+  assert.equal(await aceso(page), false);
+  assert.match(await texto(page, '.ingresso'), /Completei o mix/i);
+  assert.equal(await casas(page), 10);
+  assert.deepEqual(await page.locator('.numeros dd').allInnerTexts(), ['1', '1', '1', '1', '100%']);
+  assert.deepEqual(doConsole, []);
+  await contexto.close();
+}
+
+async function desistir(browser, url) {
+  const { contexto, page, erros: doConsole } = await entrar(browser, url, { viewport: CELULAR, opcoes: { reducedMotion: 'reduce' } });
+  page.once('dialog', (d) => d.dismiss());
+  await page.locator('#desistir').click();
+  assert.equal(await page.locator('#jogador').count(), 1, 'cancelar não desiste');
+  page.once('dialog', (d) => { assert.equal(d.message(), 'Desistir e ver os times?'); d.accept(); });
+  await page.locator('#desistir').click();
+  assert.equal(await texto(page, 'h1'), 'VOCÊ ACHOU 0 DE 4');
+  assert.equal(await aceso(page), false, 'com menos movimento, vai direto');
+  assert.equal(await page.locator('.numeros dd').first().innerText(), '0', 'desistir sem tentar não conta na sequência');
+  await page.route('**/img/mix/escudos/*', (r) => r.abort());
+  await page.locator('.gabarito button').first().click();
+  await page.locator('#origem', { hasText: 'Não foi possível abrir o escudo original.' }).waitFor();
+  assert.equal(doConsole.filter((e) => !/ERR_FAILED/.test(e)).length, 0);
+  await contexto.close();
+}
+
+async function gabaritoCorrigido(browser, url) {
+  const terminou = { '2027-01-05': registro({ mix: 'Q101+Q102+Q99', chutes: ['Q102', 'Q99'], resultado: resultado({ achados: 2, total: 3 }) }) };
+  const a = await entrar(browser, url, { guardado: terminou });
+  assert.equal(await texto(a.page, '#trocado'), 'Este gabarito foi corrigido depois que você jogou. Seu resultado continua valendo.');
+  assert.equal(await texto(a.page, 'h1'), 'VOCÊ ACHOU 2 DE 3');
+  assert.equal(await a.page.locator('.gabarito button').count(), 4, 'o gabarito é o novo');
+  await a.contexto.close();
+  const noMeio = { '2027-01-05': registro({ mix: 'Q101+Q102+Q99', chutes: ['Q99', 'Q103'], dica: 'Q99' }) };
+  const b = await entrar(browser, url, { guardado: noMeio });
+  assert.deepEqual([await b.page.locator('.achado').allInnerTexts().then((l) => l.map((t) => t.trim())), await erros(b.page), await texto(b.page, '#dica')], [['Real Madrid'], 1, 'Usar a dica'], 'quem estava no meio tem os chutes recontados');
+  await b.contexto.close();
+}
+
+async function anteriores(browser, url) {
+  const guardado = {
+    '2027-01-04': registro({ resultado: resultado({ achados: 4, erros: 0, completo: true }) }),
+    '2027-01-03': registro({ resultado: resultado() }), '2027-01-02': registro(),
+  };
+  const { contexto, page, erros: doConsole } = await entrar(browser, url, { viewport: CELULAR, hash: '#anteriores', guardado });
+  const linhas = await page.locator('.dias li').allInnerTexts();
+  assert.deepEqual(linhas.map((l) => l.split(/\s*\n\s*/).filter(Boolean).join(' | ')), [
+    'Nº 6 | 4 de janeiro de 2027 | Completou', 'Nº 5 | 3 de janeiro de 2027 | Achou 1 de 4', 'Nº 4 | 2 de janeiro de 2027 | Começou',
+    'Nº 3 | 1º de janeiro de 2027 | Não jogou', 'Nº 2 | 31 de dezembro de 2026 | Não jogou', 'Nº 1 | 30 de dezembro de 2026 | Não jogou',
+  ]);
+  await semRolagemLateral(page);
+  assert.deepEqual(doConsole, []);
+  await contexto.close();
+}
+
+async function imagemDoResultado(browser, url) {
+  const guardado = { '2027-01-05': registro({ resultado: resultado() }) };
+  const { contexto, page, erros: doConsole } = await entrar(browser, url, {
+    viewport: CELULAR, guardado,
+    antes: (p) => p.addInitScript(() => {
+      window.escritos = [];
+      const original = CanvasRenderingContext2D.prototype.fillText;
+      CanvasRenderingContext2D.prototype.fillText = function anotar(t, ...resto) { window.escritos.push(String(t)); return original.call(this, t, ...resto); };
+    }),
+  });
+  await page.locator('#imagem').click();
+  const pronto = () => page.locator('#baixar[href^="blob:"]').waitFor({ state: 'attached' });
+  const tamanho = () => page.locator('#dialogo-imagem canvas').evaluate((c) => [c.width, c.height]);
+  await pronto();
+  assert.deepEqual(await tamanho(), [1080, 1920]);
+  await page.locator('[data-formato="post"]').click();
+  await pronto();
+  assert.deepEqual(await tamanho(), [1080, 1350]);
+  assert.equal(await page.locator('#baixar').getAttribute('download'), 'de-cabeca-mix-7.png');
+  const escritos = await page.evaluate(() => window.escritos.join(' | '));
+  assert.match(escritos, /6 ERROS/);
+  assert.ok(!/Porto|Manchester|Madrid|Paulo|\b4\b/i.test(escritos.replaceAll('5 de janeiro de 2027', '')), `entrega algo: ${escritos}`);
+  assert.deepEqual(doConsole, []);
+  await contexto.close();
+}
+
+rodar('mix', 8792, [perder, completar, desistir, gabaritoCorrigido, anteriores, imagemDoResultado,
+  jogarComDica, guardarADica, toqueNoVazio, dicaPeloTeclado, ampliar, selecoes, imagemQueNaoVem, dadosQueNaoVem, celularEstreito, temaEscuro, semArmazenamento, viradaDoDia, filaVazia]);

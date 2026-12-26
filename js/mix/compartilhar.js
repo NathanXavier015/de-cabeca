@@ -12,6 +12,12 @@ export function barra(achados, total) {
 
 export const comoFui = ({ erros, dica }) => `${erros ? `${erros} ${erros === 1 ? 'erro' : 'erros'}` : 'nenhum erro'}, ${dica ? 'com' : 'sem'} dica`;
 
+/** As três partes da frase do ingresso: o começo, o destaque e a dica. */
+export function partesDaManchete(resultado) {
+  const [erros, dica] = comoFui(resultado).split(', ');
+  return [resultado.completo ? 'Completei o mix com' : 'Joguei o mix e tive', erros, dica];
+}
+
 export function textoCompartilhar({ n, data, resultado }, endereco = ENDERECO) {
   const cheias = barra(resultado.achados, resultado.total);
   return [

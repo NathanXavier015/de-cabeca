@@ -93,3 +93,16 @@ export function rodape(ctx, w, y, m) {
   escrever(ctx, a, x, y, { peso: 500, familia: CORPO, max: 30, min: 30, cor: COR.suave });
   escrever(ctx, ENDERECO, x + la, y, { peso: 700, familia: CORPO, max: 32, min: 22, cor: COR.verde, largura: w - 2 * m - la });
 }
+
+// Os números embaixo do resultado, lado a lado.
+export function canhoto(ctx, itens, x, y, w, h) {
+  ctx.fillStyle = COR.painel;
+  retangulo(ctx, x, y, w, h, 24);
+  ctx.fill();
+  const vaga = w / itens.length;
+  itens.forEach(([rotulo, valor], i) => {
+    const cx = x + vaga * (i + 0.5);
+    escrever(ctx, rotulo.toUpperCase(), cx, y + h * 0.34, { peso: 700, max: h * 0.19, min: 18, cor: COR.verde, alinhar: 'center', largura: vaga - 24 });
+    escrever(ctx, valor, cx, y + h * 0.8, { peso: 800, max: h * 0.42, min: 24, alinhar: 'center', largura: vaga - 24 });
+  });
+}

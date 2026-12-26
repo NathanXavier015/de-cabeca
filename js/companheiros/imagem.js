@@ -1,6 +1,6 @@
 // Imagem do resultado (Canvas 2D), nos formatos story e post: a silhueta do misterioso, como a pessoa foi e uma casa por pista.
 // Sem nomes nem fotos: quem recebe ainda vai jogar.
-import { carregarFontes, COR, escrever, FORMATOS, fundo, marca, retangulo, rodape } from '../comum/desenho.js';
+import { canhoto, carregarFontes, COR, escrever, FORMATOS, fundo, marca, retangulo, rodape } from '../comum/desenho.js';
 import { TRACOS } from '../comum/icones.js';
 
 const CASAS = {
@@ -67,18 +67,6 @@ function fileira(ctx, casas, w, m, y, maximo) {
   const lado = Math.min(maximo, (w - 2 * m - vao * (casas.length - 1)) / casas.length);
   const x = (w - casas.length * lado - vao * (casas.length - 1)) / 2;
   casas.forEach((tipo, k) => casa(ctx, tipo, k, x + k * (lado + vao), y + (maximo - lado) / 2, lado));
-}
-
-function canhoto(ctx, itens, x, y, w, h) {
-  ctx.fillStyle = COR.painel;
-  retangulo(ctx, x, y, w, h, 24);
-  ctx.fill();
-  const vaga = w / itens.length;
-  itens.forEach(([rotulo, valor], i) => {
-    const cx = x + vaga * (i + 0.5);
-    escrever(ctx, rotulo.toUpperCase(), cx, y + h * 0.34, { peso: 700, max: h * 0.19, min: 18, cor: COR.verde, alinhar: 'center', largura: vaga - 24 });
-    escrever(ctx, valor, cx, y + h * 0.8, { peso: 800, max: h * 0.42, min: 24, alinhar: 'center', largura: vaga - 24 });
-  });
 }
 
 /**

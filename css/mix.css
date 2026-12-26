@@ -36,3 +36,41 @@ h1 { font-size: clamp(33px, 6.6vw, 60px); }
 .achado .escudo { width: 30px; height: 30px; }
 .vago { justify-content: center; width: 50px; border: 1.5px dashed var(--muted); color: var(--muted); font-size: 19px; }
 #desistir { margin-top: 16px; }
+
+/* Fim: o mix com a legenda e o gabarito, em que cada linha abre a origem */
+.legenda-do-mix { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; margin-top: 8px; }
+#legenda { margin: 0; font-weight: 600; }
+.gabarito { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.gabarito button { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 10px; align-items: center; width: 100%; min-height: 54px; padding: 6px 12px 6px 9px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); text-align: left; cursor: pointer; }
+.gabarito button:hover { border-color: var(--accent); background: var(--accent-soft); }
+.gabarito .escudo { width: 38px; height: 38px; }
+.gabarito .quem { min-width: 0; line-height: 1.2; overflow-wrap: anywhere; }
+.gabarito b { display: block; font-size: 16px; }
+.gabarito small { color: var(--muted); font-size: 13.5px; }
+.gabarito em { display: flex; align-items: center; gap: 4px; font-style: normal; font-weight: 600; font-size: 13.5px; color: var(--neg); }
+.gabarito [data-achou="true"] em { color: var(--pos); }
+.gabarito em .icone { width: 16px; height: 16px; stroke-width: 3; }
+.casas.dez { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.casas.dez .casa { width: auto; height: auto; aspect-ratio: 1; border-radius: 20%; }
+.numeros { flex-wrap: wrap; }
+
+/* Origem: o escudo original e o mix, com a mesma parte acesa */
+.origem { width: min(760px, calc(100vw - 20px)); }
+.origem .olho { margin: 0 0 2px; }
+.origem h2 { font-size: 30px; }
+.origens { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: start; margin: 12px 0; }
+.origens figure { margin: 0; }
+.origens figcaption { margin-bottom: 6px; font-weight: 600; font-size: 14px; color: var(--muted); text-align: center; }
+.claro { display: grid; align-items: center; min-height: 200px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: #FBFCFA; color: #111612; }
+.claro .nota { color: inherit; text-align: center; }
+.origens .quadro { --alto: 46svh; }
+.seta { align-self: center; font-size: 28px; font-weight: 700; color: var(--accent); }
+.origem .linha .btn { padding-inline: 13px; }
+@media (max-width: 620px) {
+  .origens { grid-template-columns: minmax(0, 1fr); gap: 2px; justify-items: center; }
+  .origens figure { width: 100%; }
+  .origens .quadro { --alto: 25svh; }
+  .claro { min-height: 120px; padding: 8px; }
+  .seta { transform: rotate(90deg); }
+  .origem .linha .btn { padding-inline: 10px; font-size: 14px; }
+}

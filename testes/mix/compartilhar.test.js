@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { barra, comoFui, textoCompartilhar } from '../../js/mix/compartilhar.js';
+import { barra, comoFui, partesDaManchete, textoCompartilhar } from '../../js/mix/compartilhar.js';
 
 const r = { achados: 9, total: 11, erros: 3, dica: false, completo: false, desistiu: false };
 
@@ -17,4 +17,8 @@ test('texto não entrega times nem total', () => {
     /\nCompletei o mix! 🟩{10} nenhum erro, com dica\n/u,
   );
   assert.equal(comoFui({ ...r, erros: 1 }), '1 erro, sem dica');
+});
+test('a frase do ingresso', () => {
+  assert.deepEqual(partesDaManchete(r), ['Joguei o mix e tive', '3 erros', 'sem dica']);
+  assert.deepEqual(partesDaManchete({ ...r, erros: 0, completo: true, dica: true }), ['Completei o mix com', 'nenhum erro', 'com dica']);
 });

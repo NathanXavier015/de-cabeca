@@ -6,8 +6,9 @@ import { escapar } from '../comum/tela.js';
 import { montarAnteriores } from '../comum/ui-anteriores.js';
 import { acompanharDia } from '../comum/virada.js';
 import { carregarDia, carregarEscudosPequenos, carregarIndice, carregarTimes } from './dados.js';
-import { assinatura, criarHistoricoDoMix, situacao } from './historico.js';
+import { assinatura, criarHistoricoDoMix, resumir, situacao } from './historico.js';
 import { criarPartida } from './partida.js';
+import { montarFim } from './ui-fim.js';
 import { abrirImagem } from './ui-mix.js';
 import { montarPartida } from './ui-partida.js';
 
@@ -34,14 +35,32 @@ function carregarBase() {
 /** O escudo pequeno de um time que a pessoa já achou. Seleção usa o da federação: o do site é a bandeira. */
 const criarMini = (tipo, pequenos) => ({ id, escudo }) => `<img class="escudo" src="${tipo === 'clubes' && pequenos.has(id) ? `../img/times/${escapar(id)}.png` : `../img/mix/escudos/${escapar(escudo)}`}" alt="" decoding="async">`;
 
-function telaDoDia({ mix, imagem, data, buscas, pequenos }) {
+function telaDoDia({ mix, imagem, data, primeiro, buscas, pequenos }) {
   const antigo = historico.ler(data);
   const assinado = assinatura(mix.times.map((t) => t.id));
-  const olho = `Jogo 3 · ${dataPorExtenso(data)} · nº ${mix.n}`;
+  const comum = { olho: `Jogo 3 · ${dataPorExtenso(data)} · nº ${mix.n}`, mix, imagem, mini: criarMini(mix.tipo, pequenos) };
+
+  function fim(resultado, chutes, focar) {
+    const anterior = somarDias(data, -1);
+    montarFim(tela, {
+      ...comum, resultado, chutes, focar, data, selo: dataPorExtenso(data), resumo: resumir(historico.todos(), dia.hoje()),
+      trocado: antigo?.resultado === resultado && antigo.mix !== assinado,
+      ligacoes: [
+        ...(anterior >= primeiro ? [{ href: escreverRota({ tela: 'dia', data: anterior }), texto: data === dia.hoje() ? 'Jogar o de ontem' : 'Jogar o dia anterior' }] : []),
+        { href: '#anteriores', texto: 'Todos os anteriores' },
+      ],
+    });
+  }
+  if (antigo?.resultado) return fim(antigo.resultado, antigo.chutes, false);
+
   const noDia = data === dia.hoje();
   const partida = criarPartida(mix.times.map((t) => t.id), antigo ?? undefined);
   const guardar = () => historico.guardar(data, { mix: assinado, ...partida.estado(), resultado: partida.resultado(), noDia });
-  montarPartida(tela, { olho, mix, imagem, partida, busca: buscas[mix.tipo], mini: criarMini(mix.tipo, pequenos), aoMudar: guardar, aoTerminar: () => {} });
+  if (partida.encerrada()) { // o gabarito corrigido completou a partida de quem estava no meio
+    guardar();
+    return fim(partida.resultado(), partida.estado().chutes, false);
+  }
+  return montarPartida(tela, { ...comum, partida, busca: buscas[mix.tipo], aoMudar: guardar, aoTerminar: () => fim(partida.resultado(), partida.estado().chutes, true) });
 }
 
 /** A fila acabou: oferece o mais novo que a pessoa não terminou. */
@@ -74,7 +93,7 @@ async function abrir() {
         jogo: 'Mix de escudos', titulo: 'Mixes anteriores', intro: 'Todos os dias continuam abertos. Eles não mexem na sua sequência, que só conta o mix do dia.',
         hoje: dia.hoje(), primeiro, ultimo, registros: historico.todos(), situacao,
       });
-    } else if (mix) telaDoDia({ mix, imagem, data, buscas, pequenos });
+    } else if (mix) telaDoDia({ mix, imagem, data, primeiro, buscas, pequenos });
     else semMix(indice);
     scrollTo(0, 0);
   } catch {
