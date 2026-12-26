@@ -134,3 +134,25 @@ Para ler o que está preparado sem estragar a surpresa de ninguém, use `node fe
 - `Fulano em AAAA-MM-DD: só 3 times com pista possível`: ele não rende um desafio (precisa de 4 times com companheiro famoso e 20 jogos juntos; a regra mais leve, de 10 a 19, só vale para a quinta pista). Marque outro.
 - `Fulano em AAAA-MM-DD: sem resposta única`: outro jogador passou pelos mesmos times que ele. Marque outro.
 - `sem jogador livre para AAAA-MM-DD`: a base encolheu demais. Confira a última execução de "Atualizar carreiras".
+
+# Mix de escudos (desafio diário)
+
+Os mixes são feitos com antecedência, em lotes que o dono aprova, e ficam em fila: um por dia, na ordem de `dados/mix/calendario.csv`. Nenhum robô cria mix. O desenho está em `docs/superpowers/specs/2026-12-26-mix-de-escudos-design.md`.
+
+Cada mix é uma receita em `ferramentas/mix/receitas/NNN.json`: o escudo que serve de base e as peças tiradas dos outros, com o lugar de cada uma. As opções da receita estão no começo de `ferramentas/mix/receita.mjs`. Os escudos originais ficam em `img/mix/escudos/`.
+
+## Quando o aviso chegar
+Toda sexta-feira o workflow "Conferir a fila do Mix de escudos" (`.github/workflows/conferir-mix.yml`) olha até que dia há mixes prontos. Com menos de 15 dias, abre uma issue, e o GitHub manda um e-mail. Enquanto ela estiver aberta, não vem outra. Para encher a fila:
+1. Peça ao Claude um lote novo. Escudo que falta entra com uma linha em `ferramentas/mix/escudos.csv` e `node ferramentas/mix/escudos.mjs`.
+2. Veja a folha: `node ferramentas/mix/folha.mjs 013 014 015 --saida folha.png`. Com `--conferir`, ela acende cada time no mix e no escudo de onde a peça veio.
+3. Os aprovados entram no fim de `dados/mix/calendario.csv` (`data;receita`), um por dia, sem pular nenhum.
+4. Rode `node ferramentas/mix/publicar.mjs` e `npm test`, e envie para o ramo principal.
+5. Feche a issue.
+
+Se a fila acabar, o jogo de hoje não abre, mas os dias anteriores continuam jogáveis.
+
+## Corrigir um mix
+- Dia que ainda não chegou: mude a receita ou o calendário e rode `node ferramentas/mix/publicar.mjs`. Ele refaz todos os dias futuros.
+- Dia que já chegou: acerte a receita e rode `node ferramentas/mix/publicar.mjs --corrigir AAAA-MM-DD`. Quem já terminou mantém o resultado e passa a ver o gabarito certo; quem estava no meio tem os chutes recontados.
+- Um nome que o jogo não aceita: acrescente em `dados/mix/apelidos.csv` (`time;apelidos;nome`, apelidos separados por vírgula) ou, para seleção, em `dados/mix/selecoes.csv`, e rode `node ferramentas/mix/publicar.mjs`.
+- Clube que mudou de escudo: guarde o novo como `Q123-2.png` e use esse nome nas receitas novas. O antigo fica, porque os dias já publicados o mostram no fim do jogo.

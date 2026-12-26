@@ -26,3 +26,9 @@ test('robô mensal das carreiras: mesma fila do outro, testes antes do commit', 
   assert.ok(y.indexOf('npm test') < y.indexOf('git commit'), 'testes antes do commit');
   assert.ok(y.includes('git pull --rebase origin "$RAMO"') && y.includes('git push origin HEAD:"$RAMO"'));
 });
+test('aviso da fila do mix: só lê o projeto e abre issue', () => {
+  const y = ler('conferir-mix.yml');
+  for (const trecho of ["cron: '23 9 * * 5'", 'workflow_dispatch', 'issues: write', 'contents: read', 'node-version: 22', 'node robo/conferir-fila-do-mix.js', 'GH_TOKEN: ${{ github.token }}'])
+    assert.ok(y.includes(trecho), trecho);
+  assert.ok(!y.includes('contents: write'));
+});

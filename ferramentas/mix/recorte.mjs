@@ -58,13 +58,18 @@ function cercado(mascara, l, a) {
   return mascara.map((_, p) => 1 - fora[(Math.floor(p / l) + 1) * L + (p % l) + 1]);
 }
 
-function noPoligono(pontos, x, y) {
-  let dentro = false;
-  for (let i = 0, j = pontos.length - 1; i < pontos.length; j = i++) {
-    const [[xi, yi], [xj, yj]] = [pontos[i], pontos[j]];
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) dentro = !dentro;
-  }
-  return dentro;
+/** A função que diz se um ponto está dentro do polígono. */
+function noPoligono(pontos) {
+  const [xs, ys] = [pontos.map(([x]) => x), pontos.map(([, y]) => y)];
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  return (x, y) => {
+    if (x < x0 || x > x1 || y < y0 || y > y1) return false;
+    let dentro = false;
+    for (let i = 0, j = pontos.length - 1; i < pontos.length; j = i++) {
+      if (ys[i] > y !== ys[j] > y && x < ((xs[j] - xs[i]) * (y - ys[i])) / (ys[j] - ys[i]) + xs[i]) dentro = !dentro;
+    }
+    return dentro;
+  };
 }
 
 const pontosOnde = (l, a, vale) => {
@@ -82,7 +87,7 @@ function escolher(imagem, forma) {
   }
   if (forma.cor) return parecidos(imagem, lerCor(imagem, forma.cor), forma.tolerancia ?? 60);
   if (forma.menos) return parecidos(imagem, lerCor(imagem, forma.menos), forma.tolerancia ?? 24).map((v) => 1 - v);
-  if (forma.poligono) return pontosOnde(l, a, (x, y) => noPoligono(forma.poligono, x, y));
+  if (forma.poligono) return pontosOnde(l, a, noPoligono(forma.poligono));
   if (forma.circulo) return pontosOnde(l, a, (x, y) => Math.hypot(x - forma.circulo[0], y - forma.circulo[1]) <= forma.circulo[2]);
   if (forma.tudo) return new Uint8Array(l * a).fill(1);
   throw new Error(`forma desconhecida: ${JSON.stringify(forma)}`);
@@ -95,9 +100,10 @@ export function selecionar(imagem, formas) {
   for (const forma of formas) {
     const m = escolher(imagem, forma);
     const { em } = forma;
-    const dentro = !em ? () => true : typeof em[0] === 'number'
-      ? (x, y) => x >= em[0] && y >= em[1] && x <= em[2] && y <= em[3]
-      : (x, y) => noPoligono(em, x + 0.5, y + 0.5);
+    const poligono = Array.isArray(em?.[0]) && noPoligono(em);
+    const dentro = !em ? () => true : poligono
+      ? (x, y) => poligono(x + 0.5, y + 0.5)
+      : (x, y) => x >= em[0] && y >= em[1] && x <= em[2] && y <= em[3];
     for (let p = 0; p < m.length; p++) {
       if (m[p] && dados[p * 4 + 3] >= VISIVEL && dentro(p % l, Math.floor(p / l))) mascara[p] = forma.fora ? 0 : 1;
     }
@@ -189,37 +195,37 @@ function suavizarBeira({ dados: original }, l, a, mascara) {
   const dados = original.slice();
   const miolo = alargar(mascara, l, a, -1);
   const volta = alargar(mascara, l, a, 2);
-  const cor = (p) => [original[p * 4], original[p * 4 + 1], original[p * 4 + 2]];
+  const corDe = (p) => (original[p * 4] << 16) | (original[p * 4 + 1] << 8) | original[p * 4 + 2];
   for (let p = 0; p < mascara.length; p++) {
     if (!mascara[p]) dados[p * 4 + 3] = 0;
     if (!volta[p] || miolo[p] || original[p * 4 + 3] < VISIVEL) continue;
     const x = p % l;
     const y = (p - x) / l;
-    const c = cor(p);
-    const [dentro, fora] = [[], []];
+    const [dentro, fora] = [new Set(), new Set()]; // cada cor uma vez só: perto da beira quase todas se repetem
     for (let vy = Math.max(0, y - 3); vy <= Math.min(a - 1, y + 3); vy++) {
       for (let vx = Math.max(0, x - 3); vx <= Math.min(l - 1, x + 3); vx++) {
         const q = vy * l + vx;
-        if (original[q * 4 + 3] < VISIVEL) continue;
-        if (mascara[q]) dentro.push(cor(q));
-        else fora.push(cor(q));
+        if (original[q * 4 + 3] >= VISIVEL) (mascara[q] ? dentro : fora).add(corDe(q));
       }
     }
+    const [r, g, b] = [original[p * 4], original[p * 4 + 1], original[p * 4 + 2]];
     let melhor = null;
     for (const f of fora) {
-      const v = c.map((n, i) => n - f[i]);
+      const [fr, fg, fb] = [f >> 16, (f >> 8) & 255, f & 255];
+      const [vr, vg, vb] = [r - fr, g - fg, b - fb];
       for (const d of dentro) {
-        const w = d.map((n, i) => n - f[i]);
-        const tamanho = Math.hypot(...w);
-        if (tamanho < 60) continue;
-        const parte = Math.min(1, Math.max(0, (v[0] * w[0] + v[1] * w[1] + v[2] * w[2]) / (tamanho * tamanho)));
-        const sobra = Math.hypot(...v.map((n, i) => n - parte * w[i]));
-        const nota = sobra - tamanho * 0.1; // entre duas explicações boas, a das cores mais puras
+        const [wr, wg, wb] = [(d >> 16) - fr, ((d >> 8) & 255) - fg, (d & 255) - fb];
+        const quadrado = wr * wr + wg * wg + wb * wb;
+        if (quadrado < 3600) continue;
+        const parte = Math.min(1, Math.max(0, (vr * wr + vg * wg + vb * wb) / quadrado));
+        const sobra = Math.sqrt((vr - parte * wr) ** 2 + (vg - parte * wg) ** 2 + (vb - parte * wb) ** 2);
+        const nota = sobra - Math.sqrt(quadrado) * 0.1; // entre duas explicações boas, a das cores mais puras
         if (sobra < 25 && (!melhor || nota < melhor.nota)) melhor = { nota, parte, d };
       }
     }
     if (!melhor) continue;
-    dados.set([...melhor.d, Math.round(original[p * 4 + 3] * melhor.parte)], p * 4);
+    const { d, parte } = melhor;
+    dados.set([d >> 16, (d >> 8) & 255, d & 255, Math.round(original[p * 4 + 3] * parte)], p * 4);
   }
   return dados;
 }
