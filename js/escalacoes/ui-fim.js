@@ -1,11 +1,11 @@
 // Tela final: ingresso com o placar, recorde, compartilhar, destaques, gráficos, esquecidos, curiosidades e gabarito.
-import { clubePorSigla } from '../config.js';
+import { timePorSigla } from '../config.js';
 import { formatarTempo, formatarMinutos, formatarAnos } from '../comum/formato.js';
 import { icone } from '../comum/icones.js';
 import { escapar } from '../comum/tela.js';
 import { acoesDoResultado, ingresso, ligarResultado } from '../comum/ui-resultado.js';
 import { nomeDoArquivo, textoCompartilhar } from './compartilhar.js';
-import { vagasEmOrdem, textoDasCompeticoes } from './ui-partida.js';
+import { vagasEmOrdem, textoDasCompeticoes, campeaoDoCartao } from './ui-partida.js';
 
 // Texto que só o leitor de tela ouve: une rótulo, valor e contexto dos cartões numa frase.
 const oculto = (s) => `<span class="so-leitor">${s}</span>`;
@@ -95,14 +95,14 @@ function gabarito(resultado, clube, nome) {
       + `<span class="nome">${escapar(nome(v.id))}${detalheHtml(clube, v.id)}</span>${v.acertou ? '' : oculto(' (esqueceu)')}</li>`).join('');
     const competicoes = dados.competicoes ? `<p class="competicoes">${escapar(textoDasCompeticoes(dados.competicoes))}</p>` : '';
     return `<article class="temporada" data-ano="${t.ano}" aria-labelledby="gabarito-${t.ano}">
-      <header><h3 class="ano" id="gabarito-${t.ano}">${t.ano}</h3>${selo}<span class="contagem" aria-label="${x} de ${t.vagas.length}">${x}/${t.vagas.length}</span></header>
+      <header><h3 class="ano" id="gabarito-${t.ano}">${t.ano}</h3>${campeaoDoCartao(dados)}${selo}<span class="contagem" aria-label="${x} de ${t.vagas.length}">${x}/${t.vagas.length}</span></header>
       <ol class="vagas">${vagas}</ol>${competicoes}</article>`;
   }).join('');
 }
 
 // Uma fileira de 11 casas por temporada; com muitas, em duas colunas.
 function ingressoDaPartida({ resultado, analise, clube, periodo }) {
-  const escudo = clubePorSigla(clube.sigla)?.escudo;
+  const escudo = timePorSigla(clube.sigla)?.escudo;
   const fileiras = resultado.temporadas.map((t, k) => {
     const acertos = t.vagas.filter((v) => v.acertou).length;
     return `<li aria-label="${t.ano}: ${acertos} de ${t.vagas.length}" style="--k: ${k}"><b aria-hidden="true">${t.ano}</b>`

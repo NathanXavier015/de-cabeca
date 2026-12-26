@@ -1,5 +1,5 @@
 // Tela da partida: barra fixa (chute, acertos, relógio, desistir), recado acessível e um cartão por temporada.
-import { CLUBES } from '../config.js';
+import { clubePorSigla, timePorSigla } from '../config.js';
 import { formatarTempo } from '../comum/formato.js';
 
 const ORDEM_POSICOES = { GOL: 0, DEF: 1, MEI: 2, ATA: 3 };
@@ -17,6 +17,13 @@ export const textoDasCompeticoes = (competicoes = []) =>
 export const vagasEmOrdem = (time) =>
   [...time].sort((a, b) => (ORDEM_POSICOES[a.pos] ?? 9) - (ORDEM_POSICOES[b.pos] ?? 9) || b.min - a.min);
 
+/** No time dos campeões, o clube campeão do ano (escudo e nome) para o cabeçalho do cartão; '' nos clubes. */
+export function campeaoDoCartao(t) {
+  const clube = t.clube ? clubePorSigla(t.clube) : null;
+  if (!clube) return '';
+  return `<span class="campeao"><img src="../img/escudos/${encodeURIComponent(clube.escudo)}" alt="" width="18" height="18">${escapar(clube.nome)}</span>`;
+}
+
 function cartao(t) {
   const aviso = t.avisos?.[0];
   const selo = aviso
@@ -26,7 +33,7 @@ function cartao(t) {
   const vagas = vagasEmOrdem(t.time).map((v) =>
     `<li class="vaga" data-id="${escapar(v.id)}" data-pos="${escapar(v.pos)}"></li>`).join('');
   return `<article class="temporada" data-ano="${t.ano}" aria-labelledby="ano-${t.ano}">
-    <header><h2 class="ano" id="ano-${t.ano}">${t.ano}</h2>${selo}<span class="contagem" aria-label="0 de 11">0/11</span></header>
+    <header><h2 class="ano" id="ano-${t.ano}">${t.ano}</h2>${campeaoDoCartao(t)}${selo}<span class="contagem" aria-label="0 de 11">0/11</span></header>
     ${avisos}
     <ol class="vagas">${vagas}</ol>
     <p class="competicoes">${escapar(textoDasCompeticoes(t.competicoes))}</p>
@@ -41,7 +48,7 @@ function cartao(t) {
  */
 export function montarPartida(raiz, { partida, clube, aoTerminar, agendar = (fn) => setInterval(fn, 250) }) {
   const doc = raiz.ownerDocument;
-  const config = CLUBES.find((c) => c.sigla === clube.sigla);
+  const config = timePorSigla(clube.sigla);
   const anos = partida.temporadas.map((t) => t.ano);
   const periodo = anos.length > 1 ? `${anos[0]}–${anos.at(-1)}` : String(anos[0] ?? '');
   const escudo = config ? `<img class="escudo" src="../img/escudos/${config.escudo}" alt="" width="34" height="34">` : '';

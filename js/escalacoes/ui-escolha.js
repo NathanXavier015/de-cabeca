@@ -1,5 +1,5 @@
-// Tela de escolha: clube (13 botões com escudo) e período (de/até), com resumo, aviso de lacunas, recorde pessoal e link de desafio no #.
-import { CLUBES, SEGUNDOS_POR_TEMPORADA } from '../config.js';
+// Tela de escolha: time (13 clubes e os campeões brasileiros, com escudo) e período (de/até), com resumo, aviso de lacunas, recorde pessoal e link de desafio no #.
+import { TIMES, SEGUNDOS_POR_TEMPORADA } from '../config.js';
 import { formatarTempo } from '../comum/formato.js';
 import { lerHash, escreverHash } from './rota.js';
 
@@ -17,7 +17,7 @@ function botaoClube(clube, disponivel) {
 const MARCACAO = (indice) => `
   <h2>Escolha o time</h2>
   <div class="clubes" role="group" aria-label="Clubes">
-    ${CLUBES.map((c) => botaoClube(c, Boolean(indice.clubes?.[c.sigla]))).join('\n    ')}
+    ${TIMES.map((c) => botaoClube(c, Boolean(indice.clubes?.[c.sigla]))).join('\n    ')}
   </div>
   <div id="periodo" hidden>
     <h2>Escolha o período</h2>

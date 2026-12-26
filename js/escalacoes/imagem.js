@@ -1,7 +1,7 @@
 // Imagem de resumo da partida (Canvas 2D), nos formatos story e post: marca, escudo, clube e período,
 // placar, percentual e tempo, gráfico de acertos por temporada, destaques e endereço do site.
 // Roda no navegador; linhasDoResumo também roda no Node (testes).
-import { clubePorSigla } from '../config.js';
+import { timePorSigla } from '../config.js';
 import { carregarFontes, COR, CORPO, escrever, fonte, FORMATOS, fundo, marca, retangulo, rodape, titulo } from '../comum/desenho.js';
 import { formatarTempo } from '../comum/formato.js';
 
@@ -29,7 +29,7 @@ export function linhasDoResumo(analise, clube) {
 // Escudo do clube (img/escudos/); null se não houver ou falhar, e aí a imagem segue sem ele.
 const escudos = new Map();
 function carregarEscudo(sigla) {
-  const arquivo = clubePorSigla(sigla)?.escudo;
+  const arquivo = timePorSigla(sigla)?.escudo;
   if (!arquivo) return Promise.resolve(null);
   if (!escudos.has(arquivo)) {
     escudos.set(arquivo, new Promise((ok) => {
