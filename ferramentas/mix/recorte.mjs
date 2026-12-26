@@ -157,7 +157,26 @@ export function pintar({ l, a, dados }, mascara, cor) {
   return { l, a, dados: novos };
 }
 
-/** Uma cópia da imagem com a seleção tapada pelas cores de volta: de fora para dentro, cada ponto é a média dos vizinhos já prontos. */
+const VOLTAS = 200; // vezes que cada ponto é puxado para a média dos vizinhos
+const PUXAO = 1.9; // de 1 a 2: quanto passa da média a cada volta, para chegar logo
+
+/** Deixa a seleção lisa: cada ponto acaba na média dos quatro vizinhos, e um degradê continua por ela sem degraus. */
+function alisar(dados, mascara, l, a) {
+  const pontos = [...mascara.keys()].filter((p) => mascara[p]);
+  const vizinhos = pontos.map((p) => [p % l > 0 && p - 1, (p + 1) % l > 0 && p + 1, p >= l && p - l, p + l < l * a && p + l].filter((q) => q !== false));
+  for (let i = 0; i < 4; i++) {
+    const valores = Float32Array.from({ length: l * a }, (_, p) => dados[p * 4 + i]);
+    for (let volta = 0; volta < VOLTAS; volta++) {
+      pontos.forEach((p, n) => {
+        const media = vizinhos[n].reduce((soma, q) => soma + valores[q], 0) / vizinhos[n].length;
+        valores[p] += (media - valores[p]) * PUXAO;
+      });
+    }
+    for (const p of pontos) dados[p * 4 + i] = valores[p];
+  }
+}
+
+/** Uma cópia da imagem com a seleção tapada pelas cores de volta, lisa. O primeiro palpite vem de fora para dentro: cada ponto é a média dos vizinhos já prontos. */
 export function completar({ l, a, dados }, mascara) {
   const novos = dados.slice();
   const falta = mascara.slice();
@@ -186,6 +205,7 @@ export function completar({ l, a, dados }, mascara) {
     }
     beira = beira.filter((p) => falta[p]);
   }
+  alisar(novos, mascara, l, a);
   return { l, a, dados: novos };
 }
 
@@ -213,6 +233,9 @@ const MESMA_COR = 12;
 /** Quanto da volta de cada ponto está na seleção (0 a 1), só onde o corte passa no meio de uma cor só, igual dos dois lados. */
 function corteNaMesmaCor(original, l, a, mascara, volta, miolo) {
   const cortes = new Map();
+  const iguais = (i, j) => Math.hypot(original[i] - original[j], original[i + 1] - original[j + 1], original[i + 2] - original[j + 2]) < MESMA_COR;
+  // A cor segue para dentro da peça: numa beira misturada, dois pontos vizinhos podem ser iguais sem que o corte passe por uma cor só.
+  const segue = (q) => miolo[q] || vizinhosDe(q, l, a).some((v) => miolo[v] && iguais(q * 4, v * 4));
   for (let p = 0; p < mascara.length; p++) {
     if (!volta[p] || miolo[p]) continue;
     const [x, y] = [p % l, Math.floor(p / l)];
@@ -226,7 +249,7 @@ function corteNaMesmaCor(original, l, a, mascara, volta, miolo) {
         if (original[q * 4 + 3] >= VISIVEL) (mascara[q] ? dentro : fora).push(q * 4);
       }
     }
-    if (dentro.some((d) => fora.some((f) => Math.hypot(original[d] - original[f], original[d + 1] - original[f + 1], original[d + 2] - original[f + 2]) < MESMA_COR))) cortes.set(p, parte);
+    if (dentro.some((d) => fora.some((f) => iguais(d, f)) && segue(d / 4))) cortes.set(p, parte);
   }
   return cortes;
 }

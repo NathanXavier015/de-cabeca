@@ -79,6 +79,26 @@ test('completar tapa a seleção com as cores de volta dela', () => {
   assert.deepEqual(cor(tapada, 2, 2), cor(degrade, 2, 2));
 });
 
+test('recortar: uma beira misturada que ora entra, ora não entra na seleção sai toda igual, sem dentinhos', () => {
+  // Quadrado azul sobre branco com beira meio a meio, um tico mais clara numa linha só.
+  const meio = (y) => { const v = y === 13 ? 130 : 126; return [v, v, 228, 255]; };
+  const imagem = criar(30, 30, (x, y) => (noQuadrado(x, y, 8, 21) ? AZUL : noQuadrado(x, y, 7, 22) ? meio(y) : BRANCO));
+  const formas = [{ toque: [15, 15], tolerancia: 183 }];
+  const selecao = selecionar(imagem, formas);
+  assert.notEqual(selecao[12 * 30 + 7], selecao[13 * 30 + 7]);
+  const peca = recortar(imagem, formas);
+  const alfas = [11, 12, 13, 14, 15, 16].map((y) => cor(peca, 7 - peca.x, y - peca.y)[3]);
+  assert.ok(alfas.every((v) => Math.abs(v - 128) < 12), String(alfas));
+});
+
+test('completar sobre um degradê fica liso: nenhum ponto foge da cor que estaria ali', () => {
+  const degrade = criar(60, 60, (x, y) => [x * 2 + y * 2, 0, 0, 255]);
+  const furo = selecionar(degrade, [{ poligono: [[12, 10], [48, 14], [30, 30], [44, 50], [15, 46]] }]);
+  const tapada = completar(pintar(degrade, furo, [0, 255, 0]), furo);
+  const pior = Math.max(...[...furo.keys()].filter((p) => furo[p]).map((p) => Math.abs(tapada.dados[p * 4] - degrade.dados[p * 4])));
+  assert.ok(pior <= 3, `foge ${pior}`);
+});
+
 test('recortar suaviza a beira: a cor misturada com o fundo vira a cor da peça, meio transparente', () => {
   // Quadrado vermelho sobre azul com uma borda meio a meio, como as de uma imagem suavizada.
   const meio = [110, 0, 100, 255];
