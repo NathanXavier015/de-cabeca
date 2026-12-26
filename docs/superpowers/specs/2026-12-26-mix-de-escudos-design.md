@@ -46,7 +46,7 @@ Tirado de 12 exemplos do dono e da explicação dele. Os recursos abaixo compõe
 **Equilíbrio (C)**
 - Um mix costuma juntar dois ou três recursos, e nenhum recurso domina mais da metade de um lote.
 - No máximo metade dos times de um mix depende só de letra, bola ou estrela; os outros têm um símbolo que quem conhece o escudo reconhece.
-- De 5 a 16 times, a maioria entre 6 e 10. O da Caldense, do dono, tem 19.
+- De 5 a 16 times, a maioria entre 6 e 10. O da Caldense, do dono, tem 19, e o dos times chamados Inter, 4 (aprovado por ele).
 
 ## Abordagens
 

@@ -42,7 +42,7 @@ test('cada dia está inteiro', { skip: !indice }, () => {
     assert.equal(dia.imagem, `${String(n).padStart(4, '0')}.webp`, data);
     assert.ok(existsSync(`${RAIZ}img/mix/dias/${dia.imagem}`), dia.imagem);
     const { times: respostas, grade } = desembaralhar(dia.d);
-    assert.ok(respostas.length >= 5 && respostas.length <= 20, `${data}: ${respostas.length} times`);
+    assert.ok(respostas.length >= 4 && respostas.length <= 20, `${data}: ${respostas.length} times`);
     const naLista = new Map(times[dia.tipo].map(([id, nome]) => [id, nome]));
     const contagem = new Array(respostas.length + 1).fill(0);
     decodificar(grade).forEach((v) => { contagem[v]++; });

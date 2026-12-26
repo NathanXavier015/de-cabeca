@@ -369,7 +369,7 @@ async function soTeclado(browser, url) {
     await page.keyboard.press(seta);
   }
   assert.deepEqual(await acesos(page, [[100, 100], [30, 30]]), [true, false]);
-  assert.match(await texto(page, '.recorte .recado'), /Enter/);
+  await page.locator('.recorte .recado', { hasText: /Enter/ }).waitFor(); // recado repetido some por um quadro, para ser lido de novo
   await page.locator('#usar').focus();
   await page.keyboard.press('Enter');
   await page.locator('.recorte').waitFor({ state: 'hidden' });
