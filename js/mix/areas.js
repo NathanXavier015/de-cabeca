@@ -8,6 +8,7 @@ import { decodificar, noPonto } from './grade.js';
 const PEDACO = 0.03; // o gomo de uma bola e a letra de um nome ocupam menos que isto do escudo; a listra do fundo, mais
 const FUNDO = 0.15; // do lado de uma área que ocupa mais que isto, o dedo prefere a pequena
 const FUNDO_DO_ESCUDO = 0.25; // e a que ocupa mais que isto é o fundo do escudo todo
+const MOLDURA = 0.5; // e a que cerca mais que isto é a moldura dele
 const EM_VOLTA = 0.6; // quem encosta em mais que isto da beira da seleção está em volta dela
 const POUCO_CONTORNO = 0.15; // vizinha que encosta menos que isto não tapa o buraco
 const FINA = 0.5; // nem a que tem menos que isto da largura da mais larga: é o contorno do desenho
@@ -71,19 +72,21 @@ export function comDentro(areas, lista) {
   return todas(areas).filter((k) => !alcancado.has(k));
 }
 
-/** A lista e as vizinhas dela, com o que elas cercam. Vizinha grande é fundo e fica de fora, a não ser que seja quem cerca a lista ou encosta em quase toda a beira dela. */
+/**
+ * A lista e as vizinhas dela, com o que elas cercam. Primeiro as pequenas; se não há, a maior que cerca a lista ou encosta em quase toda a beira dela.
+ * O fundo do escudo e a moldura que cerca o escudo todo ficam de fora.
+ */
 export function emVolta(areas, lista) {
   const { ligados } = grafo(areas);
   const beira = new Map(); // vizinha → em quantos pontos encosta na lista
   for (const k of lista) for (const [outra, n] of ligados[k]) if (!lista.includes(outra)) beira.set(outra, (beira.get(outra) ?? 0) + n);
   const total = [...beira.values()].reduce((s, n) => s + n, 0);
-  const cerca = (k) => {
-    const dentro = comDentro(areas, [k]);
-    return beira.get(k) >= total * EM_VOLTA || lista.every((outra) => dentro.includes(outra));
-  };
-  const serve = (k) => ePequena(areas, k) || (parteDoEscudo(areas, k) <= FUNDO_DO_ESCUDO && cerca(k));
-  const vizinhas = [...beira.keys()].filter((k) => k && k <= areas.n && serve(k));
-  return vizinhas.length ? comDentro(areas, crescente([...lista, ...vizinhas])) : crescente(lista);
+  const vizinhas = [...beira.keys()].filter((k) => k && k <= areas.n).map((k) => ({ k, dentro: comDentro(areas, [k]) }))
+    .filter(({ k, dentro }) => parteDoEscudo(areas, k) <= FUNDO_DO_ESCUDO && dentro.reduce((s, d) => s + parteDoEscudo(areas, d), 0) <= MOLDURA);
+  const pequenas = vizinhas.filter(({ k }) => ePequena(areas, k));
+  const cercam = vizinhas.filter(({ k, dentro }) => beira.get(k) >= total * EM_VOLTA || lista.every((outra) => dentro.includes(outra)));
+  const entram = (pequenas.length ? pequenas : cercam).map(({ k }) => k);
+  return entram.length ? comDentro(areas, crescente([...lista, ...entram])) : crescente(lista);
 }
 
 /** Que parte do escudo a área ocupa, de 0 a 1. */

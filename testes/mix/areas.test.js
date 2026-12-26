@@ -135,3 +135,21 @@ test('em volta: vem quem encosta na maior parte da seleção, mesmo sem cercar',
   assert.deepEqual(emVolta(comLeao, [5]), [4, 5]);
   assert.deepEqual(emVolta(comLeao, [3]), [3], 'metade leão, metade fundo: nenhum dos dois');
 });
+
+const deQuadros = (lado, quadros) => { // cada quadro: [valor, x0, y0, x1, y1), o de depois por cima
+  const valores = new Uint8Array(lado * lado);
+  for (const [v, x0, y0, x1, y1] of quadros) for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) valores[y * lado + x] = v;
+  return lerAreas({ ...codificar(lado, lado, valores), cores: quadros.map(([v]) => [v, v, v]) });
+};
+
+test('em volta: primeiro os pedaços; o campo que cerca tudo só no toque seguinte', () => {
+  const campo = deQuadros(40, [[1, 0, 0, 40, 40], [2, 10, 10, 26, 26], [3, 12, 12, 20, 20], [4, 20, 12, 21, 20]]);
+  assert.deepEqual(emVolta(campo, [3]), [3, 4]);
+  assert.deepEqual(emVolta(campo, [3, 4]), [2, 3, 4]);
+});
+
+test('em volta: a moldura fina do escudo não traz o escudo inteiro', () => {
+  const comMoldura = deQuadros(200, [[1, 0, 0, 200, 200], [2, 1, 1, 100, 100], [3, 100, 1, 199, 199], [4, 1, 100, 100, 199], [5, 100, 98, 104, 100]]);
+  assert.ok(ePequena(comMoldura, 1));
+  assert.deepEqual(emVolta(comMoldura, [2]), [2, 5]);
+});
