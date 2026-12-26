@@ -1,5 +1,5 @@
 // Tela de escolha: time (13 clubes e os campeões brasileiros, com escudo) e período (de/até), com resumo, aviso de lacunas, recorde pessoal e link de desafio no #.
-import { TIMES, SEGUNDOS_POR_TEMPORADA } from '../config.js';
+import { TIMES, SEGUNDOS_POR_TEMPORADA, timePorSigla } from '../config.js';
 import { formatarTempo } from '../comum/formato.js';
 import { lerHash, escreverHash } from './rota.js';
 
@@ -52,7 +52,7 @@ export function textoDoAviso(clube, anoConfiavel, anosEscolhidos) {
   const m = anosEscolhidos.length;
   const quantas = m === 1 ? 'A temporada escolhida tem'
     : `Das ${m} temporadas escolhidas, ${parciais} ${parciais === 1 ? 'tem' : 'têm'}`;
-  return `Antes de ${anoConfiavel}, os dados do ${clube.nome} têm lacunas. ${quantas} dados parciais: `
+  return `Antes de ${anoConfiavel}, os dados ${timePorSigla(clube.sigla)?.de ?? 'do'} ${clube.nome} têm lacunas. ${quantas} dados parciais: `
     + `${parciais === 1 ? 'nela' : 'nelas'}, o time pode não ser exatamente o dos 11 que mais jogaram.`;
 }
 

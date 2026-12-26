@@ -38,3 +38,9 @@ test('o preload da página só conhece as siglas de TIMES (clubes e campeões)',
   const lista = /var SIGLAS = \[([^\]]*)\]/.exec(html)[1].match(/[A-Z]{3}/g);
   assert.deepEqual(lista, TIMES.map((c) => c.sigla));
 });
+
+test('aviso de lacunas no time dos campeões: "dos Campeões brasileiros"', async () => {
+  const { clubeDeTeste } = await import('./apoio/clube.js');
+  const clube = { ...clubeDeTeste(), sigla: 'CBR', nome: 'Campeões brasileiros' };
+  assert.match(textoDoAviso(clube, 2017, [2016, 2017]), /^Antes de 2017, os dados dos Campeões brasileiros têm lacunas\./);
+});

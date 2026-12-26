@@ -9,6 +9,7 @@
  * @property {string} cor        Cor principal (#RRGGBB).
  * @property {string} cor2       Cor secundária (#RRGGBB).
  * @property {string} escudo     Nome do arquivo do escudo em img/escudos/.
+ * @property {string} [de]       Preposição antes do nome nos textos ("dos Campeões brasileiros"); sem ela, "do".
  * @property {string|null} nota  Observação exibida ao jogador, ou null.
  */
 
@@ -35,7 +36,7 @@ export const CLUBES = [
  * Não é coletado (fica fora de CLUBES): o robô o monta com os dados dos clubes campeões.
  * @type {Clube}
  */
-export const CAMPEOES = { sigla: 'CBR', nome: 'Campeões brasileiros', espn: null, estadual: null, cor: '#D4A52A', cor2: '#111111', escudo: 'campeoes.svg',
+export const CAMPEOES = { sigla: 'CBR', nome: 'Campeões brasileiros', de: 'dos', espn: null, estadual: null, cor: '#D4A52A', cor2: '#111111', escudo: 'campeoes.svg',
   nota: 'Só jogos do Brasileirão: cada ano traz o time do campeão daquele ano.' };
 
 /** Times do jogo: os 13 clubes e, por último, os campeões. @type {Clube[]} */
