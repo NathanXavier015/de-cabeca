@@ -1,8 +1,10 @@
 // O mix na tela: a imagem, as peças acesas por cima e o toque. Só desenha a partir da grade; nunca lê pontos da imagem.
 import { escapar } from '../comum/tela.js';
-import { manchas, noPonto } from './grade.js';
+import { noPonto, paradas } from './grade.js';
 
 const PISCA_MS = 2000;
+const [DEDO, DE_FORA] = [10, 22]; // pontos da tela em volta do toque: em cima do mix e no vazio ao lado dele
+const BASE = 1; // o primeiro time é a base: o fundo das peças
 const DUAS_CASAS = (n) => `${(n * 100).toFixed(2)}%`;
 
 /** Baixa uma imagem inteira. @returns {Promise<HTMLImageElement>} */
@@ -112,7 +114,7 @@ export function montarMix(raiz, { imagem, valores, l, a, texto, acao, aoTocar })
   const foto = lugarDoQuadro.firstElementChild;
   let fixo = null; // o destaque que fica
   let espera = null;
-  let escolha = null; // { aoMarcar, aoConfirmar, marcado, paradas, vez }
+  let escolha = null; // { aoMarcar, aoConfirmar, marcado, lista, vez }
 
   function parar() {
     clearTimeout(espera);
@@ -133,7 +135,8 @@ export function montarMix(raiz, { imagem, valores, l, a, texto, acao, aoTocar })
     const teclado = e.detail === 0;
     const c = foto.getBoundingClientRect();
     const [fx, fy] = [(e.clientX - c.left) / c.width, (e.clientY - c.top) / c.height];
-    const ponto = teclado ? null : noPonto(valores, l, a, fx * l, fy * a);
+    const perto = (raio) => noPonto(valores, l, a, fx * l, fy * a, (raio * l) / c.width, BASE);
+    const ponto = teclado ? null : perto(DEDO) ?? perto(DE_FORA);
     if (!escolha) aoTocar(teclado ? { k: null, fx: 0.5, fy: 0.5 } : { k: ponto?.k ?? null, fx, fy });
     else if (!teclado) marcar(ponto);
     else if (escolha.marcado) escolha.aoConfirmar(escolha.marcado.k);
@@ -142,11 +145,10 @@ export function montarMix(raiz, { imagem, valores, l, a, texto, acao, aoTocar })
     const passo = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
     if (!escolha || !passo) return;
     e.preventDefault();
-    escolha.paradas ??= manchas(valores, l, a, Math.max(40, Math.round((l * a) / 1500)));
-    const { paradas } = escolha;
-    if (!paradas.length) return;
-    escolha.vez = (escolha.vez + (escolha.vez < 0 && passo < 0 ? 0 : passo) + paradas.length) % paradas.length;
-    const p = paradas[escolha.vez];
+    escolha.lista ??= paradas(valores, l, a);
+    const { lista } = escolha;
+    escolha.vez = (escolha.vez + (escolha.vez < 0 && passo < 0 ? 0 : passo) + lista.length) % lista.length;
+    const p = lista[escolha.vez];
     marcar(p, lugar(p.x / l, p.y / a));
   });
 
@@ -169,7 +171,7 @@ export function montarMix(raiz, { imagem, valores, l, a, texto, acao, aoTocar })
     escolher({ aoMarcar, aoConfirmar }) {
       parar();
       quadro.acender(null);
-      escolha = { aoMarcar, aoConfirmar, marcado: null, paradas: null, vez: -1 };
+      escolha = { aoMarcar, aoConfirmar, marcado: null, lista: null, vez: -1 };
       leitor.textContent = 'Escolha a peça com as setas';
       botao.classList.add('escolhendo');
       botao.focus({ preventScroll: true });

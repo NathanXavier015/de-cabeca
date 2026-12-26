@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { codificar, decodificar, manchas, noPonto } from '../../js/mix/grade.js';
+import { codificar, decodificar, noPonto, paradas } from '../../js/mix/grade.js';
 
 test('ida e volta, com o formato fixado', () => {
   assert.deepEqual(codificar(3, 2, Uint8Array.of(0, 0, 1, 1, 1, 2)), { l: 3, a: 2, r: 'AAIBAwIB' });
@@ -19,11 +19,30 @@ test('toque: vale o ponto mais próximo, até o raio', () => {
   v[50 * 100 + 60] = 4;
   assert.equal(noPonto(v, 100, 100, 57, 50).k, 4, 'o mais perto ganha');
 });
-test('manchas: duas peças do mesmo time são duas paradas; sujeira não é', () => {
-  const v = new Uint8Array(40 * 20);
-  for (let y = 2; y < 12; y++) for (const x0 of [2, 28]) v.fill(2, y * 40 + x0, y * 40 + x0 + 10);
-  v[19 * 40 + 20] = 5;
-  const m = manchas(v, 40, 20);
+test('toque: dentro do raio, a peça ganha do fundo', () => {
+  const v = new Uint8Array(100 * 100).fill(1);
+  v[50 * 100 + 60] = 4;
+  assert.equal(noPonto(v, 100, 100, 52, 50, 10).k, 1, 'sem dizer qual é o fundo, vale o ponto exato');
+  assert.deepEqual(noPonto(v, 100, 100, 52, 50, 10, 1), { k: 4, x: 60, y: 50 });
+  assert.deepEqual(noPonto(v, 100, 100, 40, 50, 10, 1), { k: 1, x: 40, y: 50 }, 'longe da peça, é o fundo');
+});
+
+/** Um quadro 100×100 com retângulos [valor, x0, x1, y0, y1]. */
+function quadro(...retangulos) {
+  const v = new Uint8Array(100 * 100);
+  for (const [k, x0, x1, y0, y1] of retangulos) for (let y = y0; y < y1; y++) v.fill(k, y * 100 + x0, y * 100 + x1);
+  return v;
+}
+test('paradas: duas peças do mesmo time são duas; sujeira não é', () => {
+  const v = quadro([2, 2, 22, 2, 22], [2, 70, 90, 2, 22], [2, 50, 51, 90, 91]);
+  const m = paradas(v, 100, 100);
   assert.deepEqual(m.map((p) => p.k), [2, 2]);
-  assert.ok(m[0].x < m[1].x && m.every((p) => v[p.y * 40 + p.x] === 2));
+  assert.ok(m[0].x < m[1].x && m.every((p) => v[p.y * 100 + p.x] === 2));
+});
+test('paradas: todo time tem a sua, por menor que seja', () => {
+  assert.deepEqual(paradas(quadro([1, 0, 100, 0, 50], [3, 60, 62, 80, 82]), 100, 100).map((p) => p.k), [1, 3]);
+});
+test('paradas: pedaços vizinhos do mesmo time são uma só', () => {
+  const folhas = Array.from({ length: 8 }, (_, i) => [5, 10 + i * 9, 17 + i * 9, 40, 50]);
+  assert.equal(paradas(quadro(...folhas), 100, 100).length, 1);
 });

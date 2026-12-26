@@ -16,7 +16,7 @@ Q1543;AC Milan;
 Q5014111;Vasco da Gama, Vascão;
 Q80845;Inter, Inter de Porto Alegre, Colorado;
 Q483020;PSG, Paris SG;
-Q631;Inter, Inter de Milão;
+Q631;Inter, Inter de Milão, Inter Milan, Inter Milão, Inter de Milan;
 Q80958;Fogão, Botafogo-RJ, Glorioso;
 Q1422;Juve, Juventus de Turim;
 Q18656;Man United, Man Utd, United, MUFC;
@@ -24,7 +24,7 @@ Q15789;Bayern München, FC Bayern;
 Q128446;FC Porto;
 Q2739;AS Roma;
 Q8701;Atleti, Atlético Madrid;
-Q506832;Atlético Paranaense, Athletico, Furacão, CAP;
+Q506832;Atlético Paranaense, Athletico, Furacão, CAP, Athletico Paranaense, Atlético-PR;
 Q274465;Vitória da Bahia, Vitória-BA, Leão da Barra;
 Q478317;Coxa;
 Q50602;Man City, City;
@@ -41,7 +41,7 @@ Q131499;SL Benfica;
 Q10329;Sevilha;
 Q11938;PSV;
 Q170703;Boca;
-Q75729;Sporting Lisboa, Sporting CP, Sporting de Portugal;
+Q75729;Sporting Lisboa, Sporting CP, Sporting de Portugal, Sporting de Lisboa, Sporting Portugal, Sporting Clube de Portugal;
 Q180305;Mônaco, AS Monaco;
 Q15799;River;
 Q219120;Macaca;
@@ -88,7 +88,7 @@ Q459090;América-MEX, Águias, Club América;América do México
 Q463147;America do Rio, América-RJ, Mecão;America-RJ
 Q605044;Guaraní, Guarani do Paraguai;Guaraní (Paraguai)
 Q19481;Leicester;
-Q19521;Saint Etienne;
+Q19521;Saint Etienne, St. Etienne, St Etienne;
 Q19490;Forest;
 Q249643;LDU;
 Q4512;VfB Stuttgart;
@@ -120,7 +120,7 @@ Q391987;América de Cáli, Diabos Vermelhos;
 Q18736;Stoke;
 Q19451;Bolton;
 Q2553450;Voltaço;
-Q8687;Athletic Club, Bilbao, Atlético de Bilbao;
+Q8687;Athletic Club, Bilbao, Atlético de Bilbao, Athletic, Atlético Bilbao;
 Q1143000;Pumas UNAM, UNAM;
 Q167615;CF Montréal, Montréal;Montreal
 Q19470;Derby;
@@ -146,3 +146,10 @@ Q495299;Gala;
 Q191264;AZ, Alkmaar;
 Q216503;Marítimo da Madeira;
 Q1886;La Dea;
+Q12236;Racing, Racing de Santander;
+Q223566;Al Ahli, Al Ahly do Cairo, Al Ahly do Egito;Al-Ahly (Egito)
+Q44441;Al Ahli da Arábia Saudita, Al Ahli de Jeddah;Al-Ahli (Arábia Saudita)
+Q20855983;FC Cincinnati;
+Q204357;Los Angeles Galaxy;
+Q1508285;Paissandu, Papão;
+Q522283;Red Star FC, Red Star Paris, Red Star Saint-Ouen;

@@ -46,15 +46,22 @@ export function decodificar({ l, a, r }) {
   return valores;
 }
 
-/** O ponto não vazio mais próximo de (x, y), até `raio` pontos. @returns {{ k: number, x: number, y: number }|null} */
-export function noPonto(valores, l, a, x, y, raio = 12) {
+/**
+ * O ponto não vazio mais próximo de (x, y), até `raio` pontos. Entre uma peça e o `fundo`, vale a peça:
+ * o dedo cobre mais que um ponto, e no meio de uma peça vazada quem aparece é a base.
+ * @param {number|null} [fundo]  o valor que só vale se não houver outro perto
+ * @returns {{ k: number, x: number, y: number }|null}
+ */
+export function noPonto(valores, l, a, x, y, raio = 12, fundo = null) {
   let melhor = null;
-  let menor = raio * raio;
+  let menor = Infinity;
   for (let py = Math.max(0, Math.ceil(y - raio)); py <= Math.min(a - 1, Math.floor(y + raio)); py++) {
     for (let px = Math.max(0, Math.ceil(x - raio)); px <= Math.min(l - 1, Math.floor(x + raio)); px++) {
       const k = valores[py * l + px];
       const distancia = (px - x) ** 2 + (py - y) ** 2;
-      if (k && (distancia < menor || (!melhor && distancia === menor))) {
+      if (!k || distancia > raio * raio) continue;
+      const ganha = melhor && (k === fundo) !== (melhor.k === fundo) ? melhor.k === fundo : distancia < menor;
+      if (ganha) {
         melhor = { k, x: px, y: py };
         menor = distancia;
       }
@@ -63,25 +70,21 @@ export function noPonto(valores, l, a, x, y, raio = 12) {
   return melhor;
 }
 
-/**
- * As regiões ligadas do mesmo valor, de cima para baixo e da esquerda para a direita: as paradas de quem joga pelo teclado.
- * @returns {{ k: number, x: number, y: number }[]}  (x, y) pertence à região, o mais perto possível do meio dela
- */
-export function manchas(valores, l, a, minimo = 40) {
+/** As regiões ligadas do mesmo valor. @returns {{ k: number, pontos: number[], caixa: number[] }[]} */
+function regioes(valores, l, a) {
   const visto = new Uint8Array(valores.length);
-  const regioes = [];
+  const todas = [];
   for (let inicio = 0; inicio < valores.length; inicio++) {
     const k = valores[inicio];
     if (!k || visto[inicio]) continue;
     const pontos = [inicio];
+    const caixa = [l, a, 0, 0];
     visto[inicio] = 1;
-    let [somaX, somaY] = [0, 0];
     for (let i = 0; i < pontos.length; i++) { // a lista cresce enquanto a mancha se espalha
       const p = pontos[i];
       const x = p % l;
       const y = (p - x) / l;
-      somaX += x;
-      somaY += y;
+      caixa[0] = Math.min(caixa[0], x); caixa[1] = Math.min(caixa[1], y); caixa[2] = Math.max(caixa[2], x); caixa[3] = Math.max(caixa[3], y);
       for (const [vizinho, dentro] of [[p - 1, x > 0], [p + 1, x < l - 1], [p - l, y > 0], [p + l, y < a - 1]]) {
         if (dentro && !visto[vizinho] && valores[vizinho] === k) {
           visto[vizinho] = 1;
@@ -89,11 +92,33 @@ export function manchas(valores, l, a, minimo = 40) {
         }
       }
     }
-    if (pontos.length < minimo) continue;
-    const [cx, cy] = [somaX / pontos.length, somaY / pontos.length];
+    todas.push({ k, pontos, caixa });
+  }
+  return todas;
+}
+
+const SUJEIRA = 6; // pontos
+/**
+ * As paradas de quem escolhe a peça pelo teclado, de cima para baixo e da esquerda para a direita. Pedaços vizinhos do mesmo valor
+ * são uma parada só, e todo valor tem pelo menos uma.
+ * @returns {{ k: number, x: number, y: number }[]}  (x, y) pertence à peça, o mais perto possível do meio do maior pedaço
+ */
+export function paradas(valores, l, a) {
+  const [minimo, perto] = [Math.max(40, (l * a) / 1500), Math.max(l, a) * 0.04];
+  const maior = new Map();
+  const todas = regioes(valores, l, a);
+  for (const r of todas) if (!(maior.get(r.k)?.pontos.length >= r.pontos.length)) maior.set(r.k, r);
+  const vizinhos = ({ k, caixa: [x0, y0, x1, y1] }, { k: outro, caixa: [u0, v0, u1, v1] }) => k === outro && u0 - x1 <= perto && x0 - u1 <= perto && v0 - y1 <= perto && y0 - v1 <= perto;
+  let grupos = [];
+  for (const r of todas.filter((x) => x.pontos.length >= SUJEIRA || maior.get(x.k) === x)) {
+    const juntos = grupos.filter((g) => g.some((outra) => vizinhos(r, outra)));
+    grupos = [...grupos.filter((g) => !juntos.includes(g)), [...juntos.flat(), r]];
+  }
+  return grupos.filter((g) => g.includes(maior.get(g[0].k)) || g.reduce((s, r) => s + r.pontos.length, 0) >= minimo).map((g) => {
+    const { k, pontos } = g.reduce((m, r) => (r.pontos.length > m.pontos.length ? r : m));
+    const [cx, cy] = [(p) => p % l, (p) => Math.floor(p / l)].map((eixo) => pontos.reduce((s, p) => s + eixo(p), 0) / pontos.length);
     const longe = (p) => (p % l - cx) ** 2 + (Math.floor(p / l) - cy) ** 2;
     const meio = pontos.reduce((m, p) => (longe(p) < longe(m) ? p : m));
-    regioes.push({ k, x: meio % l, y: Math.floor(meio / l) });
-  }
-  return regioes.sort((p, q) => p.y - q.y || p.x - q.x);
+    return { k, x: meio % l, y: Math.floor(meio / l) };
+  }).sort((p, q) => p.y - q.y || p.x - q.x);
 }

@@ -3,10 +3,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { criarBusca } from '../js/comum/busca.js';
 import { diasEntre, somarDias } from '../js/comum/dias.js';
 import { desembaralhar } from '../js/comum/embaralho.js';
 import { normalizar } from '../js/comum/nomes.js';
-import { decodificar } from '../js/mix/grade.js';
+import { decodificar, noPonto, paradas } from '../js/mix/grade.js';
 
 const RAIZ = fileURLToPath(new URL('../', import.meta.url));
 const json = (nome) => JSON.parse(readFileSync(`${RAIZ}dados/mix/${nome}`, 'utf8'));
@@ -55,4 +56,51 @@ test('cada dia está inteiro', { skip: !indice }, () => {
       assert.ok(decodificar(t.origem).includes(1), `${data}: origem vazia de ${t.nome}`);
     });
   }
+});
+
+const abertos = dias.map((data) => {
+  const { times: respostas, grade } = desembaralhar(json(`dias/${data}.json`).d);
+  return { data, respostas, l: grade.l, a: grade.a, valores: decodificar(grade) };
+});
+
+test('pelo teclado, a dica alcança todo time, sem passeio comprido demais', { skip: !indice }, () => {
+  for (const { data, respostas, l, a, valores } of abertos) {
+    const lista = paradas(valores, l, a);
+    respostas.forEach((t, i) => assert.ok(lista.some((p) => p.k === i + 1), `${data}: sem parada para ${t.nome}`));
+    assert.ok(lista.length <= 45, `${data}: ${lista.length} paradas`);
+  }
+});
+
+test('no celular, o toque no meio de uma peça pequena não escolhe o fundo', { skip: !indice }, () => {
+  const [LADO, DEDO, PEQUENA] = [328, 10, 75]; // em pontos da tela de 390
+  const erradas = [];
+  for (const { data, respostas, l, a, valores } of abertos) {
+    const caixas = respostas.map(() => [l, a, 0, 0]);
+    valores.forEach((k, p) => {
+      if (!k) return;
+      const [c, x, y] = [caixas[k - 1], p % l, Math.floor(p / l)];
+      c[0] = Math.min(c[0], x); c[1] = Math.min(c[1], y); c[2] = Math.max(c[2], x); c[3] = Math.max(c[3], y);
+    });
+    const naTela = LADO / l;
+    caixas.forEach(([x0, y0, x1, y1], i) => {
+      if (!i || Math.max(x1 - x0, y1 - y0) * naTela > PEQUENA) return;
+      if (noPonto(valores, l, a, (x0 + x1) / 2, (y0 + y1) / 2, DEDO / naTela, 1).k === 1) erradas.push(`${data} ${respostas[i].nome}`);
+    });
+  }
+  assert.deepEqual(erradas, []);
+});
+
+// Como as pessoas chamam as respostas. Se o nome serve para mais de um, a lista abre; nunca conta como outro time.
+const COMO_CHAMAM = {
+  Q8687: ['Athletic', 'Bilbao', 'Athletic Club', 'Atlético Bilbao'], Q12236: ['Racing', 'Racing Santander', 'Racing de Santander'], Q223566: ['Al Ahli', 'Al-Ahli', 'Al Ahly', 'Al Ahly do Cairo'],
+  Q506832: ['Athletico Paranaense', 'Atlético-PR', 'Athletico', 'CAP'], Q20855983: ['FC Cincinnati', 'Cincinnati'], Q204357: ['Los Angeles Galaxy', 'Galaxy'], Q19521: ['St. Etienne', 'Saint Etienne'],
+  Q631: ['Inter Milan', 'Inter', 'Inter Milão'], Q75729: ['Sporting de Lisboa', 'Sporting', 'Sporting Portugal'], Q1508285: ['Paissandu', 'Paysandu', 'Papão'], Q522283: ['Red Star', 'Red Star Paris'],
+};
+test('o jeito comum de chamar uma resposta chega nela', () => {
+  const busca = criarBusca(times.clubes.map(([id, nome, apelidos]) => [id, nome, null, apelidos, null]));
+  const ruins = Object.entries(COMO_CHAMAM).flatMap(([id, nomes]) => nomes.filter((nome) => {
+    const r = busca.resolver(nome);
+    return r.tipo === 'ok' ? r.id !== id : !busca.sugerir(nome).some((p) => p.id === id);
+  }).map((nome) => `${nome} (${id})`));
+  assert.deepEqual(ruins, []);
 });

@@ -119,6 +119,21 @@ async function guardarADica(browser, url) {
   await contexto.close();
 }
 
+/** Peça vazada: o toque no buraco dela marca a peça, e não o fundo que aparece no meio. */
+async function toqueNoBuraco(browser, url) {
+  const { gradeDeTeste } = await import('../apoio/mix.js');
+  const { desembaralhar, embaralhar } = await import('../../js/comum/embaralho.js');
+  const dia = diaDeTeste('2027-01-05');
+  dia.d = embaralhar({ ...desembaralhar(dia.d), grade: gradeDeTeste([[2, 10, 30, 10, 30], [3, 80, 100, 80, 82], [3, 80, 100, 88, 90], [3, 80, 82, 80, 90], [4, 140, 170, 140, 170]]) });
+  const { contexto, page } = await entrar(browser, url, { viewport: CELULAR, antes: (p) => p.route('**/dias/2027-01-05.json', (r) => r.fulfill({ json: dia })) });
+  await page.locator('#dica').click();
+  await tocarNoMix(page, 90 / 180, 85 / 180);
+  await page.locator('#acender').click();
+  await chutar(page, 'real madrid');
+  assert.equal(await page.locator('#dica').isVisible(), false, 'a dica era o Real Madrid, a peça vazada');
+  await contexto.close();
+}
+
 /** Longe de tudo: sem anel. O mix de teste ocupa quase o quadro inteiro, então aqui sobra só a peça do meio. */
 async function toqueNoVazio(browser, url) {
   const { gradeDeTeste } = await import('../apoio/mix.js');
@@ -441,5 +456,5 @@ async function pecaBrancaApareceAcesa(browser, url) {
   await contexto.close();
 }
 
-rodar('mix', 8792, [perder, completar, desistir, gabaritoCorrigido, anteriores, imagemDoResultado,
+rodar('mix', 8792, [toqueNoBuraco, perder, completar, desistir, gabaritoCorrigido, anteriores, imagemDoResultado,
   jogarComDica, guardarADica, toqueNoVazio, dicaPeloTeclado, ampliar, selecoes, imagemQueNaoVem, dadosQueNaoVem, celularEstreito, temaEscuro, semArmazenamento, viradaDoDia, filaVazia, pecaBrancaApareceAcesa]);
