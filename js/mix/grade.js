@@ -71,7 +71,7 @@ export function noPonto(valores, l, a, x, y, raio = 12, fundo = null) {
 }
 
 /** As regiões ligadas do mesmo valor. @returns {{ k: number, pontos: number[], caixa: number[] }[]} */
-function regioes(valores, l, a) {
+export function regioes(valores, l, a) {
   const visto = new Uint8Array(valores.length);
   const todas = [];
   for (let inicio = 0; inicio < valores.length; inicio++) {

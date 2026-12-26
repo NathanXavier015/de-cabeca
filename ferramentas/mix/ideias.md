@@ -7,6 +7,7 @@ Encaixe, pelo que o dono corrigiu nos doze primeiros:
 - a peça fica inteira dentro do espaço dela, com folga em volta e no meio dele; nada passa por cima de borda;
 - palavra em faixa curva acompanha o meio da faixa, letra por letra;
 - de uma letra ou de um símbolo entra só ele, sem o círculo, o ano ou o contorno que o cerca;
+- a peça que troca um elemento por outro igual tem forma ou proporção diferente da original, para se ver que é do mix e não da base;
 - elemento que saiu do escudo do clube dá lugar ao mesmo elemento de outro clube (tocha por chama), e não a outro elemento do mesmo clube.
 
 | Nº | Base | Recurso | Peças e motivo |
@@ -29,7 +30,7 @@ Encaixe, pelo que o dono corrigiu nos doze primeiros:
 | 28 | Sport | encaixe | o leão segura o escudo da Udinese no lugar do dele, com a asa do grifo do Genoa, a coroa do Monaco e a bola do Reading sob a pata |
 | 29 | Atlético-MG | conceito: só clubes de Minas | estrela do Boa Esporte no lugar da estrela; C do Ipatinga no C; coroa do Cruzeiro e monograma do América Mineiro no lugar das listras do meio |
 | 30 | Coritiba | troca | C do América do México e F e C do Fulham no “CFC”; louros da Udinese no lugar de “Paraná”; bolas do Vitesse nos dois pontos |
-| 31 | Milan | troca | listras do Bologna nas listras; diabo do América de Cali no lugar da cruz (o apelido é o Diabo); A do América de Cali e M do Marseille no “ACM”; 1899 do Hoffenheim no 1899 |
+| 31 | Milan | troca | listras do Bologna nas listras; cruz do Vasco no lugar da cruz; A do América de Cali e M do Marseille no “ACM”; 1899 do Hoffenheim no 1899 |
 | 32 | Ipswich | troca e simetria | dois touros do Torino, frente a frente, no lugar do cavalo, com a bola do Eibar entre as patas; ondas do Nottingham Forest nas ondas; “Football Club” do Derby County na faixa |
 | 33 | Köln | encaixe | o bode se apoia no disco do Kaiserslautern, com os chifres do Stuttgart, a rosa do Blackburn na boca e a bola do Huesca na pata |
 | 34 | West Ham | conceito: só clubes de Londres | espada do Charlton no lugar de um martelo; galo do Tottenham em cima; leão do Millwall, canhão do Arsenal e rosas do Chelsea em volta |

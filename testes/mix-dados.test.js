@@ -7,7 +7,7 @@ import { criarBusca } from '../js/comum/busca.js';
 import { diasEntre, somarDias } from '../js/comum/dias.js';
 import { desembaralhar } from '../js/comum/embaralho.js';
 import { normalizar } from '../js/comum/nomes.js';
-import { decodificar, noPonto, paradas } from '../js/mix/grade.js';
+import { decodificar, noPonto, paradas, regioes } from '../js/mix/grade.js';
 
 const RAIZ = fileURLToPath(new URL('../', import.meta.url));
 const json = (nome) => JSON.parse(readFileSync(`${RAIZ}dados/mix/${nome}`, 'utf8'));
@@ -84,7 +84,13 @@ test('no celular, o toque no meio de uma peça pequena não escolhe o fundo', { 
     const naTela = LADO / l;
     caixas.forEach(([x0, y0, x1, y1], i) => {
       if (!i || Math.max(x1 - x0, y1 - y0) * naTela > PEQUENA) return;
-      if (noPonto(valores, l, a, (x0 + x1) / 2, (y0 + y1) / 2, DEDO / naTela, 1).k === 1) erradas.push(`${data} ${respostas[i].nome}`);
+      const escolheOFundo = ([u0, v0, u1, v1]) => noPonto(valores, l, a, (u0 + u1) / 2, (v0 + v1) / 2, DEDO / naTela, 1).k === 1;
+      if (!escolheOFundo([x0, y0, x1, y1])) return;
+      // Se a base passa na frente e corta a peça ao meio, o meio é mesmo da base: vale o meio de cada pedaço grande.
+      const pedacos = regioes(valores, l, a).filter((r) => r.k === i + 1);
+      const total = pedacos.reduce((soma, r) => soma + r.pontos.length, 0);
+      const grandes = pedacos.filter((r) => r.pontos.length >= total / 4);
+      if (grandes.length < 2 || grandes.some((r) => escolheOFundo(r.caixa))) erradas.push(`${data} ${respostas[i].nome}`);
     });
   }
   assert.deepEqual(erradas, []);
