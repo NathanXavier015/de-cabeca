@@ -409,5 +409,37 @@ async function imagemDoResultado(browser, url) {
   await contexto.close();
 }
 
+/** Uma peça branca acesa (as estrelas do Cruzeiro, o I da Inter) tem que aparecer no fundo claro. */
+async function pecaBrancaApareceAcesa(browser, url) {
+  const { contexto, page } = await entrar(browser, url);
+  await page.evaluate(async () => {
+    const { montarQuadro } = await import(new URL('../js/mix/ui-mix.js', location.href).href);
+    const c = Object.assign(document.createElement('canvas'), { width: 200, height: 200 });
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#0a4fa0'; ctx.fillRect(0, 0, 200, 200);
+    ctx.fillStyle = '#fff'; ctx.fillRect(70, 70, 60, 60);
+    const imagem = Object.assign(new Image(), { src: c.toDataURL() });
+    await imagem.decode();
+    const valores = Uint8Array.from({ length: 400 }, (_, p) => (p % 20 >= 7 && p % 20 < 13 && p >= 140 && p < 260 ? 2 : 1));
+    const caixa = Object.assign(document.createElement('div'), { id: 'prova' });
+    caixa.style.cssText = 'position:fixed;inset:0 auto auto 0;z-index:99;width:200px;height:200px;background:#FBFCFA';
+    const raiz = document.createElement('div');
+    caixa.append(raiz); document.body.append(caixa);
+    montarQuadro(raiz, { imagem, valores, l: 20, a: 20, texto: 'prova' }).acender([2]);
+  });
+  await page.waitForTimeout(400); // o escurecer do fundo
+  const foto = await page.locator('#prova').screenshot();
+  const linha = await page.evaluate(async (url) => {
+    const img = Object.assign(new Image(), { src: url }); await img.decode();
+    const c = Object.assign(document.createElement('canvas'), { width: img.width, height: img.height });
+    const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0);
+    const y = Math.floor(img.height / 2);
+    return Array.from({ length: 30 }, (_, i) => { const [r, g, b] = ctx.getImageData(Math.round((50 + i) * img.width / 200), y, 1, 1).data; return Math.round(0.2126 * r + 0.7152 * g + 0.0722 * b); });
+  }, `data:image/png;base64,${foto.toString('base64')}`);
+  assert.ok(linha.at(-1) > 240, `a peça continua branca: ${linha}`);
+  assert.ok(Math.min(...linha) < 140, `falta um contorno em volta da peça branca: ${linha}`);
+  await contexto.close();
+}
+
 rodar('mix', 8792, [perder, completar, desistir, gabaritoCorrigido, anteriores, imagemDoResultado,
-  jogarComDica, guardarADica, toqueNoVazio, dicaPeloTeclado, ampliar, selecoes, imagemQueNaoVem, dadosQueNaoVem, celularEstreito, temaEscuro, semArmazenamento, viradaDoDia, filaVazia]);
+  jogarComDica, guardarADica, toqueNoVazio, dicaPeloTeclado, ampliar, selecoes, imagemQueNaoVem, dadosQueNaoVem, celularEstreito, temaEscuro, semArmazenamento, viradaDoDia, filaVazia, pecaBrancaApareceAcesa]);
