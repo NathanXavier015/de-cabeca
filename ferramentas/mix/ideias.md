@@ -17,12 +17,12 @@ Encaixe, pelo que o dono corrigiu nos doze primeiros:
 | 16 | Inglaterra | troca | três leões: Holanda, Luxemburgo e Bulgária; cardos da Escócia e flor da Dinamarca entre as rosas |
 | 17 | Norwich | encaixe | pássaro do Bristol City na bola do Vitesse; torre do Coventry e leão do Aston Villa no lugar do castelo e do leão; rosa do Blackburn no bico |
 | 18 | Cruzeiro | conceito: o céu da raposa | raposa do Leicester; lua do Portsmouth; estrela do LA Galaxy; estrelas do Atlético-MG e do Red Star no lugar das outras |
-| 19 | Fortaleza | conceito: a fortaleza | torre do Coventry e castelo do Norwich sobre a faixa; leão do Sport no triângulo (o mascote é o leão); canhão do Arsenal embaixo; estrela do Santos na estrela |
-| 20 | Flamengo | tema: aves de rapina | águias do Al-Ahly, do Ludogorets e do Crystal Palace em volta das letras; águia do Benfica pousada no alto; bola do Bournemouth nas garras |
-| 21 | Grêmio | troca | “1903” do Beşiktaş no “1903”; estrelas do Fortaleza, do Paysandu e do Zenit nas três estrelas (bronze, prata e ouro); louros da Udinese em volta |
-| 22 | Santos | tema: o peixe | peixe do Lorient, golfinho do Pescara e peixes do Grimsby nas listras; bola do Racing Santander na bola; estrelas do Bahia nas estrelas |
-| 23 | Bahia | conceito: a baía | bandeira do Corinthians na bandeira; navio do Manchester City, ondas do Ipswich e gaivota do Brighton em volta; estrelas do Santos nas estrelas |
-| 24 | Paysandu | simetria | os pássaros do Liverpool dos dois lados do pé com asas; bola do Spartak no pé; estrelas do Juventude e do Atlético-MG no alto; P do Palmeiras no P |
+| 19 | Fortaleza | conceito: a fortaleza | ameias do Ipswich em cima da faixa; torres do Coventry nas pontas da faixa e canhão do Arsenal no meio; leão do Sport no triângulo azul e leão de asas do Cincinnati no vermelho |
+| 20 | Flamengo | tema: aves de rapina | águia do Benfica pousada no alto; águias do Al-Ahly, do Ludogorets e do Crystal Palace nas listras; bola do Bournemouth na ponta |
+| 21 | Grêmio | conceito: o Mosqueteiro | “1903” do Beşiktaş no “1903”; espada do Charlton no lugar de FBPA; flores-de-lis do PSG nos quatro gomos azuis; louros da Udinese em volta |
+| 22 | Santos | tema: o peixe e o Rei | peixe do Lorient enrolado no lugar da bola; os três peixes do Grimsby subindo as listras; cavalos-marinhos do Newcastle segurando o escudo; coroa do Racing Santander entre as estrelas |
+| 23 | Bahia | conceito: Baía de Todos os Santos | só clubes com nome de santo: bola com auréola do Southampton, estrelas do Saint-Étienne nas estrelas, triângulos do São Paulo no círculo da bandeira, bolas do Santos nos dois pontos e castelo do St. Pauli no lugar de 1931 |
+| 24 | Paysandu | simetria | “P” e “S” do PSV e “C” do Chicago Fire nas letras; os pássaros do Liverpool pousados nas duas colunas, no lugar das asas; bola do Spartak na bola |
 | 25 | Goiás | tema: tudo verde | trevo do Celtic dentro do G; pássaro do Norwich no lugar do periquito; folhas do Leganés em volta; árvore do Southampton; estrela do Juventude |
 | 26 | Internacional | troca | “1909” do Bologna no “1909”; letras do Livorno nas letras; coroa de louros do Olympiacos em volta; diabo do América de Cali (o time é vermelho); estrela do Red Star |
 | 27 | Ponte Preta | encaixe | a ponte do Sunderland atravessa a faixa; barco do Grimsby passa embaixo; torres do Newcastle nas pontas; ondas do Nottingham Forest; P do Palmeiras num dos P |
