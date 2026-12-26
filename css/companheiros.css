@@ -1,7 +1,4 @@
-/* Telas do Companheiros: partida, fim, anteriores e criar. Usa os tokens de base.css. */
-.wrap.estreita { max-width: 760px; }
-.topo nav { flex-wrap: wrap; }
-#titulo:focus-visible { outline: none; } /* recebe o foco para o leitor de tela, não é clicável */
+/* Telas do Companheiros: partida, fim e criar. Completa diario.css. */
 
 /* Pistas: uma escalação que vai sendo revelada */
 .pistas { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 6px; }
@@ -18,8 +15,7 @@
 button.clube { display: flex; align-items: center; gap: 8px; margin: -4px -8px -4px 0; padding: 2px 6px; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
 button.clube:hover { background: var(--sunk); }
 
-/* Escudos e bandeiras: a sombra fina dá contorno às imagens brancas no fundo claro */
-.escudo { display: block; flex: none; width: 40px; height: 40px; object-fit: contain; filter: var(--escudo-halo) drop-shadow(0 0 .6px rgba(0, 0, 0, .45)); }
+/* Time sem imagem */
 .escudo.neutro { fill: var(--sunk); stroke: var(--muted); stroke-width: 1.2; opacity: .7; }
 
 /* Fotos do Wikimedia Commons. O rosto costuma estar no alto; sem foto, uma silhueta */
@@ -60,24 +56,11 @@ button.foto:hover { border-color: var(--accent); }
 @keyframes pista-nova { from { background: var(--accent-soft); border-color: var(--accent); } to { background: var(--surface); border-color: var(--line); } }
 @media (prefers-reduced-motion: reduce) { .pista.nova { animation: none; border-color: var(--accent); } }
 
-/* Campo de jogador com sugestões */
-.busca { display: flex; gap: 8px; margin-top: 16px; }
-.busca-campo { position: relative; flex: 1; min-width: 0; }
-.busca input { width: 100%; padding: 11px 14px; border: 1px solid var(--muted); border-radius: 10px; background: var(--surface); color: var(--fg); font-size: 17px; }
-.busca input::placeholder { color: var(--muted); }
-.sugestoes {
-  position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; right: 0; max-height: 318px; overflow-y: auto; list-style: none; margin: 0; padding: 4px;
-  background: var(--surface); border: 1px solid var(--muted); border-radius: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, .22);
-}
-.sugestoes li { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; padding: 5px 10px 5px 6px; border-radius: 7px; cursor: pointer; font-weight: 600; }
+/* A lista de sugestões tem a foto de cada um */
+.sugestoes li { grid-template-columns: 36px minmax(0, 1fr) auto; padding: 5px 10px 5px 6px; }
 .sugestoes .foto { width: 36px; height: 36px; border-radius: 7px; }
-.sugestoes small { color: var(--muted); font-weight: 400; font-size: 13px; text-align: right; }
 @media (max-width: 359px) { .sugestoes li { grid-template-columns: 36px minmax(0, 1fr); } .sugestoes li:has(small) .foto { grid-row: 1 / span 2; } .sugestoes small { grid-column: 2; text-align: left; } }
-.sugestoes li:hover, .sugestoes li[aria-selected="true"] { background: var(--accent-soft); }
 
-.recado { margin: 10px 0; min-height: 34px; padding: 6px 12px; border-radius: 6px; font-weight: 600; background: var(--sunk); width: fit-content; max-width: 100%; }
-.recado:empty { visibility: hidden; }
-.recado[data-tipo="aviso"], .recado[data-tipo="ajuda"] { background: var(--warn-soft); color: var(--warn); }
 /* Seus chutes: quem foi e, para cada pista aberta na hora, se jogou com ela */
 .chutes:empty { display: none; }
 .palpites { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
@@ -104,38 +87,17 @@ button.foto:hover { border-color: var(--accent); }
 .legenda .icone { width: 13px; height: 13px; vertical-align: -1px; stroke-width: 3; }
 @media (max-width: 420px) { .palpite:has(.sinal:nth-child(4)) .foto { grid-row: span 3; } .palpite:has(.sinal:nth-child(4)) :is(.sinais, .veredito) { grid-column: 2 / -1; } }
 
-/* Avisos */
-.aviso, .aviso-novo { margin: 14px 0 0; background: var(--warn-soft); border-left: 4px solid var(--warn); padding: 10px 14px; border-radius: 6px; }
-.aviso-novo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
-
 /* Fim */
 .reveladas .pista { grid-template-columns: 22px 62px minmax(0, 1fr) auto; }
 .reveladas .onde { grid-column: 3; color: var(--muted); font-size: 14.5px; }
 .reveladas .juntos { grid-column: 4; grid-row: 1 / span 2; font-family: var(--display); font-weight: 700; font-size: 20px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 359px) { .reveladas .pista:has(.juntos:not(:empty)) :is(.num, .cracha) { grid-row: 1 / span 3; } .reveladas .juntos { grid-column: 3; grid-row: 3; font-size: 17px; } }
-.nota { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
-.numeros { display: flex; gap: 12px 36px; margin: 0 0 12px; }
-.numeros div { display: flex; flex-direction: column-reverse; }
-.numeros dt { color: var(--muted); font-size: 14px; }
-.numeros dd { margin: 0; font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums; }
 .barras { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
 .barras li { display: grid; grid-template-columns: 92px minmax(0, 1fr) 28px; gap: 10px; align-items: center; font-size: 14px; }
 .barras i { display: block; height: 14px; border-radius: 0 4px 4px 0; background: linear-gradient(var(--muted), var(--muted)) no-repeat 0 / calc(var(--parte) * 100%) 100% var(--sunk); }
 .barras .agora { font-weight: 600; }
 .barras .agora i { background-image: linear-gradient(var(--accent), var(--accent)); }
 .barras b { text-align: right; font-variant-numeric: tabular-nums; }
-.ligacoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; }
-
-/* Anteriores */
-.dias { list-style: none; margin: 20px 0 0; padding: 0; }
-.dias a { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 1px 10px; align-items: baseline; padding: 11px 4px; border-top: 1px solid var(--line); color: var(--fg); text-decoration: none; }
-.dias a:hover { background: var(--sunk); }
-.dias b { font-family: var(--display); font-weight: 800; font-size: 19px; color: var(--accent); }
-.dias em { font-style: normal; font-size: 14px; color: var(--muted); text-align: right; }
-.dias em[data-tipo="acerto"] { color: var(--pos); font-weight: 600; }
-.dias em[data-tipo="erro"] { color: var(--neg); font-weight: 600; }
-.dias em[data-tipo="meio"] { color: var(--warn); font-weight: 600; }
-@media (max-width: 460px) { .dias a { grid-template-columns: 56px minmax(0, 1fr); } .dias em { grid-column: 2; text-align: left; } }
 
 /* Desafios criados: convite e campo de código */
 .criados { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px 32px; margin-top: 40px; padding: 18px; background: var(--sunk); border-radius: 12px; }

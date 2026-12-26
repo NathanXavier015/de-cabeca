@@ -1,0 +1,38 @@
+/* Telas do Mix de escudos: partida, fim e origem das peças. Completa diario.css. */
+.wrap { max-width: 1000px; }
+h1 { font-size: clamp(33px, 6.6vw, 60px); }
+
+/* O mix fica sempre sobre fundo claro: muitas peças são pretas ou azul-escuras */
+.mix { display: block; width: 100%; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: #FBFCFA; cursor: zoom-in; -webkit-tap-highlight-color: transparent; }
+.mix:focus-visible { outline-offset: 3px; }
+.mix.escolhendo { cursor: crosshair; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); touch-action: manipulation; }
+.quadro { position: relative; display: block; width: min(100%, calc(var(--alto, 54svh) * var(--razao))); aspect-ratio: var(--razao); margin-inline: auto; }
+.quadro img, .quadro canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.quadro img { transition: opacity .25s, filter .25s; }
+.quadro.apagado img { opacity: .16; filter: grayscale(1); }
+.anel { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 3px solid #0A6B3C; border-radius: 50%; background: rgba(10, 107, 60, .16); box-shadow: 0 0 0 2px #FBFCFA, 0 0 0 8px rgba(10, 107, 60, .2); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .quadro img { transition: none; } }
+
+.ampliado { width: min(820px, calc(100vw - 20px)); max-width: none; max-height: calc(100dvh - 20px); padding: 0; border: 0; border-radius: 14px; background: #FBFCFA; overflow: hidden; }
+.ampliado::backdrop { background: rgba(6, 20, 12, .7); }
+.ampliado .rolagem { max-height: calc(100dvh - 20px); overflow: auto; overscroll-behavior: contain; }
+.ampliado img { display: block; width: max(100%, min(780px, 230vw)); padding: 18px; }
+.ampliado .fechar { position: absolute; z-index: 1; top: 8px; right: 8px; width: 42px; height: 42px; border: 0; border-radius: 999px; background: rgba(0, 0, 0, .66); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+
+/* Partida: no computador, o mix de um lado e os controles do outro */
+.jogo { display: grid; gap: 14px 32px; margin-top: 16px; }
+@media (min-width: 820px) { .jogo { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: start; } .jogo .quadro { --alto: 62svh; } }
+.controles .busca { margin-top: 12px; }
+.linha { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.vidas { display: flex; align-items: center; gap: 5px; margin: 0; font-weight: 600; font-size: 14px; color: var(--muted); }
+.vidas i { width: 13px; height: 13px; border: 2px solid var(--neg); border-radius: 50%; }
+.vidas i.foi { background: var(--neg); }
+.faixa { margin: 0 0 12px; padding: 12px 14px; border-radius: 10px; background: var(--fg); color: var(--bg); font-weight: 600; line-height: 1.35; }
+.recado[data-tipo="acerto"] { background: var(--accent-soft); color: var(--accent); }
+.achados { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; margin: 0; padding: 0; }
+.achado, .vago { display: flex; align-items: center; gap: 8px; height: 44px; border-radius: 10px; font-weight: 600; font-size: 15px; }
+.achado { padding: 5px 12px 5px 7px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
+.achado:hover { border-color: var(--accent); }
+.achado .escudo { width: 30px; height: 30px; }
+.vago { justify-content: center; width: 50px; border: 1.5px dashed var(--muted); color: var(--muted); font-size: 19px; }
+#desistir { margin-top: 16px; }

@@ -7,6 +7,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { clubeDeTeste, indiceDeTeste } from '../apoio/clube.js';
 import { arquivosDeTeste, COM_ESCUDO } from '../apoio/companheiros.js';
+import { arquivosDoMix } from '../apoio/mix.js';
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url));
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
@@ -19,6 +20,7 @@ const DADOS_DE_TESTE = {
   '/dados/ultima-execucao.json': () => JSON.stringify({ quando: '2026-12-16', alterados: [] }),
   '/dados/clubes/CAM.json': () => JSON.stringify(clubeDeTeste()),
   ...Object.fromEntries(Object.entries(arquivosDeTeste()).map(([nome, v]) => [`/dados/companheiros/${nome}`, () => JSON.stringify(v)])),
+  ...Object.fromEntries(Object.entries(arquivosDoMix()).map(([nome, v]) => [`/dados/mix/${nome}`, () => JSON.stringify(v)])),
 };
 
 // Servidor estático da raiz do projeto, com /dados/ vindo dos dados de teste.
@@ -31,7 +33,8 @@ function servir(porta) {
       res.end(gerar ? gerar() : 'não encontrado');
       return;
     }
-    const deTeste = COM_ESCUDO.some((id) => caminho === `/img/times/${id}.png`); // os times de teste não existem de verdade
+    // Os times e os mixes de teste não existem de verdade.
+    const deTeste = COM_ESCUDO.some((id) => caminho === `/img/times/${id}.png`) || caminho.startsWith('/img/mix/');
     const arquivo = deTeste ? join(RAIZ, 'apple-touch-icon.png') : join(RAIZ, normalize(caminho.endsWith('/') ? `${caminho}index.html` : caminho));
     try {
       const corpo = await readFile(arquivo);
