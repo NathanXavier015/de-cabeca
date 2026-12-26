@@ -1,19 +1,11 @@
 // Confere o site publicado. Uso: node ferramentas/conferir-ao-vivo.mjs https://nathanxavier015.github.io/de-cabeca/
 // Verifica: a página inicial, o desafio de hoje do Companheiros, a tela de criar e uma partida do Escalações, sem erros no navegador.
 import assert from 'node:assert/strict';
-import { createRequire } from 'node:module';
-import { execFileSync } from 'node:child_process';
+import { carregarPlaywright } from './playwright.mjs';
 
 const entrada = process.argv[2];
 if (!entrada) { console.error('Uso: node ferramentas/conferir-ao-vivo.mjs <url>'); process.exit(2); }
 const raiz = entrada.endsWith('/') ? entrada : `${entrada}/`;
-
-async function carregarPlaywright() {
-  try { return await import('playwright'); } catch {
-    const caminho = execFileSync('node', ['-e', "console.log(require.resolve('playwright'))"], { cwd: '/tmp' }).toString().trim();
-    return createRequire(caminho)(caminho);
-  }
-}
 
 const { chromium } = await carregarPlaywright();
 const browser = await chromium.launch();

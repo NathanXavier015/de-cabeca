@@ -1,18 +1,10 @@
 // Gera img/og.png (1200×630) a partir de ferramentas/og.html e apple-touch-icon.png (180×180) a partir de favicon.svg.
 // Uso: node ferramentas/og.mjs (precisa do Playwright instalado)
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
-import { execFileSync } from 'node:child_process';
+import { carregarPlaywright } from './playwright.mjs';
 
 const RAIZ = fileURLToPath(new URL('../', import.meta.url));
-
-async function carregarPlaywright() {
-  try { return await import('playwright'); } catch {
-    const caminho = execFileSync('node', ['-e', "console.log(require.resolve('playwright'))"], { cwd: '/tmp' }).toString().trim();
-    return createRequire(caminho)(caminho);
-  }
-}
 
 const { chromium } = await carregarPlaywright();
 const browser = await chromium.launch();
