@@ -8,7 +8,7 @@ const base = (url) => url.replace('index.html', '');
 async function escolher(browser, url) {
   const { contexto, page, erros } = await abrir(browser, { width: 1280, height: 900 });
   await page.goto(`${base(url)}escalacoes/`);
-  assert.equal(await page.locator('button.clube').count(), 13);
+  assert.equal(await page.locator('button.clube').count(), 14); // 13 clubes e os campeões brasileiros
   assert.equal(await page.locator('button.clube:not([disabled])').count(), 1);
   assert.equal(await page.locator('#jogar').isDisabled(), true);
   assert.equal(await page.locator('#atualizado').innerText(), '15/12/2026');
