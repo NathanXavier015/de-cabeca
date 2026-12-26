@@ -9,6 +9,7 @@ import { lerLinhas } from './times.mjs';
 
 const POR_VEZ = 50; // o que a Wikipédia aceita por pedido
 const PAUSA_MS = 1000; // entre os pedidos: com muitos seguidos, ela recusa
+const VEZES = 6; // tentativas de cada pedido
 const NOMES = {
   'Campeonato Brasileiro Série A': 'Brasileirão Série A', 'Campeonato Brasileiro Série B': 'Brasileirão Série B', 'Campeonato Brasileiro Série C': 'Brasileirão Série C', 'Campeonato Brasileiro Série D': 'Brasileirão Série D',
   'Premier League': 'Premier League', 'EFL Championship': 'Championship', 'EFL League One': 'League One', 'La Liga': 'La Liga', 'Segunda División': 'La Liga 2',
@@ -33,11 +34,16 @@ export function ondeJoga(pais, liga) {
 }
 
 const emPartes = (lista, n) => Array.from({ length: Math.ceil(lista.length / n) }, (_, i) => lista.slice(i * n, (i + 1) * n));
+const esperar = (ms) => new Promise((seguir) => setTimeout(seguir, ms));
+/** Pede à Wikipédia; se ela disser que são pedidos demais, espera o que ela mandar e tenta de novo. */
 async function pedir(site, campos) {
-  await new Promise((seguir) => setTimeout(seguir, PAUSA_MS));
-  const resposta = await fetch(`https://${site}/w/api.php`, { method: 'POST', headers: { 'User-Agent': 'de-cabeca/1.0' }, body: new URLSearchParams({ format: 'json', formatversion: '2', ...campos }) });
-  if (!resposta.ok) throw new Error(`${site}: ${resposta.status}. Espere alguns minutos e rode de novo`);
-  return resposta.json();
+  for (let vez = 1; ; vez++) {
+    await esperar(PAUSA_MS);
+    const resposta = await fetch(`https://${site}/w/api.php`, { method: 'POST', headers: { 'User-Agent': 'de-cabeca/1.0' }, body: new URLSearchParams({ format: 'json', formatversion: '2', ...campos }) });
+    if (resposta.ok) return resposta.json();
+    if (resposta.status !== 429 || vez === VEZES) throw new Error(`${site}: ${resposta.status}. Espere alguns minutos e rode de novo`);
+    await esperar((Number(resposta.headers.get('retry-after')) || 30) * 1000);
+  }
 }
 
 async function atualizar(raiz) {
