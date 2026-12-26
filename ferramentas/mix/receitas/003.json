@@ -4,7 +4,7 @@
   "apagar": [
     {"formas": [{"circulo": [250, 250, 221]}, {"circulo": [250, 250, 176], "fora": true}], "cor": [250, 440], "folga": 0},
     {"formas": [{"circulo": [250, 250, 161]}, {"circulo": [250, 239, 137], "fora": true}], "cor": [250, 440], "folga": 0},
-    {"formas": [{"cor": [250, 200], "em": [165, 150, 330, 335]}], "cor": [250, 140]}
+    {"formas": [{"cor": [250, 200], "em": [165, 150, 330, 335]}], "cor": [250, 140], "folga": 6}
   ],
   "pecas": [
     {"tamanho": 162, "time": "Q19597", "nome": "o leão virado", "formas": [{"cor": [250, 200], "em": [165, 150, 330, 335]}], "x": 250, "y": 243, "espelho": true},
