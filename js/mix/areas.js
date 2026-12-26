@@ -5,11 +5,16 @@ import { decodificar, noPonto } from './grade.js';
 
 /** @typedef {{ l: number, a: number, valores: Uint8Array, cores: number[][], n: number }} Areas  valores: 0 = vazio, 1 a n = a área */
 
+const FUNDO = 0.06; // área que ocupa mais que isto do escudo costuma ser fundo, e não símbolo
+const FUNDO_DO_ESCUDO = 0.25; // e a que ocupa mais que isto é o fundo do escudo todo
 const POUCO_CONTORNO = 0.15; // vizinha que encosta menos que isto não tapa o buraco
 const crescente = (lista) => [...new Set(lista)].sort((x, y) => x - y);
 
 /** @returns {Areas} */
 export const lerAreas = ({ cores, ...grade }) => ({ l: grade.l, a: grade.a, valores: decodificar(grade), cores, n: cores.length });
+
+/** Todas as áreas, em lista. */
+export const todas = ({ n }) => Array.from({ length: n }, (_, i) => i + 1);
 
 export function mascara({ valores, n }, lista) {
   const escolhida = new Uint8Array(n + 1);
@@ -58,21 +63,39 @@ export function comDentro(areas, lista) {
   const fila = [0];
   while (fila.length) for (const k of ligados[fila.pop()]) if (!visto.has(k)) { visto.add(k); fila.push(k); }
   const alcancado = new Set([...visto].filter((k) => !lista.includes(k)));
-  return Array.from({ length: areas.n }, (_, i) => i + 1).filter((k) => !alcancado.has(k));
+  return todas(areas).filter((k) => !alcancado.has(k));
 }
 
-/** A lista e as vizinhas dela, com o que elas cercam. Vizinha que ocupa mais que `maior` do escudo é fundo e fica de fora. */
-export function emVolta(areas, lista, maior = 0.06) {
-  const { ligados, tamanhos, visiveis } = grafo(areas);
-  const vizinhas = lista.flatMap((k) => [...ligados[k]]).filter((k) => k && k <= areas.n && tamanhos[k] <= visiveis * maior);
-  return vizinhas.some((k) => !lista.includes(k)) ? comDentro(areas, crescente([...lista, ...vizinhas])) : crescente(lista);
+/** A lista e as vizinhas dela, com o que elas cercam. Vizinha grande é fundo e fica de fora, a não ser que seja quem cerca a lista inteira. */
+export function emVolta(areas, lista) {
+  const { ligados } = grafo(areas);
+  const cerca = (k) => { const dentro = comDentro(areas, [k]); return lista.every((outra) => dentro.includes(outra)); };
+  const serve = (k) => parteDoEscudo(areas, k) <= FUNDO || (parteDoEscudo(areas, k) <= FUNDO_DO_ESCUDO && cerca(k));
+  const vizinhas = [...new Set(lista.flatMap((k) => [...ligados[k]]))].filter((k) => k && k <= areas.n && !lista.includes(k) && serve(k));
+  return vizinhas.length ? comDentro(areas, crescente([...lista, ...vizinhas])) : crescente(lista);
 }
 
 /** Que parte do escudo a área ocupa, de 0 a 1. */
 export const parteDoEscudo = (areas, k) => grafo(areas).tamanhos[k] / grafo(areas).visiveis;
 
-/** A área do ponto ou, se ele cai no vazio, a mais próxima até `raio`. */
-export const naArea = ({ l, a, valores }, x, y, raio) => noPonto(valores, l, a, x - 0.5, y - 0.5, raio)?.k ?? null;
+/**
+ * A área que o dedo quis: a do ponto; se ela é fundo, a pequena mais próxima até `raio`; no vazio, a mais próxima.
+ * @param {number} [fundo]  a partir de que parte do escudo uma área é fundo
+ * @param {Uint8Array} [valores]  a grade à vista, se já saiu alguma parte (tapar)
+ */
+export function tocada(areas, x, y, raio, fundo = FUNDO, valores = areas.valores) {
+  const { l, a, n } = areas;
+  const perto = (lista) => noPonto(lista, l, a, x - 0.5, y - 0.5, raio)?.k ?? null;
+  const dentro = x >= 0 && y >= 0 && x < l && y < a;
+  const exata = dentro ? valores[Math.floor(y) * l + Math.floor(x)] : 0;
+  const pequena = Array.from({ length: n + 1 }, (_, k) => k > 0 && parteDoEscudo(areas, k) <= fundo);
+  if (pequena[exata]) return exata;
+  const recorte = new Uint8Array(valores.length);
+  for (let py = Math.max(0, Math.floor(y - raio)); py <= Math.min(a - 1, y + raio); py++) {
+    for (let px = Math.max(0, Math.floor(x - raio)); px <= Math.min(l - 1, x + raio); px++) if (pequena[valores[py * l + px]]) recorte[py * l + px] = valores[py * l + px];
+  }
+  return perto(recorte) ?? (exata || perto(valores));
+}
 
 /** @returns {[number, number, number, number]|null} [x0, y0, x1, y1), a caixa da seleção */
 export function caixa({ l, a, valores, n }, lista) {

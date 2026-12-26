@@ -93,7 +93,7 @@ export function ampliar(imagem, texto, { fx = 0.5, fy = 0.5 } = {}) {
 
 const terco = (parte, nomes) => nomes[Math.min(2, Math.floor(parte * 3))];
 /** Onde fica uma peça, para quem não vê o anel. */
-function lugar(x, y) {
+export function lugar(x, y) {
   const [alto, lado] = [terco(y, ['no alto', 'no meio', 'embaixo']), terco(x, ['à esquerda', 'no centro', 'à direita'])];
   return alto === 'no meio' && lado === 'no centro' ? 'no centro' : `${alto}, ${lado}`;
 }

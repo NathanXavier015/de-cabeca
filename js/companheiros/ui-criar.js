@@ -1,5 +1,4 @@
 // Montagem de um desafio: o misterioso, o modo e uma pista por time, escolhida no elenco de cada temporada.
-import { compartilhar, copiar, temFolha } from '../comum/compartilhar.js';
 import { formatarTemporadas } from '../comum/formato.js';
 import { criarRecado, escapar } from '../comum/tela.js';
 import { escreverCodigo, MAXIMO_DE_PISTAS, MINIMO_DE_PISTAS } from './codigo.js';
@@ -7,6 +6,7 @@ import { textoDoConvite } from './compartilhar.js';
 import { companheirosNoTime, marcarRepetidos, NIVEIS, outrasRespostas } from './criacao.js';
 import { linkDaWikipedia, nomeComLink, nomeEmHtml, nomeInteiro } from './pessoa.js';
 import { montarBusca } from '../comum/ui-busca.js';
+import { montarMandar } from '../comum/ui-mandar.js';
 
 const TODAS = '';
 const OUTROS_ESCUDOS = 4; // quantos cabem ao lado da estrela no celular
@@ -57,15 +57,11 @@ export function montarCriacao(raiz, { busca, carreiras, escudos, fotos, carregar
       <p id="outras" class="aviso" role="status" hidden></p>
       <h2>4. Mande para os amigos</h2>
       <p id="faltam" class="nota"></p>
-      <div id="mandar" class="mandar" hidden>
-        <p>Código: <code id="codigo"></code></p>
-        <div id="caixa-link"></div>
-        <div class="ligacoes"><button type="button" id="copiar-link" class="btn primary"></button><button type="button" id="copiar-codigo" class="btn">Copiar código</button><a id="testar" class="btn" target="_blank">Testar</a></div>
-        <p id="copiado" class="copiado" aria-live="polite"></p>
-      </div>
+      <div id="caixa-mandar"></div>
     </div>`;
   const $ = (seletor) => raiz.querySelector(seletor);
   const avisar = criarRecado($('#recado'));
+  const mandar = montarMandar($('#caixa-mandar'));
 
   let misterioso = null; // Pessoa
   let arquivos = new Map();
@@ -162,21 +158,8 @@ export function montarCriacao(raiz, { busca, carreiras, escudos, fotos, carregar
     $('#outras').textContent = outras.length
       ? `Cuidado: ${emLista(outras.length > 4 ? [...outras.slice(0, 3), `mais ${outras.length - 3}`] : outras)} também ${outras.length === 1 ? 'jogou' : 'jogaram'} com todos eles, nesses mesmos times. Só ${misterioso.nome} vale como resposta.` : '';
     $('#faltam').textContent = falta > 0 ? `${falta === 1 ? 'Falta 1 pista' : `Faltam ${falta} pistas`} para o link ficar pronto.` : '';
-    $('#mandar').hidden = !codigo;
+    mandar(codigo && { codigo, convite: textoDoConvite(codigo) });
     aoMudar({ modo: modo(), resposta: misterioso.id, pistas: pistas.map(({ id, time }) => ({ id, time })) });
-    if (!codigo) return;
-    $('#codigo').textContent = codigo;
-    $('#testar').href = `./#desafio=${codigo}`;
-    $('#caixa-link').replaceChildren();
-    $('#copiado').textContent = '';
-    // Botões novos a cada código: os antigos levavam o texto de antes.
-    for (const [id, texto, rotulo] of [['copiar-link', textoDoConvite(codigo), 'link'], ['copiar-codigo', codigo, 'código']]) {
-      const botao = $(`#${id}`).cloneNode();
-      $(`#${id}`).replaceWith(botao);
-      const folha = id === 'copiar-link' && temFolha();
-      botao.textContent = folha ? 'Compartilhar' : `Copiar ${rotulo}`;
-      botao.addEventListener('click', () => (folha ? compartilhar : copiar)({ texto, caixa: $('#caixa-link'), avisar: criarRecado($('#copiado')) }));
-    }
   }
   function desenhar() {
     desenharTimes();

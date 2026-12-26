@@ -3,7 +3,7 @@
 // Receita { base: 'Q80955', apagadas: number[][], pecas: Peca[] }   listas de áreas (areas.js); a última peça cobre as outras
 // Peca    { escudo: 'Q19480', areas: number[], x, y, tamanho, giro, espelho }
 //   x, y: o centro da caixa da peça, em pontos da base; tamanho: o maior lado da caixa; giro: graus, no sentido do relógio
-import { caixa, mascara, tapar } from './areas.js';
+import { caixa, mascara, tapar, todas } from './areas.js';
 
 export const MINIMO_DE_TIMES = 3;
 export const MAXIMO_DE_TIMES = 16;
@@ -114,3 +114,29 @@ export function noLugar([ax, ay, bx, by], [x0, y0, x1, y1]) {
   const [largura, altura] = [bx - ax, by - ay];
   return { x: Math.round((x0 + x1) / 2), y: Math.round((y0 + y1) / 2), tamanho: Math.round(Math.max(largura, altura) * Math.min((x1 - x0) / largura, (y1 - y0) / altura)) };
 }
+
+/** A linha do meio do escudo, em volta de quem os pares são simétricos. */
+export function eixoDe(areas) {
+  const [x0, , x1] = caixa(areas, todas(areas));
+  return (x0 + x1) / 2;
+}
+
+/** O lugar da peça que está no ponto (x, y) da base, com folga de `raio` pontos; a da frente ganha. */
+export function pecaNoPonto({ pecas }, areasDe, x, y, raio) {
+  const passos = raio ? [-raio, -raio / 2, 0, raio / 2, raio] : [0];
+  const tem = ({ escudo, areas: lista, ...lugar }, px, py) => {
+    const areas = areasDe(escudo);
+    const [ox, oy] = transformar(lugar, caixa(areas, lista)).volta(px, py).map(Math.floor);
+    return ox >= 0 && oy >= 0 && ox < areas.l && oy < areas.a && lista.includes(areas.valores[oy * areas.l + ox]);
+  };
+  for (const folgas of [[0], passos]) { // primeiro o ponto exato
+    for (let i = pecas.length - 1; i >= 0; i--) if (folgas.some((dy) => folgas.some((dx) => tem(pecas[i], x + dx, y + dy)))) return i;
+  }
+  return null;
+}
+
+const eEscudo = (e) => typeof e === 'string' && /^Q\d+(-\d+)?$/.test(e);
+const eLista = (lista) => Array.isArray(lista) && lista.length > 0 && lista.every((k) => Number.isInteger(k) && k > 0);
+/** O que voltou do armazenamento é mesmo uma receita? (as áreas ainda precisam existir no escudo) */
+export const receitaValida = (r) => eEscudo(r?.base) && Array.isArray(r.apagadas) && r.apagadas.every(eLista) && Array.isArray(r.pecas)
+  && r.pecas.every((p) => eEscudo(p?.escudo) && eLista(p.areas) && [p.x, p.y, p.tamanho, p.giro].every(Number.isFinite));

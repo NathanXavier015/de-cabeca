@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Criar um mix · Mix de escudos · De Cabeça</title>
+<meta name="description" content="Junte partes dos escudos de vários times em um só e mande o link para os amigos descobrirem quais são.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="De Cabeça">
+<meta property="og:title" content="Criar um mix · Mix de escudos">
+<meta property="og:description" content="Junte partes dos escudos de vários times em um só e mande o link para os amigos descobrirem quais são.">
+<meta property="og:url" content="https://nathanxavier015.github.io/de-cabeca/mix/criar.html">
+<meta property="og:image" content="https://nathanxavier015.github.io/de-cabeca/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#F7F9F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1310" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="../fontes/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/resultado.css">
+<link rel="stylesheet" href="../css/diario.css">
+<link rel="stylesheet" href="../css/mix.css">
+<link rel="stylesheet" href="../css/mix-criar.css">
+<link rel="preload" href="../dados/mix/times.json" as="fetch" crossorigin>
+<link rel="preload" href="../dados/mix/criar.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="../js/mix/criar.js">
+<link rel="modulepreload" href="../js/mix/ui-criar.js">
+<link rel="modulepreload" href="../js/mix/ui-mesa.js">
+<link rel="modulepreload" href="../js/mix/ui-recorte.js">
+</head>
+<body>
+<div class="wrap">
+  <header class="topo">
+    <a class="marca" href="./">De Cabeça <small>Mix de escudos</small></a>
+    <nav aria-label="Site"><a href="../">Jogos</a><a href="./">Mix do dia</a><a href="sobre.html">Sobre</a></nav>
+  </header>
+
+  <main id="app">
+    <p class="olho">Mix de escudos</p>
+    <h1>Crie um mix</h1>
+    <p class="intro">Troque partes de um escudo por partes de outros e mande o link para os amigos descobrirem os times.</p>
+    <p id="erro-dados" role="alert" hidden></p>
+    <div id="criar"></div>
+  </main>
+
+  <footer class="rodape">
+    <p>Os escudos são marcas dos seus clubes, usados aqui numa brincadeira de fã, sem fins comerciais. <a href="sobre.html">De onde vêm</a>.</p>
+  </footer>
+</div>
+<script type="module" src="../js/mix/criar.js"></script>
+</body>
+</html>

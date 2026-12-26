@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { codificar } from '../../js/mix/grade.js';
 import { lerAreas } from '../../js/mix/areas.js';
-import { ajustar, comporGrade, idDe, noLugar, problemas, repetirDoOutroLado, timesDa, transformar } from '../../js/mix/criacao.js';
+import { ajustar, comporGrade, eixoDe, idDe, noLugar, pecaNoPonto, problemas, receitaValida, repetirDoOutroLado, timesDa, transformar } from '../../js/mix/criacao.js';
 
 /** Um escudo de teste de 100×100: a área 1 é o fundo e a 2, um retângulo de 20×40 em (30, 10), com um pé para a direita. */
 const quadro = lerAreas({ ...codificar(100, 100, Uint8Array.from({ length: 1e4 }, (_, p) => {
@@ -81,4 +81,24 @@ test('no lugar do que saiu: cabe na caixa e fica no centro dela', () => {
 test('ajustar: inteiros, dentro dos limites', () => {
   assert.deepEqual(ajustar(L, { x: 9000, y: -9000.4, tamanho: 3, giro: -31 }), { ...L, x: 650, y: -150, tamanho: 16, giro: 330 });
   assert.equal(ajustar(L, { giro: 359.6 }).giro, 0);
+});
+
+test('a peça debaixo do dedo: a da frente, com folga em volta', () => {
+  const r = receita([L, { ...L, escudo: 'Q3', x: 40, y: 40, tamanho: 20 }]);
+  assert.equal(pecaNoPonto(r, areasDe, 33, 40, 0), 1);
+  assert.equal(pecaNoPonto(r, areasDe, 40, 60, 0), 0);
+  assert.equal(pecaNoPonto(r, areasDe, 60, 36, 0), null, 'dentro da caixa do L, mas fora do desenho dele');
+  assert.equal(pecaNoPonto(r, areasDe, 53, 36, 4), 0, 'perto da perna');
+});
+
+test('o eixo da base é o meio do escudo, e não o da imagem', () => {
+  assert.equal(eixoDe(quadro), 50);
+  const torto = lerAreas({ ...codificar(4, 1, Uint8Array.of(0, 1, 1, 1)), cores: [[0, 0, 0]] });
+  assert.equal(eixoDe(torto), 2.5);
+});
+
+test('rascunho estragado não abre', () => {
+  const boa = receita([L]);
+  assert.equal(receitaValida(boa), true);
+  for (const ruim of [null, [], {}, { ...boa, base: 3 }, { ...boa, base: '../x' }, { ...boa, apagadas: [['a']] }, receita([{ ...L, x: null }]), receita([{ ...L, areas: [] }]), receita([{ ...L, escudo: 'x' }])]) assert.equal(receitaValida(ruim), false, JSON.stringify(ruim));
 });

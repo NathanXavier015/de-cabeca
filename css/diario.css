@@ -54,3 +54,10 @@
 .criados input { flex: 1; min-width: 0; padding: 9px 12px; border: 1px solid var(--muted); border-radius: 10px; background: var(--surface); color: var(--fg); font-size: 16px; }
 #codigo-ruim { margin: 6px 0 0; color: var(--neg); font-weight: 600; }
 #codigo-ruim:empty { display: none; }
+
+/* Telas de criar: o código, o link e o teste (js/comum/ui-mandar.js) */
+.mandar { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 16px; }
+.mandar p { margin: 0; }
+.mandar code { font: 14px/1.45 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
+.mandar .ligacoes { margin-top: 14px; }
+.mandar .copiado:not(:empty) { margin-top: 8px; }

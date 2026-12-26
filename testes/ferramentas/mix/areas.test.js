@@ -59,3 +59,13 @@ test('nunca passa de 250 áreas, e os números não têm buracos', () => {
   assert.equal(Math.max(...r.valores), quantas(r));
   assert.equal(r.cores.length, quantas(r));
 });
+
+test('pedacinhos soltos demais se juntam ao mais próximo', () => {
+  const imagem = desenhar(200, (x, y) => (x % 10 < 6 && y % 10 < 6 ? AZUL : null)); // 400 ilhas
+  const r = separarAreas(imagem);
+  assert.ok(quantas(r) <= 250 && quantas(r) >= 200, `${quantas(r)} áreas`);
+  r.valores.forEach((v, p) => assert.equal(v > 0, imagem.dados[p * 4 + 3] >= 128));
+  const longe = new Map();
+  r.valores.forEach((v, p) => { if (v) { const [x, y] = [p % 200, Math.floor(p / 200)]; const c = longe.get(v) ?? [x, x, y, y]; longe.set(v, [Math.min(c[0], x), Math.max(c[1], x), Math.min(c[2], y), Math.max(c[3], y)]); } });
+  for (const [x0, x1, y0, y1] of longe.values()) assert.ok(Math.max(x1 - x0, y1 - y0) < 60, 'só com vizinhos de verdade');
+});

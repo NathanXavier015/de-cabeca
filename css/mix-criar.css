@@ -1,0 +1,64 @@
+/* Tela de criar um mix (mix/criar.html). Completa diario.css, mix.css e resultado.css. */
+#criar .recado:empty { min-height: 0; margin: 0; padding: 0; }
+.nota { max-width: 62ch; }
+
+/* Clubes conhecidos, para escolher sem digitar */
+.clubes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; list-style: none; margin: 12px 0 0; padding: 0; }
+.clubes button { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 50px; padding: 6px 10px 6px 7px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-weight: 600; font-size: 14.5px; line-height: 1.15; text-align: left; cursor: pointer; }
+.clubes button:hover { border-color: var(--accent); background: var(--accent-soft); }
+.clubes .escudo { width: 34px; height: 34px; }
+
+/* A montagem: no computador, a mesa de um lado e os controles do outro */
+.montagem { display: grid; gap: 14px 32px; }
+.montagem h3 { margin: 0 0 8px; font-family: var(--display); font-weight: 700; font-size: 19px; text-transform: uppercase; }
+@media (min-width: 820px) {
+  .montagem { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); grid-template-rows: auto auto 1fr; align-items: start; }
+  .da-mesa { grid-row: 1 / span 3; position: sticky; top: 0; }
+  .montagem .acoes { margin-top: 66px; }
+}
+/* Como o mix da partida, a mesa é clara nos dois temas */
+.mesa { position: relative; width: min(100%, 66svh); aspect-ratio: 1; margin-inline: auto; border-radius: 16px; background: #FBFCFA; box-shadow: 0 0 0 1px var(--line); touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.mesa:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.mesa canvas { display: block; width: 100%; height: 100%; cursor: pointer; }
+.guia { position: absolute; inset-block: 0; width: 0; border-left: 1.5px dashed #0A6B3C; pointer-events: none; }
+.moldura { position: absolute; outline: 2px solid #0A6B3C; outline-offset: 5px; box-shadow: 0 0 0 5px transparent, 0 0 0 8px rgba(251, 252, 250, .8); pointer-events: none; }
+.moldura i { position: absolute; width: 22px; height: 22px; margin: -11px; border: 2px solid #0A6B3C; border-radius: 50%; background: #FBFCFA; pointer-events: auto; touch-action: none; }
+.moldura i::before { content: ''; position: absolute; inset: -12px; } /* o dedo é maior que a alça */
+.moldura [data-alca="giro"] { left: 50%; top: -34px; cursor: grab; }
+.moldura.virada [data-alca="giro"] { top: calc(100% + 34px); }
+.moldura [data-alca="tamanho"] { left: calc(100% + 15px); top: calc(100% + 15px); border-radius: 6px; background: #0A6B3C; cursor: nwse-resize; }
+
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.acoes .recado { flex-basis: 100%; width: auto; }
+#com-peca { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 12px; align-items: center; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+#com-peca h3, #com-peca .botoes { grid-column: 1 / -1; margin: 0; }
+#com-peca label { font-weight: 600; font-size: 14px; }
+#com-peca input { width: 100%; height: 30px; margin: 0; accent-color: var(--accent); }
+#com-peca .botoes { display: flex; flex-wrap: wrap; gap: 6px; }
+#com-peca .btn { padding: 8px 13px; font-size: 14px; }
+#pecas { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; }
+#pecas li, #pecas .escolher { display: flex; align-items: center; gap: 10px; min-width: 0; }
+#pecas li { min-height: 52px; }
+#pecas li > span { flex: 1; min-width: 0; font-weight: 600; }
+#pecas .escolher { flex: 1; padding: 4px 12px 4px 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-weight: 600; text-align: left; cursor: pointer; }
+#pecas .escolher:hover { border-color: var(--accent); }
+#pecas .escolher[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+#pecas canvas { flex: none; width: 44px; height: 44px; border-radius: 7px; background: #FBFCFA; box-shadow: 0 0 0 1px var(--line); }
+#pecas .escudo { width: 40px; height: 40px; margin: 0 2px; }
+
+/* A janela de recorte cabe inteira no celular: nela, o dedo escolhe, e não rola */
+.recorte { width: min(620px, calc(100vw - 16px)); padding: 12px 16px 16px; }
+.recorte h2 { font-size: 23px; }
+.recorte .corpo { min-height: min(420px, 60svh); }
+.recorte .busca { margin-top: 10px; }
+.recorte .recado:empty { min-height: 0; margin: 0; padding: 0; }
+.recortar { display: block; width: 100%; margin: 10px 0; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #FBFCFA; cursor: crosshair; touch-action: pinch-zoom; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.recortar .quadro { --alto: 46svh; }
+.recortar .quadro.apagado .foto-do-quadro { opacity: .42; filter: grayscale(.7); } /* ainda dá para ver o que falta escolher */
+.recortar .aceso { pointer-events: none; }
+.ferramentas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ferramentas label { display: flex; align-items: center; gap: 8px; min-height: 40px; margin-right: auto; font-weight: 600; font-size: 14.5px; cursor: pointer; }
+.ferramentas input { width: 19px; height: 19px; margin: 0; accent-color: var(--accent); }
+.ferramentas .btn { padding: 8px 14px; font-size: 14px; }
+.recorte > .corpo > .linha { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+@media (max-width: 400px) { .ferramentas label { flex-basis: 100%; min-height: 32px; } .ferramentas .btn { flex: 1; } .recortar { padding: 8px; } }

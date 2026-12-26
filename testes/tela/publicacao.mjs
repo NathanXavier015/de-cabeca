@@ -14,7 +14,7 @@ const ICONE = ['apple-touch-icon.png', 'summary'];
 const PAGINAS = [
   ['', 'De Cabeça', ICONE], ['escalacoes/', 'De Cabeça · Escalações', GRANDE], ['escalacoes/sobre.html', 'Sobre os dados · De Cabeça', GRANDE],
   ['companheiros/', 'De Cabeça · Companheiros', ICONE], ['companheiros/criar.html', 'Criar um desafio · Companheiros', ICONE], ['companheiros/sobre.html', 'Sobre os dados · Companheiros', ICONE],
-  ['mix/', 'De Cabeça · Mix de escudos', ICONE], ['mix/sobre.html', 'Sobre os escudos · Mix de escudos', ICONE],
+  ['mix/', 'De Cabeça · Mix de escudos', ICONE], ['mix/criar.html', 'Criar um mix · Mix de escudos', ICONE], ['mix/sobre.html', 'Sobre os escudos · Mix de escudos', ICONE],
 ];
 
 async function metaTags(browser, url) {

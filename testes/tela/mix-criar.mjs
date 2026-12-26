@@ -2,7 +2,7 @@
 // Os escudos de teste e o que há em cada um: testes/apoio/escudos.js.
 import assert from 'node:assert/strict';
 import { lerAreas } from '../../js/mix/areas.js';
-import { escreverCodigo } from '../../js/mix/codigo.js';
+import { abrirReceita, escreverCodigo, lerCodigo } from '../../js/mix/codigo.js';
 import { areaEm, arquivosDeCriar } from '../apoio/escudos.js';
 import { abrir, rodar } from './apoio.mjs';
 
@@ -224,4 +224,293 @@ async function escudoQueNaoCarrega(browser, url) {
   await contexto.close();
 }
 
-rodar('mix-criar', 8793, [recortar, apagar, montarMix, quadroDeCanvas, jogarCriado, imagemDoCriado, codigoDeAmigo, escudoQueNaoCarrega]);
+// ---- Criar ----
+const RASCUNHO = 'decabeca:mix:montagem';
+const criar = (browser, url, o = {}) => entrar(browser, url, { onde: 'criar.html', espera: '#jogador, #mesa canvas, #erro-dados:not([hidden])', ...o });
+const comRascunho = (receita) => (p) => p.addInitScript(([chave, valor]) => { if (!localStorage.getItem(chave)) localStorage.setItem(chave, valor); }, [RASCUNHO, JSON.stringify(receita)]);
+const rascunho = (page) => page.evaluate((chave) => JSON.parse(localStorage.getItem(chave)), RASCUNHO);
+/** O lugar na tela de um ponto do escudo aberto no recorte (200×200) ou da mesa (a base com 24 pontos de margem). */
+async function lugarDe(page, seletor, x, y, [x0, lado]) {
+  await page.locator(seletor).scrollIntoViewIfNeeded();
+  const c = await page.locator(seletor).boundingBox();
+  return [c.x + ((x - x0) / lado) * c.width, c.y + ((y - x0) / lado) * c.height];
+}
+const noRecorte = (page, x, y) => lugarDe(page, '.recorte .foto-do-quadro', x, y, [0, 200]);
+const naMesa = (page, x, y) => lugarDe(page, '#mesa canvas', x, y, [-24, 248]);
+const tocarRecorte = async (page, x, y) => page.mouse.click(...await noRecorte(page, x, y));
+const corDaMesa = (page, x, y) => page.locator('#mesa canvas').evaluate((c, [fx, fy]) => [...c.getContext('2d').getImageData(Math.round(fx * c.width), Math.round(fy * c.height), 1, 1).data], [(x + 24) / 248, (y + 24) / 248]);
+const acesos = (page, pontos) => page.locator('.recorte .aceso').evaluate((c, ps) => ps.map(([x, y]) => !c.hidden && c.getContext('2d').getImageData(x, y, 1, 1).data[3] > 0), pontos);
+async function escolherClube(page, nome) {
+  await page.locator('#jogador').fill(nome);
+  await page.locator('#jogador').press('Enter');
+}
+/** Do botão da mesa até a peça posta: o clube e o ponto do escudo dele. */
+async function pegar(page, clube, x, y) {
+  await escolherClube(page, clube);
+  await page.locator('.recorte .foto-do-quadro').waitFor();
+  await tocarRecorte(page, x, y);
+  await page.locator('#usar').click();
+}
+async function arrastar(page, de, ate) {
+  await page.mouse.move(...await naMesa(page, ...de));
+  await page.mouse.down();
+  await page.mouse.move(...await naMesa(page, (de[0] + ate[0]) / 2, (de[1] + ate[1]) / 2));
+  await page.mouse.move(...await naMesa(page, ...ate));
+  await page.mouse.up();
+}
+
+async function montarDoComeco(browser, url) {
+  for (const viewport of [COMPUTADOR, CELULAR]) {
+    const { contexto, page, erros } = await criar(browser, url, { viewport });
+    assert.equal(await page.locator('#passo-mix').isVisible(), false);
+    assert.equal(await page.locator('.clubes button').count(), 5, 'os mais conhecidos à mostra');
+    await page.locator('.clubes button', { hasText: 'Manchester United' }).click();
+    await page.locator('#mesa canvas').waitFor();
+    assert.match(await texto(page, '#faltam'), /Faltam 2 times/);
+    await semRolagemLateral(page);
+
+    // Troca: a letra do Porto entra no lugar do quadrado branco, do tamanho que cabe.
+    await page.locator('#trocar-parte').click();
+    await page.locator('.recorte .foto-do-quadro').waitFor();
+    assert.equal(await page.locator('#usar').isDisabled(), true);
+    await tocarRecorte(page, 100, 50);
+    await semRolagemLateral(page);
+    await page.locator('#usar').click();
+    await pegar(page, 'porto', 100, 100);
+    await page.locator('.recorte').waitFor({ state: 'hidden' });
+    assert.deepEqual((await rascunho(page)).pecas, [{ escudo: 'Q102', areas: LETRA.areas, x: 100, y: 50, tamanho: 40, giro: 0, espelho: false }]);
+    perto(await corDaMesa(page, 100, 50), BRANCO);
+    perto(await corDaMesa(page, 75, 50), vermelho(50), 12, 'o quadrado saiu:');
+    assert.match(await texto(page, '#peca-nome'), /porto/i);
+    assert.match(await texto(page, '#faltam'), /Falta 1 time/);
+
+    // Solta: entra no meio, a pessoa leva para o lado e repete do outro.
+    await page.locator('#por').click();
+    await pegar(page, 'real madrid', 100, 100);
+    perto(await corDaMesa(page, 100, 100), COROA);
+    await arrastar(page, [100, 100], [45, 110]);
+    perto(await corDaMesa(page, 45, 110), COROA);
+    await page.locator('[data-acao="repetir"]').click();
+    perto(await corDaMesa(page, 155, 110), COROA);
+    const { pecas } = await rascunho(page);
+    assert.deepEqual([pecas.length, pecas[1].x + pecas[2].x, pecas[1].y - pecas[2].y, pecas[2].espelho], [3, 200, 0, true], 'simétrica');
+
+    // O link abre a mesma receita.
+    assert.equal(await page.locator('#mandar').isVisible(), true);
+    const codigo = await texto(page, '#codigo');
+    assert.deepEqual(abrirReceita(lerCodigo(codigo), areasDe), await rascunho(page));
+    await page.locator('#copiar-link').click();
+    await page.locator('#copiado').filter({ hasText: 'Copiado' }).waitFor();
+    const convite = await page.evaluate(() => navigator.clipboard.readText());
+    assert.ok(convite.endsWith(`mix/#desafio=${codigo}`) && !/porto|madrid|manchester|\b3\b/i.test(convite.split('https')[0]), convite);
+    assert.equal(await page.locator('#testar').getAttribute('href'), `./#desafio=${codigo}`);
+    await semRolagemLateral(page);
+    await page.goto(`${pasta(url)}#desafio=${codigo}`);
+    await page.locator('.olho').filter({ hasText: /mix de um amigo/i }).waitFor();
+    assert.deepEqual(erros, []);
+    await contexto.close();
+  }
+}
+
+async function soTeclado(browser, url) {
+  const { contexto, page, erros } = await criar(browser, url);
+  await page.keyboard.type('manchester');
+  await page.keyboard.press('Enter');
+  await page.locator('#mesa canvas').waitFor();
+  await page.locator('#por').focus();
+  await page.keyboard.press('Enter');
+  await page.locator('.recorte #jogador').waitFor();
+  await page.keyboard.type('porto');
+  await page.keyboard.press('Enter');
+  await page.locator('.recorte .foto-do-quadro').waitFor();
+  await page.keyboard.press('ArrowRight'); // entra na primeira parada
+  assert.equal(await page.locator('.recorte .anel').isVisible(), true);
+  for (const seta of ['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp']) { // até acender só a letra
+    await page.keyboard.press('Enter');
+    const [letra, fundo] = await acesos(page, [[100, 100], [30, 30]]);
+    if (letra && !fundo) break;
+    await page.keyboard.press('Enter'); // era o fundo: tira
+    await page.keyboard.press(seta);
+  }
+  assert.deepEqual(await acesos(page, [[100, 100], [30, 30]]), [true, false]);
+  assert.match(await texto(page, '.recorte .recado'), /Enter/);
+  await page.locator('#usar').focus();
+  await page.keyboard.press('Enter');
+  await page.locator('.recorte').waitFor({ state: 'hidden' });
+  assert.equal(await page.evaluate(() => document.activeElement.classList.contains('mesa')), true, 'o foco vai para a mesa, com a peça escolhida');
+  const antes = (await rascunho(page)).pecas[0];
+  for (const tecla of ['ArrowRight', 'ArrowRight', 'Shift+ArrowDown', 'ArrowLeft']) await page.keyboard.press(tecla);
+  const depois = (await rascunho(page)).pecas[0];
+  assert.deepEqual([depois.x - antes.x, depois.y - antes.y], [1, 10]);
+  await page.locator('#giro').focus();
+  for (let k = 0; k < 3; k++) await page.keyboard.press('ArrowRight');
+  await page.locator('#tamanho').focus();
+  await page.keyboard.press('ArrowLeft');
+  const mexida = (await rascunho(page)).pecas[0];
+  assert.equal(mexida.giro, 6);
+  assert.ok(mexida.tamanho < depois.tamanho);
+  await page.locator('.mesa').focus();
+  await page.keyboard.press('Delete');
+  assert.deepEqual((await rascunho(page)).pecas, []);
+  await page.keyboard.press('Control+z');
+  assert.equal((await rascunho(page)).pecas.length, 1);
+  assert.deepEqual(erros, []);
+  await contexto.close();
+}
+
+async function recorte(browser, url) {
+  const { contexto, page, erros } = await criar(browser, url, { viewport: CELULAR });
+  await escolherClube(page, 'porto');
+  await page.locator('#por').click();
+  await escolherClube(page, 'manchester');
+  await page.locator('.recorte .foto-do-quadro').waitFor();
+  const [BOLA, NO_MIOLO, QUADRADO, FUNDO] = [[100, 108], [100, 130], [100, 50], [30, 100]];
+  const estado = () => acesos(page, [BOLA, NO_MIOLO, QUADRADO, FUNDO]);
+  await tocarRecorte(page, ...BOLA);
+  assert.deepEqual(await estado(), [true, true, false, false], 'a bola vem com o miolo');
+  await tocarRecorte(page, ...NO_MIOLO);
+  assert.deepEqual(await estado(), [true, false, false, false], 'tocar no que está aceso tira');
+  await tocarRecorte(page, ...BOLA);
+  assert.deepEqual(await estado(), [false, false, false, false]);
+  await page.locator('#com-dentro').uncheck();
+  await tocarRecorte(page, ...BOLA);
+  assert.deepEqual(await estado(), [true, false, false, false], 'sem o que está dentro');
+  await page.locator('#limpar').click();
+  assert.deepEqual([await estado(), await page.locator('#usar').isDisabled()], [[false, false, false, false], true]);
+  await tocarRecorte(page, ...NO_MIOLO);
+  await page.locator('#em-volta').click();
+  assert.deepEqual(await estado(), [true, true, false, false], 'o miolo pega a bola em volta');
+  await page.locator('#limpar').click();
+  await page.mouse.move(...await noRecorte(page, 60, 80)); // arrasta do fundo até o miolo da bola
+  await page.mouse.down();
+  await page.mouse.move(...await noRecorte(page, 80, 105));
+  await page.mouse.move(...await noRecorte(page, 100, 130)); // o mouse pula: vale também o caminho
+  await page.mouse.up();
+  assert.deepEqual(await estado(), [true, true, false, false], 'arrastar soma as partes do caminho, menos o fundo');
+  await semRolagemLateral(page);
+
+  await page.locator('#outro-escudo').click();
+  assert.equal(await page.locator('.recorte #jogador').isVisible(), true);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.recorte').isVisible(), false);
+  assert.deepEqual((await rascunho(page)).pecas, [], 'fechar não põe nada');
+  // A parte que já saiu da base não volta a ser escolhida.
+  await page.locator('#apagar-parte').click();
+  await page.locator('.recorte .foto-do-quadro').waitFor();
+  await tocarRecorte(page, 100, 100);
+  await page.locator('#usar').click();
+  await page.locator('.recorte').waitFor({ state: 'hidden' });
+  perto(await corDaMesa(page, 100, 100), AZUL, 8);
+  await page.locator('#apagar-parte').click();
+  await page.locator('.recorte .foto-do-quadro').waitFor();
+  await tocarRecorte(page, 100, 100);
+  assert.deepEqual(await acesos(page, [[100, 100], [30, 30]]), [true, true], 'agora ali é o fundo');
+  await page.locator('.recorte .dlg-fechar').click();
+  await page.locator('#pecas button', { hasText: 'Devolver' }).click();
+  perto(await corDaMesa(page, 100, 100), BRANCO);
+  assert.deepEqual(erros, []);
+  await contexto.close();
+}
+
+const PECA = (escudo, x, y, tamanho, ponto) => ({ escudo, areas: [areaEm(escudo, ...ponto)], x, y, tamanho, giro: 0, espelho: false });
+const TRES = { base: 'Q101', apagadas: [], pecas: [PECA('Q102', 60, 100, 40, [100, 100]), PECA('Q103', 60, 100, 100, [100, 100])] };
+
+async function pecaEscondida(browser, url) {
+  const { contexto, page, erros } = await criar(browser, url, { antes: comRascunho(TRES) });
+  await page.locator('#mesa canvas').waitFor();
+  assert.match(await texto(page, '#faltam'), /peça escondida.*Porto/);
+  assert.equal(await page.locator('#mandar').isVisible(), false);
+  await page.locator('#pecas .escolher', { hasText: 'Real Madrid' }).click();
+  await page.locator('[data-acao="tras"]').click();
+  assert.deepEqual([await page.locator('#mandar').isVisible(), await texto(page, '#faltam')], [true, '']);
+  await page.locator('[data-acao="frente"]').click();
+  assert.equal(await page.locator('#mandar').isVisible(), false);
+  await page.locator('[data-acao="excluir"]').click();
+  assert.match(await texto(page, '#faltam'), /Falta 1 time/);
+  assert.deepEqual(erros, []);
+  await contexto.close();
+}
+
+async function voltarERecarregar(browser, url) {
+  const { contexto, page, erros } = await criar(browser, url, { antes: comRascunho({ ...TRES, pecas: [TRES.pecas[0]] }) });
+  await page.locator('#mesa canvas').waitFor();
+  await page.locator('#pecas .escolher', { hasText: 'Porto' }).click();
+  await arrastar(page, [60, 100], [40, 60]);
+  await page.locator('[data-acao="espelhar"]').click();
+  // As alças: a de tamanho estica, a de giro gira.
+  const alca = async (qual, dx, dy) => { const c = await page.locator(`[data-alca="${qual}"]`).boundingBox(); const [x, y] = [c.x + c.width / 2, c.y + c.height / 2]; await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + dx, y + dy, { steps: 4 }); await page.mouse.up(); };
+  const antes = (await rascunho(page)).pecas[0];
+  await alca('tamanho', 40, 60);
+  await alca('giro', 80, 60);
+  const mexida = await rascunho(page);
+  assert.ok(mexida.pecas[0].tamanho > antes.tamanho + 10 && mexida.pecas[0].giro > 20 && mexida.pecas[0].giro < 180, JSON.stringify(mexida.pecas[0]));
+  await page.reload();
+  await page.locator('#mesa canvas').waitFor();
+  assert.deepEqual(await rascunho(page), mexida, 'recarregar não perde nada');
+  await page.locator('#pecas .escolher', { hasText: 'Porto' }).click();
+  await page.locator('[data-acao="excluir"]').click();
+  await page.locator('#desfazer').click();
+  assert.deepEqual(await rascunho(page), mexida);
+  assert.equal(await page.locator('#desfazer').isDisabled(), true);
+  // Começar outro pergunta antes.
+  page.once('dialog', (d) => d.dismiss());
+  await page.locator('#outro').click();
+  assert.equal(await page.locator('#passo-mix').isVisible(), true);
+  page.once('dialog', (d) => d.accept());
+  await page.locator('#outro').click();
+  assert.equal(await page.locator('#passo-base').isVisible(), true);
+  assert.equal(await rascunho(page), null);
+  assert.deepEqual(erros, []);
+  await contexto.close();
+}
+
+async function peloToque(browser, url) {
+  for (const largura of [320, 390]) {
+    const { contexto, page, erros } = await criar(browser, url, { viewport: { width: largura, height: 700 }, opcoes: { hasTouch: true, colorScheme: 'dark' }, antes: comRascunho(TRES) });
+    await page.locator('#mesa canvas').waitFor();
+    await page.touchscreen.tap(...await naMesa(page, 60, 100));
+    assert.match(await texto(page, '#peca-nome'), /real madrid/i, 'a da frente');
+    await semRolagemLateral(page);
+    await page.touchscreen.tap(...await naMesa(page, 190, 190));
+    assert.equal(await page.locator('#com-peca').isVisible(), false, 'tocar fora solta');
+    await page.locator('#por').tap();
+    await page.locator('.recorte .clubes button', { hasText: 'Benfica' }).tap();
+    await page.locator('.recorte .foto-do-quadro').waitFor();
+    await page.touchscreen.tap(...await noRecorte(page, 130, 80));
+    assert.deepEqual(await acesos(page, [[130, 80]]), [true]);
+    const [corpo, janela] = await page.locator('.recorte').evaluate((d) => [d.scrollWidth, d.clientWidth]);
+    assert.ok(corpo <= janela, 'rolagem lateral na janela');
+    await page.locator('#usar').tap();
+    assert.match(await texto(page, '#peca-nome'), /benfica/i);
+    assert.deepEqual(erros, []);
+    await contexto.close();
+  }
+}
+
+async function limitesEFalhas(browser, url) {
+  const cheia = { ...TRES, pecas: Array.from({ length: 24 }, (_, k) => PECA(['Q102', 'Q103'][k % 2], 20 + 7 * k, 60 + 40 * (k % 3), 20, [100, 100])) };
+  const { contexto, page } = await criar(browser, url, { antes: comRascunho(cheia) });
+  await page.locator('#mesa canvas').waitFor();
+  await page.locator('#por').click();
+  await recado(page, 'O mix já tem 24 peças, que é o máximo.');
+  assert.equal(await page.locator('.recorte').isVisible(), false);
+  await contexto.close();
+
+  // Rascunho estragado: começa do zero. Escudo que não abre: avisa, e tentar de novo funciona.
+  const outro = await criar(browser, url, { antes: comRascunho({ base: 'Q101', apagadas: [], pecas: [{ ...TRES.pecas[0], areas: [240] }] }) });
+  assert.equal(await outro.page.locator('#passo-base').isVisible(), true);
+  await outro.page.locator('.clubes button', { hasText: 'Porto' }).click();
+  await outro.page.locator('#mesa canvas').waitFor();
+  let falhar = true;
+  await outro.page.route('**/dados/mix/areas/Q113.json', (r) => (falhar ? r.abort() : r.continue()));
+  await outro.page.locator('#por').click();
+  await outro.page.locator('.recorte .clubes button', { hasText: 'Benfica' }).click();
+  await outro.page.locator('.recorte .recado', { hasText: 'Não foi possível abrir este escudo' }).waitFor();
+  falhar = false;
+  await outro.page.locator('.recorte .clubes button', { hasText: 'Benfica' }).click();
+  await outro.page.locator('.recorte .foto-do-quadro').waitFor();
+  await outro.contexto.close();
+}
+
+rodar('mix-criar', 8793, [recortar, apagar, montarMix, quadroDeCanvas, jogarCriado, imagemDoCriado, codigoDeAmigo, escudoQueNaoCarrega,
+  montarDoComeco, soTeclado, recorte, pecaEscondida, voltarERecarregar, peloToque, limitesEFalhas]);

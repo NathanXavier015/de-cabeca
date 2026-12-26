@@ -122,3 +122,17 @@ export function paradas(valores, l, a) {
     return { k, x: meio % l, y: Math.floor(meio / l) };
   }).sort((p, q) => p.y - q.y || p.x - q.x);
 }
+
+const RUMOS = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
+/** A parada mais próxima para onde a seta aponta; sem nenhuma daquele lado, fica onde está. `de` null: a primeira. */
+export function noRumo(pontos, de, tecla) {
+  if (!de) return pontos[0] ?? null;
+  const [rx, ry] = RUMOS[tecla];
+  const nota = (p) => {
+    const [dx, dy] = [p.x - de.x, p.y - de.y];
+    const frente = dx * rx + dy * ry;
+    return frente > 0 ? frente + 2 * Math.abs(dx * ry + dy * rx) : Infinity;
+  };
+  return pontos.reduce((m, p) => (nota(p) < nota(m) ? p : m), de);
+}
+export const eSeta = (tecla) => tecla in RUMOS;

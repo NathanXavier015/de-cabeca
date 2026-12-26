@@ -12,6 +12,15 @@ test('de onde vem cada escudo', () => {
   assert.equal(endereco('Q2'), 'https://r2.thesportsdb.com/images/media/team/badge/abc123.png');
 });
 
+test('sem linha própria, vale a fonte do escudo pequeno do site, no tamanho grande', () => {
+  const pequenos = [['Q1', 'espn', '777', 'Um'], ['Q4', 'commons', 'Escudo do Quatro.svg', 'Quatro'], ['Q5', 'nenhum', '', 'Cinco']];
+  const de = (arquivo) => enderecoDoEscudo(arquivo, { times, fontes, pequenos });
+  assert.equal(de('Q1'), 'https://a.espncdn.com/i/teamlogos/soccer/500/777.png', 'o código da base estava errado');
+  assert.equal(de('Q4'), 'https://commons.wikimedia.org/wiki/Special:FilePath/Escudo%20do%20Quatro.svg?width=500');
+  assert.equal(de('Q2'), 'https://r2.thesportsdb.com/images/media/team/badge/abc123.png');
+  assert.throws(() => de('Q5'), /Q5: falta a fonte/);
+});
+
 test('sem fonte, o motivo', () => {
   assert.throws(() => endereco('Q3'), /Q3: o arquivo é do dono/);
   assert.throws(() => enderecoDoEscudo('Q3', { times, fontes: [] }), /Q3: falta a fonte/, 'na ESPN, o código da seleção leva à bandeira, não ao escudo');

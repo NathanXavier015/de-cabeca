@@ -57,8 +57,3 @@
 .mexer button:hover:not(:disabled) { background: var(--sunk); }
 .mexer button:disabled { opacity: .25; cursor: default; }
 @media (max-width: 359px) { #montagem .pista :is(.num, .cracha) { grid-row: 1 / span 3; } .mexer { grid-column: 3; grid-row: 3; margin-left: -10px; } }
-.mandar { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 16px; }
-.mandar p { margin: 0; }
-.mandar code { font: 14px/1.45 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
-.mandar .ligacoes { margin-top: 14px; }
-.mandar .copiado:not(:empty) { margin-top: 8px; }

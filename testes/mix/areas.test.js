@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { codificar } from '../../js/mix/grade.js';
-import { abrirAreas, caixa, comDentro, emVolta, lerAreas, mascara, naArea, resumirAreas, tapar } from '../../js/mix/areas.js';
+import { abrirAreas, caixa, comDentro, emVolta, lerAreas, mascara, resumirAreas, tapar, tocada } from '../../js/mix/areas.js';
 
 // 1 = o fundo; 2 = um anel; 3 e 4 = o miolo dele, em duas cores; 5 = uma letra solta; 0 = fora do escudo.
 const DESENHO = `
@@ -40,16 +40,18 @@ test('com o que está dentro: o anel leva o miolo; a letra solta, só ela', () =
 });
 
 test('em volta: soma as vizinhas pequenas e o que elas cercam; o fundo, não', () => {
-  assert.deepEqual(emVolta(areas, [4], 0.2), [2, 3, 4]);
-  assert.deepEqual(emVolta(areas, [4], 0.1), [3, 4]); // aqui o anel já conta como fundo
-  assert.deepEqual(emVolta(areas, [2, 3, 4], 0.2), [2, 3, 4]);
-  assert.deepEqual(emVolta(areas, [5], 0.2), [5]);
+  assert.deepEqual(emVolta(areas, [4]), [2, 3, 4]);
+  assert.deepEqual(emVolta(areas, [2, 3, 4]), [2, 3, 4]);
+  assert.deepEqual(emVolta(areas, [5]), [5]);
 });
 
-test('o toque perto de uma área fina a encontra; longe do escudo, nada', () => {
-  assert.equal(naArea(areas, 10.5, 5.5, 2), 5);
-  assert.equal(naArea(areas, 11.6, 5.5, 2), 5);
-  assert.equal(naArea(areas, -9, -9, 3), null);
+test('o que o dedo quis: a área do ponto, a pequena que está perto ou, no vazio, a mais próxima', () => {
+  const fundo = 0.2; // neste desenho, só a área 1 é fundo
+  assert.equal(tocada(areas, 4.5, 5.5, 2, fundo), 3);
+  assert.equal(tocada(areas, 9.4, 5.5, 2, fundo), 5, 'errou a letra por pouco');
+  assert.equal(tocada(areas, 5.5, 1.5, 1, fundo), 1, 'longe de tudo, é o fundo');
+  assert.equal(tocada(areas, 11.6, 5.5, 2, fundo), 5);
+  assert.equal(tocada(areas, -9, -9, 3, fundo), null);
 });
 
 test('a caixa das áreas', () => {
@@ -77,4 +79,12 @@ test('o resumo de uma seleção é curto e volta igual', () => {
   assert.deepEqual(resumirAreas(areas, [4, 2, 3]), [[2, true]]);
   assert.deepEqual(resumirAreas(areas, [5, 2]), [[2, false], [5, false]]); // o miolo foi tirado
   for (const lista of [[1], [2, 3], [2, 3, 4, 5], [1, 2, 3, 4, 5], [3, 5]]) assert.deepEqual(abrirAreas(areas, resumirAreas(areas, lista)), lista);
+});
+
+test('em volta: a parte que cerca a escolha entra mesmo grande, menos se é o fundo do escudo', () => {
+  // 20×20: fundo 1, disco 2 (8×8, 16% do escudo) e, dentro dele, a letra 3.
+  const valores = Uint8Array.from({ length: 400 }, (_, p) => { const [x, y] = [p % 20, Math.floor(p / 20)]; const no = (a, b) => x >= a && x < b && y >= a && y < b; return no(9, 11) ? 3 : no(6, 14) ? 2 : 1; });
+  const disco = lerAreas({ ...codificar(20, 20, valores), cores: [[0, 0, 0], [1, 1, 1], [2, 2, 2]] });
+  assert.deepEqual(emVolta(disco, [3]), [2, 3]);
+  assert.deepEqual(emVolta(disco, [2, 3]), [2, 3], 'dali em diante é o fundo');
 });

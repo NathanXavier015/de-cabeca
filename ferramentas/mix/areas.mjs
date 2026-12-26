@@ -103,6 +103,7 @@ export function separarAreas({ l, a, dados }) {
     }
   }
   const destino = areas.map((_, k) => k);
+  const final = (k) => { let f = k; while (destino[f] !== f) f = destino[f]; return f; };
   const vivas = new Set(areas.keys().filter((k) => areas[k]?.n));
   function unir(fica, sai) {
     destino[sai] = fica;
@@ -125,6 +126,19 @@ export function separarAreas({ l, a, dados }) {
     if (melhor) unir(melhor[0], k);
     return Boolean(melhor);
   }
+  /** Pedacinhos sem ninguém encostado: cada um vai com o mais próximo, dos menores para os maiores, até caber. */
+  function juntarIlhas() {
+    const meios = areas.map(() => [0, 0]);
+    for (let p = 0; p < total; p++) if (dona[p]) { const m = meios[final(dona[p])]; m[0] += p % l; m[1] += Math.floor(p / l); }
+    const longe = (x, y) => Math.hypot(meios[x][0] / areas[x].n - meios[y][0] / areas[y].n, meios[x][1] / areas[x].n - meios[y][1] / areas[y].n);
+    while (vivas.size > MAXIMO_DE_AREAS) {
+      const [k] = porTamanho();
+      const perto = [...vivas].filter((v) => v !== k).reduce((m, v) => (longe(v, k) < longe(m, k) ? v : m));
+      unir(perto, k);
+      meios[perto][0] += meios[k][0];
+      meios[perto][1] += meios[k][1];
+    }
+  }
   const porTamanho = () => [...vivas].sort((x, y) => areas[x].n - areas[y].n);
 
   for (let mudou = true; mudou;) {
@@ -139,10 +153,10 @@ export function separarAreas({ l, a, dados }) {
   }
   for (const k of porTamanho()) if (vivas.has(k) && areas[k].n < PEQUENA) absorver(k);
   while (vivas.size > MAXIMO_DE_AREAS && porTamanho().slice(0, vivas.size - MAXIMO_DE_AREAS).filter(absorver).length);
-  if (vivas.size > MAXIMO_DE_AREAS) throw new Error(`${vivas.size} áreas soltas: não cabe`);
+  if (vivas.size > MAXIMO_DE_AREAS) juntarIlhas();
+
 
   // Números seguidos, na ordem em que aparecem.
-  const final = (k) => { let f = k; while (destino[f] !== f) f = destino[f]; return f; };
   const numeros = new Map();
   const valores = new Uint8Array(total);
   for (let p = 0; p < total; p++) {

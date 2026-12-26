@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { codificar, decodificar, noPonto, paradas } from '../../js/mix/grade.js';
+import { codificar, decodificar, noPonto, noRumo, paradas } from '../../js/mix/grade.js';
 
 test('ida e volta, com o formato fixado', () => {
   assert.deepEqual(codificar(3, 2, Uint8Array.of(0, 0, 1, 1, 1, 2)), { l: 3, a: 2, r: 'AAIBAwIB' });
@@ -45,4 +45,10 @@ test('paradas: todo time tem a sua, por menor que seja', () => {
 test('paradas: pedaços vizinhos do mesmo time são uma só', () => {
   const folhas = Array.from({ length: 8 }, (_, i) => [5, 10 + i * 9, 17 + i * 9, 40, 50]);
   assert.equal(paradas(quadro(...folhas), 100, 100).length, 1);
+});
+test('no rumo da seta: a mais próxima daquele lado, sem dar a volta', () => {
+  const pontos = [[10, 10], [50, 12], [90, 10], [12, 60], [50, 60]].map(([x, y], i) => ({ k: i + 1, x, y }));
+  const ir = (de, tecla) => noRumo(pontos, pontos[de - 1], tecla).k;
+  assert.deepEqual([ir(1, 'ArrowRight'), ir(2, 'ArrowRight'), ir(3, 'ArrowRight'), ir(1, 'ArrowDown'), ir(5, 'ArrowUp'), ir(5, 'ArrowLeft')], [2, 3, 3, 4, 2, 4]);
+  assert.equal(noRumo(pontos, null, 'ArrowRight').k, 1, 'a primeira seta entra na primeira');
 });

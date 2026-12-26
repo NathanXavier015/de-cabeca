@@ -1,5 +1,5 @@
 // O mix que um amigo montou: o código do link vira a mesma coisa que o arquivo de um dia. Só no navegador.
-import { caixa, mascara } from './areas.js';
+import { caixa, mascara, todas } from './areas.js';
 import { abrirReceita, lerCodigo } from './codigo.js';
 import { comporGrade, idDe, problemas, timesDa } from './criacao.js';
 import { carregarAreas } from './dados.js';
@@ -23,7 +23,7 @@ function origemDe(id, { base, apagadas, pecas }, areasDe) {
   const escudo = [base, ...pecas.map((p) => p.escudo)].find((e) => idDe(e) === id);
   const areas = areasDe(escudo);
   const fora = new Set(apagadas.flat());
-  const daBase = escudo === base ? Array.from({ length: areas.n }, (_, i) => i + 1).filter((k) => !fora.has(k)) : [];
+  const daBase = escudo === base ? todas(areas).filter((k) => !fora.has(k)) : [];
   const usadas = [...daBase, ...pecas.filter((p) => p.escudo === escudo).flatMap((p) => p.areas)];
   return { escudo: `${escudo}.png`, origem: codificar(areas.l, areas.a, mascara(areas, usadas)) };
 }
