@@ -23,12 +23,12 @@ Encaixe, pelo que o dono corrigiu nos doze primeiros:
 | 22 | Santos | tema: o peixe e o Rei | peixe do Lorient enrolado no lugar da bola; os três peixes do Grimsby subindo as listras; cavalos-marinhos do Newcastle segurando o escudo; coroa do Racing Santander entre as estrelas |
 | 23 | Bahia | conceito: Baía de Todos os Santos | só clubes com nome de santo: bola com auréola do Southampton, estrelas do Saint-Étienne nas estrelas, triângulos do São Paulo no círculo da bandeira, bolas do Santos nos dois pontos e castelo do St. Pauli no lugar de 1931 |
 | 24 | Paysandu | simetria | “P” e “S” do PSV e “C” do Chicago Fire nas letras; os pássaros do Liverpool pousados nas duas colunas, no lugar das asas; bola do Spartak na bola |
-| 25 | Goiás | tema: tudo verde | trevo do Celtic dentro do G; pássaro do Norwich no lugar do periquito; folhas do Leganés em volta; árvore do Southampton; estrela do Juventude |
-| 26 | Internacional | troca | “1909” do Bologna no “1909”; letras do Livorno nas letras; coroa de louros do Olympiacos em volta; diabo do América de Cali (o time é vermelho); estrela do Red Star |
-| 27 | Ponte Preta | encaixe | a ponte do Sunderland atravessa a faixa; barco do Grimsby passa embaixo; torres do Newcastle nas pontas; ondas do Nottingham Forest; P do Palmeiras num dos P |
-| 28 | Sport | encaixe | o leão segura o escudo da Udinese no lugar do dele; coroa do Monaco na cabeça; bola do Reading sob a pata; rosa do Blackburn; grifo do Genoa de frente para ele |
-| 29 | Atlético-MG | simetria | galo do Bari e galo do Gil Vicente frente a frente, olhando a estrela do Zenit; A do Atlanta United e M do Mainz nas letras; bola do Vitesse entre os dois |
-| 30 | Coritiba | troca | globo do América do México no globo; F do Fulham e C do Goiás nas letras; folhas da Udinese em volta; flor-de-lis da Fiorentina na ponta |
+| 25 | Goiás | tema: tudo verde | pássaro do Norwich pousado na barra do G (o apelido é Periquito); trevo do Celtic embaixo da barra; ramos do Leganés dos dois lados; coroa do Betis no alto |
+| 26 | Internazionale | conceito: todos são Inter | nome do Inter Miami no anel preto; monograma do Internacional no lugar do IM; bola da Inter de Limeira na ponta de baixo |
+| 27 | Ponte Preta | conceito: a ponte | ponte do Sunderland, dos dois lados, embaixo da faixa; barco do Grimsby passando sobre as ondas do Nottingham Forest; “PP” do Preston no lugar do “P.P.” |
+| 28 | Sport | encaixe | o leão segura o escudo da Udinese no lugar do dele, com a asa do grifo do Genoa, a coroa do Monaco e a bola do Reading sob a pata |
+| 29 | Atlético-MG | conceito: só clubes de Minas | estrela do Boa Esporte no lugar da estrela; C do Ipatinga no C; coroa do Cruzeiro e monograma do América Mineiro no lugar das listras do meio |
+| 30 | Coritiba | troca | C do América do México e F e C do Fulham no “CFC”; louros da Udinese no lugar de “Paraná”; bolas do Vitesse nos dois pontos |
 | 31 | Milan | troca | cruz do Genoa na cruz; listras do Bologna nas listras; diabo do América de Cali no meio (o apelido é o Diabo); M do Marseille no M; coroa do Real Madrid |
 | 32 | Ipswich | encaixe | touro do Torino no lugar do cavalo, com a bola do Reading sob a pata; ondas do Nottingham Forest nas ondas; torre do Coventry nas ameias; chifres do Oxford |
 | 33 | Köln | encaixe | o bode se apoia no disco do Kaiserslautern; torre do Seattle no lugar da catedral; trevo do Celtic na boca; coroa do Betis entre os chifres; bola do Eibar na pata |

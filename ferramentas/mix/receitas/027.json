@@ -1,0 +1,16 @@
+{
+  "tipo": "clubes",
+  "base": "Q219120",
+  "apagar": [
+    {"formas": [{"toque": [100, 370]}, {"toque": [195, 380]}, {"toque": [300, 380]}, {"toque": [410, 330]}], "cor": [250, 150], "folga": 2},
+    {"formas": [{"toque": [257, 198]}, {"toque": [336, 172]}], "cor": [240, 235], "folga": 3}
+  ],
+  "pecas": [
+    {"tamanho": 140, "time": "Q18739", "nome": "a ponte", "formas": [{"cor": [259, 345], "tolerancia": 50, "em": [252, 298, 338, 350]}], "x": 320, "y": 368},
+    {"tamanho": 140, "time": "Q18739", "nome": "a ponte", "formas": [{"cor": [259, 345], "tolerancia": 50, "em": [252, 298, 338, 350]}], "x": 180, "y": 368, "espelho": true},
+    {"tamanho": 86, "time": "Q18515", "nome": "o barco", "formas": [{"cor": [250, 185], "em": [136, 110, 390, 212]}], "x": 250, "y": 406},
+    {"tamanho": 86, "time": "Q19490", "nome": "as ondas do rio", "formas": [{"cor": [243, 335], "em": [150, 340, 350, 390]}], "x": 250, "y": 428},
+    {"tamanho": 64, "time": "Q19612", "nome": "o “PP”", "formas": [{"cor": [212, 380], "em": [200, 330, 249, 395]}], "x": 278, "y": 217, "giro": -23.5},
+    {"tamanho": 64, "time": "Q19612", "nome": "o “PP”", "formas": [{"cor": [212, 380], "em": [250, 330, 300, 395]}], "x": 350, "y": 185, "giro": -23.5}
+  ]
+}
