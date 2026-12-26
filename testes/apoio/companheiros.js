@@ -1,6 +1,6 @@
 // Dados do Companheiros para os testes de tela: o desafio do exemplo da conversa com o dono, em dois dias.
 import { numeroDoDia } from '../../js/companheiros/dias.js';
-import { embaralhar } from '../../js/companheiros/embaralho.js';
+import { embaralhar } from '../../js/comum/embaralho.js';
 
 const pista = (id, nome, nasc, idTime, time, periodo, jogos, exato = false) => ({ id, nome, nasc, idTime, time, periodo, jogos, exato });
 export const desafioDeTeste = (data) => ({

@@ -1,11 +1,10 @@
-// O que a pessoa já jogou, guardado no navegador. Sem armazenamento, ou com ele estragado, vale a memória da página.
-import { localStoragePadrao } from '../comum/armazenamento.js';
+// O que a pessoa já jogou no Companheiros, guardado no navegador (js/comum/historico.js).
+import { criarHistorico as criarHistoricoComum, objeto } from '../comum/historico.js';
 import { dataValida, somarDias } from './dias.js';
 
 export const CHAVE_DO_DIA = 'decabeca:companheiros';
 export const CHAVE_DOS_CRIADOS = 'decabeca:companheiros:criados';
 
-const objeto = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const registroValido = (r) => objeto(r) && typeof r.resposta === 'string'
   && Array.isArray(r.lances) && r.lances.every((l) => l === null || typeof l === 'string')
   && (r.resultado === null || (objeto(r.resultado) && typeof r.resultado.acertou === 'boolean'));
@@ -14,32 +13,15 @@ const registroValido = (r) => objeto(r) && typeof r.resposta === 'string'
  * Registros por chave: a data, no desafio diário; o código, nos criados.
  * Registro: { resposta, lances, resultado: Resultado|null, noDia: boolean, pistas?: number }  pistas: quantas o desafio tinha
  */
-export function criarHistorico(armazenamento = localStoragePadrao(), chaveGeral = CHAVE_DO_DIA) {
-  let memoria = {};
+export const criarHistorico = (armazenamento, chave = CHAVE_DO_DIA) => criarHistoricoComum(armazenamento, chave, registroValido);
 
-  // Lê sempre do armazenamento: outra aba pode ter guardado algo.
-  function todos() {
-    try {
-      const dados = JSON.parse(armazenamento.getItem(chaveGeral) ?? '{}');
-      return { ...memoria, ...(objeto(dados) ? Object.fromEntries(Object.entries(dados).filter(([, r]) => registroValido(r))) : {}) };
-    } catch {
-      return { ...memoria };
-    }
-  }
-
-  return {
-    todos,
-    ler: (chave) => todos()[chave] ?? null,
-    guardar(chave, registro) {
-      const novos = { ...todos(), [chave]: registro };
-      try {
-        armazenamento.setItem(chaveGeral, JSON.stringify(novos));
-        memoria = {};
-      } catch {
-        memoria = novos;
-      }
-    },
-  };
+/** Como a pessoa foi num dia, para a lista de anteriores. */
+export function situacao(registro) {
+  if (!registro) return ['Não jogou', ''];
+  const { resultado } = registro;
+  if (!resultado) return ['Começou', 'meio'];
+  if (!resultado.acertou) return ['Não acertou', 'erro'];
+  return [resultado.ajuda ? 'Acertou com ajuda' : `Acertou na ${resultado.pista}ª pista`, 'acerto'];
 }
 
 /** O desafio como estava quando a pessoa começou: `acrescentada` é o time da pista que um dia já publicado ganhou depois. */

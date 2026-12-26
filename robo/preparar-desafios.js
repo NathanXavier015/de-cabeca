@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, w
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { hojeEmBrasilia } from '../js/companheiros/dias.js';
-import { desembaralhar, embaralhar } from '../js/companheiros/embaralho.js';
+import { desembaralhar, embaralhar } from '../js/comum/embaralho.js';
 import { pastaDoCredito } from '../js/companheiros/fotos.js';
 import { lerAjustes } from './companheiros/ajustes.js';
 import { montarElencos } from './companheiros/elencos.js';

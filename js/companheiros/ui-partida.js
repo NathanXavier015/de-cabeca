@@ -3,7 +3,7 @@ import { criarRecado, escapar } from '../comum/tela.js';
 import { entregaAResposta } from './fotos.js';
 import { avaliarLances, fraseDoPalpite } from './palpite.js';
 import { nomeEmHtml, nomeInteiro } from './pessoa.js';
-import { montarBusca } from './ui-busca.js';
+import { montarBusca } from '../comum/ui-busca.js';
 import { listaDeChutes } from './ui-palpites.js';
 
 const ESPERA_DO_PALPITE_MS = 900; // rede lenta: o recado sai sem o palpite, e as marcas chegam depois

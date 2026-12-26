@@ -1,5 +1,5 @@
 // Busca de jogador por nome, para a lista de sugestões. Roda no navegador e no Node.
-import { normalizar } from '../comum/nomes.js';
+import { normalizar } from './nomes.js';
 
 const junto = (normal) => normal.replace(/ /g, '');
 // Também sem espaços: "ngolo" acha N'Golo.

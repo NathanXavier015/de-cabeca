@@ -2,7 +2,7 @@
 // Uso: node ferramentas/ver-desafios.mjs [DE] [ATE]   (datas AAAA-MM-DD; sem nada, de hoje em diante)
 import { readFileSync, readdirSync } from 'node:fs';
 import { hojeEmBrasilia } from '../js/companheiros/dias.js';
-import { desembaralhar } from '../js/companheiros/embaralho.js';
+import { desembaralhar } from '../js/comum/embaralho.js';
 
 const pasta = new URL('../dados/companheiros/dias/', import.meta.url);
 const [de = hojeEmBrasilia(), ate = process.argv[2] ?? '9999'] = process.argv.slice(2);

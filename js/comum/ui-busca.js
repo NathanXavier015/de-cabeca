@@ -1,21 +1,22 @@
-// Campo de jogador com lista de sugestões (padrão "combobox"): setas, Enter, Esc, clique ou toque.
-import { escapar, temTeclado } from '../comum/tela.js';
+// Campo de jogador ou de time com lista de sugestões (padrão "combobox"): setas, Enter, Esc, clique ou toque.
+import { escapar, temTeclado } from './tela.js';
 
 const ESPERA_DAS_FOTOS_MS = 250;
 
 /**
  * Monta o campo dentro de `raiz` (substitui o conteúdo).
  * @param {HTMLElement} raiz
- * @param {{ busca: Object, fotos: Object, rotulo: string, botao: string, aoEscolher: (id: string) => void, aoFalhar: (tipo: 'nenhum'|'ambiguo', texto: string) => void }} o
+ * @param {{ busca: Object, fotos?: Object, rotulo: string, botao: string, exemplo?: string, lista?: string, aoEscolher: (id: string) => void, aoFalhar: (tipo: 'nenhum'|'ambiguo', texto: string) => void }} o
+ *   sem `fotos`, a lista traz só os nomes; lista: o que há nela, para o leitor de tela
  */
-export function montarBusca(raiz, { busca, fotos, rotulo, botao, aoEscolher, aoFalhar }) {
+export function montarBusca(raiz, { busca, fotos = null, rotulo, botao, exemplo = 'Digite um jogador', lista: conteudo = 'Jogadores', aoEscolher, aoFalhar }) {
   raiz.innerHTML = `
     <form class="busca" autocomplete="off">
       <label class="so-leitor" for="jogador">${escapar(rotulo)}</label>
       <div class="busca-campo">
         <input id="jogador" type="text" role="combobox" aria-expanded="false" aria-controls="sugestoes" aria-autocomplete="list"
-          autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="Digite um jogador">
-        <ul id="sugestoes" class="sugestoes" role="listbox" aria-label="Jogadores" hidden></ul>
+          autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="${escapar(exemplo)}">
+        <ul id="sugestoes" class="sugestoes" role="listbox" aria-label="${escapar(conteudo)}" hidden></ul>
       </div>
       <button type="submit" class="btn primary">${escapar(botao)}</button>
     </form>`;
@@ -44,7 +45,7 @@ export function montarBusca(raiz, { busca, fotos, rotulo, botao, aoEscolher, aoF
   }
   function mostrar(pessoas) {
     opcoes = pessoas;
-    lista.innerHTML = pessoas.map((p, k) => `<li id="sugestao-${k}" role="option" aria-selected="false" data-id="${escapar(p.id)}">${fotos.quadro(p, { adiar: true })}<span>${escapar(p.nome)}</span>${p.detalhe ? ` <small>${escapar(p.detalhe)}</small>` : ''}</li>`).join('');
+    lista.innerHTML = pessoas.map((p, k) => `<li id="sugestao-${k}" role="option" aria-selected="false" data-id="${escapar(p.id)}">${fotos ? fotos.quadro(p, { adiar: true }) : ''}<span>${escapar(p.nome)}</span>${p.detalhe ? ` <small>${escapar(p.detalhe)}</small>` : ''}</li>`).join('');
     for (const img of lista.querySelectorAll('img[data-src]')) if (vistas.has(img.dataset.src)) img.src = img.dataset.src;
     clearTimeout(espera);
     espera = setTimeout(carregarFotos, ESPERA_DAS_FOTOS_MS);

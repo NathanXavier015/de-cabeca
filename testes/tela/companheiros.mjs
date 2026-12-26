@@ -1,6 +1,6 @@
 // testes/tela/companheiros.mjs — uso: node testes/tela/companheiros.mjs (porta 8787)
 import assert from 'node:assert/strict';
-import { embaralhar } from '../../js/companheiros/embaralho.js';
+import { embaralhar } from '../../js/comum/embaralho.js';
 import { desafioDeTeste } from '../apoio/companheiros.js';
 import { abrir, rodar } from './apoio.mjs';
 

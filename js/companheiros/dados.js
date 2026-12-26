@@ -1,5 +1,5 @@
 // Leitura dos arquivos de dados/companheiros/.
-import { desembaralhar } from './embaralho.js';
+import { desembaralhar } from '../comum/embaralho.js';
 import { pastaDoCredito } from './fotos.js';
 
 const BASE = '../dados/companheiros/';

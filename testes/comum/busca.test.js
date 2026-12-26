@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { criarBusca } from '../../js/companheiros/busca.js';
+import { criarBusca } from '../../js/comum/busca.js';
 
 // Por fama, como em nomes.json.
 const JOGADORES = [

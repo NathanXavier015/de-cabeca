@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { desembaralhar, embaralhar } from '../../js/companheiros/embaralho.js';
+import { desembaralhar, embaralhar } from '../../js/comum/embaralho.js';
 
 const desafio = { n: 1, resposta: { nome: 'Casemiro' }, pistas: [{ nome: 'Zé Müller' }, { nome: 'Hakan Şükür' }] };
 test('vai e volta, com acento de qualquer língua', () => {

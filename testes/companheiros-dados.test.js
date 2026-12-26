@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { diasEntre, numeroDoDia, PRIMEIRO_DIA, somarDias } from '../js/companheiros/dias.js';
-import { desembaralhar } from '../js/companheiros/embaralho.js';
+import { desembaralhar } from '../js/comum/embaralho.js';
 import { enderecoDaFoto, pastaDoCredito } from '../js/companheiros/fotos.js';
 import { lerAjustes } from '../robo/companheiros/ajustes.js';
 

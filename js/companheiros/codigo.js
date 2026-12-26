@@ -1,6 +1,6 @@
 // O código de um desafio criado: o desafio inteiro, só com identificadores, em letras e números. Roda no navegador e no Node.
 // Quem abre o link busca nomes, clubes e jogos na base: ninguém consegue escrever texto próprio no site por aqui.
-import { misturar } from './embaralho.js';
+import { misturar } from '../comum/embaralho.js';
 
 export const MINIMO_DE_PISTAS = 3;
 export const MAXIMO_DE_PISTAS = 5;

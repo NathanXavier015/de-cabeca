@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { carregarCredito, carregarDia, carregarEscudos, carregarFotos, carregarIndice, carregarNomes, carregarTimes } from '../../js/companheiros/dados.js';
-import { embaralhar } from '../../js/companheiros/embaralho.js';
+import { embaralhar } from '../../js/comum/embaralho.js';
 
 const site = (arquivos) => async (url) => (url in arquivos ? { ok: true, json: async () => arquivos[url] } : { ok: false, status: 404 });
 test('lê o índice, os nomes e o desafio do dia', async () => {

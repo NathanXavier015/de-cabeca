@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { desembaralhar } from '../../../js/companheiros/embaralho.js';
+import { desembaralhar } from '../../../js/comum/embaralho.js';
 import { prepararDesafios } from '../../../robo/preparar-desafios.js';
 import { mundo } from './mundo.js';
 

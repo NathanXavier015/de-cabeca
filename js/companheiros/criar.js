@@ -1,6 +1,6 @@
 // Tela de criar um desafio: carrega os nomes e as carreiras e guarda a montagem na aba, para recarregar não perder o que foi feito.
 // Ela não vai para o endereço: quem copiasse a barra em vez do link entregaria a resposta.
-import { criarBusca } from './busca.js';
+import { criarBusca } from '../comum/busca.js';
 import { carregarCarreiras, carregarCredito, carregarEscudos, carregarFotos, carregarNomes, carregarTimes } from './dados.js';
 import { criarFotos } from './fotos.js';
 import { criarEscudos } from './pessoa.js';

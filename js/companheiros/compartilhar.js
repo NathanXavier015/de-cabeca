@@ -1,6 +1,6 @@
 // Texto de compartilhar: conta como a pessoa foi, sem entregar a resposta.
 import { ENDERECO } from '../config.js';
-import { escreverRota } from './rota.js';
+import { escreverRota } from '../comum/rota.js';
 
 const CHUTES_DESENHADOS = 10;
 const QUADRINHOS = { erro: '🟥', pulo: '🟥', quase: '🟧', acerto: '🟩', ajuda: '🟨', vazia: '⬜' };

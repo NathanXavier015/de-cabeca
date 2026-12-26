@@ -6,7 +6,7 @@ import { escreverCodigo, MAXIMO_DE_PISTAS, MINIMO_DE_PISTAS } from './codigo.js'
 import { textoDoConvite } from './compartilhar.js';
 import { companheirosNoTime, marcarRepetidos, NIVEIS, outrasRespostas } from './criacao.js';
 import { linkDaWikipedia, nomeComLink, nomeEmHtml, nomeInteiro } from './pessoa.js';
-import { montarBusca } from './ui-busca.js';
+import { montarBusca } from '../comum/ui-busca.js';
 
 const TODAS = '';
 const OUTROS_ESCUDOS = 4; // quantos cabem ao lado da estrela no celular

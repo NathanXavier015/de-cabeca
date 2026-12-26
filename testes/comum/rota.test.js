@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { escreverRota, lerRota } from '../../js/companheiros/rota.js';
+import { escreverRota, lerRota } from '../../js/comum/rota.js';
 
 const dias = { hoje: '2027-01-05', primeiro: '2026-12-01' };
 test('o dia do endereço, ou o de hoje se ele não serve', () => {
