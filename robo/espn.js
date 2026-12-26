@@ -2,6 +2,7 @@
 const BASE = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
 const BASE_ATLETAS = 'https://sports.core.api.espn.com/v2/sports/soccer/athletes';
 const BASE_LIGAS = 'https://sports.core.api.espn.com/v2/sports/soccer/leagues';
+const BASE_TABELAS = 'https://site.api.espn.com/apis/v2/sports/soccer';
 
 // A API central lista endereços ("…/teams/83?lang=en"); interessa só o id.
 const finaisDosEnderecos = (r, tipo) => (r?.items ?? []).map((i) => new RegExp(`/${tipo}/(\\d+)`).exec(i.$ref)?.[1]).filter(Boolean);
@@ -54,6 +55,8 @@ export function criarCliente({
       const r = await pedir(`${BASE}/${liga}/teams/${idTime}/roster?season=${ano}`, { aceitar404: true });
       return { nome: r?.team?.displayName ?? null, atletas: r?.athletes ?? [] };
     },
+    // Classificação da temporada (o campeão do Brasileirão sai daqui); 404 vira null.
+    tabela: (liga, ano) => pedir(`${BASE_TABELAS}/${liga}/standings?season=${ano}`, { aceitar404: true }),
     resumo: (liga, idEvento) => pedir(`${BASE}/${liga}/summary?event=${idEvento}`, { aceitar404: true }),
   };
 }
