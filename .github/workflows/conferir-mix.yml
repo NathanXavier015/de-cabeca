@@ -1,8 +1,8 @@
-name: Conferir a fila do Mix de escudos
+name: Avisos do Mix de escudos
 
 on:
   schedule:
-    - cron: '23 9 * * 5'
+    - cron: '23 9 * * *'
   workflow_dispatch:
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Conferir a fila
+      - name: Conferir a fila e as ligas
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node robo/conferir-fila-do-mix.js
+        run: node robo/avisos-do-mix.js

@@ -141,8 +141,14 @@ Os mixes são feitos com antecedência, em lotes que o dono aprova, e ficam em f
 
 Cada mix é uma receita em `ferramentas/mix/receitas/NNN.json`: o escudo que serve de base e as peças tiradas dos outros, com o lugar de cada uma. As opções da receita estão no começo de `ferramentas/mix/receita.mjs`. Os escudos originais ficam em `img/mix/escudos/`.
 
-## Quando o aviso chegar
-Toda sexta-feira o workflow "Conferir a fila do Mix de escudos" (`.github/workflows/conferir-mix.yml`) olha até que dia há mixes prontos. Com menos de 15 dias, abre uma issue, e o GitHub manda um e-mail. Enquanto ela estiver aberta, não vem outra. Para encher a fila:
+## Avisos
+Todo dia o workflow "Avisos do Mix de escudos" (`.github/workflows/conferir-mix.yml`) roda `node robo/avisos-do-mix.js` e, quando precisa, abre uma issue no nome do dono, que recebe um e-mail do GitHub:
+- **Fila:** restam menos de 15 dias prontos. Se ela acabar de vez, vem outro aviso.
+- **Ligas:** em janeiro e em agosto, a partir do dia 10. O que fazer está em "A tela de criar".
+
+Cada aviso vem uma vez só, mesmo depois de fechado.
+
+## Quando o aviso da fila chegar
 1. Peça ao Claude um lote novo. Escudo que falta entra com uma linha em `ferramentas/mix/escudos.csv` e `node ferramentas/mix/escudos.mjs`.
 2. Veja a folha: `node ferramentas/mix/folha.mjs 013 014 015 --saida folha.png`. Com `--conferir`, ela acende cada time no mix e no escudo de onde a peça veio.
 3. Os aprovados entram no fim de `dados/mix/calendario.csv` (`data;receita`), um por dia, sem pular nenhum.
@@ -169,7 +175,7 @@ npm test
 - **Nunca apague nem troque uma imagem ou um mapa que já foi publicado.** O link de um mix guarda os números das áreas: se o mapa muda, os mixes já mandados mostram outra coisa. Escudo novo de um clube entra como `Q123-2.png`, com mapa próprio; a tela passa a oferecer o novo, e os links antigos continuam abrindo o antigo.
 - Imagem nova: olhe antes de publicar. A que vier com fundo pintado, cortada ou borrada entra em `ferramentas/mix/fora-da-criacao.csv` (`arquivo;motivo`). Rode o comando de novo para ela sair da lista.
 - **Filtros da tela** (`dados/mix/filtros.json`): saem de `ferramentas/mix/filtros.csv` (`time;nome;pais;liga;elementos`), com uma linha por clube. As palavras que valem em `elementos` e os nomes que aparecem na tela estão em `ferramentas/mix/filtros.mjs`. Depois de mexer no csv, rode `node ferramentas/mix/filtros.mjs`.
-  - Quando as temporadas virarem (agosto na Europa, dezembro no Brasil), rode `node ferramentas/mix/ligas.mjs`: ele atualiza as ligas pela Wikipédia e lista quem mudou. Leva alguns minutos, porque ela limita os pedidos e o comando espera. Depois, rode `node ferramentas/mix/filtros.mjs`.
+  - Em janeiro e em agosto, quando o aviso das ligas chegar, rode `node ferramentas/mix/ligas.mjs`: ele atualiza as ligas pela Wikipédia e lista quem mudou. Leva alguns minutos, porque ela limita os pedidos e o comando espera. Depois, rode `node ferramentas/mix/filtros.mjs`.
   - Clube novo na tela: `preparar-criar.mjs` para no fim, dizendo que falta a linha dele. Rode `ligas.mjs`, marque os elementos olhando o escudo e rode `filtros.mjs`.
 - Para trocar a origem de um escudo que ainda não foi publicado, ponha a linha dele em `ferramentas/mix/escudos.csv` e apague a imagem e o mapa.
 - Os 432 escudos de 26/12/2026 foram reduzidos a 256 cores para pesar menos (de 34 para 7 MB). O robô não faz isso sozinho. Se um lote novo pesar demais, reduza as imagens antes de fazer os mapas.

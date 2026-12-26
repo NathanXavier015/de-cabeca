@@ -106,7 +106,7 @@ A barra tem sempre 10 quadrados, na proporção do que a pessoa achou, e só fic
 - Vira à meia-noite de Brasília. `#dia=AAAA-MM-DD` abre um dia. Dia que já chegou não muda, salvo erro no gabarito.
 - **Estreia (C):** os 12 mixes do dono e um primeiro lote de 30, misturados. Começa com 7 dias anteriores abertos, então sobram cerca de 5 semanas à frente.
 - **Aprovação:** Claude manda o lote em uma imagem numerada, com os gabaritos. O dono responde quais saem ou o que mudar. Só o aprovado ganha data.
-- **Aviso:** toda semana um robô confere a fila. Com menos de 15 dias, abre um aviso no GitHub, que chega por e-mail ao dono.
+- **Avisos** (decisão do dono): todo dia um robô confere a fila. Com menos de 15 dias, abre um aviso no GitHub, que chega por e-mail ao dono. Em janeiro e em agosto, outro aviso lembra de atualizar as ligas dos filtros.
 - **Fila vazia:** a página diz que hoje não há mix novo e oferece um anterior que a pessoa não jogou.
 
 ## Criar

@@ -1,4 +1,4 @@
-// Oficina do Mix de escudos: atualiza o país e a liga de cada clube em ferramentas/mix/filtros.csv. Rode depois que as temporadas virarem.
+// Oficina do Mix de escudos: atualiza o país e a liga de cada clube em ferramentas/mix/filtros.csv. Rode em janeiro e em agosto (robo/avisos-do-mix.js lembra).
 // A liga vem da ficha do clube na Wikipédia em inglês; o país, do Wikidata. Clube novo entra com os elementos em branco, para marcar olhando o escudo.
 // Uso: node ferramentas/mix/ligas.mjs
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
