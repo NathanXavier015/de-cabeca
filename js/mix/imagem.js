@@ -2,6 +2,7 @@
 // Sem os times nem o total: quem recebe ainda vai jogar.
 import { canhoto, carregarFontes, COR, escrever, FORMATOS, fundo, marca, retangulo, rodape } from '../comum/desenho.js';
 import { CASAS } from './compartilhar.js';
+import { medidas } from './ui-mix.js';
 
 // Medidas de cada formato, de cima para baixo.
 const LAYOUTS = {
@@ -15,7 +16,7 @@ function cartao(ctx, imagem, w, { cartao: y, lado }) {
   ctx.fillStyle = COR.disco;
   retangulo(ctx, x, y, lado, lado, 36);
   ctx.fill();
-  const [l, a] = [imagem.naturalWidth, imagem.naturalHeight];
+  const [l, a] = medidas(imagem);
   const escala = (lado * 0.88) / Math.max(l, a);
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(imagem, x + (lado - l * escala) / 2, y + (lado - a * escala) / 2, l * escala, a * escala);
@@ -36,7 +37,7 @@ function barraDeCasas(ctx, cheias, w, m, y) {
  * Desenha a imagem em `canvas` (redimensiona para o formato).
  * @param {HTMLCanvasElement} canvas
  * @param {'story'|'post'} formato
- * @param {{ selo: string, canhoto: [string, string][], partes: [string, string, string], cheias: number, imagem: HTMLImageElement, convite: string }} dados
+ * @param {{ selo: string, canhoto: [string, string][], partes: [string, string, string], cheias: number, imagem: HTMLImageElement|HTMLCanvasElement, convite: string }} dados
  */
 export async function desenhar(canvas, formato, { selo, canhoto: itens, partes: [comeco, destaque, dica], cheias, imagem, convite }) {
   const { w, h } = FORMATOS[formato];

@@ -7,6 +7,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { clubeDeTeste, indiceDeTeste } from '../apoio/clube.js';
 import { arquivosDeTeste, COM_ESCUDO } from '../apoio/companheiros.js';
+import { arquivosDeCriar, pngDoEscudo } from '../apoio/escudos.js';
 import { arquivosDoMix } from '../apoio/mix.js';
 
 const RAIZ = fileURLToPath(new URL('../../', import.meta.url));
@@ -20,7 +21,7 @@ const DADOS_DE_TESTE = {
   '/dados/ultima-execucao.json': () => JSON.stringify({ quando: '2026-12-16', alterados: [] }),
   '/dados/clubes/CAM.json': () => JSON.stringify(clubeDeTeste()),
   ...Object.fromEntries(Object.entries(arquivosDeTeste()).map(([nome, v]) => [`/dados/companheiros/${nome}`, () => JSON.stringify(v)])),
-  ...Object.fromEntries(Object.entries(arquivosDoMix()).map(([nome, v]) => [`/dados/mix/${nome}`, () => JSON.stringify(v)])),
+  ...Object.fromEntries(Object.entries({ ...arquivosDoMix(), ...arquivosDeCriar() }).map(([nome, v]) => [`/dados/mix/${nome}`, () => JSON.stringify(v)])),
 };
 
 // Servidor estático da raiz do projeto, com /dados/ vindo dos dados de teste.
@@ -31,6 +32,12 @@ function servir(porta) {
       const gerar = DADOS_DE_TESTE[caminho];
       res.writeHead(gerar ? 200 : 404, { 'Content-Type': gerar ? TIPOS['.json'] : 'text/plain; charset=utf-8' });
       res.end(gerar ? gerar() : 'não encontrado');
+      return;
+    }
+    const png = pngDoEscudo(/^\/img\/mix\/escudos\/(Q\d+)\.png$/.exec(caminho)?.[1]);
+    if (png) {
+      res.writeHead(200, { 'Content-Type': TIPOS['.png'] });
+      res.end(png);
       return;
     }
     // Os times e os mixes de teste não existem de verdade.

@@ -15,6 +15,21 @@ export function abrirImagem(src) {
   });
 }
 
+/** Largura e altura de uma imagem ou de um canvas (o mix criado é um canvas). */
+export const medidas = (imagem) => [imagem.naturalWidth ?? imagem.width, imagem.naturalHeight ?? imagem.height];
+
+/** Uma cópia para pôr na página. O clone de um canvas nasce vazio: precisa ser desenhado de novo. */
+function copiar(imagem, texto) {
+  const copia = imagem.cloneNode();
+  if (imagem instanceof HTMLCanvasElement) {
+    copia.getContext('2d').drawImage(imagem, 0, 0);
+    copia.setAttribute('role', 'img');
+    copia.setAttribute('aria-label', texto);
+    return copia;
+  }
+  return Object.assign(copia, { alt: texto, draggable: false });
+}
+
 /** Desenha em `tela` só os pontos da imagem que são dos times pedidos. */
 function recortar(tela, { imagem, valores, l, a }, ks) {
   const mascara = Object.assign(document.createElement('canvas'), { width: l, height: a });
@@ -22,8 +37,7 @@ function recortar(tela, { imagem, valores, l, a }, ks) {
   const pontos = pincel.createImageData(l, a);
   for (let p = 0; p < valores.length; p++) if (ks.includes(valores[p])) pontos.data[p * 4 + 3] = 255;
   pincel.putImageData(pontos, 0, 0);
-  tela.width = imagem.naturalWidth;
-  tela.height = imagem.naturalHeight;
+  [tela.width, tela.height] = medidas(imagem);
   const ctx = tela.getContext('2d');
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(mascara, 0, 0, tela.width, tela.height);
@@ -34,17 +48,19 @@ function recortar(tela, { imagem, valores, l, a }, ks) {
 /**
  * Uma imagem que sabe acender partes: serve para o mix e para o escudo original.
  * @param {HTMLElement} raiz  substitui o conteúdo
- * @param {{ imagem: HTMLImageElement, valores: Uint8Array, l: number, a: number, texto: string }} o  imagem: já baixada (abrirImagem)
+ * @param {{ imagem: HTMLImageElement|HTMLCanvasElement, valores: Uint8Array, l: number, a: number, texto: string }} o  imagem: já baixada (abrirImagem)
  * @returns {{ acender: (ks: number[]|null) => void }}  null mostra tudo
  */
 export function montarQuadro(raiz, { imagem, valores, l, a, texto }) {
-  const foto = imagem.cloneNode();
-  Object.assign(foto, { alt: texto, draggable: false });
+  const foto = copiar(imagem, texto);
+  foto.classList.add('foto-do-quadro');
   const tela = document.createElement('canvas');
+  tela.className = 'aceso';
   tela.hidden = true;
   tela.setAttribute('aria-hidden', 'true');
   raiz.classList.add('quadro');
-  raiz.style.setProperty('--razao', imagem.naturalWidth / imagem.naturalHeight);
+  const [largura, altura] = medidas(imagem);
+  raiz.style.setProperty('--razao', largura / altura);
   raiz.replaceChildren(foto, tela);
   return {
     acender(ks) {
@@ -66,9 +82,10 @@ export function ampliar(imagem, texto, { fx = 0.5, fy = 0.5 } = {}) {
   }
   janela.setAttribute('aria-label', texto);
   janela.innerHTML = `<form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
-    <div class="rolagem" tabindex="0"><img src="${escapar(imagem.src)}" alt="${escapar(texto)}"></div>`;
-  janela.showModal();
+    <div class="rolagem" tabindex="0"></div>`;
   const rolagem = janela.querySelector('.rolagem');
+  rolagem.append(copiar(imagem, texto));
+  janela.showModal();
   rolagem.scrollTo(rolagem.scrollWidth * fx - rolagem.clientWidth / 2, rolagem.scrollHeight * fy - rolagem.clientHeight / 2);
 }
 
@@ -82,7 +99,7 @@ function lugar(x, y) {
 /**
  * O mix da partida e do fim.
  * @param {HTMLElement} raiz
- * @param {{ imagem: HTMLImageElement, valores: Uint8Array, l: number, a: number, texto: string, acao: string,
+ * @param {{ imagem: HTMLImageElement|HTMLCanvasElement, valores: Uint8Array, l: number, a: number, texto: string, acao: string,
  *   aoTocar: (toque: { k: number|null, fx: number, fy: number }) => void }} o
  *   acao: o que o toque faz, para o leitor de tela; k null = fora das peças ou pelo teclado
  */
@@ -92,7 +109,7 @@ export function montarMix(raiz, { imagem, valores, l, a, texto, acao, aoTocar })
   const [lugarDoQuadro, anel, leitor] = botao.children;
   const quadro = montarQuadro(lugarDoQuadro, { imagem, valores, l, a, texto });
   lugarDoQuadro.append(anel);
-  const foto = lugarDoQuadro.querySelector('img');
+  const foto = lugarDoQuadro.firstElementChild;
   let fixo = null; // o destaque que fica
   let espera = null;
   let escolha = null; // { aoMarcar, aoConfirmar, marcado, paradas, vez }
