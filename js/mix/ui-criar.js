@@ -15,6 +15,7 @@ import { criarRecorte } from './ui-recorte.js';
 const A_MOSTRA = 12; // clubes conhecidos oferecidos sem digitar
 const MAXIMO_DE_VOLTAS = 100; // de "Desfazer"
 const MESMO_LANCE_MS = 1000; // setas em seguida desfazem de uma vez
+const ESPERA_DA_CONTA_MS = 120; // depois da última mudança, para o desenho aparecer antes da conta
 const [SOLTA_MENOR, SOLTA_MAIOR] = [0.12, 0.4]; // tamanho com que a peça entra solta, como parte do lado da base
 const MINIATURA = 88;
 const maiorLado = ([x0, y0, x1, y1]) => Math.max(x1 - x0, y1 - y0);
@@ -58,6 +59,7 @@ export function montarCriacao(raiz, { acervo, busca, oferecidos, nome, mini, ini
   let voltas = []; // as receitas de antes
   let antes = null; // a receita de antes do gesto em curso
   let lance = { nome: '', quando: 0 };
+  let conta = null; // a conferência marcada
 
   // Primeiro os times que já estão no mix, para pegar mais uma parte deles.
   const aMostra = () => [...new Set([...(receita ? [receita.base, ...receita.pecas.map((p) => p.escudo)] : []), ...oferecidos])].slice(0, A_MOSTRA);
@@ -65,7 +67,7 @@ export function montarCriacao(raiz, { acervo, busca, oferecidos, nome, mini, ini
   const recorte = criarRecorte(raiz, { acervo, nome, clubes });
   const mesa = montarMesa($('#mesa'), {
     acervo, aoEscolher: escolher, aoSoltar: soltar,
-    aoComecar: () => { antes = receita; },
+    aoComecar: () => { encerrarGesto(); antes = receita; },
     aoMexer: (mudancas) => mexer(mudancas),
   });
 
@@ -74,6 +76,7 @@ export function montarCriacao(raiz, { acervo, busca, oferecidos, nome, mini, ini
   const guardarVolta = (r) => { voltas = [...voltas, r].slice(-MAXIMO_DE_VOLTAS); };
   /** @param {string} [mesmoLance]  mudanças seguidas com o mesmo nome desfazem juntas */
   function mudar(nova, qual, mesmoLance = '') {
+    encerrarGesto();
     const agora = Date.now();
     if (!mesmoLance || lance.nome !== mesmoLance || agora - lance.quando > MESMO_LANCE_MS) guardarVolta(receita);
     lance = { nome: mesmoLance, quando: agora };
@@ -81,13 +84,18 @@ export function montarCriacao(raiz, { acervo, busca, oferecidos, nome, mini, ini
     assentar();
   }
   function mexer(mudancas) {
+    if (escolhida === null) return; // desfez no meio do arrasto
     receita = com(escolhida, ajustar(receita.pecas[escolhida], mudancas));
     mesa.mostrar(receita, escolhida, { parada: false });
     mostrarControles();
   }
-  function soltar() {
-    if (antes && antes !== receita) guardarVolta(antes);
+  /** Guarda a volta do gesto em curso, se ele mudou alguma coisa. */
+  function encerrarGesto() {
+    if (antes && JSON.stringify(antes) !== JSON.stringify(receita)) guardarVolta(antes);
     antes = null;
+  }
+  function soltar() {
+    encerrarGesto();
     lance = { nome: '', quando: 0 };
     assentar();
   }
@@ -140,9 +148,9 @@ export function montarCriacao(raiz, { acervo, busca, oferecidos, nome, mini, ini
     muitos: () => `São times demais: o máximo é ${MAXIMO_DE_TIMES}, contando a base.`,
     pecas: () => `São peças demais: o máximo é ${MAXIMO_DE_PECAS}.`,
     base: () => 'Quase nada da base aparece. Devolva uma parte dela ou tire uma peça da frente.',
-    escondida: ({ peca }) => `Há uma peça escondida atrás das outras: ${nome(receita.pecas[peca].escudo)}. Ponha na frente, mude de lugar ou exclua.`,
+    escondida: ({ peca }) => `Quase não dá para ver uma peça: ${nome(receita.pecas[peca].escudo)}. Aumente, ponha na frente, mude de lugar ou exclua.`,
   };
-  /** Depois de cada mudança: guarda, redesenha e confere se já dá para mandar. */
+  /** Depois de cada mudança: guarda e redesenha. A conta de quem aparece demora no celular e vem depois; até lá, o link de antes não vale. */
   function assentar() {
     aoMudar(receita);
     mesa.mostrar(receita, escolhida);
@@ -150,14 +158,22 @@ export function montarCriacao(raiz, { acervo, busca, oferecidos, nome, mini, ini
     mostrarLista();
     $('#como-mexer').hidden = !receita.pecas.length;
     $('#desfazer').disabled = !voltas.length;
+    $('#caixa-mandar').inert = true;
+    clearTimeout(conta);
+    conta = setTimeout(conferir, ESPERA_DA_CONTA_MS);
+  }
+  /** Já dá para mandar? */
+  function conferir() {
     const impedem = problemas(receita, comporGrade(receita, acervo.areasDe));
     $('#faltam').textContent = impedem.map((p) => RECADOS[p.tipo](p)).join(' ');
     const codigo = impedem.length ? null : escreverCodigo(receita, acervo.areasDe);
     mandar(codigo && { codigo, convite: textoDoConvite(codigo) });
+    $('#caixa-mandar').inert = false;
   }
 
   // ---- Base ----
   function pedirBase() {
+    clearTimeout(conta);
     [receita, escolhida, voltas] = [null, null, []];
     $('#passo-mix').hidden = true;
     $('#passo-base').hidden = false;
@@ -249,7 +265,7 @@ export function montarCriacao(raiz, { acervo, busca, oferecidos, nome, mini, ini
   $('#com-peca').addEventListener('click', (e) => { avisar(''); ACOES[e.target.closest('[data-acao]')?.dataset.acao]?.(); });
   for (const id of ['tamanho', 'giro']) {
     $(`#${id}`).addEventListener('input', (e) => { antes ??= receita; mexer({ [id]: Number(e.target.value) }); });
-    $(`#${id}`).addEventListener('change', soltar);
+    for (const fim of ['change', 'pointerup', 'blur']) $(`#${id}`).addEventListener(fim, () => { if (antes) soltar(); });
   }
   $('#pecas').addEventListener('click', (e) => {
     const { peca, devolver } = e.target.closest('button')?.dataset ?? {};
@@ -271,7 +287,8 @@ export function montarCriacao(raiz, { acervo, busca, oferecidos, nome, mini, ini
 
   // ---- Desfazer e recomeçar ----
   function desfazer() {
-    if (!voltas.length || antes) return;
+    encerrarGesto();
+    if (!voltas.length) return;
     [receita, escolhida, voltas] = [voltas.at(-1), null, voltas.slice(0, -1)];
     lance = { nome: '', quando: 0 };
     assentar();

@@ -1,13 +1,19 @@
 // O mix que um amigo montou: o código do link vira a mesma coisa que o arquivo de um dia. Só no navegador.
 import { caixa, mascara, todas } from './areas.js';
 import { abrirReceita, lerCodigo } from './codigo.js';
-import { comporGrade, idDe, problemas, timesDa } from './criacao.js';
+import { abreParaJogar, comporGrade, idDe, timesDa } from './criacao.js';
 import { carregarAreas } from './dados.js';
 import { codificar } from './grade.js';
 import { pintarMix } from './pintura.js';
 import { abrirImagem } from './ui-mix.js';
 
 export const enderecoDoEscudo = (escudo) => `../img/mix/escudos/${escudo}.png`;
+
+/** Deixa o navegador desenhar o que já está na página. Em aba escondida ele não desenha: segue sem esperar. */
+const umQuadro = () => new Promise((ok) => {
+  requestAnimationFrame(() => setTimeout(ok));
+  setTimeout(ok, 200);
+});
 
 /** Imagens e mapas de áreas dos escudos pedidos. @returns {Promise<{ imagens: Map<string, HTMLImageElement>, areas: Map<string, Object> }>} */
 export async function abrirEscudos(escudos) {
@@ -39,11 +45,12 @@ export async function abrirCriado(texto, nome) {
   if (!fechada) return { falha: 'codigo' };
   if (!fechada.escudos.every((e) => nome(idDe(e)))) return { falha: 'fora' };
   const { imagens, areas } = await abrirEscudos(fechada.escudos);
+  await umQuadro(); // daqui em diante a conta é longa e não deixa nada aparecer
   const areasDe = (escudo) => areas.get(escudo);
   const receita = abrirReceita(fechada, areasDe);
   if (!receita || !receita.pecas.every((p) => caixa(areasDe(p.escudo), p.areas))) return { falha: 'codigo' };
   const grade = comporGrade(receita, areasDe);
-  if (problemas(receita, grade).length) return { falha: 'codigo' };
+  if (!abreParaJogar(receita, grade)) return { falha: 'codigo' };
   return {
     mix: {
       tipo: 'clubes', valores: grade.valores, l: grade.lado, a: grade.lado,

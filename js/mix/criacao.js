@@ -9,7 +9,7 @@ export const MINIMO_DE_TIMES = 3;
 export const MAXIMO_DE_TIMES = 16;
 export const MAXIMO_DE_PECAS = 24;
 export const LIMITES = { posicao: [-150, 650], tamanho: [16, 700], passoDoGiro: 2 };
-const MINIMO_A_VISTA = 40; // pontos
+const [MINIMO_A_VISTA, PARTE_A_VISTA] = [100, 0.15]; // para mandar: pontos à vista, e que parte da peça eles são
 const MARGEM = 12; // pontos vazios em volta do mix
 
 const entre = (v, [menor, maior]) => Math.min(maior, Math.max(menor, Math.round(v)));
@@ -46,8 +46,8 @@ export function transformar({ x, y, tamanho, giro, espelho }, [x0, y0, x1, y1]) 
 /**
  * De quem é cada ponto do mix, no formato da grade do dia: 0 = vazio, k = timesDa(receita)[k - 1].
  * @param {(escudo: string) => import('./areas.js').Areas} areasDe
- * @returns {{ x0: number, y0: number, lado: number, valores: Uint8Array, visiveis: number[], daBase: number }}
- *   (x0, y0): o canto do quadrado, em pontos da base; visiveis: quantos pontos de cada peça ficam à vista
+ * @returns {{ x0: number, y0: number, lado: number, valores: Uint8Array, visiveis: number[], inteiras: number[], daBase: number }}
+ *   (x0, y0): o canto do quadrado, em pontos da base; visiveis: quantos pontos de cada peça ficam à vista; inteiras: quantos ela tem ao todo
  */
 export function comporGrade(receita, areasDe) {
   const base = areasDe(receita.base);
@@ -64,15 +64,19 @@ export function comporGrade(receita, areasDe) {
   const A = Math.ceil(Math.max(base.a, ...cantos.map((c) => c[1]))) - ty;
   const dono = new Uint8Array(L * A); // 1 = a base, 2 em diante = as peças
   tapar(base, receita.apagadas).forEach((v, p) => { if (v) dono[(Math.floor(p / base.l) - ty) * L + (p % base.l) - tx] = 1; });
-  pecas.forEach(({ areas, daPeca, volta, cantos: quatro }, i) => {
+  const inteiras = pecas.map(({ areas, daPeca, volta, cantos: quatro }, i) => {
+    let pontos = 0;
     const faixa = (e, fim, comeco) => [Math.max(0, Math.floor(Math.min(...quatro.map((c) => c[e])) - comeco)), Math.min(fim, Math.ceil(Math.max(...quatro.map((c) => c[e])) - comeco))];
     const [[xa, xb], [ya, yb]] = [faixa(0, L, tx), faixa(1, A, ty)];
     for (let y = ya; y < yb; y++) {
       for (let x = xa; x < xb; x++) {
         const [ox, oy] = volta(x + tx + 0.5, y + ty + 0.5).map(Math.floor);
-        if (ox >= 0 && oy >= 0 && ox < areas.l && oy < areas.a && daPeca[oy * areas.l + ox]) dono[y * L + x] = i + 2;
+        if (ox < 0 || oy < 0 || ox >= areas.l || oy >= areas.a || !daPeca[oy * areas.l + ox]) continue;
+        dono[y * L + x] = i + 2;
+        pontos++;
       }
     }
+    return pontos;
   });
 
   const contagem = new Array(pecas.length + 2).fill(0);
@@ -91,19 +95,26 @@ export function comporGrade(receita, areasDe) {
   for (let y = Math.max(0, -cy); y < lado && y + cy < A; y++) {
     for (let x = Math.max(0, -cx); x < lado && x + cx < L; x++) valores[y * lado + x] = valorDe[dono[(y + cy) * L + x + cx]];
   }
-  return { x0: cx + tx, y0: cy + ty, lado, valores, visiveis: contagem.slice(2), daBase: contagem[1] };
+  return { x0: cx + tx, y0: cy + ty, lado, valores, visiveis: contagem.slice(2), inteiras, daBase: contagem[1] };
 }
 
 /** O que impede a receita de virar link. @returns {{ tipo: 'poucos'|'muitos'|'pecas'|'base'|'escondida', peca?: number }[]} */
-export function problemas(receita, { visiveis, daBase }) {
+export function problemas(receita, { visiveis, inteiras, daBase }) {
   const times = timesDa(receita).length;
   return [
     ...(times < MINIMO_DE_TIMES ? [{ tipo: 'poucos' }] : []),
     ...(times > MAXIMO_DE_TIMES ? [{ tipo: 'muitos' }] : []),
     ...(receita.pecas.length > MAXIMO_DE_PECAS ? [{ tipo: 'pecas' }] : []),
     ...(daBase < MINIMO_A_VISTA ? [{ tipo: 'base' }] : []),
-    ...visiveis.flatMap((n, peca) => (n < MINIMO_A_VISTA ? [{ tipo: 'escondida', peca }] : [])),
+    ...visiveis.flatMap((n, peca) => (n < Math.max(MINIMO_A_VISTA, inteiras[peca] * PARTE_A_VISTA) ? [{ tipo: 'escondida', peca }] : [])),
   ];
+}
+
+/** Um link já mandado abre? As regras de problemas() podem ficar mais duras; esta não, senão os links que estão por aí param de abrir. */
+export function abreParaJogar(receita, { valores }) {
+  const times = timesDa(receita);
+  const aVista = new Set(valores);
+  return times.length >= MINIMO_DE_TIMES && times.length <= MAXIMO_DE_TIMES && receita.pecas.length <= MAXIMO_DE_PECAS && times.every((_, i) => aVista.has(i + 1));
 }
 
 /** O par simétrico de uma peça, do outro lado da linha vertical `eixo`. */

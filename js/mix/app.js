@@ -21,6 +21,7 @@ const historicoDosCriados = criarHistoricoDoMix(undefined, CHAVE_DOS_CRIADOS);
 const abrirMontagem = () => Promise.all([import('./criado.js'), import('./codigo.js')]); // só quem abre um link precisa
 const dia = acompanharDia({ aviso: avisoNovo, botao: document.getElementById('ir-novo'), abrir });
 let vez = 0; // só a última tela pedida aparece
+const DEMORA_MS = 300; // até avisar que está abrindo
 
 let base = null;
 /** O que vale para todos os dias. Se falhar, a próxima tentativa pede de novo. */
@@ -109,6 +110,12 @@ function semMix({ primeiro, ultimo }) {
 
 async function abrir() {
   const minha = ++vez;
+  const avisar = () => {
+    erro.hidden = true;
+    tela.innerHTML = '<p class="intro" role="status">Abrindo o mix…</p>';
+  };
+  const demora = setTimeout(avisar, DEMORA_MS);
+  if (location.hash.startsWith('#desafio=')) avisar(); // este sempre demora: é montado no aparelho
   try {
     const { indice, buscas, pequenos } = await carregarBase();
     const { primeiro, ultimo } = indice;
@@ -135,6 +142,8 @@ async function abrir() {
     tela.replaceChildren();
     erro.innerHTML = 'Não foi possível carregar o mix. Confira a conexão. <button type="button" class="btn">Tentar de novo</button>';
     erro.hidden = false;
+  } finally {
+    clearTimeout(demora);
   }
 }
 

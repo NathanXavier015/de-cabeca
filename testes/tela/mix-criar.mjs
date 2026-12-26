@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { lerAreas } from '../../js/mix/areas.js';
 import { abrirReceita, escreverCodigo, lerCodigo } from '../../js/mix/codigo.js';
+import { comporGrade } from '../../js/mix/criacao.js';
 import { areaEm, arquivosDeCriar } from '../apoio/escudos.js';
 import { abrir, rodar } from './apoio.mjs';
 
@@ -224,10 +225,42 @@ async function escudoQueNaoCarrega(browser, url) {
   await contexto.close();
 }
 
+/** Abrir um link é demorado pela internet ou, no celular simples, pela conta: nos dois casos o aviso vem antes. */
+async function abrindoComAviso(browser, url) {
+  for (const demora of [0, 1200]) {
+    const { contexto, page, erros } = await abrir(browser, CELULAR);
+    await page.addInitScript(() => { // o que a tela mostrou em cada quadro desenhado
+      window.quadros = [];
+      const olhar = () => { window.quadros.push(document.querySelector('#tela')?.innerText ?? ''); requestAnimationFrame(olhar); };
+      requestAnimationFrame(olhar);
+    });
+    await page.route('**/dados/mix/areas/*.json', async (r) => { await new Promise((ok) => setTimeout(ok, demora)); await r.continue(); });
+    await page.goto(`${pasta(url)}#desafio=${CODIGO}`);
+    await page.locator('#titulo').waitFor();
+    assert.ok(await page.evaluate(() => window.quadros.includes('Abrindo o mix…')), `sem aviso, com demora de ${demora} ms`);
+    assert.equal(await page.locator('#tela', { hasText: 'Abrindo' }).count(), 0);
+    assert.deepEqual(erros, []);
+    await contexto.close();
+  }
+}
+
+/** Um mix que a tela de criar não deixaria mandar hoje, mas que alguém já mandou. */
+async function linkDeRegraAntiga(browser, url) {
+  const beirada = { base: 'Q101', apagadas: [], pecas: [{ ...LETRA, x: 60, y: 100, tamanho: 40 }, { escudo: 'Q103', areas: [areaEm('Q103', 100, 100)], x: 60, y: 102, tamanho: 42, giro: 0, espelho: false }] };
+  const { visiveis } = comporGrade(beirada, areasDe);
+  assert.ok(visiveis[0] > 0 && visiveis[0] < 40, `só uma beirada do Porto: ${visiveis}`);
+  const { contexto, page, erros } = await entrar(browser, url, { onde: `#desafio=${escreverCodigo(beirada, areasDe)}` });
+  assert.equal(await texto(page, 'h1'), 'QUAIS TIMES ESTÃO AQUI?');
+  assert.deepEqual(erros, []);
+  await contexto.close();
+}
+
 // ---- Criar ----
 const RASCUNHO = 'decabeca:mix:montagem';
 const criar = (browser, url, o = {}) => entrar(browser, url, { onde: 'criar.html', espera: '#jogador, #mesa canvas, #erro-dados:not([hidden])', ...o });
 const comRascunho = (receita) => (p) => p.addInitScript(([chave, valor]) => { if (!localStorage.getItem(chave)) localStorage.setItem(chave, valor); }, [RASCUNHO, JSON.stringify(receita)]);
+/** A conta de quem aparece no mix terminou? Só então o recado e o link valem. */
+const conferido = (page) => page.locator('#passo-mix:not([hidden]) #caixa-mandar:not([inert])').waitFor({ state: 'attached' });
 const rascunho = (page) => page.evaluate((chave) => JSON.parse(localStorage.getItem(chave)), RASCUNHO);
 /** O lugar na tela de um ponto do escudo aberto no recorte (200×200) ou da mesa (a base com 24 pontos de margem). */
 async function lugarDe(page, seletor, x, y, [x0, lado]) {
@@ -266,6 +299,7 @@ async function montarDoComeco(browser, url) {
     assert.equal(await page.locator('.clubes button').count(), 5, 'os mais conhecidos à mostra');
     await page.locator('.clubes button', { hasText: 'Manchester United' }).click();
     await page.locator('#mesa canvas').waitFor();
+    await conferido(page);
     assert.match(await texto(page, '#faltam'), /Faltam 2 times/);
     await semRolagemLateral(page);
 
@@ -282,6 +316,7 @@ async function montarDoComeco(browser, url) {
     perto(await corDaMesa(page, 100, 50), BRANCO);
     perto(await corDaMesa(page, 75, 50), vermelho(50), 12, 'o quadrado saiu:');
     assert.match(await texto(page, '#peca-nome'), /porto/i);
+    await conferido(page);
     assert.match(await texto(page, '#faltam'), /Falta 1 time/);
 
     // Solta: entra no meio, a pessoa leva para o lado e repete do outro.
@@ -296,6 +331,7 @@ async function montarDoComeco(browser, url) {
     assert.deepEqual([pecas.length, pecas[1].x + pecas[2].x, pecas[1].y - pecas[2].y, pecas[2].espelho], [3, 200, 0, true], 'simétrica');
 
     // O link abre a mesma receita.
+    await conferido(page);
     assert.equal(await page.locator('#mandar').isVisible(), true);
     const codigo = await texto(page, '#codigo');
     assert.deepEqual(abrirReceita(lerCodigo(codigo), areasDe), await rascunho(page));
@@ -424,15 +460,81 @@ const TRES = { base: 'Q101', apagadas: [], pecas: [PECA('Q102', 60, 100, 40, [10
 async function pecaEscondida(browser, url) {
   const { contexto, page, erros } = await criar(browser, url, { antes: comRascunho(TRES) });
   await page.locator('#mesa canvas').waitFor();
-  assert.match(await texto(page, '#faltam'), /peça escondida.*Porto/);
+  await conferido(page);
+  assert.match(await texto(page, '#faltam'), /não dá para ver uma peça: .*Porto/);
+  await conferido(page);
   assert.equal(await page.locator('#mandar').isVisible(), false);
   await page.locator('#pecas .escolher', { hasText: 'Real Madrid' }).click();
   await page.locator('[data-acao="tras"]').click();
+  await conferido(page);
   assert.deepEqual([await page.locator('#mandar').isVisible(), await texto(page, '#faltam')], [true, '']);
   await page.locator('[data-acao="frente"]').click();
+  await conferido(page);
   assert.equal(await page.locator('#mandar').isVisible(), false);
   await page.locator('[data-acao="excluir"]').click();
+  await conferido(page);
   assert.match(await texto(page, '#faltam'), /Falta 1 time/);
+  assert.deepEqual(erros, []);
+  await contexto.close();
+}
+
+/** O controle que volta para onde estava não avisa que terminou (o navegador só avisa se o valor mudou). */
+async function desfazerDepoisDoControle(browser, url) {
+  const { contexto, page, erros } = await criar(browser, url, { antes: comRascunho({ ...TRES, pecas: [TRES.pecas[0]] }) });
+  await page.locator('#mesa canvas').waitFor();
+  const inicio = await rascunho(page);
+  const experimentar = async (id) => {
+    await page.locator('#pecas .escolher', { hasText: 'Porto' }).click();
+    await page.locator(id).scrollIntoViewIfNeeded();
+    const valor = await page.locator(id).inputValue();
+    const c = await page.locator(id).boundingBox();
+    const [menor, maior] = await page.locator(id).evaluate((r) => [Number(r.min), Number(r.max)]);
+    const x = c.x + 8 + ((valor - menor) / (maior - menor)) * (c.width - 16);
+    await page.mouse.move(x, c.y + c.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(x + 60, c.y + c.height / 2, { steps: 3 });
+    assert.notEqual(await page.locator(id).inputValue(), valor);
+    await page.mouse.move(x, c.y + c.height / 2, { steps: 3 });
+    await page.mouse.up();
+    assert.equal(await page.locator(id).inputValue(), valor, 'voltou ao começo');
+  };
+  await experimentar('#giro');
+  assert.equal(await page.locator('#desfazer').isDisabled(), true, 'nada mudou: não há o que desfazer');
+  await page.locator('[data-acao="excluir"]').click();
+  await page.locator('#desfazer').click();
+  assert.deepEqual(await rascunho(page), inicio, 'a peça excluída volta');
+  await experimentar('#giro');
+  await page.locator('[data-acao="espelhar"]').click();
+  await page.keyboard.press('Control+z');
+  assert.deepEqual(await rascunho(page), inicio);
+  // Desfazer no meio de um arrasto: a peça volta, e o resto do arrasto não vale.
+  await page.mouse.move(...await naMesa(page, 60, 100));
+  await page.mouse.down();
+  await page.mouse.move(...await naMesa(page, 80, 110), { steps: 3 });
+  await page.keyboard.press('Control+z');
+  await page.mouse.move(...await naMesa(page, 120, 120), { steps: 3 });
+  await page.mouse.up();
+  assert.deepEqual(await rascunho(page), inicio);
+  assert.deepEqual(erros, []);
+  await contexto.close();
+}
+
+/** O desenho muda na hora; a conta de quem aparece vem depois, e até lá não dá para mandar o link de antes. */
+async function conferirDepois(browser, url) {
+  const { contexto, page, erros } = await criar(browser, url, { antes: comRascunho({ ...TRES, pecas: [TRES.pecas[0], { ...TRES.pecas[1], x: 150 }] }) });
+  await conferido(page);
+  const antes = await texto(page, '#codigo');
+  await page.locator('#pecas .escolher', { hasText: 'Porto' }).click();
+  const naHora = await page.evaluate((chave) => {
+    document.querySelector('[data-acao="espelhar"]').click();
+    document.querySelector('[data-acao="espelhar"]').click();
+    document.querySelector('[data-acao="tras"]').click();
+    document.querySelector('[data-acao="espelhar"]').click();
+    return { parado: document.querySelector('#caixa-mandar').inert, codigo: document.querySelector('#codigo').textContent, espelho: JSON.parse(localStorage.getItem(chave)).pecas[0].espelho };
+  }, RASCUNHO);
+  assert.deepEqual(naHora, { parado: true, codigo: antes, espelho: true }, 'o rascunho já mudou e o link de antes não dá para usar');
+  await conferido(page);
+  assert.deepEqual(abrirReceita(lerCodigo(await texto(page, '#codigo')), areasDe), await rascunho(page));
   assert.deepEqual(erros, []);
   await contexto.close();
 }
@@ -519,4 +621,5 @@ async function limitesEFalhas(browser, url) {
 }
 
 rodar('mix-criar', 8793, [recortar, apagar, montarMix, quadroDeCanvas, jogarCriado, imagemDoCriado, codigoDeAmigo, escudoQueNaoCarrega,
-  montarDoComeco, soTeclado, recorte, pecaEscondida, voltarERecarregar, peloToque, limitesEFalhas]);
+  abrindoComAviso, linkDeRegraAntiga,
+  montarDoComeco, soTeclado, recorte, pecaEscondida, desfazerDepoisDoControle, conferirDepois, voltarERecarregar, peloToque, limitesEFalhas]);

@@ -2,6 +2,10 @@
 #criar .recado:empty { min-height: 0; margin: 0; padding: 0; }
 .nota { max-width: 62ch; }
 
+/* Conferindo o mix: o link de antes não vale. Só apaga se demorar, para não piscar */
+#caixa-mandar { transition: opacity .15s; }
+#caixa-mandar[inert] { opacity: .45; transition-delay: .25s; }
+
 /* Clubes conhecidos, para escolher sem digitar */
 .clubes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; list-style: none; margin: 12px 0 0; padding: 0; }
 .clubes button { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 50px; padding: 6px 10px 6px 7px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-weight: 600; font-size: 14.5px; line-height: 1.15; text-align: left; cursor: pointer; }
