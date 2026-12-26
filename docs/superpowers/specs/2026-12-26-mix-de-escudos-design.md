@@ -74,7 +74,7 @@ Tirado de 12 exemplos do dono e da explicação dele. Os recursos abaixo compõe
 
 **A dica** (decisão do dono: uma só por partida, sempre com a mesma informação: quantos times faltam e as peças de um time específico em destaque). Como funciona (C):
 
-1. "Usar a dica" pede para **a pessoa tocar na peça que travou**. Ela decide onde gastar a única dica. Dá para voltar sem gastar.
+1. "Usar a dica" pede para **a pessoa tocar na peça que travou**. Ela decide onde gastar a única dica. O toque marca o ponto e um botão "Acender" confirma, para um dedo torto não gastar a dica. Dá para voltar sem gastar.
 2. **Tudo o que é do mesmo time acende**, e o resto do mix fica apagado. Quem achava que o navio e as letras eram de times diferentes descobre que são de um só. Tocar no fundo acende a base.
 3. **O contador aparece e fica até o fim:** "Faltam 4 times", com quatro casas vazias ao lado dos achados. Ele desce a cada acerto.
 4. "Ver o mix inteiro" e "Ver a dica" alternam o destaque, que continua disponível até o fim.
@@ -99,7 +99,7 @@ https://nathanxavier015.github.io/de-cabeca/mix/#dia=2027-01-20
 
 A barra tem sempre 10 quadrados, na proporção do que a pessoa achou, e só fica cheia para quem achou todos ("Completei o mix!"). A imagem do ingresso traz a barra e **o próprio mix**, para dar vontade de jogar.
 
-**Números da pessoa (C).** A sequência conta dias seguidos **jogados até o fim no próprio dia**, e não só os completos: achar os 14 de um mix difícil é raro. Ao lado: mixes completos, completos sem dica e média de acerto.
+**Números da pessoa (C).** A sequência conta dias seguidos **jogados até o fim no próprio dia**, com pelo menos um chute, e não só os completos: achar os 14 de um mix difícil é raro. Ao lado: mixes completos, completos sem dica e média de acerto.
 
 ## Dias e fila
 
@@ -125,7 +125,7 @@ Página própria, no celular ou no computador:
 
 ## Dados e imagens
 
-- **Escudos grandes** (`img/mix/escudos/`): 500 px, da mesma fonte dos atuais. Medidos 202, dão 34 KB cada em WebP sem perda, então 500 somam cerca de 17 MB. Cada visita baixa só os que usa.
+- **Escudos grandes** (`img/mix/escudos/`): 500 px, da mesma fonte dos atuais, no arquivo original: 51 KB cada em média, então 500 somam cerca de 25 MB. Cada visita baixa só os que usa.
 - **Mapa de áreas:** um arquivo por escudo, feito por robô, que diz a que área cada ponto pertence e o que está dentro de quê. O navegador não lê os pontos da imagem, porque alguns navegadores embaralham essa leitura de propósito.
 - **Link que não quebra:** o par escudo e mapa que já foi publicado nunca é trocado. Escudo novo do clube entra como outro item.
 - **Mix do dia:** uma imagem pronta, um mapa que diz de que time é cada ponto (é ele que acende as peças e entende o toque da dica) e o gabarito embaralhado, com número no nome do arquivo e nunca o time. Assim os 12 mixes do dono, que só existem como imagem, funcionam igual aos novos; testado com o do Manchester United.
