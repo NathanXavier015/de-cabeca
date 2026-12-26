@@ -1,6 +1,8 @@
 // Confere o site publicado. Uso: node ferramentas/conferir-ao-vivo.mjs https://nathanxavier015.github.io/de-cabeca/
-// Verifica: a página inicial, o desafio de hoje do Companheiros, a tela de criar e uma partida do Escalações, sem erros no navegador.
+// Verifica: a página inicial, o desafio de hoje do Companheiros, a tela de criar, o mix de hoje e uma partida do Escalações, sem erros no navegador.
 import assert from 'node:assert/strict';
+import { hojeEmBrasilia } from '../js/comum/dias.js';
+import { desembaralhar } from '../js/comum/embaralho.js';
 import { carregarPlaywright } from './playwright.mjs';
 
 const entrada = process.argv[2];
@@ -33,6 +35,31 @@ try {
   await page.locator('#jogador').press('Enter');
   await page.locator('.time', { hasText: 'Atlético-MG' }).click();
   await page.locator('.elenco li', { hasText: 'Victor' }).first().waitFor();
+
+  // O mix de hoje: um acerto, um erro, a dica e o fim, com o escudo original de cada time.
+  const mix = await (await fetch(`${raiz}dados/mix/dias/${hojeEmBrasilia()}.json`)).json();
+  const { times } = desembaralhar(mix.d);
+  await page.goto(raiz);
+  await page.locator('.jogo[href="mix/"]').click();
+  await page.locator('#mix img').waitFor();
+  await page.locator('#busca input').fill(times[0].nome);
+  await page.locator('#busca input').press('Enter');
+  await page.locator('#achados .achado', { hasText: times[0].nome }).waitFor();
+  await page.locator('#dica').click();
+  for (let i = 0; i < 30 && !/^falta/i.test(await page.locator('#titulo').innerText()); i++) {
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Enter');
+  }
+  assert.match(await page.locator('#titulo').innerText(), new RegExp(`^Faltam? ${times.length - 1} `, 'i'));
+  page.once('dialog', (d) => d.accept());
+  await page.locator('#desistir').click();
+  await page.locator('.gabarito').waitFor();
+  assert.equal(await page.locator('.gabarito li').count(), times.length);
+  for (let k = 0; k < times.length; k++) {
+    await page.locator('.gabarito button').nth(k).click();
+    await page.locator('#origem .original canvas:not([hidden])').waitFor();
+    await page.locator('#origem .dlg-fechar').click();
+  }
 
   await page.goto(`${raiz}#clube=CAM`);
   await page.waitForURL(/\/escalacoes\/#clube=CAM/);

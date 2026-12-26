@@ -101,6 +101,7 @@
 ["Q2768","Torino",[]],
 ["Q552880","Tianjin Quanjian",[]],
 ["Q130521","Guangzhou Evergrande",[]],
+["Q1274296","Santo André",[]],
 ["Q606210","Querétaro",[]],
 ["Q1046367","Shandong Taishan",["Shandong","Luneng","Shandong Luneng"]],
 ["Q32494","Schalke 04",["Schalke"]],
@@ -273,6 +274,7 @@
 ["Q2587703","Rio Branco-AC",[]],
 ["Q13361030","New York City",[]],
 ["Q19467","Crystal Palace",[]],
+["Q375697","Gama",[]],
 ["Q289482","Monza",[]],
 ["Q856119","Leganés",[]],
 ["Q1024338","Defensa y Justicia",[]],
@@ -423,6 +425,7 @@
 ["Q9653","Ipswich Town",[]],
 ["Q19458","Burnley",[]],
 ["Q557103","São Bernardo",[]],
+["Q98921","Ipatinga",[]],
 ["Q316789","Melbourne Victory",[]],
 ["Q1095113","San Jose Earthquakes",[]],
 ["Q812720","Al Ain",[]],
@@ -549,6 +552,7 @@
 ["Q9408","Barnet",[]],
 ["Q822021","Tours",[]],
 ["Q194393","Slavia Praga",[]],
+["Q2387441","Americano",[]],
 ["Q223566","Al-Ahly",[]],
 ["Q8416","Novara",[]],
 ["Q309400","Boulogne",[]],
@@ -1216,7 +1220,8 @@
 ["Q48935","Chesterfield",[]],
 ["Q2017405","Real Santa Cruz",[]],
 ["Q19651","Yeovil Town",[]],
-["Q659780","Grazer AK",[]]
+["Q659780","Grazer AK",[]],
+["Q2659531","Salgueiro",[]]
 ],"selecoes":[
 ["Q83459","Brasil",["Canarinho","Seleção Brasileira"]],
 ["Q79800","Argentina",["Albiceleste","Seleção Argentina"]],
