@@ -36,12 +36,12 @@ Encaixe, pelo que o dono corrigiu nos doze primeiros:
 | 34 | West Ham | conceito: só clubes de Londres | espada do Charlton no lugar de um martelo; galo do Tottenham em cima; leão do Millwall, canhão do Arsenal e rosas do Chelsea em volta |
 | 35 | Napoli | conceito: o imperador Napoleão | N do Nantes entre os louros do Leganés, com a coroa do Racing de Santander; abelhas do Brentford no anel; águia da Lazio em cima |
 | 36 | Benfica | troca | águia do Crystal Palace na águia; timão do Marítimo na roda; bola do Reading na bola; lema do Blackburn no lema |
-| 37 | Real Sociedad | troca | coroa do Deportivo na coroa; bola do Eibar na bola; bandeira do Hertha na bandeira; letras do Sevilla nas letras; remo do Náutico no mastro |
-| 38 | Hull | tema: felinos | em volta do tigre, o puma do Pumas, os leões do Sporting, do Lyon e do Millwall; coroa do Racing Santander no tigre |
-| 39 | Leeds | encaixe | rosa do Blackburn na rosa; carneiro do Derby e pássaro do Bristol City no gramado; F do Fulham no F; listras do Shandong nas listras |
-| 40 | Genoa | simetria | o grifo e o leão do Middlesbrough frente a frente; cruz do Milan na cruz; coroa do Betis no meio; espadas do Sheffield United embaixo |
-| 41 | Leganés | simetria | louros do Valladolid e do Olympiacos dos dois lados; coroa do Monaco na coroa; listras do Espanyol nas listras; pássaros do Liverpool na faixa |
-| 42 | Reading | troca | cada quarto troca o seu desenho: leão do Chelsea, coroa do Santo André, listras da Real Sociedad; bola do Basel no meio; flor-de-lis da Fiorentina |
+| 37 | Real Sociedad | tema: vizinhos bascos | bola do Eibar na bola; coroa do Osasuna na coroa; “DA” do Alavés no lugar do “SS”; triângulo do Athletic Bilbao na bandeira |
+| 38 | Hull | conceito | o canário do Norwich na boca do tigre; “Tigre” do Tigre em cima dele; leões do Sunderland dos dois lados; “1904” do Leverkusen no “1904” |
+| 39 | Leeds | palavra | rosa vermelha do Blackburn na rosa branca; “L U F C” com o L do Liverpool, o U da Universidad de Chile, o F da Fiorentina e o C do Utrecht |
+| 40 | Genoa | simetria | o grifo e o leão do Sporting frente a frente; coroa do Real Madrid no meio; quatro cabeças do Cagliari nos quatro cantos da cruz |
+| 41 | Leganés | troca e palavra | listras do Espanyol nas listras; coroa do Cádiz na coroa; C do Lens, D do Dínamo Zagreb e L do Lyon |
+| 42 | Reading | troca | leão do Zaragoza no leão; coroa do Santo André na coroa; bola do Basel na bola; listras do Flamengo em um dos quartos listrados |
 | 43 | Beşiktaş | troca | lua do Portsmouth na lua; estrela do Botafogo na estrela; “1903” do Grêmio no “1903”; águia de duas cabeças do Vitesse em cima (o apelido é Águias Negras) |
 | 44 | País de Gales | tema: a bicharada | dragão no meio; águia da Áustria, elefante da Costa do Marfim, leão da República Tcheca, galo da França e corvo do Japão em volta |
 | 45 | Brasil | troca | cruz da Finlândia na cruz; bola de Camarões, estrela de Marrocos e coroa da Hungria nos cantos; leão da Holanda no meio |
