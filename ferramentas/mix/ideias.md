@@ -29,12 +29,12 @@ Encaixe, pelo que o dono corrigiu nos doze primeiros:
 | 28 | Sport | encaixe | o leão segura o escudo da Udinese no lugar do dele, com a asa do grifo do Genoa, a coroa do Monaco e a bola do Reading sob a pata |
 | 29 | Atlético-MG | conceito: só clubes de Minas | estrela do Boa Esporte no lugar da estrela; C do Ipatinga no C; coroa do Cruzeiro e monograma do América Mineiro no lugar das listras do meio |
 | 30 | Coritiba | troca | C do América do México e F e C do Fulham no “CFC”; louros da Udinese no lugar de “Paraná”; bolas do Vitesse nos dois pontos |
-| 31 | Milan | troca | cruz do Genoa na cruz; listras do Bologna nas listras; diabo do América de Cali no meio (o apelido é o Diabo); M do Marseille no M; coroa do Real Madrid |
-| 32 | Ipswich | encaixe | touro do Torino no lugar do cavalo, com a bola do Reading sob a pata; ondas do Nottingham Forest nas ondas; torre do Coventry nas ameias; chifres do Oxford |
-| 33 | Köln | encaixe | o bode se apoia no disco do Kaiserslautern; torre do Seattle no lugar da catedral; trevo do Celtic na boca; coroa do Betis entre os chifres; bola do Eibar na pata |
-| 34 | West Ham | tema: ferramentas e armas | martelos do Shakhtar, machado do Portland, espadas do Sheffield United e canhão do Arsenal em volta dos martelos; torre do Newcastle no alto |
-| 35 | Napoli | conceito: o imperador | louros do Leganés em volta do N; águia do Lazio em cima; coroa do Deportivo; canhão do Arsenal embaixo; elefante do Coventry |
-| 36 | Benfica | conceito: “de muitos, um” | águia do Ludogorets no lugar da águia; timão do Marítimo na roda; escudo do Monaco no escudo; bola do Huesca na bola; louros do Valladolid |
+| 31 | Milan | troca | listras do Bologna nas listras; diabo do América de Cali no lugar da cruz (o apelido é o Diabo); A do América de Cali e M do Marseille no “ACM”; 1899 do Hoffenheim no 1899 |
+| 32 | Ipswich | troca e simetria | dois touros do Torino, frente a frente, no lugar do cavalo, com a bola do Eibar entre as patas; ondas do Nottingham Forest nas ondas; “Football Club” do Derby County na faixa |
+| 33 | Köln | encaixe | o bode se apoia no disco do Kaiserslautern, com os chifres do Stuttgart, a rosa do Blackburn na boca e a bola do Huesca na pata |
+| 34 | West Ham | conceito: só clubes de Londres | espada do Charlton no lugar de um martelo; galo do Tottenham em cima; leão do Millwall, canhão do Arsenal e rosas do Chelsea em volta |
+| 35 | Napoli | conceito: o imperador Napoleão | N do Nantes entre os louros do Leganés, com a coroa do Racing de Santander; abelhas do Brentford no anel; águia da Lazio em cima |
+| 36 | Benfica | troca | águia do Crystal Palace na águia; timão do Marítimo na roda; bola do Reading na bola; lema do Blackburn no lema |
 | 37 | Real Sociedad | troca | coroa do Deportivo na coroa; bola do Eibar na bola; bandeira do Hertha na bandeira; letras do Sevilla nas letras; remo do Náutico no mastro |
 | 38 | Hull | tema: felinos | em volta do tigre, o puma do Pumas, os leões do Sporting, do Lyon e do Millwall; coroa do Racing Santander no tigre |
 | 39 | Leeds | encaixe | rosa do Blackburn na rosa; carneiro do Derby e pássaro do Bristol City no gramado; F do Fulham no F; listras do Shandong nas listras |
