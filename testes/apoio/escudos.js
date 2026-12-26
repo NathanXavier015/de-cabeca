@@ -58,5 +58,9 @@ export const pngDoEscudo = (id) => prontos[id]?.png;
 export const areaEm = (id, x, y) => prontos[id].em(x, y);
 export const arquivosDeCriar = () => ({
   'criar.json': PARA_CRIAR,
+  'filtros.json': {
+    ligas: [['Portugal', [['Liga Portugal', ['Q102', 'Q113']]]], ['Outros países', [['Brasil', ['Q105']], ['Espanha', ['Q103']], ['Inglaterra', ['Q101']]]]],
+    elementos: [['Bichos', [['Pássaros', ['Q113']]]], ['Figuras', [['Bola', ['Q101']], ['Coroa', ['Q103']]]], ['Letras', [['Iniciais', ['Q102', 'Q105', 'Q113']]]]],
+  },
   ...Object.fromEntries(Object.entries(prontos).map(([id, { areas }]) => [`areas/${id}.json`, areas])),
 });

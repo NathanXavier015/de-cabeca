@@ -6,7 +6,8 @@ import { criarAcervo } from './acervo.js';
 import { caixa } from './areas.js';
 import { idDe, receitaValida } from './criacao.js';
 import { enderecoDoEscudo } from './criado.js';
-import { carregarEscudosPequenos, carregarParaCriar, carregarTimes } from './dados.js';
+import { carregarEscudosPequenos, carregarFiltros, carregarParaCriar, carregarTimes } from './dados.js';
+import { criarFiltros } from './filtros.js';
 import { montarCriacao } from './ui-criar.js';
 
 const CHAVE = 'decabeca:mix:montagem';
@@ -31,7 +32,7 @@ function guardarMontagem(receita) {
 async function abrir() {
   erro.hidden = true;
   try {
-    const [{ clubes }, escudos, pequenos] = await Promise.all([carregarTimes(), carregarParaCriar(), carregarEscudosPequenos()]);
+    const [{ clubes }, escudos, pequenos, filtros] = await Promise.all([carregarTimes(), carregarParaCriar(), carregarEscudosPequenos(), carregarFiltros()]);
     const doTime = new Map(clubes.map((c) => [c[0], c]));
     const temPequeno = new Set(pequenos);
     const nome = (escudo) => doTime.get(idDe(escudo))?.[1] ?? '';
@@ -45,6 +46,7 @@ async function abrir() {
     }
     montarCriacao(document.getElementById('criar'), {
       acervo, nome, inicial, oferecidos: escudos.slice(0, 40), aoMudar: guardarMontagem,
+      filtros: filtros && criarFiltros(filtros, escudos),
       busca: criarBusca(escudos.map((e) => [e, nome(e), null, doTime.get(idDe(e))[2], null])),
       mini: (escudo) => (temPequeno.has(escudo) ? `../img/times/${escudo}.png` : enderecoDoEscudo(escudo)),
     });

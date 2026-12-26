@@ -1,5 +1,5 @@
 // Oficina do Mix de escudos: prepara os escudos da tela de criar. Baixa os que faltam entre os clubes mais conhecidos,
-// separa as áreas de cada um (dados/mix/areas/) e grava a lista (dados/mix/criar.json).
+// separa as áreas de cada um (dados/mix/areas/) e grava a lista (dados/mix/criar.json) e os filtros dela (dados/mix/filtros.json).
 // Uso: node ferramentas/mix/preparar-criar.mjs [quantos]
 // Imagem e mapa que já existem nunca mudam: os links criados guardam os números das áreas. Escudo novo de um clube entra como Q18656-2.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -9,6 +9,7 @@ import { idDe } from '../../js/mix/criacao.js';
 import { codificar } from '../../js/mix/grade.js';
 import { separarAreas } from './areas.mjs';
 import { baixarEscudos } from './escudos.mjs';
+import { gravarFiltros } from './filtros.mjs';
 import { abrirImagens } from './imagens.mjs';
 import { lerLinhas } from './times.mjs';
 
@@ -50,6 +51,7 @@ async function preparar(raiz, quantos) {
   }
   const prontos = pedidos.filter((e) => existsSync(join(mapas, `${e}.json`)));
   writeFileSync(join(raiz, 'dados', 'mix', 'criar.json'), `${JSON.stringify(prontos)}\n`);
+  gravarFiltros(join(raiz, '/'));
   return prontos.length;
 }
 

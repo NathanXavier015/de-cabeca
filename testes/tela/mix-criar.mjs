@@ -595,6 +595,54 @@ async function peloToque(browser, url) {
   }
 }
 
+/** Quem não lembra dos escudos de cabeça procura pela liga ou pelo que há neles. */
+async function filtrar(browser, url) {
+  const mostrados = (page) => page.locator('.clubes button').allInnerTexts();
+  for (const viewport of [COMPUTADOR, CELULAR]) {
+    const { contexto, page, erros } = await criar(browser, url, { viewport });
+    const [liga, elemento] = [page.getByLabel('Liga'), page.getByLabel('No escudo')];
+    assert.equal((await mostrados(page)).length, 5);
+    assert.equal(await page.locator('.limpar-filtros').isVisible(), false);
+    await liga.selectOption({ label: 'Liga Portugal (2)' });
+    assert.deepEqual(await mostrados(page), ['Porto', 'Benfica']);
+    assert.equal(await texto(page, '.achados span'), '2 escudos');
+    assert.deepEqual(await elemento.locator('option').evaluateAll((l) => l.map((o) => [o.textContent, o.disabled])),
+      [['Qualquer coisa', false], ['Pássaros (1)', false], ['Bola (0)', true], ['Coroa (0)', true], ['Iniciais (2)', false]], 'só dá para escolher o que tem escudo');
+    await elemento.selectOption('Pássaros');
+    assert.deepEqual(await mostrados(page), ['Benfica']);
+    assert.equal(await texto(page, '.achados span'), '1 escudo');
+    assert.equal(await liga.locator('option', { hasText: 'Portugal' }).textContent(), 'Liga Portugal (1)');
+    await semRolagemLateral(page);
+    await page.locator('.clubes button').click();
+    await page.locator('#mesa canvas').waitFor();
+    assert.equal((await rascunho(page)).base, 'Q113');
+
+    // Nas peças, o filtro é outro, e fica de uma peça para a outra.
+    await page.locator('#por').click();
+    assert.deepEqual([await liga.inputValue(), await elemento.inputValue()], ['', '']);
+    await elemento.selectOption('Bola');
+    assert.deepEqual(await mostrados(page), ['Manchester United']);
+    const [corpo, janela] = await page.locator('.recorte').evaluate((d) => [d.scrollWidth, d.clientWidth]);
+    assert.ok(corpo <= janela, 'rolagem lateral na janela');
+    await page.locator('.clubes button').click();
+    await page.locator('#outro-escudo').click();
+    assert.equal(await elemento.inputValue(), 'Bola');
+    assert.deepEqual(await mostrados(page), ['Manchester United']);
+    await page.locator('.limpar-filtros').click();
+    assert.equal((await mostrados(page)).length, 5, 'de volta aos conhecidos');
+    assert.equal(await texto(page, '.achados span'), '');
+    assert.equal(await elemento.evaluate((e) => e === document.activeElement || e.closest('.filtros').contains(document.activeElement)), true, 'o foco não se perde');
+    assert.deepEqual(erros, []);
+    await contexto.close();
+  }
+
+  // Sem a lista dos filtros, a tela funciona como antes.
+  const sem = await criar(browser, url, { antes: (page) => page.route('**/filtros.json', (r) => r.abort()) });
+  assert.equal(await sem.page.locator('.filtros').count(), 0);
+  assert.equal((await mostrados(sem.page)).length, 5);
+  await sem.contexto.close();
+}
+
 async function limitesEFalhas(browser, url) {
   const cheia = { ...TRES, pecas: Array.from({ length: 24 }, (_, k) => PECA(['Q102', 'Q103'][k % 2], 20 + 7 * k, 60 + 40 * (k % 3), 20, [100, 100])) };
   const { contexto, page } = await criar(browser, url, { antes: comRascunho(cheia) });
@@ -622,4 +670,4 @@ async function limitesEFalhas(browser, url) {
 
 rodar('mix-criar', 8793, [recortar, apagar, montarMix, quadroDeCanvas, jogarCriado, imagemDoCriado, codigoDeAmigo, escudoQueNaoCarrega,
   abrindoComAviso, linkDeRegraAntiga,
-  montarDoComeco, soTeclado, recorte, pecaEscondida, desfazerDepoisDoControle, conferirDepois, voltarERecarregar, peloToque, limitesEFalhas]);
+  montarDoComeco, filtrar, soTeclado, recorte, pecaEscondida, desfazerDepoisDoControle, conferirDepois, voltarERecarregar, peloToque, limitesEFalhas]);

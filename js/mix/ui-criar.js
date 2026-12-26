@@ -23,10 +23,10 @@ const PASSOS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], Arrow
 
 /**
  * @param {HTMLElement} raiz
- * @param {{ acervo: Object, busca: Object, oferecidos: string[], nome: (escudo: string) => string, mini: (escudo: string) => string,
+ * @param {{ acervo: Object, busca: Object, filtros: Object|null, oferecidos: string[], nome: (escudo: string) => string, mini: (escudo: string) => string,
  *   inicial: Object|null, aoMudar: (receita: Object|null) => void }} o  inicial: uma receita com os escudos já abertos no acervo
  */
-export function montarCriacao(raiz, { acervo, busca, oferecidos, nome, mini, inicial, aoMudar }) {
+export function montarCriacao(raiz, { acervo, busca, filtros, oferecidos, nome, mini, inicial, aoMudar }) {
   raiz.innerHTML = `
     <section id="passo-base"><h2>1. A base</h2><p class="nota">Escolha o escudo que vai receber partes dos outros.</p><div id="escolha-base"></div></section>
     <section id="passo-mix" hidden>
@@ -63,7 +63,9 @@ export function montarCriacao(raiz, { acervo, busca, oferecidos, nome, mini, ini
 
   // Primeiro os times que já estão no mix, para pegar mais uma parte deles.
   const aMostra = () => [...new Set([...(receita ? [receita.base, ...receita.pecas.map((p) => p.escudo)] : []), ...oferecidos])].slice(0, A_MOSTRA);
-  const clubes = (onde, o) => montarClubes(onde, { busca, oferecidos: aMostra(), nome, mini, ...o });
+  // O filtro da base e o das peças são escolhas diferentes; cada um fica como a pessoa deixou.
+  const filtroDe = { base: { liga: '', elemento: '' }, pecas: { liga: '', elemento: '' } };
+  const clubes = (onde, o) => montarClubes(onde, { busca, filtros, filtro: filtroDe.pecas, oferecidos: aMostra(), nome, mini, ...o });
   const recorte = criarRecorte(raiz, { acervo, nome, clubes });
   const mesa = montarMesa($('#mesa'), {
     acervo, aoEscolher: escolher, aoSoltar: soltar,
@@ -179,6 +181,7 @@ export function montarCriacao(raiz, { acervo, busca, oferecidos, nome, mini, ini
     $('#passo-base').hidden = false;
     let vez = 0;
     clubes($('#escolha-base'), {
+      filtro: filtroDe.base,
       rotulo: 'Clube da base', botao: 'Usar',
       async aoEscolher(escudo, avisarAqui) {
         const minha = ++vez;

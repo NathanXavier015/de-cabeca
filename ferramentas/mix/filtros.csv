@@ -1,0 +1,574 @@
+time;nome;pais;liga;elementos
+Q17479;Flamengo;Brasil;Brasileirão Série A;listras deitadas, iniciais
+Q38568;São Paulo;Brasil;Brasileirão Série A;iniciais
+Q35933;Corinthians;Brasil;Brasileirão Série A;barco, bandeira, número
+Q80955;Santos;Brasil;Brasileirão Série A;bola, estrela, listras em pé, faixa, iniciais
+Q7156;Barcelona;Espanha;La Liga;bola, cruz, listras em pé, iniciais
+Q80964;Palmeiras;Brasil;Brasileirão Série A;estrela, iniciais
+Q80987;Fluminense;Brasil;Brasileirão Série A;iniciais
+Q188277;Cruzeiro;Brasil;Brasileirão Série A;estrela, coroa
+Q221695;Grêmio;Brasil;Brasileirão Série A;estrela, iniciais, número
+Q270995;Atlético-MG;Brasil;Brasileirão Série A;estrela, listras em pé, iniciais
+Q8682;Real Madrid;Espanha;La Liga;coroa, faixa, iniciais
+Q1543;Milan;Itália;Serie A da Itália;cruz, listras em pé, iniciais, número
+Q5014111;Vasco;Brasil;Brasileirão Série A;cruz, barco, faixa, iniciais
+Q80845;Internacional;Brasil;Brasileirão Série B;iniciais, número
+Q483020;Paris Saint-Germain;França;Ligue 1;torre, flor
+Q631;Internazionale;Itália;Serie A da Itália;iniciais
+Q80958;Botafogo;Brasil;Brasileirão Série B;estrela
+Q1422;Juventus;Itália;Serie A da Itália;iniciais
+Q18656;Manchester United;Inglaterra;Premier League;lenda, bola, barco, fita
+Q15789;Bayern de Munique;Alemanha;Bundesliga;xadrez
+Q9616;Chelsea;Inglaterra;Premier League;felino, bola, flor
+Q128446;Porto;Portugal;Liga Portugal;lenda, bola, coroa, torre, folha, iniciais
+Q2739;Roma;Itália;Serie A da Itália;bicho, número
+Q8701;Atlético de Madrid;Espanha;La Liga;bicho, estrela, folha, listras em pé
+Q506832;Athletico-PR;Brasil;Brasileirão Série A;faixa, iniciais
+Q274465;Vitória;Brasil;Brasileirão Série A;iniciais
+Q478317;Coritiba;Brasil;Brasileirão Série A;globo, iniciais
+Q50602;Manchester City;Inglaterra;Premier League;barco, flor, número
+Q1130849;Liverpool;Inglaterra;Premier League;pássaro, iniciais
+Q1133475;Guarani;Brasil;Brasileirão Série C;iniciais, número
+Q816779;Goiás;Brasil;Brasileirão Série B;iniciais, número
+Q219098;Sport;Brasil;Brasileirão Série B;felino, faixa, iniciais
+Q204675;Portuguesa;Brasil;Brasileirão Série D;cruz
+Q198032;Bahia;Brasil;Brasileirão Série A;estrela, bandeira, número
+Q9617;Arsenal;Inglaterra;Premier League;arma
+Q2052;Fiorentina;Itália;Serie A da Itália;flor, iniciais
+Q6601875;Fenerbahçe;Turquia;Campeonato Turco;estrela, folha, número
+Q131499;Benfica;Portugal;Liga Portugal;pássaro, bola, objeto, faixa, fita, iniciais
+Q10329;Sevilla;Espanha;La Liga;bola, pessoa, listras em pé, iniciais
+Q11938;PSV Eindhoven;Holanda;;estrela, bandeira, listras deitadas, iniciais, número
+Q81888;Ajax;Holanda;;pessoa
+Q170703;Boca Juniors;Argentina;Campeonato Argentino;estrela, iniciais
+Q75729;Sporting;Portugal;Liga Portugal;felino, listras deitadas, iniciais
+Q180305;Monaco;França;Ligue 1;coroa, listras em pé
+Q15799;River Plate;Argentina;Campeonato Argentino;faixa, iniciais
+Q219120;Ponte Preta;Brasil;Brasileirão Série C;listras em pé, faixa, iniciais
+Q2641;Napoli;Itália;Serie A da Itália;iniciais
+Q218334;Figueirense;Brasil;Brasileirão Série C;folha, faixa, iniciais
+Q18741;Tottenham;Inglaterra;Premier League;pássaro, bola
+Q132885;Olympique de Marseille;França;Ligue 1;iniciais
+Q338285;América Mineiro;Brasil;Brasileirão Série C;iniciais
+Q704;Lyon;França;Ligue 1;felino, iniciais
+Q10333;Valencia;Espanha;La Liga;bicho, bola, listras em pé
+Q910453;Juventude;Brasil;Brasileirão Série A;bola, estrela, número
+Q495299;Galatasaray;Turquia;Campeonato Turco;iniciais, número
+Q2693;Parma;Itália;Serie A da Itália;cruz, listras em pé
+Q41420;Borussia Dortmund;Alemanha;Bundesliga;iniciais, número
+Q16844931;Inter Miami;Estados Unidos;MLS;pássaro, sol
+Q15214308;Orlando City;Estados Unidos;MLS;felino
+Q204357;LA Galaxy;Estados Unidos;MLS;estrela, fita, iniciais
+Q838534;Paraná;Brasil;;pássaro
+Q499616;Nacional;Uruguai;;faixa, iniciais
+Q374069;Avaí;Brasil;Brasileirão Série C;listras em pé
+Q482764;Al-Nassr;Arábia Saudita;;coroa, globo
+Q101859;Wolfsburg;Alemanha;Bundesliga 2;iniciais
+Q8760;Deportivo La Coruña;Espanha;La Liga;coroa, cruz, bandeira
+Q5794;Everton;Inglaterra;Premier League;torre, folha, fita, número
+Q172476;Bordeaux;França;;número
+Q2798;Udinese;Itália;Serie A da Itália;folha, número
+Q290940;São Caetano;Brasil;;
+Q2332493;Botafogo-SP;Brasil;Brasileirão Série B;listras em pé, iniciais
+Q508440;Santa Cruz;Brasil;Brasileirão Série B;iniciais
+Q2609;Lazio;Itália;Serie A da Itália;pássaro, listras em pé
+Q104761;Bayer Leverkusen;Alemanha;Bundesliga;felino, fita, número
+Q18747;West Ham;Inglaterra;Championship;arma
+Q18711;Aston Villa;Inglaterra;Premier League;felino, estrela, número
+Q598834;Criciúma;Brasil;Brasileirão Série B;estrela
+Q1052219;Ceará;Brasil;Brasileirão Série B;estrela, listras em pé, faixa, número
+Q172969;Shakhtar Donetsk;Ucrânia;;arma, fogo, número
+Q2536715;Chapecoense;Brasil;Brasileirão Série B;estrela, fita, iniciais, número
+Q188841;Fortaleza;Brasil;Brasileirão Série A;estrela
+Q29108;Zenit;Rússia;;estrela, número
+Q19628;Olympiacos;Grécia;;pessoa, folha, número
+Q51976;Werder Bremen;Alemanha;Bundesliga;iniciais
+Q620499;Tokyo Verdy;Japão;J1 League;pássaro, globo, número
+Q8723;Betis;Espanha;La Liga;coroa, listras em pé, iniciais
+Q8749;Celta de Vigo;Espanha;La Liga;coroa, cruz, arma
+Q16932;Kashima Antlers;Japão;J1 League;bicho
+Q172567;Beşiktaş;Turquia;Campeonato Turco;estrela, bandeira, sol, listras em pé, iniciais, número
+Q276533;Racing;Argentina;Campeonato Argentino;listras em pé
+Q218282;San Lorenzo;Argentina;Campeonato Argentino;listras em pé, iniciais
+Q1457;Sampdoria;Itália;Serie B da Itália;pessoa, faixa
+Q522566;Brasiliense;Brasil;Brasileirão Série D;bicho, bola, estrela, fita
+Q51974;Hamburgo;Alemanha;Bundesliga;
+Q10308;Zaragoza;Espanha;;felino, coroa
+Q646135;New York Cosmos;Estados Unidos;;bola, estrela
+Q12297;Villarreal;Espanha;La Liga;coroa, listras em pé, iniciais
+Q220621;Argentinos Juniors;Argentina;Campeonato Argentino;estrela, faixa
+Q19516;Lille;França;Ligue 1;bicho, flor
+Q2768;Torino;Itália;Serie A da Itália;bicho
+Q552880;Tianjin Quanjian;China;;bola, folha, faixa
+Q130521;Guangzhou Evergrande;China;;felino, bola, fogo, fita
+Q1274296;Santo André;Brasil;;estrela, coroa, cruz, torre, fita
+Q606210;Querétaro;México;Liga MX;bola, torre, listras em pé, número
+Q1046367;Shandong Taishan;China;;bola, iniciais
+Q32494;Schalke 04;Alemanha;Bundesliga;iniciais, número
+Q214978;Independiente;Argentina;Campeonato Argentino;faixa, iniciais
+Q391984;Millonarios;Colômbia;Campeonato Colombiano;iniciais
+Q564216;Shanghai Port;China;;pássaro, folha
+Q223620;Alavés;Espanha;La Liga;bandeira, iniciais, número
+Q874016;Kawasaki Frontale;Japão;J1 League;bicho, flor, folha, listras em pé, fita, número
+Q6651;Brescia;Itália;;felino, iniciais, número
+Q1056948;Al-Duhail;Catar;;bicho, arma, pessoa, número
+Q1422177;Paulista;Brasil;;estrela, faixa, fita, número
+Q1513287;Vila Nova;Brasil;Brasileirão Série A;estrela, faixa
+Q73971;Náutico;Brasil;Brasileirão Série B;bola, estrela, barco, bandeira, listras deitadas, iniciais, número
+Q10319;Valladolid;Espanha;La Liga 2;coroa, arma, folha, listras em pé, iniciais
+Q10315;Real Sociedad;Espanha;La Liga;bola, coroa, bandeira, iniciais
+Q844238;Defensor Sporting;Uruguai;;torre, listras deitadas, iniciais
+Q429630;Al-Jazira;Emirados Árabes Unidos;;bola, fogo, globo, listras em pé
+Q2552872;Remo;Brasil;Brasileirão Série B;iniciais
+Q8780;Espanyol;Espanha;La Liga;coroa, faixa
+Q221882;Newell's Old Boys;Argentina;Campeonato Argentino;iniciais
+Q788363;Bangu;Brasil;Brasileirão Série D;faixa, iniciais
+Q19509;Rennes;França;Ligue 1;bicho, bola, número
+Q134241;Feyenoord;Holanda;;iniciais
+Q18716;Newcastle;Inglaterra;Premier League;felino, cavalo, lenda, torre, bandeira, listras em pé, fita
+Q332605;Atlético Nacional;Colômbia;Campeonato Colombiano;torre, faixa, iniciais
+Q73965;Al-Hilal;Arábia Saudita;;sol
+Q19353;Anzhi Makhachkala;Rússia;;pássaro, bola, número
+Q204881;Malmö;Suécia;;estrela, torre, listras em pé, iniciais
+Q586787;Consadole Sapporo;Japão;J2 League;pássaro, estrela, faixa, fita, iniciais
+Q176371;CSKA Moscou;Rússia;;bola, estrela, folha, iniciais, número
+Q16320;Peñarol;Uruguai;;estrela, listras em pé
+Q179075;Dínamo de Kiev;Ucrânia;;estrela, iniciais
+Q1703589;Caxias;Brasil;Brasileirão Série C;objeto
+Q849823;Tigres UANL;México;Liga MX;felino, estrela
+Q541744;Bragantino;Brasil;Brasileirão Série A;bicho, bola, sol
+Q2945011;Cuiabá;Brasil;Brasileirão Série B;estrela, número
+Q18708;Fulham;Inglaterra;Premier League;listras em pé, iniciais
+Q185163;Nice;França;Ligue 1;pássaro, coroa, listras em pé, fita, número
+Q857938;İstanbul Başakşehir;Turquia;Campeonato Turco;estrela, iniciais, número
+Q372599;Sivasspor;Turquia;;estrela, iniciais, número
+Q459090;América do México;México;Liga MX;bola, globo, iniciais
+Q283545;Al-Sadd;Catar;;bola, estrela, número
+Q2674;Palermo;Itália;Serie B da Itália;pássaro
+Q19481;Leicester City;Inglaterra;League One;bicho, flor
+Q1508285;Paysandu;Brasil;Brasileirão Série C;pássaro, estrela, listras em pé, iniciais
+Q2911646;Botafogo-PB;Brasil;Brasileirão Série C;estrela
+Q2074;Genoa;Itália;Serie A da Itália;lenda, cruz
+Q2419887;Mogi Mirim;Brasil;;listras em pé, iniciais
+Q24711;Groningen;Holanda;;iniciais
+Q215163;Vélez Sarsfield;Argentina;Campeonato Argentino;estrela, iniciais
+Q1633430;Londrina;Brasil;Brasileirão Série C;estrela, folha
+Q19521;Saint-Étienne;França;Ligue 2;estrela, listras em pé, iniciais
+Q19490;Nottingham Forest;Inglaterra;Premier League;estrela, folha, água
+Q318307;Rosario Central;Argentina;Campeonato Argentino;estrela, folha, listras em pé, iniciais
+Q4122219;Panathinaikos;Grécia;;estrela, folha, número
+Q327172;Huracán;Argentina;Campeonato Argentino;objeto, iniciais
+Q309480;Al-Ittihad;Arábia Saudita;;listras em pé, número
+Q249643;LDU Quito;Equador;;estrela, iniciais
+Q4512;Stuttgart;Alemanha;Bundesliga;bicho, iniciais, número
+Q207373;Colo-Colo;Chile;;pessoa
+Q19500;Wolverhampton;Inglaterra;Championship;bicho
+Q18732;Southampton;Inglaterra;Championship;bola, flor, folha, água, fita
+Q768253;Monterrey;México;Liga MX;estrela, listras em pé, iniciais
+Q223450;Vitória de Guimarães;Portugal;Liga Portugal;arma, pessoa, faixa, iniciais
+Q914086;Cerro Porteño;Paraguai;;listras em pé, iniciais
+Q844271;Vissel Kobe;Japão;J1 League;listras em pé
+Q2584065;Portuguesa Santista;Brasil;;cruz, iniciais
+Q8835;Mallorca;Espanha;La Liga 2;coroa, folha, iniciais
+Q204220;New York Red Bulls;Estados Unidos;MLS;bicho, bola, sol
+Q321061;Sion;Suíça;;estrela, iniciais
+Q725367;Shanghai Shenhua FC;China;;felino, faixa, iniciais
+Q216510;Belenenses;Portugal;;cruz, iniciais
+Q308683;Chicago Fire;Estados Unidos;MLS;estrela, iniciais
+Q1128631;Leeds United;Inglaterra;Premier League;flor, iniciais
+Q660764;Juventus-SP;Brasil;;iniciais
+Q198034;Atlético Goianiense;Brasil;Brasileirão Série B;estrela, listras em pé, iniciais
+Q633223;León;México;Liga MX;felino, bola, estrela, iniciais
+Q692646;Banfield;Argentina;Campeonato Argentino;estrela, listras em pé, iniciais
+Q214940;Estudiantes;Argentina;Campeonato Argentino;estrela, listras em pé, iniciais
+Q844931;Kashiwa Reysol;Japão;J1 League;sol, fita, iniciais
+Q201584;AEK Atenas;Grécia;;pássaro, arma, iniciais
+Q1886;Atalanta;Itália;Serie A da Itália;pessoa, número
+Q38245;Eintracht Frankfurt;Alemanha;Bundesliga;pássaro, coroa, iniciais
+Q102720;Hertha Berlim;Alemanha;Bundesliga 2;bandeira
+Q218883;Urawa Red Diamonds;Japão;J1 League;bola, torre, flor, listras em pé, fita
+Q572957;Alianza Lima;Peru;;estrela, coroa, listras em pé, número
+Q8857;Málaga;Espanha;La Liga;bola, torre, listras em pé, faixa
+Q192071;Nantes;França;Ligue 2;listras em pé, iniciais
+Q18661;Middlesbrough;Inglaterra;Championship;felino, fita, número
+Q8639;Hellas Verona;Itália;Serie B da Itália;bicho
+Q101959;Borussia Mönchengladbach;Alemanha;Bundesliga;iniciais
+Q173009;Estrela Vermelha;Sérvia;;estrela, iniciais
+Q10407;Almería;Espanha;La Liga 2;bola, listras em pé, iniciais
+Q29112;Spartak Moscou;Rússia;;bola, estrela, faixa, iniciais
+Q8823;Levante;Espanha;La Liga;bicho, bola, listras em pé, faixa
+Q22707;Hoffenheim;Alemanha;Bundesliga;número
+Q994811;Red Bull Salzburg;Áustria;;bicho, bola, sol
+Q2739373;Esportivo;Brasil;;estrela, listras em pé, número
+Q104770;Köln;Alemanha;Bundesliga;bicho, torre
+Q463147;America-RJ;Brasil;;iniciais
+Q187528;Anderlecht;Bélgica;;coroa, pessoa, bandeira, folha, fita, iniciais
+Q576285;Albacete;Espanha;La Liga 2;bicho, torre, iniciais
+Q482262;América de Natal;Brasil;Brasileirão Série D;iniciais
+Q19597;Rangers;Escócia;;felino, bola
+Q520066;Al-Wasl;Emirados Árabes Unidos;;bola, folha, objeto, número
+Q2035444;Joinville;Brasil;Brasileirão Série D;bicho, listras em pé, iniciais, número
+Q928885;CSA;Brasil;Brasileirão Série D;faixa, iniciais
+Q19446;Blackburn Rovers;Inglaterra;Championship;flor, folha, fita, número
+Q1024264;CRB;Brasil;Brasileirão Série B;cruz, iniciais
+Q12236;Racing Santander;Espanha;La Liga;bola, coroa, bandeira, iniciais
+Q848642;Libertad;Paraguai;;pássaro, listras em pé
+Q18744;West Bromwich;Inglaterra;Championship;pássaro, folha, listras em pé
+Q646596;Puebla;México;Liga MX;bola, faixa
+Q1893;Bologna;Itália;Serie A da Itália;cruz, listras em pé, iniciais, número
+Q18723;Queens Park Rangers;Inglaterra;Championship;iniciais, número
+Q192641;Trabzonspor;Turquia;Campeonato Turco;bola, água, iniciais
+Q2622870;Mirassol;Brasil;Brasileirão Série A;fita, iniciais
+Q172803;Dínamo Zagreb;Croácia;;xadrez, iniciais
+Q2714;Watford;Inglaterra;Championship;bicho
+Q925648;Jiangsu Suning;China;;felino, bola
+Q501245;Venezia;Itália;Serie A da Itália;felino, iniciais
+Q324589;Lanús;Argentina;Campeonato Argentino;iniciais
+Q1900;Cagliari;Itália;Serie A da Itália;cruz, pessoa
+Q18739;Sunderland;Inglaterra;Premier League;felino, torre, listras em pé, fita
+Q44441;Al-Ahli (Arábia Saudita);Arábia Saudita;;bola, arma, folha, número
+Q332527;Independiente Medellín;Colômbia;Campeonato Colombiano;iniciais
+Q75684;Braga;Portugal;Liga Portugal;coroa, torre, pessoa
+Q189671;Basel;Suíça;;bola, estrela, iniciais
+Q738423;Gamba Osaka;Japão;J1 League;iniciais
+Q221525;Metz;França;Ligue 2;cruz
+Q332524;Junior de Barranquilla;Colômbia;Campeonato Colombiano;estrela, listras em pé
+Q19593;Celtic;Escócia;;folha, número
+Q2710;Pescara;Itália;Serie C da Itália;bicho, água, número
+Q19518;Toulouse;França;Ligue 1;bicho, cruz, torre, flor, número
+Q663400;Deportivo Cali;Colômbia;Campeonato Colombiano;iniciais
+Q126334;Strasbourg;França;Ligue 1;pássaro, torre, iniciais
+Q6630;Ascoli;Itália;Serie B da Itália;torre, bandeira, listras em pé, número
+Q584316;Danubio;Uruguai;;estrela, faixa, iniciais
+Q19513;Montpellier;França;Ligue 2;faixa, número
+Q191843;Lens;França;Ligue 1;torre, flor, iniciais, número
+Q391987;América de Cali;Colômbia;Campeonato Colombiano;lenda, bola, arma
+Q52942;Lech Poznań;Polônia;;pássaro, número
+Q604589;Olimpia;Paraguai;;
+Q43710;Antalyaspor;Turquia;;torre, iniciais, número
+Q1023532;Atlas;México;Liga MX;estrela, iniciais
+Q1675351;Ituano;Brasil;Brasileirão Série C;bola, listras em pé, faixa
+Q18736;Stoke City;Inglaterra;Championship;objeto, listras em pé, número
+Q208585;Vitória de Setúbal;Portugal;;bola, coroa, torre, folha, objeto, fita, iniciais, número
+Q190561;Standard de Liège;Bélgica;;coroa, folha, iniciais
+Q332636;Envigado;Colômbia;;bola, listras em pé, iniciais
+Q737753;Universidad de Chile;Chile;;pássaro, iniciais
+Q814738;Beijing Guoan;China;;bola, fita, iniciais, número
+Q10286;Osasuna;Espanha;La Liga;felino, coroa, iniciais
+Q845859;Cruz Azul;México;Liga MX;cruz
+Q604581;Sporting Cristal;Peru;;estrela, faixa, iniciais
+Q1424072;Santa Fe;Colômbia;Campeonato Colombiano;
+Q19451;Bolton Wanderers;Inglaterra;Championship;fita, iniciais
+Q2553450;Volta Redonda;Brasil;Brasileirão Série C;fogo, iniciais
+Q855809;Cerezo Osaka;Japão;J1 League;bicho, coroa, arma, flor, listras em pé, fita
+Q838134;Estrela da Amadora;Portugal;Liga Portugal;estrela, listras em pé, iniciais
+Q8812;Granada;Espanha;La Liga 2;bola, folha, faixa, iniciais
+Q855401;Júbilo Iwata;Japão;J2 League;pássaro, bola, estrela, sol, fita, número
+Q702455;RB Leipzig;Alemanha;Bundesliga;bicho, bola
+Q249662;Nagoya Grampus;Japão;J1 League;bicho, coroa, listras em pé, fita, iniciais
+Q1581586;Madureira;Brasil;Brasileirão Série D;iniciais
+Q19604;Portsmouth;Inglaterra;Championship;estrela, sol, número
+Q11945;Girona;Espanha;La Liga 2;listras em pé, xadrez
+Q3277878;Audax;Brasil;;iniciais
+Q670186;Toluca;México;Liga MX;iniciais
+Q2587703;Rio Branco-AC;Brasil;Brasileirão Série D;estrela, listras em pé, faixa, iniciais
+Q13361030;New York City;Estados Unidos;MLS;iniciais
+Q19467;Crystal Palace;Inglaterra;Premier League;pássaro, bola, torre, fita, número
+Q375697;Gama;Brasil;Brasileirão Série C;bola, listras em pé
+Q289482;Monza;Itália;Serie A da Itália;coroa, cruz, arma
+Q856119;Leganés;Espanha;La Liga 2;coroa, folha, listras em pé, fita, iniciais
+Q1024338;Defensa y Justicia;Argentina;Campeonato Argentino;estrela, faixa, iniciais
+Q8687;Athletic Bilbao;Espanha;La Liga;torre, folha, listras em pé
+Q823384;Shimizu S-Pulse;Japão;J1 League;estrela, globo, listras em pé, número
+Q402038;Hebei China Fortune;China;;lenda, iniciais
+Q18380286;Los Angeles FC;Estados Unidos;MLS;pássaro, iniciais
+Q216032;Genk;Bélgica;;listras em pé, iniciais
+Q8466;Kaiserslautern;Alemanha;Bundesliga 2;iniciais
+Q744353;Farense;Portugal;;felino, estrela, torre, iniciais, número
+Q622432;Rio Ave;Portugal;Liga Portugal;coroa, torre, barco, água, iniciais
+Q1143000;Pumas;México;Liga MX;felino
+Q383358;Albirex Niigata;Japão;J2 League;pássaro, bola, estrela
+Q11979;Las Palmas;Espanha;La Liga 2;felino, coroa, torre, arma, fita
+Q1120838;Como;Itália;Serie A da Itália;cruz, água, número
+Q182876;Auxerre;França;Ligue 1;bola, cruz
+Q352251;Adana Demirspor;Turquia;;pássaro, número
+Q327238;Toronto FC;Estados Unidos;MLS;bola, fita
+Q80897;Colón;Argentina;;
+Q1421829;Instituto;Argentina;Campeonato Argentino;listras em pé, faixa, iniciais
+Q133520;Grêmio Barueri;Brasil;;listras em pé, fita, número
+Q1280895;Necaxa;México;Liga MX;estrela, listras em pé
+Q167615;Montreal;Estados Unidos;MLS;flor, listras em pé, número
+Q19470;Derby County;Inglaterra;Championship;bicho, número
+Q19603;Twente;Holanda;;cavalo, número
+Q1636019;Alanyaspor;Turquia;Campeonato Turco;bola, iniciais, número
+Q19512;Sochaux;França;Ligue 2;felino, iniciais
+Q248782;Barcelona de Guayaquil;Equador;;bola, cruz, listras em pé, iniciais
+Q18640;Gimnasia y Esgrima;Argentina;Campeonato Argentino;arma, folha, iniciais
+Q19568;Bournemouth;Inglaterra;Premier League;bola, pessoa, listras em pé
+Q190916;Club Brugge;Bélgica;;estrela, coroa, folha, faixa, número
+Q289707;Reggiana;Itália;Serie C da Itália;bola, número
+Q330143;Sydney FC;Austrália;;estrela, torre, água
+Q207462;Metalist Kharkiv;Ucrânia;;bola, objeto, listras em pé, número
+Q10300;Rayo Vallecano;Espanha;La Liga;coroa, folha, fogo, iniciais
+Q1044651;Vegalta Sendai;Japão;J2 League;pássaro, estrela
+Q19487;Millwall;Inglaterra;Championship;felino
+Q427446;Universidad Católica;Chile;;cruz, iniciais
+Q86729529;Amazonas;Brasil;Brasileirão Série C;felino, estrela, folha, listras em pé
+Q420594;Kairat;Cazaquistão;;bola, fita
+Q19453;Brighton & Hove Albion;Inglaterra;Premier League;pássaro
+Q2636005;Al Shabab;Arábia Saudita;;número
+Q736937;Pachuca;México;Liga MX;torre
+Q210864;Le Mans;França;Ligue 1;cavalo
+Q643338;Cobreloa;Chile;;bola
+Q238593;D.C. United;Estados Unidos;MLS;pássaro, estrela, listras deitadas
+Q12278;Sporting Gijón;Espanha;La Liga 2;coroa, listras em pé, iniciais
+Q1969520;Rio Branco-SP;Brasil;;iniciais
+Q328658;Le Havre;França;Ligue 1;lenda, coroa, iniciais, número
+Q200321;Heerenveen;Holanda;;folha, faixa
+Q854932;Yokohama F. Marinos;Japão;J1 League;bola, barco, folha, fita, iniciais
+Q1906646;Marília;Brasil;;listras em pé, fita, iniciais
+Q849949;Atlante;México;Liga MX;estrela, iniciais, número
+Q1022939;Talleres;Argentina;Campeonato Argentino;listras em pé, iniciais
+Q216503;Marítimo;Portugal;Liga Portugal;felino, barco
+Q812723;Al-Nasr;Emirados Árabes Unidos;;número
+Q72844;Al-Ettifaq;Arábia Saudita;;cavalo, folha, número
+Q16344;Perugia;Itália;Serie C da Itália;lenda, iniciais, número
+Q13391;Lecce;Itália;Serie A da Itália;bicho, folha, número
+Q2506413;Pelotas;Brasil;;estrela, faixa, iniciais
+Q472752;Changchun Yatai;China;;bicho, bola, folha, fita, número
+Q208399;Bastia;França;;torre, pessoa, número
+Q8476;Reggina;Itália;;bola, iniciais, número
+Q131209;Austria Viena;Áustria;;estrela, iniciais, número
+Q345142;ŁKS Łódź;Polônia;;iniciais
+Q1090574;Vancouver Whitecaps;Estados Unidos;MLS;água
+Q18729;Reading;Inglaterra;League One;felino, bola, coroa, listras deitadas, número
+Q646088;All Boys;Argentina;;faixa
+Q29115;Lokomotiv Moscou;Rússia;;pássaro, bola, objeto, iniciais
+Q80886;Tigre;Argentina;Campeonato Argentino;estrela, listras em pé
+Q459148;Guingamp;França;Ligue 2;listras deitadas, iniciais
+Q287129;ABC;Brasil;Brasileirão Série C;estrela, faixa, iniciais
+Q219233;Vitesse;Holanda;;pássaro, bola, número
+Q19444;Birmingham City;Inglaterra;Championship;bola, globo, fita, número
+Q605044;Guaraní (Paraguai);Paraguai;;pessoa, listras em pé
+Q131215;Rapid Viena;Áustria;;estrela, folha, faixa, fita
+Q193481;Sparta Praga;Tchéquia;;estrela, iniciais
+Q24680;Utrecht;Holanda;;faixa, iniciais
+Q127921;Jorge Wilstermann;Bolívia;;pássaro, estrela, iniciais
+Q48911;Lorient;França;Ligue 1;bicho, bandeira, número
+Q758689;Audax Italiano;Chile;;pássaro, objeto, iniciais
+Q1103168;Tijuana;México;Liga MX;bicho
+Q1023185;U.A. de G.;México;;pássaro, estrela, iniciais
+Q208228;Stade de Reims;França;Ligue 2;coroa, iniciais
+Q4810263;Ferroviária;Brasil;Brasileirão Série B;estrela, iniciais
+Q8643;Vicenza;Itália;;iniciais, número
+Q201360;Grasshopper;Suíça;;bicho, iniciais
+Q19595;Leyton Orient;Inglaterra;League One;lenda, bola, fita, número
+Q2476133;Aucas;Equador;;estrela, pessoa
+Q18659;Swansea City;Inglaterra;Championship;pássaro
+Q1131189;Liverpool (Uruguai);Uruguai;;bola, folha, listras em pé, iniciais
+Q10512;Elche;Espanha;La Liga;torre, pessoa, folha, iniciais
+Q19477;Hull City;Inglaterra;Premier League;felino, número
+Q136433;CSKA Sófia;Bulgária;;estrela, folha, fita, número
+Q170040;Rubin Kazan;Rússia;;lenda, fogo, número
+Q204888;PAOK;Grécia;;pássaro, número
+Q513549;Nacional-AM;Brasil;Brasileirão Série C;iniciais
+Q151907;Platense;Argentina;Campeonato Argentino;faixa, iniciais
+Q17497;Dínamo de Moscou;Rússia;;bola, iniciais
+Q982889;RC Paris;França;;cruz, iniciais
+Q216459;Nacional da Madeira;Portugal;Liga Portugal;bola, listras em pé, fita, iniciais
+Q2580083;Operário-PR;Brasil;Brasileirão Série B;bola, listras em pé, faixa, iniciais, número
+Q249648;Independiente del Valle;Equador;;estrela, listras em pé, iniciais
+Q19462;Charlton Athletic;Inglaterra;Championship;arma, pessoa
+Q515178;Deportivo Pereira;Colômbia;Campeonato Colombiano;bola, estrela, iniciais
+Q2453706;Sampaio Corrêa;Brasil;Brasileirão Série D;estrela, listras em pé, iniciais
+Q1022919;Atlético de Ibirama;Brasil;;iniciais
+Q507444;Henan;China;;bola, número
+Q847587;Salernitana;Itália;Serie C da Itália;cavalo, bicho, estrela, número
+Q1076147;Chongqing Lifan;China;;listras em pé
+Q385074;Oita Trinita;Japão;J2 League;iniciais, número
+Q1139956;Shenzhen;China;;bicho, estrela, número
+Q18662;Cardiff City;Inglaterra;Championship;pássaro, lenda, bola, flor, fita
+Q8428;Padova;Itália;Serie B da Itália;cruz
+Q33748;Hannover 96;Alemanha;Bundesliga 2;número
+Q19580;Coventry City;Inglaterra;Premier League;pássaro, bicho, lenda, bola, torre, fita
+Q749603;São José-SP;Brasil;Brasileirão Série D;estrela, objeto, fita
+Q3813348;Comercial;Brasil;;faixa, iniciais
+Q193377;Caen;França;;pessoa, fita, número
+Q476836;Arsenal de Sarandí;Argentina;;bola, torre, faixa
+Q3277715;XV de Jaú;Brasil;;faixa, iniciais, número
+Q19607;Sheffield United;Inglaterra;Championship;arma, flor, número
+Q1138634;Tombense;Brasil;Brasileirão Série D;iniciais
+Q634829;Estoril Praia;Portugal;Liga Portugal;sol, iniciais
+Q191264;AZ Alkmaar;Holanda;;iniciais
+Q216661;Tenerife;Espanha;La Liga 2;coroa, cruz, arma, iniciais
+Q853053;Chacarita Juniors;Argentina;;estrela, listras em pé, iniciais
+Q1023235;Veracruz;México;;bicho, bola, estrela
+Q503321;Chivas Guadalajara;México;Liga MX;felino, arma, folha, listras em pé
+Q289613;Pisa;Itália;Serie B da Itália;cruz, torre, listras em pé, número
+Q513840;Konyaspor;Turquia;Campeonato Turco;pássaro, folha, número
+Q286191;Al-Qadsiah;Arábia Saudita;;iniciais
+Q688300;Beira-Mar;Portugal;;barco, iniciais, número
+Q80899;Unión de Santa Fe;Argentina;Campeonato Argentino;listras em pé, iniciais
+Q249612;Emelec;Equador;;estrela
+Q1029032;Luverdense;Brasil;Brasileirão Série D;estrela, iniciais, número
+Q692856;Shonan Bellmare;Japão;J2 League;bola, arma, água
+Q219703;Boavista;Portugal;;coroa, folha, xadrez, fita, iniciais, número
+Q2662116;Campo Grande;Brasil;;listras em pé, iniciais
+Q7561031;Shijiazhuang Ever Bright;China;;bola, fita
+Q1047535;Kyoto Sanga;Japão;J1 League;pássaro, lenda, bola
+Q16836317;Atlanta United;Estados Unidos;MLS;listras em pé, iniciais
+Q15786;1. FC Nürnberg;Alemanha;Bundesliga 2;iniciais
+Q219235;Servette;Suíça;;iniciais, número
+Q8806;Getafe;Espanha;La Liga;bola, cruz, objeto, listras em pé
+Q980573;River Plate (Uruguai);Uruguai;;pássaro, listras em pé
+Q9653;Ipswich Town;Inglaterra;Premier League;cavalo, bola, torre, água
+Q19458;Burnley;Inglaterra;Championship;pássaro, felino, bicho, pessoa, fita
+Q557103;São Bernardo;Brasil;Brasileirão Série B;bola, globo, fita
+Q98921;Ipatinga;Brasil;;estrela, cruz, iniciais
+Q316789;Melbourne Victory;Austrália;;
+Q1095113;San Jose Earthquakes;Estados Unidos;MLS;bola, número
+Q812720;Al Ain;Emirados Árabes Unidos;;estrela, torre, número
+Q1480985;Monarcas Morelia;México;;bicho, bola, iniciais
+Q602515;Sportivo Luqueño;Paraguai;;estrela, listras em pé, iniciais
+Q6703;Empoli;Itália;Serie B da Itália;iniciais, número
+Q1062259;Yokohama FC;Japão;J2 League;pássaro, lenda, iniciais
+Q285722;Gaziantepspor;Turquia;;pássaro, torre, xadrez, fita
+Q19571;Brentford;Inglaterra;Premier League;bicho, número
+Q2508225;São José-RS;Brasil;Brasileirão Série D;bola, número
+Q127923;Oriente Petrolero;Bolívia;;bola, estrela, cruz, torre, folha, faixa
+Q270051;Ajaccio;França;;bicho, coroa, pessoa, listras em pé, número
+Q218372;Brest;França;Ligue 1;iniciais, número
+Q519966;Sarmiento;Argentina;Campeonato Argentino;iniciais
+Q188656;Partizan;Sérvia;;estrela, fogo
+Q291471;AEL Limassol;Chipre;;iniciais, número
+Q203573;Bursaspor;Turquia;;estrela, bandeira, sol, listras em pé, número
+Q208552;Molde;Noruega;;iniciais, número
+Q212269;Valenciennes;França;;pássaro, iniciais
+Q1023191;Huachipato;Chile;;estrela, listras em pé
+Q131603;Munique 1860;Alemanha;;felino, número
+Q2756;Siena;Itália;;bicho, listras em pé, número
+Q10292312;Novorizontino;Brasil;Brasileirão Série A;listras em pé, faixa, número
+Q105853;Karlsruher;Alemanha;Bundesliga 2;iniciais
+Q272712;Çaykur Rizespor;Turquia;Campeonato Turco;folha, número
+Q6641;Bari;Itália;Serie C da Itália;pássaro, iniciais
+Q537552;Tianjin Teda;China;;bola, listras em pé, número
+Q105254;Mainz 05;Alemanha;Bundesliga;iniciais, número
+Q642408;Colorado Rapids;Estados Unidos;MLS;bola, água, número
+Q1426348;Jaguares;México;;felino, bola
+Q775966;Quilmes;Argentina;;faixa, iniciais
+Q645684;Bella Vista;Uruguai;;estrela, iniciais
+Q18721;Norwich City;Inglaterra;Championship;pássaro, felino, bola, torre
+Q219926;Aris;Grécia;;estrela, pessoa
+Q19612;Preston North End;Inglaterra;Championship;bicho, cruz, bandeira, fita, iniciais
+Q2018;Catania;Itália;Serie C da Itália;bicho, bola, listras em pé
+Q19523;Nancy;França;Ligue 2;flor, iniciais
+Q460448;Cádiz;Espanha;La Liga 2;felino, coroa, pessoa
+Q919695;Boa Esporte;Brasil;;estrela, iniciais
+Q19498;Sheffield Wednesday;Inglaterra;League One;pássaro, flor, folha, fita, iniciais
+Q59962;Belgrano;Argentina;Campeonato Argentino;iniciais
+Q732002;Royal Antwerp;Bélgica;;bola, coroa, número
+Q219241;Falkirk;Escócia;;bola, torre
+Q332532;Deportes Tolima;Colômbia;Campeonato Colombiano;estrela, iniciais
+Q18750;Wigan Athletic;Inglaterra;League One;bola, coroa, folha, número
+Q605055;Sol de América;Paraguai;;sol, globo, número
+Q105861;Bochum;Alemanha;Bundesliga 2;iniciais, número
+Q603060;Sport Boys;Peru;;estrela, iniciais
+Q19585;Charleroi;Bélgica;;estrela, coroa, listras em pé, iniciais
+Q1103153;San Luis;México;;bola, arma, folha, listras em pé, número
+Q209509;Grenoble;França;Ligue 2;flor, iniciais, número
+Q2663005;Brusque;Brasil;Brasileirão Série C;estrela, listras em pé, número
+Q759482;Cremonese;Itália;Serie B da Itália;pessoa, iniciais
+Q19442;Barnsley;Inglaterra;League One;lenda, cruz, arma, pessoa, fita
+Q483152;Jeonbuk Hyundai Motors;Coreia do Sul;;
+Q209895;Sparta Rotterdam;Holanda;;bola, pessoa
+Q910444;Ferro Carril Oeste;Argentina;;iniciais
+Q770740;Eibar;Espanha;La Liga 2;bola, cruz, faixa
+Q2617893;Cortuluá;Colômbia;;bola, torre, água, objeto
+Q271574;Real Oviedo;Espanha;La Liga 2;bola, coroa, cruz, iniciais
+Q303121;Yeni Malatyaspor;Turquia;;flor, listras em pé
+Q332642;NAC Breda;Holanda;;faixa, iniciais
+Q154293;Duisburg;Alemanha;;cavalo, iniciais, número
+Q2667793;Ferroviário;Brasil;Brasileirão Série D;iniciais
+Q1074980;Olimpo;Argentina;;
+Q371136;Paços de Ferreira;Portugal;;cruz, fita, iniciais
+Q503317;Dijon;França;Ligue 2;pássaro, iniciais, número
+Q2508289;Rio Branco-ES;Brasil;;iniciais
+Q211906;Brøndby;Dinamarca;;estrela, objeto, fita, número
+Q745246;Santos Laguna;México;Liga MX;bola, estrela, coroa
+Q1130244;Caracas;Venezuela;;felino, bola, estrela
+Q169985;Pohang Steelers;Coreia do Sul;;fogo
+Q872702;Montevideo Wanderers;Uruguai;;bola, estrela, iniciais
+Q19066;Universitario;Peru;;iniciais
+Q1398111;Fatih Karagümrük;Turquia;;flor, folha, número
+Q721560;Universidad de Concepción;Chile;;torre, iniciais
+Q2631312;XV de Piracicaba;Brasil;Brasileirão Série D;iniciais
+Q641373;Gençlerbirliği;Turquia;Campeonato Turco;bola, estrela, sol, número
+Q19449;Blackpool;Inglaterra;League One;pássaro, felino, torre, flor, fita
+Q522283;Red Star;França;Ligue 2;estrela, número
+Q630279;Sanfrecce Hiroshima;Japão;J1 League;coroa, arma, listras em pé, fita
+Q120775987;AVS;Portugal;;pássaro, iniciais
+Q1022910;Boston River;Uruguai;;pássaro, listras em pé, iniciais
+Q845137;Angers;França;Ligue 1;flor, listras em pé, iniciais
+Q47533;Once Caldas;Colômbia;Campeonato Colombiano;estrela, listras em pé, iniciais
+Q2986008;São Bento;Brasil;;iniciais
+Q6767;Livorno;Itália;Serie C da Itália;iniciais, número
+Q1051013;Paris FC;França;Ligue 1;torre
+Q193749;Legia Warszawa;Polônia;;faixa, iniciais
+Q208396;Ferencváros;Hungria;;estrela, listras em pé, número
+Q1900225;12 de Octubre;Paraguai;;
+Q3345324;Nova Iguaçu;Brasil;Brasileirão Série D;pássaro, felino, lenda, estrela, fita
+Q632511;Seattle Sounders;Estados Unidos;MLS;torre, número
+Q286409;Inter de Limeira;Brasil;Brasileirão Série B;bola, faixa
+Q138230;Kasımpaşa;Turquia;Campeonato Turco;estrela, barco, sol, número
+Q80882;Godoy Cruz;Argentina;Campeonato Argentino;listras em pé, iniciais
+Q129673;Ulsan Hyundai;Coreia do Sul;;felino, bola, número
+Q966183;Oeste;Brasil;;listras deitadas, iniciais
+Q298217;Avellino;Itália;Serie B da Itália;bicho
+Q739701;Confiança;Brasil;Brasileirão Série D;estrela, iniciais, número
+Q1199965;Dukla Praga;Tchéquia;;
+Q385496;Omiya Ardija;Japão;J2 League;bicho, bola, listras em pé
+Q79380;Hangzhou Greentown;China;;bola, folha, sol, número
+Q249633;El Nacional;Equador;;bola, iniciais
+Q16839398;Goa;Índia;;bicho
+Q391353;Real Salt Lake;Estados Unidos;MLS;bola, coroa, iniciais
+Q719344;Cerro;Uruguai;;listras deitadas, faixa, iniciais
+Q276341;Olmedo;Equador;;pássaro, estrela, água, iniciais
+Q24689;VVV-Venlo;Holanda;;bola, iniciais, número
+Q564192;Wuhan Zall;China;;pássaro, lenda, bola, fita
+Q5577626;Goianésia;Brasil;;estrela, iniciais
+Q128024;Bolívar;Bolívia;;faixa
+Q1157920;Dalian Professional;China;;bola, barco, folha, fita
+Q642291;FC Dallas;Estados Unidos;MLS;bicho, estrela, número
+Q10499;Córdoba;Espanha;La Liga 2;felino, bola, coroa, torre, listras em pé
+Q328313;Houston Dynamo;Estados Unidos;MLS;fogo, iniciais
+Q145885;Zamora;Venezuela;;estrela, pessoa, listras em pé, fita, iniciais
+Q868582;Saprissa;Costa Rica;;iniciais, número
+Q866884;Amiens;França;;cavalo, lenda, folha, fita, iniciais, número
+Q309456;Lausanne Sports;Suíça;;iniciais
+Q18232;Gent;Bélgica;;pessoa
+Q106394;Freiburg;Alemanha;Bundesliga;pássaro, iniciais
+Q113000;KV Mechelen;Bélgica;;pássaro, coroa, folha, listras em pé, fita, iniciais, número
+Q9408;Barnet;Inglaterra;;bola, arma, bandeira, flor, fita, iniciais
+Q822021;Tours;França;;bicho, torre, flor, número
+Q194393;Slavia Praga;Tchéquia;;estrela
+Q2387441;Americano;Brasil;;estrela, iniciais
+Q223566;Al-Ahly (Egito);Egito;;pássaro, número
+Q8416;Novara;Itália;Serie C da Itália;estrela, cruz, número
+Q309400;Boulogne;França;Ligue 2;pássaro, bicho, número
+Q188430;Copenhague;Dinamarca;;felino
+Q181216;Hajduk Split;Croácia;;xadrez
+Q13408349;Atlético San Luis;México;Liga MX;torre, listras em pé
+Q19456;Bristol City;Inglaterra;Championship;pássaro, número
+Q1474977;Brasil de Pelotas;Brasil;Brasileirão Série D;listras em pé, iniciais
+Q926438;Gil Vicente;Portugal;Liga Portugal;pássaro, iniciais
+Q19828435;Minnesota United;Estados Unidos;MLS;pássaro, estrela, faixa, iniciais
+Q1031200;Portland Timbers;Estados Unidos;MLS;arma
+Q48947;Plymouth Argyle;Inglaterra;League One;barco, fita, iniciais
+Q20855983;Cincinnati;Estados Unidos;MLS;pássaro, felino, coroa, arma, faixa
+Q11971;Huesca;Espanha;;cavalo, bola, coroa, folha, listras em pé, faixa
+Q190526;Young Boys;Suíça;;estrela, iniciais, número
+Q6463;St. Pauli;Alemanha;Bundesliga 2;estrela, cruz, torre, número
+Q683480;Caldense;Brasil;;estrela, faixa, iniciais
+Q1339086;Ludogorets Razgrad;Bulgária;;pássaro, bola, número
+Q18515;Grimsby Town;Inglaterra;;bicho, barco, listras em pé, número
+Q2659531;Salgueiro;Brasil;;pássaro, iniciais

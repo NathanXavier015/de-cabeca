@@ -121,6 +121,7 @@ Página própria, no celular ou no computador:
 
 - O link leva a receita: base, o que foi apagado, peças, recortes e posições. São cerca de 90 letras em um mix pequeno e 330 no maior. Como no Companheiros, o código é embaralhado e tem dígito de conferência; ninguém consegue pôr texto ou imagem própria no site por ele.
 - Quem abre joga a mesma partida do diário, com a mesma dica única e "Mix de um amigo" no lugar da data. O gabarito também mostra de onde veio cada peça, só sem a descrição por escrito. Não conta na sequência.
+- **Filtros** (pedido do dono: "é difícil lembrar elementos de cabeça"): por **liga** e pelo que há **no escudo** (pássaro, torre, arma, bola, coroa, listras…), sozinhos ou juntos, na escolha da base e na das peças. Cada opção diz quantos escudos tem; a que não teria nenhum fica apagada (C). Todo escudo está em uma liga só; país com poucos escudos se junta aos vizinhos ("Outros da Europa").
 - Clubes: cerca de 500, os mais conhecidos e os que aparecem nos mixes do dono. Escudo cujo recorte sai ruim fica fora da lista.
 
 ## Dados e imagens

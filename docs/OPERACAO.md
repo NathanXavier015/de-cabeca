@@ -158,7 +158,7 @@ Se a fila acabar, o jogo de hoje não abre, mas os dias anteriores continuam jog
 - Clube que mudou de escudo: guarde o novo como `Q123-2.png` e use esse nome nas receitas novas. O antigo fica, porque os dias já publicados o mostram no fim do jogo.
 
 ## A tela de criar
-`mix/criar.html` oferece os clubes de `dados/mix/criar.json`. Cada um precisa da imagem (`img/mix/escudos/Q….png`) e do mapa de áreas (`dados/mix/areas/Q….json`), que diz o que cada toque pega. Os três saem de um comando, que baixa só o que falta:
+`mix/criar.html` oferece os clubes de `dados/mix/criar.json`. Cada um precisa da imagem (`img/mix/escudos/Q….png`) e do mapa de áreas (`dados/mix/areas/Q….json`), que diz o que cada toque pega. Os três saem de um comando, que baixa só o que falta e refaz os filtros:
 
 ```
 node ferramentas/mix/preparar-criar.mjs        # os 560 clubes mais conhecidos, mais todos os que já têm escudo grande
@@ -168,5 +168,8 @@ npm test
 
 - **Nunca apague nem troque uma imagem ou um mapa que já foi publicado.** O link de um mix guarda os números das áreas: se o mapa muda, os mixes já mandados mostram outra coisa. Escudo novo de um clube entra como `Q123-2.png`, com mapa próprio; a tela passa a oferecer o novo, e os links antigos continuam abrindo o antigo.
 - Imagem nova: olhe antes de publicar. A que vier com fundo pintado, cortada ou borrada entra em `ferramentas/mix/fora-da-criacao.csv` (`arquivo;motivo`). Rode o comando de novo para ela sair da lista.
+- **Filtros da tela** (`dados/mix/filtros.json`): saem de `ferramentas/mix/filtros.csv` (`time;nome;pais;liga;elementos`), com uma linha por clube. As palavras que valem em `elementos` e os nomes que aparecem na tela estão em `ferramentas/mix/filtros.mjs`. Depois de mexer no csv, rode `node ferramentas/mix/filtros.mjs`.
+  - Quando as temporadas virarem (agosto na Europa, dezembro no Brasil), rode `node ferramentas/mix/ligas.mjs`: ele atualiza as ligas pela Wikipédia e lista quem mudou. Se ela recusar por excesso de pedidos, espere alguns minutos.
+  - Clube novo na tela: `preparar-criar.mjs` para no fim, dizendo que falta a linha dele. Rode `ligas.mjs`, marque os elementos olhando o escudo e rode `filtros.mjs`.
 - Para trocar a origem de um escudo que ainda não foi publicado, ponha a linha dele em `ferramentas/mix/escudos.csv` e apague a imagem e o mapa.
 - Os 432 escudos de 26/12/2026 foram reduzidos a 256 cores para pesar menos (de 34 para 7 MB). O robô não faz isso sozinho. Se um lote novo pesar demais, reduza as imagens antes de fazer os mapas.

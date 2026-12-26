@@ -30,5 +30,8 @@ export async function carregarDia(data, buscar = fetch, base = BASE) {
 /** Os escudos oferecidos na tela de criar, por fama. @returns {Promise<string[]>} */
 export const carregarParaCriar = (buscar = fetch, base = BASE) => ler(`${base}criar.json`, buscar);
 
+/** As ligas e os elementos dos escudos oferecidos, para filtros.js. Sem eles, a tela segue só com a busca. */
+export const carregarFiltros = (buscar = fetch, base = BASE) => ler(`${base}filtros.json`, buscar).catch(() => null);
+
 /** O mapa de áreas de um escudo. @returns {Promise<import('./areas.js').Areas>} */
 export const carregarAreas = async (escudo, buscar = fetch, base = BASE) => lerAreas(await ler(`${base}areas/${escudo}.json`, buscar));

@@ -7,6 +7,12 @@
 #caixa-mandar[inert] { opacity: .45; transition-delay: .25s; }
 
 /* Clubes conhecidos, para escolher sem digitar */
+.filtros { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 10px; margin-top: 12px; }
+.filtros label { font-weight: 600; font-size: 14.5px; }
+.filtros select { width: 100%; min-width: 0; min-height: 44px; text-overflow: ellipsis; }
+@media (min-width: 620px) { .filtros { grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); } }
+.achados { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.achados .btn { margin-top: 8px; }
 .clubes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; list-style: none; margin: 12px 0 0; padding: 0; }
 .clubes button { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 50px; padding: 6px 10px 6px 7px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-weight: 600; font-size: 14.5px; line-height: 1.15; text-align: left; cursor: pointer; }
 .clubes button:hover { border-color: var(--accent); background: var(--accent-soft); }
