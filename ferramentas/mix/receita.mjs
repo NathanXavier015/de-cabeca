@@ -1,24 +1,28 @@
 // Oficina do Mix de escudos: de uma receita ao mix pronto, com o gabarito. Tudo em JavaScript puro; quem lê e grava arquivos é imagens.mjs.
 //
-// Receita { tipo: 'clubes'|'selecoes', base, apagar?: [{ formas, cor, folga = 2 }], pecas: Peca[] }
+// Receita { tipo: 'clubes'|'selecoes', base, ampliar = 1, apagar?: [{ formas, cor, folga = 2 }], pecas: Peca[] }
 //   base e time: o nome do arquivo do escudo sem .png. "Q50602-2" é um escudo mais novo do time Q50602.
-//   apagar: pinta por cima da base com a cor do ponto `cor` dela; cor null deixa vazio.
-// Peca    { time, nome, formas, x, y, tamanho, giro = 0, espelho = false, esticar = 1, janela?: Forma[], minimo?, folga? }
-//   x, y: onde fica o centro da peça, em pontos da base. tamanho: o maior lado, em pontos da base; esticar multiplica só a largura.
+//   ampliar: quantas vezes o mix é maior que a base, para uma base pequena; as medidas da receita continuam em pontos da base.
+//   apagar: pinta por cima da base com a cor do ponto `cor` dela, ou "perto" para as cores de volta; cor null deixa vazio.
+// Peca    { time, nome, formas, x, y, tamanho | escala, ancora?, giro = 0, espelho = false, esticar = 1, janela?: Forma[], tinta?, minimo?, folga? }
+//   x, y: onde fica o centro da peça, em pontos da base; com ancora: [ax, ay], onde fica esse ponto do escudo de origem.
+//   tamanho: o maior lado, em pontos da base; ou escala: quantas vezes o tamanho original. esticar multiplica só a largura.
 //   giro: graus, no sentido do relógio. janela: a peça só aparece nesta parte da base (como ela era antes de apagar).
+//   tinta: [x, y], para uma peça de uma cor só: ela sai na cor deste ponto do seu próprio escudo.
 //   A ordem da lista é a da frente: a última cobre as outras. Formas: ver recorte.mjs.
 import { codificar } from '../../js/mix/grade.js';
-import { alargar, corEm, limites, pintar, recortar, selecionar } from './recorte.mjs';
+import { alargar, completar, corEm, limites, pintar, recortar, selecionar } from './recorte.mjs';
 
 const MARGEM = 12; // pontos vazios em volta do mix
 const MINIMO_VISIVEL = 40;
-const OBRIGATORIOS = ['time', 'nome', 'formas', 'x', 'y', 'tamanho'];
-const CAMPOS = [...OBRIGATORIOS, 'giro', 'espelho', 'esticar', 'janela', 'minimo', 'folga'];
+const CAMPOS_DA_RECEITA = ['tipo', 'base', 'ampliar', 'apagar', 'pecas'];
+const OBRIGATORIOS = ['time', 'nome', 'formas', 'x', 'y'];
+const CAMPOS = [...OBRIGATORIOS, 'tamanho', 'escala', 'ancora', 'giro', 'espelho', 'esticar', 'janela', 'tinta', 'minimo', 'folga'];
 
 const codigo = (arquivo) => arquivo.split('-')[0];
 const juntar = (nomes) => (nomes.length < 2 ? nomes.join('') : `${nomes.slice(0, -1).join(', ')} e ${nomes.at(-1)}`);
 
-/** A janela com a beira suave: de 0 a 1. */
+/** A máscara com a beira suave: de 0 a 1. */
 function suavizar(mascara, l, a) {
   const em = (x, y) => (x < 0 || y < 0 || x >= l || y >= a ? 0 : mascara[y * l + x]);
   return Float32Array.from(mascara, (_, p) => {
@@ -31,11 +35,14 @@ function suavizar(mascara, l, a) {
 }
 
 /** Põe a peça na tela. `marcar(ponto)` é chamado onde ela cobre pelo menos metade. A tela começa em (tela.x0, tela.y0) da base. */
-function colar(tela, recorte, { x, y, tamanho, giro = 0, espelho = false, esticar = 1 }, janela, marcar) {
-  const escala = tamanho / Math.max(recorte.l, recorte.a);
-  const [meiaL, meiaA] = [(recorte.l * escala * esticar) / 2, (recorte.a * escala) / 2];
+function colar(tela, recorte, { x, y, tamanho, escala = tamanho / Math.max(recorte.l, recorte.a), ancora, giro = 0, espelho = false, esticar = 1 }, janela, marcar) {
+  const [ax, ay] = ancora ? [ancora[0] - recorte.x, ancora[1] - recorte.y] : [recorte.l / 2, recorte.a / 2]; // dentro do recorte
   const [cos, sen] = [Math.cos((giro * Math.PI) / 180), Math.sin((giro * Math.PI) / 180)];
-  const [raioX, raioY] = [Math.abs(meiaL * cos) + Math.abs(meiaA * sen) + 1, Math.abs(meiaL * sen) + Math.abs(meiaA * cos) + 1];
+  const cantos = [[0, 0], [recorte.l, 0], [0, recorte.a], [recorte.l, recorte.a]].map(([px, py]) => {
+    const [dx, dy] = [(px - ax) * escala * esticar * (espelho ? -1 : 1), (py - ay) * escala];
+    return [x + dx * cos - dy * sen, y + dx * sen + dy * cos];
+  });
+  const [xs, ys] = [cantos.map((c) => c[0]), cantos.map((c) => c[1])];
   const n = Math.min(8, Math.max(3, Math.ceil(1.5 / (escala * Math.min(1, esticar)))));
   const { l, a, dados } = recorte;
   const soma = [0, 0, 0, 0];
@@ -45,8 +52,8 @@ function colar(tela, recorte, { x, y, tamanho, giro = 0, espelho = false, estica
     const alfa = (dados[i + 3] / 255) * peso;
     soma[0] += dados[i] * alfa; soma[1] += dados[i + 1] * alfa; soma[2] += dados[i + 2] * alfa; soma[3] += alfa;
   };
-  for (let ty = Math.max(0, Math.floor(y - raioY - tela.y0)); ty < Math.min(tela.a, Math.ceil(y + raioY - tela.y0)); ty++) {
-    for (let tx = Math.max(0, Math.floor(x - raioX - tela.x0)); tx < Math.min(tela.l, Math.ceil(x + raioX - tela.x0)); tx++) {
+  for (let ty = Math.max(0, Math.floor(Math.min(...ys) - 1 - tela.y0)); ty < Math.min(tela.a, Math.ceil(Math.max(...ys) + 1 - tela.y0)); ty++) {
+    for (let tx = Math.max(0, Math.floor(Math.min(...xs) - 1 - tela.x0)); tx < Math.min(tela.l, Math.ceil(Math.max(...xs) + 1 - tela.x0)); tx++) {
       soma.fill(0);
       for (let sy = 0; sy < n; sy++) {
         for (let sx = 0; sx < n; sx++) {
@@ -54,8 +61,8 @@ function colar(tela, recorte, { x, y, tamanho, giro = 0, espelho = false, estica
           const dy = ty + tela.y0 + (sy + 0.5) / n - y;
           let ox = (dx * cos + dy * sen) / (escala * esticar);
           if (espelho) ox = -ox;
-          ox += l / 2 - 0.5;
-          const oy = (dy * cos - dx * sen) / escala + a / 2 - 0.5;
+          ox += ax - 0.5;
+          const oy = (dy * cos - dx * sen) / escala + ay - 0.5;
           const [bx, by] = [Math.floor(ox), Math.floor(oy)];
           const [fx, fy] = [ox - bx, oy - by];
           somar(bx, by, (1 - fx) * (1 - fy)); somar(bx + 1, by, fx * (1 - fy)); somar(bx, by + 1, (1 - fx) * fy); somar(bx + 1, by + 1, fx * fy);
@@ -65,7 +72,7 @@ function colar(tela, recorte, { x, y, tamanho, giro = 0, espelho = false, estica
       const cor = [0, 1, 2].map((i) => soma[i] / soma[3]);
       let alfa = soma[3] / (n * n);
       if (janela) {
-        const [wx, wy] = [tx + tela.x0, ty + tela.y0];
+        const [wx, wy] = [Math.floor((tx + tela.x0) / janela.ampliar), Math.floor((ty + tela.y0) / janela.ampliar)];
         alfa *= wx < 0 || wy < 0 || wx >= janela.l || wy >= janela.a ? 0 : janela.valores[wy * janela.l + wx];
       }
       const p = ty * tela.l + tx;
@@ -84,6 +91,8 @@ function conferir(peca) {
   if (estranho) throw new Error(`campo desconhecido: ${estranho}`);
   const falta = OBRIGATORIOS.find((k) => peca[k] === undefined);
   if (falta) throw new Error(`falta ${falta}`);
+  if (!peca.tamanho && !peca.escala) throw new Error('falta tamanho ou escala');
+  if (peca.tamanho && peca.escala) throw new Error('tamanho ou escala, não os dois');
 }
 
 /**
@@ -106,6 +115,9 @@ export async function executar(receita, { ler, nome }) {
     return time;
   };
 
+  const estranho = Object.keys(receita).find((k) => !CAMPOS_DA_RECEITA.includes(k));
+  if (estranho) throw new Error(`campo desconhecido: ${estranho}`);
+  const { ampliar = 1 } = receita;
   const original = await ler(`${receita.base}.png`);
   const { l, a } = original;
   incluir(receita.base, 'a base');
@@ -113,7 +125,8 @@ export async function executar(receita, { ler, nome }) {
   const apagado = new Uint8Array(l * a);
   for (const { formas, cor, folga = 2 } of receita.apagar ?? []) {
     const mascara = alargar(selecionar(original, formas), l, a, folga);
-    base = pintar(base, mascara, cor && corEm(original, cor));
+    if (cor === 'perto') base = completar(base, mascara);
+    else base = cor ? pintar(base, suavizar(mascara, l, a), corEm(original, cor)) : pintar(base, mascara, null);
     mascara.forEach((v, p) => { if (v) apagado[p] = 1; });
   }
 
@@ -125,10 +138,14 @@ export async function executar(receita, { ler, nome }) {
       const escudo = await ler(`${peca.time}.png`);
       const recorte = recortar(escudo, peca.formas, peca);
       if (!recorte) throw new Error('nada selecionado');
+      if (peca.tinta) {
+        const cor = corEm(escudo, peca.tinta).slice(0, 3);
+        for (let p = 0; p < recorte.dados.length; p += 4) recorte.dados.set(cor, p);
+      }
       time.origem ??= new Uint8Array(escudo.l * escudo.a);
       time.medidas = [escudo.l, escudo.a];
       recorte.mascara.forEach((v, p) => { if (v) time.origem[p] = 1; });
-      const janela = peca.janela && { l, a, valores: suavizar(selecionar(original, peca.janela), l, a) };
+      const janela = peca.janela && { l, a, ampliar, valores: suavizar(selecionar(original, peca.janela), l, a) };
       camadas.push({ peca, time, recorte, janela });
     } catch (erro) {
       throw new Error(`peça ${i + 1} (${peca.nome}): ${erro.message}`);
@@ -136,23 +153,32 @@ export async function executar(receita, { ler, nome }) {
   }
 
   // Primeiro numa tela com folga; depois, só o quadrado que sobrou do que é visível.
-  const folga = Math.max(l, a);
-  const tela = { x0: -folga, y0: -folga, l: l + 2 * folga, a: a + 2 * folga };
+  const [L, A] = [Math.round(l * ampliar), Math.round(a * ampliar)];
+  const folga = Math.max(L, A);
+  const tela = { x0: -folga, y0: -folga, l: L + 2 * folga, a: A + 2 * folga };
   tela.dados = new Uint8ClampedArray(tela.l * tela.a * 4);
   const dono = new Uint8Array(tela.l * tela.a); // 0 = vazio, 1 = a base, 2 em diante = as peças
-  for (let y = 0; y < a; y++) {
-    const p = (y + folga) * tela.l + folga;
-    tela.dados.set(base.dados.subarray(y * l * 4, (y + 1) * l * 4), p * 4);
-    for (let x = 0; x < l; x++) if (base.dados[(y * l + x) * 4 + 3] >= 128) dono[p + x] = 1;
+  if (ampliar === 1) {
+    for (let y = 0; y < a; y++) {
+      const p = (y + folga) * tela.l + folga;
+      tela.dados.set(base.dados.subarray(y * l * 4, (y + 1) * l * 4), p * 4);
+      for (let x = 0; x < l; x++) if (base.dados[(y * l + x) * 4 + 3] >= 128) dono[p + x] = 1;
+    }
+  } else {
+    colar(tela, { ...base, x: 0, y: 0 }, { x: 0, y: 0, ancora: [0, 0], escala: ampliar }, null, (p) => { dono[p] = 1; });
   }
-  camadas.forEach(({ peca, recorte, janela }, i) => colar(tela, recorte, peca, janela, (p) => { dono[p] = i + 2; }));
+  const ampliada = ({ x, y, tamanho, escala, ...resto }) => ({ ...resto, x: x * ampliar, y: y * ampliar, ...(tamanho ? { tamanho: tamanho * ampliar } : { escala: escala * ampliar }) });
+  camadas.forEach(({ peca, recorte, janela }, i) => colar(tela, recorte, ampliada(peca), janela, (p) => { dono[p] = i + 2; }));
+  const visiveis = new Array(camadas.length + 2).fill(0);
+  dono.forEach((v) => { visiveis[v]++; });
   camadas.forEach(({ peca }, i) => {
-    if (dono.reduce((n, v) => n + (v === i + 2), 0) < MINIMO_VISIVEL) throw new Error(`peça ${i + 1} (${peca.nome}): ficou escondida`);
+    if (visiveis[i + 2] < MINIMO_VISIVEL) throw new Error(`peça ${i + 1} (${peca.nome}): ficou escondida`);
   });
 
   const origemDaBase = (times[0].origem ??= new Uint8Array(l * a));
   times[0].medidas = [l, a];
-  for (let p = 0; p < l * a; p++) if (!apagado[p] && dono[(Math.floor(p / l) + folga) * tela.l + folga + (p % l)] === 1) origemDaBase[p] = 1;
+  const naTela = (v) => Math.floor((v + 0.5) * ampliar) + folga;
+  for (let p = 0; p < l * a; p++) if (!apagado[p] && dono[naTela(Math.floor(p / l)) * tela.l + naTela(p % l)] === 1) origemDaBase[p] = 1;
 
   const [x0, y0, x1, y1] = limites(tela);
   const lado = Math.max(x1 - x0, y1 - y0) + 2 * MARGEM;

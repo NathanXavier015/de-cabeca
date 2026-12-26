@@ -10,7 +10,7 @@ const PEQUENO_DEMAIS = 100; // a ESPN às vezes devolve um arquivo vazio
 const TENTATIVAS = 4;
 const POR_VEZ = 4;
 
-async function baixar(url, { buscar, esperar }) {
+export async function baixar(url, { buscar, esperar }) {
   for (let vez = 1; vez <= TENTATIVAS; vez++) {
     const r = await buscar(url, { headers: { 'User-Agent': 'robo-escalacoes/1.0' }, signal: AbortSignal.timeout(20_000) });
     if (r.status === 429 || r.status >= 500) {

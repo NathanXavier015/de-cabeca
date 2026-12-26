@@ -121,10 +121,48 @@ export function alargar(mascara, l, a, n) {
   return atual;
 }
 
-/** Uma cópia da imagem com a seleção pintada de `cor` ([r, g, b]) ou, com null, apagada. */
+/** Uma cópia da imagem com a seleção pintada de `cor` ([r, g, b]) ou, com null, apagada. Um valor entre 0 e 1 mistura; ponto vazio só é pintado com 1. */
 export function pintar({ l, a, dados }, mascara, cor) {
   const novos = dados.slice();
-  mascara.forEach((v, p) => { if (v) novos.set(cor ? [...cor, 255] : [0, 0, 0, 0], p * 4); });
+  mascara.forEach((v, p) => {
+    if (!v) return;
+    const i = p * 4;
+    if (!cor) novos.fill(0, i, i + 4);
+    else if (v === 1) novos.set([...cor, 255], i);
+    else if (dados[i + 3]) novos.set([...cor, 255].map((c, k) => dados[i + k] + (c - dados[i + k]) * v), i);
+  });
+  return { l, a, dados: novos };
+}
+
+/** Uma cópia da imagem com a seleção tapada pelas cores de volta: de fora para dentro, cada ponto é a média dos vizinhos já prontos. */
+export function completar({ l, a, dados }, mascara) {
+  const novos = dados.slice();
+  const falta = mascara.slice();
+  let beira = [...mascara.keys()].filter((p) => mascara[p]);
+  while (beira.length) {
+    const prontos = [];
+    for (const p of beira) {
+      const x = p % l;
+      const y = (p - x) / l;
+      const soma = [0, 0, 0, 0];
+      let n = 0;
+      for (let vy = Math.max(0, y - 1); vy <= Math.min(a - 1, y + 1); vy++) {
+        for (let vx = Math.max(0, x - 1); vx <= Math.min(l - 1, x + 1); vx++) {
+          const q = vy * l + vx;
+          if (falta[q]) continue;
+          for (let i = 0; i < 4; i++) soma[i] += novos[q * 4 + i];
+          n++;
+        }
+      }
+      if (n) prontos.push([p, soma.map((v) => v / n)]);
+    }
+    if (!prontos.length) break; // a seleção é a imagem toda
+    for (const [p, cor] of prontos) {
+      novos.set(cor, p * 4);
+      falta[p] = 0;
+    }
+    beira = beira.filter((p) => falta[p]);
+  }
   return { l, a, dados: novos };
 }
 
@@ -143,53 +181,63 @@ function semFarelos(mascara, l, a, minimo) {
 }
 
 /**
- * Na beira de uma figura, a cor é uma mistura dela com o fundo de onde ela saiu. Desfaz a mistura: fica a cor da figura, meio transparente.
- * Só mexe no ponto que está mesmo entre o fundo e a cor de um vizinho; um contorno de outra cor fica como é.
+ * Na beira de uma figura, a cor é uma mistura dela com o que está em volta. Desfaz a mistura: fica a cor da figura, meio transparente.
+ * Vale para a última fileira da seleção e para as duas de fora. Só mexe no ponto que está mesmo entre uma cor de dentro e uma de fora;
+ * um contorno de outra cor e um corte no meio da mesma cor ficam como são.
  */
-function limparBeira(dados, l, a, mascara, fundo) {
-  const dentro = alargar(mascara, l, a, -2);
-  const original = dados.slice();
+function suavizarBeira({ dados: original }, l, a, mascara) {
+  const dados = original.slice();
+  const miolo = alargar(mascara, l, a, -1);
+  const volta = alargar(mascara, l, a, 2);
+  const cor = (p) => [original[p * 4], original[p * 4 + 1], original[p * 4 + 2]];
   for (let p = 0; p < mascara.length; p++) {
-    if (!mascara[p] || dentro[p]) continue;
-    const c = [0, 1, 2].map((i) => original[p * 4 + i] - fundo[i]);
+    if (!mascara[p]) dados[p * 4 + 3] = 0;
+    if (!volta[p] || miolo[p] || original[p * 4 + 3] < VISIVEL) continue;
     const x = p % l;
     const y = (p - x) / l;
-    let melhor = null;
-    for (let vy = Math.max(0, y - 2); vy <= Math.min(a - 1, y + 2); vy++) {
-      for (let vx = Math.max(0, x - 2); vx <= Math.min(l - 1, x + 2); vx++) {
+    const c = cor(p);
+    const [dentro, fora] = [[], []];
+    for (let vy = Math.max(0, y - 3); vy <= Math.min(a - 1, y + 3); vy++) {
+      for (let vx = Math.max(0, x - 3); vx <= Math.min(l - 1, x + 3); vx++) {
         const q = vy * l + vx;
-        if (!mascara[q]) continue;
-        const n = [0, 1, 2].map((i) => original[q * 4 + i] - fundo[i]);
-        const tamanho = Math.hypot(...n);
-        const parte = (c[0] * n[0] + c[1] * n[1] + c[2] * n[2]) / (tamanho * tamanho || 1);
-        const sobra = Math.hypot(...c.map((v, i) => v - parte * n[i]));
-        if (parte > 0 && parte < 0.95 && sobra < 30 && (!melhor || tamanho > melhor.tamanho)) melhor = { tamanho, parte, q };
+        if (original[q * 4 + 3] < VISIVEL) continue;
+        if (mascara[q]) dentro.push(cor(q));
+        else fora.push(cor(q));
+      }
+    }
+    let melhor = null;
+    for (const f of fora) {
+      const v = c.map((n, i) => n - f[i]);
+      for (const d of dentro) {
+        const w = d.map((n, i) => n - f[i]);
+        const tamanho = Math.hypot(...w);
+        if (tamanho < 60) continue;
+        const parte = Math.min(1, Math.max(0, (v[0] * w[0] + v[1] * w[1] + v[2] * w[2]) / (tamanho * tamanho)));
+        const sobra = Math.hypot(...v.map((n, i) => n - parte * w[i]));
+        const nota = sobra - tamanho * 0.1; // entre duas explicações boas, a das cores mais puras
+        if (sobra < 25 && (!melhor || nota < melhor.nota)) melhor = { nota, parte, d };
       }
     }
     if (!melhor) continue;
-    for (let i = 0; i < 3; i++) dados[p * 4 + i] = original[melhor.q * 4 + i];
-    dados[p * 4 + 3] = Math.round(original[p * 4 + 3] * melhor.parte);
+    dados.set([...melhor.d, Math.round(original[p * 4 + 3] * melhor.parte)], p * 4);
   }
+  return dados;
 }
 
 /**
  * Recorta a peça: só a caixa dela, com o resto transparente. `mascara` é a seleção no escudo inteiro.
- * @returns {{ l: number, a: number, dados: Uint8ClampedArray, mascara: Uint8Array }|null} null: não sobrou nada
+ * @returns {{ x: number, y: number, l: number, a: number, dados: Uint8ClampedArray, mascara: Uint8Array }|null} x, y: o canto dela no escudo; null: não sobrou nada
  */
 export function recortar(imagem, formas, { minimo = 20, folga = 0 } = {}) {
   const { l, a } = imagem;
   let mascara = semFarelos(selecionar(imagem, formas), l, a, minimo);
   if (folga) mascara = alargar(mascara, l, a, folga);
-  const dados = imagem.dados.slice();
-  mascara.forEach((v, p) => { if (!v) dados[p * 4 + 3] = 0; });
-  const fundo = formas.findLast((f) => f.menos && !f.fora);
-  const corDoFundo = fundo && lerCor(imagem, fundo.menos);
-  if (corDoFundo) limparBeira(dados, l, a, mascara, corDoFundo);
+  const dados = suavizarBeira(imagem, l, a, mascara);
 
   const caixa = limites({ l, a, dados });
   if (!caixa) return null;
   const [x0, y0, x1, y1] = caixa;
-  const peca = { l: x1 - x0, a: y1 - y0, dados: new Uint8ClampedArray((x1 - x0) * (y1 - y0) * 4), mascara };
+  const peca = { x: x0, y: y0, l: x1 - x0, a: y1 - y0, dados: new Uint8ClampedArray((x1 - x0) * (y1 - y0) * 4), mascara };
   for (let y = y0; y < y1; y++) peca.dados.set(dados.subarray((y * l + x0) * 4, (y * l + x1) * 4), (y - y0) * peca.l * 4);
   return peca;
 }

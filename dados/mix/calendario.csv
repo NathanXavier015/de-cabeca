@@ -1,0 +1,3 @@
+# A fila do Mix de escudos: um dia por linha, sem buracos e sem repetir receita (ferramentas/mix/receitas/).
+# Depois de mudar: node ferramentas/mix/publicar.mjs. Como corrigir um dia que já passou: docs/OPERACAO.md.
+data;receita

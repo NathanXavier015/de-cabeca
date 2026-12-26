@@ -65,6 +65,49 @@ test('girar, espelhar e esticar', async () => {
   assert.deepEqual(cor((await so({ ...metade, espelho: true })).imagem, 60, 42), VERDE);
 });
 
+test('âncora e escala: um ponto do escudo vai para o lugar pedido', async () => {
+  const so = (peca) => executar({ ...montada, pecas: [{ time: 'Q2', nome: 'a bola', formas: [{ toque: [20, 20] }], x: 20, y: 20, ...peca }] }, apoio);
+  const { imagem, gabarito } = await so({ ancora: [10, 10], escala: 0.5 }); // o canto do quadrado verde de 40×40
+  assert.equal(contar(decodificar(gabarito.grade))[2], 400);
+  assert.deepEqual([cor(imagem, 23, 23), cor(imagem, 40, 40), cor(imagem, 44, 44)], [VERDE, VERDE, AZUL]);
+  const girada = await so({ ancora: [10, 10], escala: 0.5, giro: 90, x: 40 }); // gira em volta da âncora: fica à esquerda dela
+  assert.deepEqual([cor(girada.imagem, 40, 23), cor(girada.imagem, 24, 40), cor(girada.imagem, 45, 23)], [VERDE, VERDE, AZUL]);
+  await assert.rejects(so({ escala: 0.5, tamanho: 20 }), /tamanho ou escala, não os dois/);
+});
+
+test('ampliar: a base pequena cresce, e as medidas da receita continuam em pontos dela', async () => {
+  const { imagem, gabarito } = await executar({ ...montada, ampliar: 2 }, apoio);
+  assert.ok(Math.abs(imagem.l - 144) <= 2, '60 pontos em dobro, mais 12 de cada lado');
+  const conta = contar(decodificar(gabarito.grade));
+  assert.ok(Math.abs(conta[2] - 4 * 464) < 40, `peças: ${conta[2]}`);
+  assert.deepEqual([cor(imagem, 72, 72), cor(imagem, 30, 100)], [VERDE, AZUL]);
+  const normal = await executar(montada, apoio);
+  const [a, b] = [gabarito, normal.gabarito].map((g) => decodificar(g.times[0].origem));
+  assert.ok(a.reduce((n, v, i) => n + (v !== b[i]), 0) < 60, 'a origem da base não muda');
+  const comJanela = await executar({ ...montada, ampliar: 2, apagar: [], pecas: [{ ...montada.pecas[0], tamanho: 60, janela: [{ toque: [40, 40] }] }] }, apoio);
+  assert.ok(Math.abs(contar(decodificar(comJanela.gabarito.grade))[2] - 1600) < 60);
+});
+
+test('apagar com cor "perto" usa as cores de volta', async () => {
+  const { imagem } = await executar({ ...montada, apagar: [{ formas: [{ toque: [40, 40] }], cor: 'perto' }], pecas: [montada.pecas[1]] }, apoio);
+  assert.deepEqual(cor(imagem, 42, 42), AZUL);
+});
+
+test('tinta: a peça de uma cor só sai na cor de outro ponto do próprio escudo', async () => {
+  const [antes] = montada.pecas;
+  const { imagem } = await executar({ ...montada, pecas: [{ ...antes, tinta: [2, 2] }] }, apoio);
+  const escudo = await apoio.ler(`${antes.time}.png`);
+  assert.deepEqual(cor(imagem, 42, 42), cor(escudo, 2, 2));
+});
+
+test('apagar: a beira do que foi pintado é suave, e o meio fica na cor certa', async () => {
+  const { imagem } = await executar({ ...montada, apagar: [{ formas: [{ poligono: [[20, 60], [60, 60], [60, 66], [20, 66]] }], cor: [40, 40], folga: 0 }] }, apoio);
+  const coluna = [56, 57, 58, 59, 60, 61, 62, 63].map((y) => cor(imagem, 42, y)[0]);
+  assert.equal(coluna[0], AZUL[0]);
+  assert.equal(coluna.at(-1), VERMELHO[0]);
+  assert.ok(coluna.some((v) => v > 20 && v < 200), String(coluna));
+});
+
 test('janela: a peça só aparece dentro daquela parte da base', async () => {
   const { gabarito } = await executar({ ...montada, apagar: [], pecas: [{ ...montada.pecas[0], tamanho: 60, janela: [{ toque: [40, 40] }] }] }, apoio);
   assert.equal(contar(decodificar(gabarito.grade))[2], 400);
@@ -81,6 +124,7 @@ test('receita ruim para com o motivo', async () => {
   await assert.rejects(com(0, { formas: [{ toque: [20, 20] }, { tudo: true, fora: true }] }), /peça 1 \(a bola\): nada selecionado/);
   await assert.rejects(executar({ ...montada, pecas: [montada.pecas[1], { ...montada.pecas[0], y: 20, tamanho: 40 }] }, apoio), /peça 1 \(a letra A\): ficou escondida/);
   await assert.rejects(com(1, { time: 'Q9' }), /peça 2 \(a letra A\): time sem nome: Q9/);
-  await assert.rejects(com(1, { tamanho: undefined }), /peça 2 \(a letra A\): falta tamanho/);
+  await assert.rejects(com(1, { tamanho: undefined }), /peça 2 \(a letra A\): falta tamanho ou escala/);
+  await assert.rejects(executar({ ...montada, margem: 3 }, apoio), /campo desconhecido: margem/);
   await assert.rejects(com(1, { giros: 3 }), /peça 2 \(a letra A\): campo desconhecido: giros/);
 });

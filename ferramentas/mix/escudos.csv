@@ -1,0 +1,29 @@
+# De onde vem cada escudo grande de img/mix/escudos/ que não é o da ESPN pelo código da base de carreiras.
+#   Q...;espn;123;Nome             escudo do time 123 da ESPN
+#   Q...;sportsdb;abc.png;Nome     arquivo do TheSportsDB (r2.thesportsdb.com/images/media/team/badge/)
+#   Q...;dono;;Nome                arquivo mandado pelo dono do projeto
+arquivo;fonte;valor;nome
+Q994811;espn;2790;RB Salzburg
+Q683480;espn;17318;Caldense
+Q2631312;espn;18571;XV de Piracicaba
+Q2659531;sportsdb;bb6hi11790807725.png;Salgueiro
+Q2387441;sportsdb;iaetob1796059255.png;Americano
+Q375697;sportsdb;dkcdrr1625418083.png;Gama
+Q1274296;sportsdb;t5flg01678205839.png;Santo André
+Q98921;sportsdb;vm0s8h1713439323.png;Ipatinga
+Q172025;sportsdb;5xjsy41591988732.png;Chile
+Q166776;sportsdb;8xlvxv1592062265.png;Bélgica
+Q164089;sportsdb;3rmosi1748525208.png;México
+Q130582;sportsdb;pycrnz1710606856.png;China
+Q726080;sportsdb;nz50i51689197440.png;Rússia
+Q131785;sportsdb;e13arj1717365623.png;Dinamarca
+Q268208;sportsdb;eylq8x1781926138.png;Austrália
+Q43310;sportsdb;1xysi51726167152.png;Alemanha
+Q267245;dono;;Portugal
+Q165141;dono;;Suíça
+Q208635;dono;;Canadá
+Q543842;dono;;Coreia do Sul
+Q134479;dono;;Croácia
+Q163547;dono;;Irlanda
+Q175315;dono;;Nova Zelândia
+Q172020;dono;;Paraguai

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { alargar, recortar, pintar, selecionar } from '../../../ferramentas/mix/recorte.mjs';
+import { alargar, completar, recortar, pintar, selecionar } from '../../../ferramentas/mix/recorte.mjs';
 
 const BRANCO = [255, 255, 255, 255];
 const VERMELHO = [220, 0, 0, 255];
@@ -67,18 +67,40 @@ test('pintar troca a cor do que foi selecionado, ou apaga', () => {
   assert.equal(cor(pintar(anel, m, null), 9, 9)[3], 0);
 });
 
-test('recortar tira da borda a cor do fundo de onde a peça saiu', () => {
+test('completar tapa a seleção com as cores de volta dela', () => {
+  const degrade = criar(20, 20, (x) => [x * 10, 0, 0, 255]);
+  const furada = pintar(degrade, selecionar(degrade, [{ circulo: [10, 10, 4] }]), [0, 255, 0]);
+  const tapada = completar(furada, selecionar(degrade, [{ circulo: [10, 10, 4] }]));
+  for (const [x, y] of [[10, 10], [8, 10], [12, 9]]) {
+    const [r, g] = cor(tapada, x, y);
+    assert.equal(g, 0);
+    assert.ok(Math.abs(r - x * 10) <= 25, `${x},${y}: ${r}`);
+  }
+  assert.deepEqual(cor(tapada, 2, 2), cor(degrade, 2, 2));
+});
+
+test('recortar suaviza a beira: a cor misturada com o fundo vira a cor da peça, meio transparente', () => {
   // Quadrado vermelho sobre azul com uma borda meio a meio, como as de uma imagem suavizada.
   const meio = [110, 0, 100, 255];
   const imagem = criar(20, 20, (x, y) => (noQuadrado(x, y, 6, 13) ? VERMELHO : noQuadrado(x, y, 5, 14) ? meio : AZUL));
-  const formas = [{ menos: [0, 0] }];
-  const peca = recortar(imagem, formas);
-  assert.deepEqual([peca.l, peca.a], [10, 10], 'só o tamanho da peça');
-  assert.deepEqual(cor(peca, 5, 5), VERMELHO);
-  const [r, , b, alfa] = cor(peca, 0, 5);
-  assert.ok(Math.abs(alfa - 128) < 12, `borda meio transparente: ${alfa}`);
-  assert.ok(r > 200 && b < 20, 'e vermelha, sem o azul do fundo');
-  assert.equal(cor(recortar(imagem, [{ poligono: [[5, 5], [15, 5], [15, 15], [5, 15]] }]), 0, 5)[2], 100, 'sem menos, fica como é');
+  for (const [nome, formas] of Object.entries({
+    'menos (pega a borda)': [{ menos: [0, 0] }], 'toque (deixa a borda de fora)': [{ toque: [9, 9] }], 'cor': [{ cor: [9, 9] }],
+  })) {
+    const peca = recortar(imagem, formas);
+    assert.deepEqual([peca.l, peca.a], [10, 10], `${nome}: com a borda`);
+    assert.deepEqual(cor(peca, 5, 5), VERMELHO, nome);
+    const [r, , b, alfa] = cor(peca, 0, 5);
+    assert.ok(Math.abs(alfa - 128) < 12, `${nome}: borda meio transparente: ${alfa}`);
+    assert.ok(r > 200 && b < 20, `${nome}: e vermelha, sem o azul do fundo`);
+  }
+});
+
+test('a beira que não é mistura fica como é', () => {
+  const contorno = criar(20, 20, (x, y) => (noQuadrado(x, y, 6, 13) ? BRANCO : noQuadrado(x, y, 5, 14) ? [0, 0, 0, 255] : AZUL));
+  const peca = recortar(contorno, [{ menos: [0, 0] }]);
+  assert.deepEqual(cor(peca, 0, 5), [0, 0, 0, 255], 'contorno de outra cor');
+  const corte = recortar(criar(20, 20, () => AZUL), [{ poligono: [[5, 5], [15, 5], [15, 15], [5, 15]] }]);
+  assert.deepEqual([corte.l, corte.a, cor(corte, 0, 5)], [10, 10, AZUL], 'corte no meio da mesma cor');
 });
 
 test('recortar joga fora os farelos e avisa quando não sobra nada', () => {

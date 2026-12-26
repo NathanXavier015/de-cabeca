@@ -56,7 +56,7 @@ A prévia do link (`img/og.png`) e o ícone do iOS (`apple-touch-icon.png`) são
 - Nomes em português e carreiras que faltam na Wikipédia: Wikidata (licença CC0). Leituras por página: Wikimedia (CC0).
 - Fontes Barlow e Barlow Condensed (Barlow Project Authors): SIL Open Font License; o texto está em [fontes/OFL.txt](fontes/OFL.txt).
 - Escudos e bandeiras do Companheiros: ESPN e Wikimedia Commons (origem de cada um em `dados/carreiras/escudos.csv`; sem linha lá, é da ESPN).
-- Escudos do Mix de escudos: ESPN, TheSportsDB e arquivos do dono do projeto (origem de cada um em `ferramentas/mix/escudos.csv`).
+- Escudos do Mix de escudos: ESPN, TheSportsDB e arquivos do dono do projeto (os que não são da ESPN estão em `ferramentas/mix/escudos.csv`).
 - Fotos dos jogadores: autores do Wikimedia Commons. Autor e licença de cada uma em `dados/carreiras/fotos.json` e, no jogo, ao ampliar a foto. Os dados delas vêm da cópia do Commons no [QLever](https://qlever.dev/) (Universidade de Freiburg).
 - Escudos e logos pertencem aos respectivos clubes; os do Escalações são os mesmos do projeto irmão [Maiores do Brasil](https://github.com/NathanXavier015/maiores-do-brasil), o ranking histórico dos clubes.
 
