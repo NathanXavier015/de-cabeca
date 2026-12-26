@@ -108,6 +108,14 @@ test('apagar: a beira do que foi pintado é suave, e o meio fica na cor certa', 
   assert.ok(coluna.some((v) => v > 20 && v < 200), String(coluna));
 });
 
+test('apagar sem cor leva junto a beira quase transparente do que saiu, e não a do que ficou', async () => {
+  const FRACO = [0, 0, 0, 90];
+  const base = criar(80, 80, (x, y) => (no(x, y, 10, 10, 40, 40) ? AZUL : no(x, y, 50, 10, 60, 40) ? VERMELHO : no(x, y, 60, 10, 65, 40) || no(x, y, 10, 40, 40, 41) ? FRACO : VAZIO));
+  const { imagem } = await executar({ ...montada, apagar: [{ formas: [{ toque: [55, 20] }], cor: null, folga: 1 }], pecas: [{ ...montada.pecas[0], x: 25, y: 25 }] }, { ...apoio, ler: async (arquivo) => (arquivo === 'Q1.png' ? base : IMAGENS[arquivo]) });
+  const fracos = imagem.dados.filter((v, i) => i % 4 === 3 && v > 0 && v < 128).length;
+  assert.equal(fracos, 30, 'só a beira do quadrado azul');
+});
+
 test('janela: a peça só aparece dentro daquela parte da base', async () => {
   const { gabarito } = await executar({ ...montada, apagar: [], pecas: [{ ...montada.pecas[0], tamanho: 60, janela: [{ toque: [40, 40] }] }] }, apoio);
   assert.equal(contar(decodificar(gabarito.grade))[2], 400);

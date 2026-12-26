@@ -111,6 +111,8 @@ export function selecionar(imagem, formas) {
   return mascara;
 }
 
+const vizinhosDe = (p, l, a) => VIZINHOS.map(([dx, dy]) => [(p % l) + dx, Math.floor(p / l) + dy]).filter(([x, y]) => x >= 0 && y >= 0 && x < l && y < a).map(([x, y]) => y * l + x);
+
 /** Cresce a seleção em `n` pontos para cada lado; com n negativo, encolhe. */
 export function alargar(mascara, l, a, n) {
   const alvo = n > 0 ? 1 : 0;
@@ -125,6 +127,21 @@ export function alargar(mascara, l, a, n) {
     });
   }
   return atual;
+}
+
+/** A seleção mais os pontos quase transparentes ligados a ela que não encostam em nada que ficou: a beira do que vai ser apagado. */
+export function comBeira({ l, a, dados }, mascara) {
+  const nova = mascara.slice();
+  const fila = [...mascara.keys()].filter((p) => mascara[p]);
+  const ficou = (p) => dados[p * 4 + 3] >= VISIVEL && !mascara[p];
+  for (const p of fila) {
+    for (const q of vizinhosDe(p, l, a)) {
+      if (nova[q] || !dados[q * 4 + 3] || dados[q * 4 + 3] >= VISIVEL || vizinhosDe(q, l, a).some(ficou)) continue;
+      nova[q] = 1;
+      fila.push(q);
+    }
+  }
+  return nova;
 }
 
 /** Uma cópia da imagem com a seleção pintada de `cor` ([r, g, b]) ou, com null, apagada. Um valor entre 0 e 1 mistura; ponto vazio só é pintado com 1. */
@@ -189,16 +206,45 @@ function semFarelos(mascara, l, a, minimo) {
 /**
  * Na beira de uma figura, a cor é uma mistura dela com o que está em volta. Desfaz a mistura: fica a cor da figura, meio transparente.
  * Vale para a última fileira da seleção e para as duas de fora. Só mexe no ponto que está mesmo entre uma cor de dentro e uma de fora;
- * um contorno de outra cor e um corte no meio da mesma cor ficam como são.
+ * um contorno de outra cor fica como é. Onde o corte passa no meio de uma cor só, a beira é a do corte, suave.
  */
+const MESMA_COR = 12;
+
+/** Quanto da volta de cada ponto está na seleção (0 a 1), só onde o corte passa no meio de uma cor só, igual dos dois lados. */
+function corteNaMesmaCor(original, l, a, mascara, volta, miolo) {
+  const cortes = new Map();
+  for (let p = 0; p < mascara.length; p++) {
+    if (!volta[p] || miolo[p]) continue;
+    const [x, y] = [p % l, Math.floor(p / l)];
+    const [dentro, fora] = [[], []];
+    let parte = 0;
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        if (x + dx < 0 || y + dy < 0 || x + dx >= l || y + dy >= a) continue;
+        const q = p + dy * l + dx;
+        if (mascara[q]) parte += (2 - Math.abs(dx)) * (2 - Math.abs(dy)) / 16;
+        if (original[q * 4 + 3] >= VISIVEL) (mascara[q] ? dentro : fora).push(q * 4);
+      }
+    }
+    if (dentro.some((d) => fora.some((f) => Math.hypot(original[d] - original[f], original[d + 1] - original[f + 1], original[d + 2] - original[f + 2]) < MESMA_COR))) cortes.set(p, parte);
+  }
+  return cortes;
+}
+
 function suavizarBeira({ dados: original }, l, a, mascara) {
   const dados = original.slice();
   const miolo = alargar(mascara, l, a, -1);
   const volta = alargar(mascara, l, a, 2);
+  const cortes = corteNaMesmaCor(original, l, a, mascara, volta, miolo);
   const corDe = (p) => (original[p * 4] << 16) | (original[p * 4 + 1] << 8) | original[p * 4 + 2];
   for (let p = 0; p < mascara.length; p++) {
     if (!mascara[p]) dados[p * 4 + 3] = 0;
     if (!volta[p] || miolo[p] || original[p * 4 + 3] < VISIVEL) continue;
+    if (cortes.has(p)) {
+      dados[p * 4 + 3] = Math.round(original[p * 4 + 3] * cortes.get(p));
+      continue;
+    }
+    if (!mascara[p] && vizinhosDe(p, l, a).some((q) => cortes.has(q))) continue;
     const x = p % l;
     const y = (p - x) / l;
     const [dentro, fora] = [new Set(), new Set()]; // cada cor uma vez só: perto da beira quase todas se repetem

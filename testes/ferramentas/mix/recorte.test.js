@@ -95,15 +95,28 @@ test('recortar suaviza a beira: a cor misturada com o fundo vira a cor da peça,
   }
 });
 
-test('a beira que não é mistura fica como é', () => {
+test('a beira que não é mistura fica da cor que é', () => {
   const contorno = criar(20, 20, (x, y) => (noQuadrado(x, y, 6, 13) ? BRANCO : noQuadrado(x, y, 5, 14) ? [0, 0, 0, 255] : AZUL));
   const peca = recortar(contorno, [{ menos: [0, 0] }]);
   assert.deepEqual(cor(peca, 0, 5), [0, 0, 0, 255], 'contorno de outra cor');
   const corte = recortar(criar(20, 20, () => AZUL), [{ poligono: [[5, 5], [15, 5], [15, 15], [5, 15]] }]);
-  assert.deepEqual([corte.l, corte.a, cor(corte, 0, 5)], [10, 10, AZUL], 'corte no meio da mesma cor');
+  assert.deepEqual([corte.l, corte.a, cor(corte, 2, 5)], [12, 12, AZUL], 'corte no meio da mesma cor: a cor fica, com a beira suave');
 });
 
 test('recortar joga fora os farelos e avisa quando não sobra nada', () => {
   assert.deepEqual((({ l, a }) => [l, a])(recortar(anel, [{ cor: [5, 5] }], { minimo: 5 })), [10, 10]);
   assert.equal(recortar(anel, [{ toque: [0, 0] }, { tudo: true, fora: true }]), null);
+});
+
+test('recortar no meio de uma cor só: a beira segue o corte, suave, e não puxa nada de fora', () => {
+  const [PRETO_, AMARELO_] = [[0, 0, 0, 255], [255, 210, 0, 255]];
+  // tudo preto, com uma faixa amarela que passa a 2 pontos do corte
+  const dados = new Uint8ClampedArray(60 * 60 * 4);
+  for (let y = 0; y < 60; y++) for (let x = 0; x < 60; x++) dados.set(x >= 42 ? AMARELO_ : PRETO_, (y * 60 + x) * 4);
+  const peca = recortar({ l: 60, a: 60, dados }, [{ circulo: [30, 30, 10] }]);
+  const alfa = (x, y) => (x < peca.x || y < peca.y || x >= peca.x + peca.l || y >= peca.y + peca.a ? 0 : peca.dados[((y - peca.y) * peca.l + x - peca.x) * 4 + 3]);
+  assert.equal(alfa(30, 30), 255);
+  for (let y = 0; y < 60; y++) for (let x = 0; x < 60; x++) if (Math.hypot(x + 0.5 - 30, y + 0.5 - 30) > 11.5) assert.equal(alfa(x, y), 0, `${x},${y} é de fora`);
+  assert.ok(alfa(40, 30) > 0 && alfa(40, 30) < 255, 'do lado da faixa amarela a beira também é suave');
+  assert.ok(alfa(19, 30) > 0 && alfa(19, 30) < 255, 'e do outro lado');
 });

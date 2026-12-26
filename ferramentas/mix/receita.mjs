@@ -11,7 +11,7 @@
 //   tinta: [x, y], para uma peça de uma cor só: ela sai na cor deste ponto do seu próprio escudo.
 //   A ordem da lista é a da frente: a última cobre as outras. Formas: ver recorte.mjs.
 import { codificar } from '../../js/mix/grade.js';
-import { alargar, completar, corEm, limites, pintar, recortar, selecionar } from './recorte.mjs';
+import { alargar, comBeira, completar, corEm, limites, pintar, recortar, selecionar } from './recorte.mjs';
 
 const MARGEM = 12; // pontos vazios em volta do mix
 const MINIMO_VISIVEL = 40;
@@ -126,7 +126,7 @@ export async function executar(receita, { ler, nome }) {
   for (const { formas, cor, folga = 2 } of receita.apagar ?? []) {
     const mascara = alargar(selecionar(original, formas), l, a, folga);
     if (cor === 'perto') base = completar(base, mascara);
-    else base = cor ? pintar(base, suavizar(mascara, l, a), corEm(original, cor)) : pintar(base, mascara, null);
+    else base = cor ? pintar(base, suavizar(mascara, l, a), corEm(original, cor)) : pintar(base, comBeira(base, mascara), null);
     mascara.forEach((v, p) => { if (v) apagado[p] = 1; });
   }
 
