@@ -91,3 +91,12 @@ test('atleta: URL da ESPN com lang=pt, User-Agent do robô e 404 devolve null', 
   assert.deepEqual(f.urls, ['https://sports.core.api.espn.com/v2/sports/soccer/athletes/301819?lang=pt', 'https://sports.core.api.espn.com/v2/sports/soccer/athletes/1?lang=pt']);
   assert.deepEqual(cabecalhos.map((h) => h['User-Agent']), ['robo-escalacoes/1.0', 'robo-escalacoes/1.0']);
 });
+
+test('tabela: URL da classificação da temporada e 404 devolve null', async () => {
+  const f = falso([resposta(200, { children: [] }), resposta(404)]);
+  const c = criarCliente({ buscar: f.buscar, pausaMs: 0 });
+  assert.deepEqual(await c.tabela('bra.1', 2026), { children: [] });
+  assert.equal(await c.tabela('bra.1', 1990), null);
+  assert.deepEqual(f.urls, ['https://site.api.espn.com/apis/v2/sports/soccer/bra.1/standings?season=2026',
+    'https://site.api.espn.com/apis/v2/sports/soccer/bra.1/standings?season=1990']);
+});

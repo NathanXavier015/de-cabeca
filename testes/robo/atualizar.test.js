@@ -141,3 +141,73 @@ test('idsVizinhos: o placar não traz de novo um jogo já guardado em ANO-1 ou A
   assert.ok(ids.includes('novo'));
   assert.ok(!ids.includes('jan-seguinte') && !ids.includes('dez-anterior'));
 });
+
+// Tabela de 4 times com turno e returno (6 jogos) ou incompleta; o 1º colocado tem o id da ESPN `lider`.
+const tabelaFalsa = (lider, jogos = 6) => ({ children: [{ standings: { entries: [lider, '1', '2', '3'].map((id, k) => ({
+  team: { id, displayName: id === '7632' ? 'Atlético-MG' : `Time ${id}` },
+  stats: [{ name: 'rank', value: k + 1 }, { name: 'gamesPlayed', value: k === 3 ? jogos : 6 }] })) } }] });
+const comCampeoes = (texto) => {
+  const raiz = mkdtempSync(join(tmpdir(), 'decabeca-'));
+  mkdirSync(join(raiz, 'dados'), { recursive: true });
+  writeFileSync(join(raiz, 'dados/campeoes.csv'), texto);
+  return raiz;
+};
+const comTabela = (tabela) => ({ ...clienteFalso(), tabela: async (liga, ano) => {
+  if (typeof tabela === 'function') return tabela(liga, ano);
+  return ano === 2024 ? tabela : { children: [{ standings: { entries: [] } }] };
+} });
+
+test('campeões: publica CBR.json com o campeão do ano e o põe no índice', async () => {
+  const raiz = comCampeoes('ano;sigla\n2024;CAM\n');
+  const { alterados } = await rodar(raiz);
+  const cbr = lerJson(raiz, 'dados/clubes/CBR.json');
+  assert.equal(cbr.nome, 'Campeões brasileiros');
+  assert.deepEqual(cbr.temporadas.map((t) => [t.ano, t.clube]), [[2024, 'CAM']]);
+  assert.deepEqual(cbr.temporadas[0].competicoes.map((c) => c.liga), ['bra.1']);
+  assert.equal(cbr.temporadas[0].time.length, 11);
+  assert.deepEqual(lerJson(raiz, 'dados/indice.json').clubes.CBR, { anos: [2024], ano_confiavel: 2024 });
+  assert.ok(alterados.includes('dados/clubes/CBR.json'));
+  assert.ok(!alterados.includes('dados/campeoes.csv'));
+});
+
+test('campeões: tabela completa acrescenta o 1º colocado ao CSV e o publica', async () => {
+  const raiz = comCampeoes('ano;sigla\n2023;CAM\n');
+  const { alterados } = await rodar(raiz, { cliente: comTabela(tabelaFalsa('7632')) });
+  assert.equal(readFileSync(join(raiz, 'dados/campeoes.csv'), 'utf8'), 'ano;sigla\n2023;CAM\n2024;CAM\n');
+  assert.ok(alterados.includes('dados/campeoes.csv'));
+  assert.deepEqual(lerJson(raiz, 'dados/clubes/CBR.json').temporadas.map((t) => t.ano), [2024]);
+});
+
+test('campeões: tabela incompleta não acrescenta nada', async () => {
+  const raiz = comCampeoes('ano;sigla\n2023;CAM\n');
+  const pedidos = [];
+  await rodar(raiz, { cliente: comTabela((liga, ano) => { pedidos.push([liga, ano]); return tabelaFalsa('7632', 5); }) });
+  assert.deepEqual(pedidos, [['bra.1', 2024]]);
+  assert.equal(readFileSync(join(raiz, 'dados/campeoes.csv'), 'utf8'), 'ano;sigla\n2023;CAM\n');
+  assert.ok(!existsSync(join(raiz, 'dados/clubes/CBR.json')));
+});
+
+test('campeões: 1º colocado fora dos 13 clubes fica de fora e o log avisa', async () => {
+  const raiz = comCampeoes('ano;sigla\n2023;CAM\n');
+  const linhas = [];
+  await rodar(raiz, { cliente: comTabela(tabelaFalsa('9999')), log: (l) => linhas.push(l) });
+  assert.equal(readFileSync(join(raiz, 'dados/campeoes.csv'), 'utf8'), 'ano;sigla\n2023;CAM\n');
+  assert.ok(linhas.some((l) => /2024/.test(l) && /Time 9999/.test(l)), linhas.join('\n'));
+});
+
+test('campeões: falha da tabela da ESPN não para o robô', async () => {
+  const raiz = comCampeoes('ano;sigla\n2023;CAM\n');
+  const linhas = [];
+  const { alterados } = await rodar(raiz, { cliente: comTabela(() => { throw new Error('ESPN falhou: 503 teste'); }), log: (l) => linhas.push(l) });
+  assert.ok(alterados.includes('dados/clubes/CAM.json'));
+  assert.ok(linhas.some((l) => /tabela/i.test(l) && /503/.test(l)), linhas.join('\n'));
+});
+
+test('campeões: temporada publicada do CBR não sai mais', async () => {
+  const raiz = comCampeoes('ano;sigla\n2024;CAM\n');
+  await rodar(raiz);
+  await rodar(raiz, { cliente: clienteFalso({ pendente: '2024-12-27' }), hoje: '2024-12-22' });
+  assert.deepEqual(lerJson(raiz, 'dados/indice.json').clubes.CBR.anos, [2024]);
+  writeFileSync(join(raiz, 'dados/campeoes.csv'), 'ano;sigla\n');
+  await assert.rejects(rodar(raiz), /CBR 2024/);
+});
