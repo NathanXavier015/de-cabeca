@@ -3,6 +3,12 @@
 Uma linha por mix: base, times e motivo de cada peça. O recurso principal vem antes. Os seis primeiros já têm receita; os outros esperam a resposta do dono sobre o estilo e podem mudar na hora de recortar.
 Recursos: **troca** (um elemento por outro igual), **conceito**, **simetria**, **tema**, **palavra**, **encaixe** (a peça cabe ali como se fosse dali).
 
+Encaixe, pelo que o dono corrigiu nos doze primeiros:
+- a peça fica inteira dentro do espaço dela, com folga em volta e no meio dele; nada passa por cima de borda;
+- palavra em faixa curva acompanha o meio da faixa, letra por letra;
+- de uma letra ou de um símbolo entra só ele, sem o círculo, o ano ou o contorno que o cerca;
+- elemento que saiu do escudo do clube dá lugar ao mesmo elemento de outro clube (tocha por chama), e não a outro elemento do mesmo clube.
+
 | Nº | Base | Recurso | Peças e motivo |
 |---|---|---|---|
 | 13 | Vasco | tema: mar | cruz do Belenenses na vela; “CR” do Remo no lugar do “CR”; navio do Plymouth ao longe; gaivota do Brighton no céu; golfinho do Pescara debaixo das ondas |
