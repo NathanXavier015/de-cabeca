@@ -4,7 +4,7 @@
  * @typedef {Object} Clube
  * @property {string} sigla      Sigla de três letras (ex.: 'FLA').
  * @property {string} nome       Nome de exibição.
- * @property {string} espn       Id do time na API da ESPN.
+ * @property {string|null} espn  Id do time na API da ESPN (null no time dos campeões).
  * @property {string|null} estadual  Slug da liga estadual, ou null se não há.
  * @property {string} cor        Cor principal (#RRGGBB).
  * @property {string} cor2       Cor secundária (#RRGGBB).
@@ -29,6 +29,17 @@ export const CLUBES = [
   { sigla: 'SAO', nome: 'São Paulo', espn: '2026', estadual: 'bra.camp.paulista', cor: '#FFFFFF', cor2: '#D7141A', escudo: 'sao.svg', nota: null },
   { sigla: 'VAS', nome: 'Vasco', espn: '3454', estadual: 'bra.camp.carioca', cor: '#111111', cor2: '#FFFFFF', escudo: 'vas.svg', nota: null },
 ];
+
+/**
+ * Time dos campeões brasileiros: cada ano traz o time do campeão do Brasileirão, só com os jogos do Brasileirão.
+ * Não é coletado (fica fora de CLUBES): o robô o monta com os dados dos clubes campeões.
+ * @type {Clube}
+ */
+export const CAMPEOES = { sigla: 'CBR', nome: 'Campeões brasileiros', espn: null, estadual: null, cor: '#D4A52A', cor2: '#111111', escudo: 'campeoes.svg',
+  nota: 'Só jogos do Brasileirão: cada ano traz o time do campeão daquele ano.' };
+
+/** Times do jogo: os 13 clubes e, por último, os campeões. @type {Clube[]} */
+export const TIMES = [...CLUBES, CAMPEOES];
 
 /**
  * Ligas da fonte (slug da ESPN), na ordem em que aparecem.
@@ -70,6 +81,15 @@ export function ligasDoClube(clube) {
  */
 export function clubePorSigla(sigla) {
   return CLUBES.find((c) => c.sigla === sigla) ?? null;
+}
+
+/**
+ * Como clubePorSigla, mas também acha o time dos campeões.
+ * @param {string} sigla
+ * @returns {Clube|null}
+ */
+export function timePorSigla(sigla) {
+  return TIMES.find((c) => c.sigla === sigla) ?? null;
 }
 
 export const SEGUNDOS_POR_TEMPORADA = 45;

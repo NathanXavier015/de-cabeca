@@ -31,10 +31,10 @@ test('atalhos de período', () => {
   assert.deepEqual(atalhosDoPeriodo([2016, 2017, 2018], 2017).map((a) => [a.de, a.ate]), [[2017, 2018], [2016, 2018], [2016, 2018]]);
 });
 
-test('o preload da página só conhece as siglas de CLUBES', async () => {
+test('o preload da página só conhece as siglas de TIMES (clubes e campeões)', async () => {
   const { readFile } = await import('node:fs/promises');
-  const { CLUBES } = await import('../js/config.js');
+  const { TIMES } = await import('../js/config.js');
   const html = await readFile(new URL('../escalacoes/index.html', import.meta.url), 'utf8');
   const lista = /var SIGLAS = \[([^\]]*)\]/.exec(html)[1].match(/[A-Z]{3}/g);
-  assert.deepEqual(lista, CLUBES.map((c) => c.sigla));
+  assert.deepEqual(lista, TIMES.map((c) => c.sigla));
 });
