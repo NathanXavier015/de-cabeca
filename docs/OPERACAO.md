@@ -156,3 +156,17 @@ Se a fila acabar, o jogo de hoje não abre, mas os dias anteriores continuam jog
 - Dia que já chegou: acerte a receita e rode `node ferramentas/mix/publicar.mjs --corrigir AAAA-MM-DD`. Quem já terminou mantém o resultado e passa a ver o gabarito certo; quem estava no meio tem os chutes recontados.
 - Um nome que o jogo não aceita: acrescente em `dados/mix/apelidos.csv` (`time;apelidos;nome`, apelidos separados por vírgula) ou, para seleção, em `dados/mix/selecoes.csv`, e rode `node ferramentas/mix/publicar.mjs`.
 - Clube que mudou de escudo: guarde o novo como `Q123-2.png` e use esse nome nas receitas novas. O antigo fica, porque os dias já publicados o mostram no fim do jogo.
+
+## A tela de criar
+`mix/criar.html` oferece os clubes de `dados/mix/criar.json`. Cada um precisa da imagem (`img/mix/escudos/Q….png`) e do mapa de áreas (`dados/mix/areas/Q….json`), que diz o que cada toque pega. Os três saem de um comando, que baixa só o que falta:
+
+```
+node ferramentas/mix/preparar-criar.mjs        # os 560 clubes mais conhecidos, mais todos os que já têm escudo grande
+node ferramentas/mix/preparar-criar.mjs 700    # para oferecer mais clubes
+npm test
+```
+
+- **Nunca apague nem troque uma imagem ou um mapa que já foi publicado.** O link de um mix guarda os números das áreas: se o mapa muda, os mixes já mandados mostram outra coisa. Escudo novo de um clube entra como `Q123-2.png`, com mapa próprio; a tela passa a oferecer o novo, e os links antigos continuam abrindo o antigo.
+- Imagem nova: olhe antes de publicar. A que vier com fundo pintado, cortada ou borrada entra em `ferramentas/mix/fora-da-criacao.csv` (`arquivo;motivo`). Rode o comando de novo para ela sair da lista.
+- Para trocar a origem de um escudo que ainda não foi publicado, ponha a linha dele em `ferramentas/mix/escudos.csv` e apague a imagem e o mapa.
+- Os 432 escudos de 26/12/2026 foram reduzidos a 256 cores para pesar menos (de 34 para 7 MB). O robô não faz isso sozinho. Se um lote novo pesar demais, reduza as imagens antes de fazer os mapas.

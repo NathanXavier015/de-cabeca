@@ -1,5 +1,5 @@
 // Confere o site publicado. Uso: node ferramentas/conferir-ao-vivo.mjs https://nathanxavier015.github.io/de-cabeca/
-// Verifica: a página inicial, o desafio de hoje do Companheiros, a tela de criar, o mix de hoje e uma partida do Escalações, sem erros no navegador.
+// Verifica: a página inicial, o desafio de hoje do Companheiros, a tela de criar, o mix de hoje, um mix criado e uma partida do Escalações, sem erros no navegador.
 import assert from 'node:assert/strict';
 import { hojeEmBrasilia } from '../js/comum/dias.js';
 import { desembaralhar } from '../js/comum/embaralho.js';
@@ -60,6 +60,26 @@ try {
     await page.locator('#origem .original canvas:not([hidden])').waitFor();
     await page.locator('#origem .dlg-fechar').click();
   }
+
+  // Um mix criado: a base e uma peça de cada um de dois clubes; o link abre a partida.
+  await page.goto(`${raiz}mix/criar.html`);
+  const clube = async (nome) => { await page.locator('#jogador').fill(nome); await page.locator('#jogador').press('Enter'); };
+  await clube('Barcelona');
+  for (const [nome, x, y] of [['Botafogo', 0.5, 0.5], ['Valencia', 0.5, 0.15]]) {
+    await page.locator('#por').click();
+    await clube(nome);
+    await page.locator('.recorte .foto-do-quadro').waitFor();
+    const quadro = await page.locator('.recorte .foto-do-quadro').boundingBox();
+    await page.mouse.click(quadro.x + quadro.width * x, quadro.y + quadro.height * y);
+    await page.locator('#usar').click();
+    await page.locator('#com-peca').waitFor();
+    if (nome === 'Botafogo') for (let i = 0; i < 12; i++) await page.keyboard.press('Shift+ArrowUp'); // a segunda peça não pode tapar a primeira
+  }
+  await page.locator('#codigo').filter({ hasText: /./ }).waitFor();
+  await page.goto(`${raiz}mix/#desafio=${await page.locator('#codigo').textContent()}`);
+  await page.locator('#mix canvas').first().waitFor();
+  await clube('Botafogo');
+  await page.locator('#achados .achado', { hasText: 'Botafogo' }).waitFor();
 
   await page.goto(`${raiz}#clube=CAM`);
   await page.waitForURL(/\/escalacoes\/#clube=CAM/);

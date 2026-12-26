@@ -21,6 +21,7 @@ async function escolher(browser, url) {
     for (const jogo of ['companheiros', 'escalacoes', 'mix']) {
       const { contexto, page, erros } = await entrar(browser, url, { viewport });
       assert.equal(await page.locator('.jogo').count(), 3);
+      if (jogo !== 'escalacoes') assert.match(await page.locator(`.jogo[href="${jogo}/"]`).innerText(), /criar o seu/, 'o cartão conta que dá para criar');
       await page.locator('#hoje').filter({ hasText: 'Desafio de hoje: nº 36' }).waitFor();
       await page.locator('#hoje-mix').filter({ hasText: 'Mix de hoje: nº 7' }).waitFor();
       await semRolagemLateral(page);
@@ -76,10 +77,11 @@ async function mixDeHoje(browser, url) {
 async function sobreMix(browser, url) {
   const { contexto, page, erros } = await abrir(browser, CELULAR);
   await page.goto(`${raiz(url)}mix/sobre.html`);
-  for (const id of ['escudos', 'montagem', 'marcas', 'dias', 'erros', 'creditos']) assert.equal(await page.locator(`section[id="${id}"]`).count(), 1, `âncora #${id}`);
+  for (const id of ['escudos', 'montagem', 'criar', 'marcas', 'dias', 'erros', 'creditos']) assert.equal(await page.locator(`section[id="${id}"]`).count(), 1, `âncora #${id}`);
   assert.match(await page.locator('#marcas').innerText(), /marcas[\s\S]*sem fins comerciais/);
   assert.equal(await page.locator('#erros a[href="https://github.com/NathanXavier015/de-cabeca/issues"]').count(), 1);
-  assert.match(await page.locator('#creditos').innerText(), /ESPN[\s\S]*TheSportsDB/);
+  assert.match(await page.locator('#creditos').innerText(), /ESPN[\s\S]*Wikimedia Commons[\s\S]*TheSportsDB/);
+  assert.equal(await page.locator('nav a[href="criar.html"]').innerText(), 'Criar');
   await semRolagemLateral(page);
   assert.deepEqual(erros, []);
   await contexto.close();

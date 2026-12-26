@@ -287,12 +287,14 @@ async function perder(browser, url) {
     page.on('request', (r) => pedidos.push(r.url()));
     for (const t of ['porto', 'benfica', 'santos', 'milan', 'ajax', 'boca']) await chutar(page, t);
     assert.equal(await page.locator('#jogador').count(), 1, 'cinco erros ainda não encerram');
+    await page.clock.pauseAt(await page.evaluate(() => Date.now() + 5000)); // com o computador ocupado, o relógio passava do primeiro time
     await chutar(page, 'galo');
     assert.equal(await texto(page, 'h1'), 'VOCÊ ACHOU 1 DE 4');
     assert.equal(await texto(page, '#legenda'), 'Manchester United', 'os que faltaram acendem um a um');
     assert.equal(await aceso(page), true);
     await page.clock.runFor(950);
     assert.equal(await texto(page, '#legenda'), 'Real Madrid');
+    await page.clock.resume();
     await page.getByRole('button', { name: 'Pular' }).click();
     assert.equal(await texto(page, '#legenda'), 'Toque em um time ou em uma peça para ver de onde veio.');
     assert.equal(await aceso(page), false);
