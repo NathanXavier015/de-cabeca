@@ -83,7 +83,11 @@ Tocar em peça de um time já achado não gasta a dica: o jogo avisa de quem é.
 
 Outros caminhos para a dica: o jogo escolher o time (menos escolha, e pode cair em um que a pessoa já sabia, só não tinha digitado) ou girar uma roleta entre os que faltam (divertido uma vez, mas é sorte).
 
-**Fim.** Os times que faltaram acendem um a um, com o nome, e fica o gabarito: cada time com o escudo e o que veio dele ("a coroa", "a letra L"). Depois, o ingresso, os números da pessoa e o link para o dia anterior.
+**Fim.** Os times que faltaram acendem um a um, com o nome. Depois vêm o ingresso, o gabarito, os números da pessoa e o link para o dia anterior.
+
+**De onde veio cada peça** (pedido do dono). No gabarito, tocar em um time da lista **ou em uma peça do mix** abre o escudo original daquele time, grande, com a parte usada acesa e o resto apagado, e logo abaixo o mix com as mesmas peças acesas. "Escudo inteiro" mostra o original com todas as cores; "Anterior" e "Próximo" passam por todos os times. Na base, fica aceso o que restou dela, e o apagado é o que saiu.
+
+Só existe depois do fim: durante a partida, o escudo original inteiro ajudaria a achar os outros por eliminação (C).
 
 **Compartilhar**, sem revelar os times nem o total, porque o amigo ainda vai jogar:
 
@@ -116,7 +120,7 @@ Página própria, no celular ou no computador:
 5. **Mandar:** com 3 a 16 clubes e até 24 peças, saem o link e o código, e dá para testar antes. O rascunho fica salvo.
 
 - O link leva a receita: base, o que foi apagado, peças, recortes e posições. São cerca de 90 letras em um mix pequeno e 330 no maior. Como no Companheiros, o código é embaralhado e tem dígito de conferência; ninguém consegue pôr texto ou imagem própria no site por ele.
-- Quem abre joga a mesma partida do diário, com a mesma dica única e "Mix de um amigo" no lugar da data. O gabarito não traz a descrição das peças. Não conta na sequência.
+- Quem abre joga a mesma partida do diário, com a mesma dica única e "Mix de um amigo" no lugar da data. O gabarito também mostra de onde veio cada peça, só sem a descrição por escrito. Não conta na sequência.
 - Clubes: cerca de 500, os mais conhecidos e os que aparecem nos mixes do dono. Escudo cujo recorte sai ruim fica fora da lista.
 
 ## Dados e imagens
@@ -125,6 +129,8 @@ Página própria, no celular ou no computador:
 - **Mapa de áreas:** um arquivo por escudo, feito por robô, que diz a que área cada ponto pertence e o que está dentro de quê. O navegador não lê os pontos da imagem, porque alguns navegadores embaralham essa leitura de propósito.
 - **Link que não quebra:** o par escudo e mapa que já foi publicado nunca é trocado. Escudo novo do clube entra como outro item.
 - **Mix do dia:** uma imagem pronta, um mapa que diz de que time é cada ponto (é ele que acende as peças e entende o toque da dica) e o gabarito embaralhado, com número no nome do arquivo e nunca o time. Assim os 12 mixes do dono, que só existem como imagem, funcionam igual aos novos; testado com o do Manchester United.
+- **Origem das peças:** para cada time do mix, as partes do escudo original que foram usadas. Nos mixes feitos com o recorte do site, inclusive os criados, isso já está na receita. Nos 12 do dono, Claude marca à mão uma vez; testado com o Manchester City. Se a peça veio de uma versão antiga do escudo, é preciso o arquivo dela. Sem ele, o gabarito mostra o escudo atual sem destaque e avisa.
+- O escudo grande do gabarito só é baixado quando a pessoa toca, para não aparecer antes do fim.
 - **Lista de chutes:** os clubes que já têm escudo no site (1.218), com apelidos, e as seleções. Um teste garante que toda resposta está na lista.
 - **Oficina** (`ferramentas/`): monta os mixes dos lotes com o mesmo código de recorte da tela de criar, pelo Playwright, que o projeto já usa.
 
@@ -146,7 +152,7 @@ As do projeto: site estático, sem pacotes, sem build, Node 22, tudo em portugu�
 
 ## O que depende do dono
 
-- O gabarito dos 12 exemplos.
+- O gabarito dos 12 exemplos e, quando a peça veio de um escudo antigo ou que o site não tem, o arquivo dele.
 - Aprovar cada lote.
 
 ## O que fica com quem constrói
