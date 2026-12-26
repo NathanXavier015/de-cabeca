@@ -5,9 +5,12 @@ import { decodificar, noPonto } from './grade.js';
 
 /** @typedef {{ l: number, a: number, valores: Uint8Array, cores: number[][], n: number }} Areas  valores: 0 = vazio, 1 a n = a área */
 
-const FUNDO = 0.06; // área que ocupa mais que isto do escudo costuma ser fundo, e não símbolo
+const PEDACO = 0.03; // o gomo de uma bola e a letra de um nome ocupam menos que isto do escudo; a listra do fundo, mais
+const FUNDO = 0.15; // do lado de uma área que ocupa mais que isto, o dedo prefere a pequena
 const FUNDO_DO_ESCUDO = 0.25; // e a que ocupa mais que isto é o fundo do escudo todo
+const EM_VOLTA = 0.6; // quem encosta em mais que isto da beira da seleção está em volta dela
 const POUCO_CONTORNO = 0.15; // vizinha que encosta menos que isto não tapa o buraco
+const FINA = 0.5; // nem a que tem menos que isto da largura da mais larga: é o contorno do desenho
 const crescente = (lista) => [...new Set(lista)].sort((x, y) => x - y);
 
 /** @returns {Areas} */
@@ -32,7 +35,7 @@ function cadaVizinho({ l, a }, p, chamar) {
 }
 
 const grafos = new WeakMap();
-/** Quem encosta em quem. O nó 0 é o lado de fora; os vazios cercados pelo escudo são nós depois das áreas. */
+/** Quem encosta em quem, e em quantos pontos. O nó 0 é o lado de fora; os vazios cercados pelo escudo são nós depois das áreas. */
 function grafo(areas) {
   if (grafos.has(areas)) return grafos.get(areas);
   const { l, a, valores, n } = areas;
@@ -45,13 +48,15 @@ function grafo(areas) {
   for (let p = 0; p < no.length; p++) if (no[p] === -1 && (p < l || p >= l * (a - 1) || p % l === 0 || p % l === l - 1)) espalhar(p, 0);
   let nos = n + 1;
   for (let p = 0; p < no.length; p++) if (no[p] === -1) espalhar(p, nos++);
-  const ligados = Array.from({ length: nos }, () => new Set());
+  const ligados = Array.from({ length: nos }, () => new Map());
+  const encostar = (x, y) => ligados[x].set(y, (ligados[x].get(y) ?? 0) + 1);
   const tamanhos = new Array(nos).fill(0);
   for (let p = 0; p < no.length; p++) {
     tamanhos[no[p]]++;
-    cadaVizinho(areas, p, (q) => { const outro = q < 0 ? 0 : no[q]; if (outro !== no[p]) { ligados[no[p]].add(outro); ligados[outro].add(no[p]); } });
+    cadaVizinho(areas, p, (q) => { const outro = q < 0 ? 0 : no[q]; if (outro !== no[p]) { encostar(no[p], outro); if (q < 0) encostar(0, no[p]); } });
   }
-  const pronto = { ligados, tamanhos, visiveis: tamanhos.slice(1, n + 1).reduce((s, t) => s + t, 0) };
+  const beira = (k) => [...ligados[k].values()].reduce((s, v) => s + v, 0);
+  const pronto = { ligados, larguras: tamanhos.map((t, k) => (2 * t) / (beira(k) || 1)), tamanhos, visiveis: tamanhos.slice(1, n + 1).reduce((s, t) => s + t, 0) };
   grafos.set(areas, pronto);
   return pronto;
 }
@@ -61,22 +66,30 @@ export function comDentro(areas, lista) {
   const { ligados } = grafo(areas);
   const visto = new Set([0, ...lista]);
   const fila = [0];
-  while (fila.length) for (const k of ligados[fila.pop()]) if (!visto.has(k)) { visto.add(k); fila.push(k); }
+  while (fila.length) for (const k of ligados[fila.pop()].keys()) if (!visto.has(k)) { visto.add(k); fila.push(k); }
   const alcancado = new Set([...visto].filter((k) => !lista.includes(k)));
   return todas(areas).filter((k) => !alcancado.has(k));
 }
 
-/** A lista e as vizinhas dela, com o que elas cercam. Vizinha grande é fundo e fica de fora, a não ser que seja quem cerca a lista inteira. */
+/** A lista e as vizinhas dela, com o que elas cercam. Vizinha grande é fundo e fica de fora, a não ser que seja quem cerca a lista ou encosta em quase toda a beira dela. */
 export function emVolta(areas, lista) {
   const { ligados } = grafo(areas);
-  const cerca = (k) => { const dentro = comDentro(areas, [k]); return lista.every((outra) => dentro.includes(outra)); };
-  const serve = (k) => parteDoEscudo(areas, k) <= FUNDO || (parteDoEscudo(areas, k) <= FUNDO_DO_ESCUDO && cerca(k));
-  const vizinhas = [...new Set(lista.flatMap((k) => [...ligados[k]]))].filter((k) => k && k <= areas.n && !lista.includes(k) && serve(k));
+  const beira = new Map(); // vizinha → em quantos pontos encosta na lista
+  for (const k of lista) for (const [outra, n] of ligados[k]) if (!lista.includes(outra)) beira.set(outra, (beira.get(outra) ?? 0) + n);
+  const total = [...beira.values()].reduce((s, n) => s + n, 0);
+  const cerca = (k) => {
+    const dentro = comDentro(areas, [k]);
+    return beira.get(k) >= total * EM_VOLTA || lista.every((outra) => dentro.includes(outra));
+  };
+  const serve = (k) => ePequena(areas, k) || (parteDoEscudo(areas, k) <= FUNDO_DO_ESCUDO && cerca(k));
+  const vizinhas = [...beira.keys()].filter((k) => k && k <= areas.n && serve(k));
   return vizinhas.length ? comDentro(areas, crescente([...lista, ...vizinhas])) : crescente(lista);
 }
 
 /** Que parte do escudo a área ocupa, de 0 a 1. */
 export const parteDoEscudo = (areas, k) => grafo(areas).tamanhos[k] / grafo(areas).visiveis;
+/** Tem tamanho de pedaço de símbolo, e não de fundo? */
+export const ePequena = (areas, k) => parteDoEscudo(areas, k) <= PEDACO;
 
 /**
  * A área que o dedo quis: a do ponto; se ela é fundo, a pequena mais próxima até `raio`; no vazio, a mais próxima.
@@ -114,6 +127,7 @@ export function caixa({ l, a, valores, n }, lista) {
 /** A grade sem as áreas apagadas: cada ponto do buraco passa a ser da vizinha mais próxima, ou do vazio se é ele quem mais encosta. */
 export function tapar(areas, listas) {
   const buraco = mascara(areas, listas.flat());
+  const { larguras } = grafo(areas);
   const novos = areas.valores.slice();
   const visto = new Uint8Array(novos.length);
   for (let inicio = 0; inicio < novos.length; inicio++) {
@@ -130,7 +144,11 @@ export function tapar(areas, listas) {
     }
     const total = [...contorno.values()].reduce((s, v) => s + v, 0);
     const [maior] = [...contorno].reduce((m, v) => (v[1] > m[1] ? v : m));
-    const servem = new Set(maior === 0 ? [] : [...contorno].filter(([k, v]) => k === maior || (k && v >= total * POUCO_CONTORNO)).map(([k]) => k));
+    let encostam = maior === 0 ? [] : [...contorno].filter(([k, v]) => k === maior || (k && v >= total * POUCO_CONTORNO));
+    const largura = Math.max(...encostam.map(([k]) => larguras[k]));
+    const largas = encostam.filter(([k]) => larguras[k] >= largura * FINA);
+    if (largas.reduce((s, [, v]) => s + v, 0) >= total / 2) encostam = largas;
+    const servem = new Set(encostam.map(([k]) => k));
     const falta = new Set(pontos);
     let fila = pontos;
     if (!servem.size) fila.forEach((p) => { novos[p] = 0; });

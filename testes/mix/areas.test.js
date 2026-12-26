@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { codificar } from '../../js/mix/grade.js';
-import { abrirAreas, caixa, comDentro, emVolta, lerAreas, mascara, resumirAreas, tapar, tocada } from '../../js/mix/areas.js';
+import { abrirAreas, caixa, comDentro, emVolta, ePequena, lerAreas, mascara, resumirAreas, tapar, tocada } from '../../js/mix/areas.js';
 
 // 1 = o fundo; 2 = um anel; 3 e 4 = o miolo dele, em duas cores; 5 = uma letra solta; 0 = fora do escudo.
 const DESENHO = `
@@ -87,4 +87,51 @@ test('em volta: a parte que cerca a escolha entra mesmo grande, menos se é o fu
   const disco = lerAreas({ ...codificar(20, 20, valores), cores: [[0, 0, 0], [1, 1, 1], [2, 2, 2]] });
   assert.deepEqual(emVolta(disco, [3]), [2, 3]);
   assert.deepEqual(emVolta(disco, [2, 3]), [2, 3], 'dali em diante é o fundo');
+});
+
+test('em volta: a listra ao lado da bola não vem junto', () => {
+  // 40×40: fundo 1; uma listra em pé, 4 (4% do escudo); encostada nela, uma bola de dois gomos, 2 e 3 (2% cada).
+  const valores = Uint8Array.from({ length: 1600 }, (_, p) => { const [x, y] = [p % 40, Math.floor(p / 40)]; if (x >= 20 && x < 22 && y >= 4 && y < 36) return 4; if (y < 16 || y >= 24) return 1; return x >= 12 && x < 16 ? 2 : x >= 16 && x < 20 ? 3 : 1; });
+  const listrado = lerAreas({ ...codificar(40, 40, valores), cores: [[0, 0, 0], [1, 1, 1], [2, 2, 2], [3, 3, 3]] });
+  assert.deepEqual([ePequena(listrado, 3), ePequena(listrado, 4)], [true, false]);
+  assert.deepEqual(emVolta(listrado, [2]), [2, 3]);
+  assert.deepEqual(emVolta(listrado, [2, 3]), [2, 3]);
+});
+
+test('o buraco toma a cor do fundo, e não a do contorno fino que também encosta nele', () => {
+  // 100×100: contorno preto (1) de 2 pontos, uma cruz (2) de ponta a ponta e quatro cantos brancos (3 a 6).
+  const valores = Uint8Array.from({ length: 10000 }, (_, p) => {
+    const [x, y] = [p % 100, Math.floor(p / 100)];
+    if (Math.min(x, y) < 2 || Math.max(x, y) >= 98) return 1;
+    if ((x >= 35 && x < 65) || (y >= 35 && y < 65)) return 2;
+    return 3 + (x >= 65) + 2 * (y >= 65);
+  });
+  const branco = [255, 255, 255];
+  const cruz = lerAreas({ ...codificar(100, 100, valores), cores: [[0, 0, 0], [220, 0, 0], branco, branco, branco, branco] });
+  const novos = tapar(cruz, [[2]]);
+  assert.ok(valores.every((v, p) => (v === 2 ? novos[p] >= 3 : novos[p] === v)));
+  // Só o contorno em volta: vale o contorno.
+  const cheio = lerAreas({ ...codificar(100, 100, valores.map((v) => Math.min(v, 2))), cores: [[0, 0, 0], [220, 0, 0]] });
+  assert.ok(tapar(cheio, [[2]]).every((v) => v === 1));
+});
+
+// 40×40: fundo 1; um leão, 2 (12,5% do escudo), com uma sombra fina, 3, do lado; e uma coroa amarela, 4 (4%), com uma pedra, 5, que também encosta no fundo.
+const comLeao = (() => {
+  const valores = Uint8Array.from({ length: 1600 }, (_, p) => {
+    const [x, y] = [p % 40, Math.floor(p / 40)];
+    if (y >= 14 && y < 34) return x >= 10 && x < 20 ? 2 : x === 20 ? 3 : 1;
+    if (y >= 2 && y < 6 && x >= 10 && x < 26) return y < 4 && x >= 17 && x < 19 ? 5 : 4;
+    return 1;
+  });
+  return lerAreas({ ...codificar(40, 40, valores), cores: [1, 2, 3, 4, 5].map((v) => [v, v, v]) });
+})();
+
+test('tocada: em cima de um símbolo grande, vale o símbolo, e não a sombra dele', () => {
+  assert.equal(tocada(comLeao, 18.5, 20.5, 4), 2);
+  assert.equal(tocada(comLeao, 22.5, 20.5, 4), 3, 'no fundo, o dedo ainda procura a pequena');
+});
+
+test('em volta: vem quem encosta na maior parte da seleção, mesmo sem cercar', () => {
+  assert.deepEqual(emVolta(comLeao, [5]), [4, 5]);
+  assert.deepEqual(emVolta(comLeao, [3]), [3], 'metade leão, metade fundo: nenhum dos dois');
 });

@@ -37,6 +37,15 @@ test('um traço fino é uma área própria', () => {
   assert.notEqual(em(r, 5, 5), em(r, 35, 5));
 });
 
+test('a beira reta e lisa entre duas cores também não vira área, mesmo longe das duas', () => {
+  // Uma coluna só de meio-termo: igual de cima a baixo, parece um traço fino.
+  const meio = desenhar(40, (x) => (x < 20 ? AZUL : x === 20 ? misturar(AZUL, BRANCO, 0.5) : BRANCO));
+  assert.equal(quantas(separarAreas(meio)), 2);
+  // Já o traço de outra cor entre as mesmas duas continua sendo uma área.
+  const traco = desenhar(40, (x) => (x < 20 ? AZUL : x === 20 ? [220, 30, 30] : BRANCO));
+  assert.equal(quantas(separarAreas(traco)), 3);
+});
+
 test('um degradê suave é uma área só', () => {
   assert.equal(quantas(separarAreas(desenhar(60, (x, y) => [180 + y, 40 + y / 2, 40]))), 1);
 });

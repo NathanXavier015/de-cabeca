@@ -386,7 +386,13 @@ async function recorte(browser, url) {
   await page.mouse.move(...await noRecorte(page, 80, 105));
   await page.mouse.move(...await noRecorte(page, 100, 130)); // o mouse pula: vale também o caminho
   await page.mouse.up();
-  assert.deepEqual(await estado(), [true, true, false, false], 'arrastar soma as partes do caminho, menos o fundo');
+  assert.deepEqual(await estado(), [false, true, false, false], 'arrastar soma as partes pequenas do caminho; a bola inteira e o fundo pedem um toque');
+  await page.locator('#limpar').click();
+  await page.mouse.move(...await noRecorte(page, 95, 50)); // o toque que escorrega em cima de uma parte grande ainda é um toque
+  await page.mouse.down();
+  await page.mouse.move(...await noRecorte(page, 105, 52));
+  await page.mouse.up();
+  assert.deepEqual(await estado(), [false, false, true, false]);
   await semRolagemLateral(page);
 
   await page.locator('#outro-escudo').click();

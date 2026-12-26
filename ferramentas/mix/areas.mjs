@@ -11,6 +11,7 @@ const NA_BEIRA = 64; // beira mais diferente que isto das áreas em volta é um 
 const DO_TRACO = [70, 80]; // passo e distância da média dentro de um traço fino
 const JUNTA = 26; // áreas encostadas e mais parecidas que isto são uma só
 const [SEMENTE, TRACO, PEQUENA] = [4, 6, 14]; // tamanhos mínimos, em pontos
+const [BEIRA_FINA, DA_MISTURA] = [2.2, 30]; // largura de uma beira, em pontos, e quanto a cor dela pode fugir da mistura das duas de cada lado
 const LONGE = 445; // mais que a maior diferença entre duas cores
 
 /** @param {{ l: number, a: number, dados: Uint8ClampedArray }} imagem @returns {{ l: number, a: number, valores: Uint8Array, cores: number[][] }} cores[k - 1]: a média da área k */
@@ -126,6 +127,19 @@ export function separarAreas({ l, a, dados }) {
     if (melhor) unir(melhor[0], k);
     return Boolean(melhor);
   }
+  /** Uma tira fina com a cor no meio do caminho entre as duas áreas que ela separa? */
+  function eBeira(k) {
+    const total = [...encosta[k].values()].reduce((s, n) => s + n, 0);
+    if ((2 * areas[k].n) / total > BEIRA_FINA) return false;
+    const lados = [...encosta[k]].filter(([, n]) => n >= total / 5).map(([outra]) => media(outra));
+    const cor = media(k);
+    return lados.some((x, i) => lados.slice(i + 1).some((y) => {
+      const rumo = y.map((v, c) => v - x[c]);
+      const tamanho = rumo.reduce((s, v) => s + v * v, 0);
+      const parte = tamanho ? rumo.reduce((s, v, c) => s + v * (cor[c] - x[c]), 0) / tamanho : 0;
+      return parte > 0 && parte < 1 && Math.hypot(...cor.map((v, c) => v - x[c] - parte * rumo[c])) < DA_MISTURA;
+    }));
+  }
   /** Pedacinhos sem ninguém encostado: cada um vai com o mais próximo, dos menores para os maiores, até caber. */
   function juntarIlhas() {
     const meios = areas.map(() => [0, 0]);
@@ -151,10 +165,9 @@ export function separarAreas({ l, a, dados }) {
       mudou = true;
     }
   }
-  for (const k of porTamanho()) if (vivas.has(k) && areas[k].n < PEQUENA) absorver(k);
+  for (const k of porTamanho()) if (vivas.has(k) && (areas[k].n < PEQUENA || eBeira(k))) absorver(k);
   while (vivas.size > MAXIMO_DE_AREAS && porTamanho().slice(0, vivas.size - MAXIMO_DE_AREAS).filter(absorver).length);
   if (vivas.size > MAXIMO_DE_AREAS) juntarIlhas();
-
 
   // Números seguidos, na ordem em que aparecem.
   const numeros = new Map();

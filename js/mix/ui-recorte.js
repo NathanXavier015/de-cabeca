@@ -1,14 +1,14 @@
 // A janela de recorte: a pessoa escolhe o clube e acende no escudo dele as partes que quer usar.
 import { criarRecado, escapar } from '../comum/tela.js';
-import { comDentro, emVolta, parteDoEscudo, tapar, tocada } from './areas.js';
+import { comDentro, emVolta, ePequena, tapar, tocada } from './areas.js';
 import { eSeta, noRumo, paradas } from './grade.js';
 import { semAreas } from './pintura.js';
 import { abrirComRecado } from './ui-clubes.js';
 import { lugar, montarQuadro } from './ui-mix.js';
 
-const RAIO = { mouse: 3, dedo: 9 }; // pontos da tela em volta do toque
+const RAIO = { mouse: 3, dedo: 6 }; // pontos da tela em volta do toque
 const ARRASTOU = 8; // pontos da tela
-const GRANDE = 0.08; // passar o dedo por cima não pega uma área que ocupa mais que isto do escudo: é o fundo
+const ESCORREGOU = 24; // até aqui, um arrasto que não saiu da parte em que começou ainda é um toque
 
 /**
  * @param {HTMLElement} raiz  recebe a janela
@@ -81,8 +81,8 @@ export function criarRecorte(raiz, { acervo, nome, clubes }) {
       return acender(lista.filter((x) => !saem.includes(x)));
     }
 
-    // ---- Dedo e mouse: tocar alterna, passar por cima soma ----
-    let gesto = null; // { id, x, y, ultimo: [x, y] no escudo, arrastou, antes }
+    // ---- Dedo e mouse: tocar alterna; passar por cima soma os pedaços pequenos ----
+    let gesto = null; // { id, x, y, inicio e ultimo: [x, y] no escudo, arrastou, antes }
     const noEscudo = (e) => {
       const c = moldura.getBoundingClientRect();
       return { x: ((e.clientX - c.left) / c.width) * l, y: ((e.clientY - c.top) / c.height) * a, escala: l / c.width };
@@ -92,14 +92,14 @@ export function criarRecorte(raiz, { acervo, nome, clubes }) {
       for (let i = 0; i <= passos; i++) {
         const [x, y] = [Math.floor(x0 + ((x1 - x0) * i) / passos), Math.floor(y0 + ((y1 - y0) * i) / passos)];
         const k = x >= 0 && y >= 0 && x < l && y < a ? valores[y * l + x] : 0;
-        if (k && !lista.includes(k) && parteDoEscudo(areas, k) <= GRANDE) somar(k);
+        if (k && !lista.includes(k) && ePequena(areas, k)) somar(k);
       }
     }
     area.addEventListener('pointerdown', (e) => {
       if (!e.isPrimary || e.button) return;
       anel.hidden = true;
       const { x, y } = noEscudo(e);
-      gesto = { id: e.pointerId, x: e.clientX, y: e.clientY, ultimo: [x, y], arrastou: false, antes: lista };
+      gesto = { id: e.pointerId, x: e.clientX, y: e.clientY, inicio: [x, y], ultimo: [x, y], arrastou: false, antes: lista };
       area.setPointerCapture(e.pointerId);
     });
     area.addEventListener('pointermove', (e) => {
@@ -113,7 +113,10 @@ export function criarRecorte(raiz, { acervo, nome, clubes }) {
     area.addEventListener('pointerup', (e) => {
       if (e.pointerId !== gesto?.id) return;
       const { x, y, escala } = noEscudo(e);
-      const k = gesto.arrastou ? null : tocada(areas, x, y, (e.pointerType === 'mouse' ? RAIO.mouse : RAIO.dedo) * escala, undefined, valores);
+      const parteEm = (px, py) => tocada(areas, px, py, (e.pointerType === 'mouse' ? RAIO.mouse : RAIO.dedo) * escala, undefined, valores);
+      const andou = Math.hypot(e.clientX - gesto.x, e.clientY - gesto.y);
+      const escorregou = lista === gesto.antes && andou <= ESCORREGOU && parteEm(...gesto.inicio) === parteEm(x, y);
+      const k = !gesto.arrastou || escorregou ? parteEm(x, y) : null;
       gesto = null;
       if (k) alternar(k);
     });
