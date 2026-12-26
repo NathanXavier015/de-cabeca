@@ -33,13 +33,23 @@
 <div class="wrap">
   <header class="topo">
     <a class="marca" href="./">De Cabeça <small>Mix de escudos</small></a>
-    <nav aria-label="Site"><a href="../">Jogos</a><a href="#anteriores">Anteriores</a><a href="sobre.html">Sobre</a></nav>
+    <nav aria-label="Site"><a href="../">Jogos</a><a href="#anteriores">Anteriores</a><a href="criar.html">Criar</a><a href="sobre.html">Sobre</a></nav>
   </header>
 
   <main id="app">
     <p id="erro-dados" role="alert" hidden></p>
     <p id="aviso-novo" class="aviso-novo" role="status" hidden>Chegou o mix novo. <button type="button" id="ir-novo" class="btn">Jogar o de hoje</button></p>
     <section id="tela" aria-labelledby="titulo"></section>
+    <aside class="criados" aria-labelledby="titulo-criados">
+      <div><h2 id="titulo-criados">Monte o seu mix</h2>
+        <p>Junte partes de escudos de vários times e mande o link para os amigos.</p>
+        <a class="btn" href="criar.html">Criar um mix</a></div>
+      <form id="abrir-codigo" autocomplete="off">
+        <label for="codigo-recebido">Recebeu um código?</label>
+        <div><input id="codigo-recebido" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cole aqui"><button type="submit" class="btn">Abrir</button></div>
+        <p id="codigo-ruim" role="status"></p>
+      </form>
+    </aside>
   </main>
 
   <footer class="rodape">

@@ -3,6 +3,7 @@ import { dataValida, somarDias } from '../comum/dias.js';
 import { criarHistorico, objeto } from '../comum/historico.js';
 
 export const CHAVE = 'decabeca:mix';
+export const CHAVE_DOS_CRIADOS = 'decabeca:mix:criados';
 
 const resultadoValido = (r) => objeto(r) && ['achados', 'total', 'erros'].every((c) => Number.isInteger(r[c]));
 const registroValido = (r) => objeto(r) && typeof r.mix === 'string'
@@ -10,8 +11,8 @@ const registroValido = (r) => objeto(r) && typeof r.mix === 'string'
   && (r.dica === null || typeof r.dica === 'string')
   && (r.resultado === null || resultadoValido(r.resultado));
 
-/** Registros por data: { mix: assinatura(), chutes: Q[], dica: Q|null, desistiu, resultado: Resultado|null, noDia } */
-export const criarHistoricoDoMix = (armazenamento) => criarHistorico(armazenamento, CHAVE, registroValido);
+/** Registros por data ou, nos criados, por código: { mix: assinatura(), chutes: Q[], dica: Q|null, desistiu, resultado: Resultado|null, noDia } */
+export const criarHistoricoDoMix = (armazenamento, chave = CHAVE) => criarHistorico(armazenamento, chave, registroValido);
 
 /** Os times de um mix num texto só: se mudar, o gabarito foi corrigido. */
 export const assinatura = (times) => [...times].sort().join('+');

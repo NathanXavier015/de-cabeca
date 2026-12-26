@@ -1,7 +1,9 @@
 // testes/tela/mix-criar.mjs — uso: node testes/tela/mix-criar.mjs (porta 8793)
 // Os escudos de teste e o que há em cada um: testes/apoio/escudos.js.
 import assert from 'node:assert/strict';
-import { areaEm } from '../apoio/escudos.js';
+import { lerAreas } from '../../js/mix/areas.js';
+import { escreverCodigo } from '../../js/mix/codigo.js';
+import { areaEm, arquivosDeCriar } from '../apoio/escudos.js';
 import { abrir, rodar } from './apoio.mjs';
 
 const perto = (cor, esperada, folga = 6, recado = '') => assert.ok(cor.every((v, i) => Math.abs(v - esperada[i]) <= folga), `${recado} ${cor} ≠ ${esperada}`);
@@ -98,4 +100,128 @@ async function quadroDeCanvas(browser, url) {
   assert.deepEqual(r.grande, ['Escudo misturado', ...BRANCO]);
 }
 
-rodar('mix-criar', 8793, [recortar, apagar, montarMix, quadroDeCanvas]);
+// ---- Jogar um mix criado ----
+const CELULAR = { width: 390, height: 844 };
+const COMPUTADOR = { width: 1280, height: 900 };
+const pasta = (url) => `${url.replace('index.html', '')}mix/`;
+const arquivos = arquivosDeCriar();
+const areasDe = (escudo) => lerAreas(arquivos[`areas/${escudo}.json`]);
+// Base Manchester United sem o quadrado; Porto (letra), Real Madrid (coroa) e São Paulo (listra).
+const MIX = {
+  base: 'Q101', apagadas: [[areaEm('Q101', 100, 50)]],
+  pecas: [LETRA, { ...LETRA, escudo: 'Q103', areas: [areaEm('Q103', 100, 100)], x: 160, y: 100, tamanho: 40 }, { ...LETRA, escudo: 'Q105', areas: [areaEm('Q105', 60, 60)], x: 40, y: 150, tamanho: 60 }],
+};
+const CODIGO = escreverCodigo(MIX, areasDe);
+
+async function entrar(browser, url, { viewport = COMPUTADOR, onde = `#desafio=${CODIGO}`, espera = '#titulo, #erro-dados:not([hidden])', opcoes = {}, antes } = {}) {
+  const aberto = await abrir(browser, viewport, { permissions: ['clipboard-read', 'clipboard-write'], ...opcoes });
+  aberto.page.setDefaultTimeout(6000);
+  await aberto.page.clock.install({ time: new Date('2027-01-05T15:00:00Z') });
+  await antes?.(aberto.page);
+  await aberto.page.goto(`${pasta(url)}${onde}`);
+  await aberto.page.locator(espera).first().waitFor();
+  return aberto;
+}
+const texto = (page, seletor) => page.locator(seletor).innerText();
+const chutar = async (page, nome) => { await page.locator('#jogador').fill(nome); await page.locator('#jogador').press('Enter'); };
+const recado = (page, esperado) => page.locator('#recado').filter({ hasText: esperado }).waitFor();
+const semRolagemLateral = async (page) => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'rolagem lateral');
+/** Toca em um ponto do mix, em pontos da base (o quadrado tem 12 de margem em volta de 10 a 190). */
+async function tocar(page, x, y) {
+  const c = await page.locator('#mix .foto-do-quadro').boundingBox();
+  const lado = 180 + 24;
+  await page.mouse.click(c.x + ((x - 10 + 12) / lado) * c.width, c.y + ((y - 10 + 12) / lado) * c.height);
+}
+
+async function jogarCriado(browser, url) {
+  for (const viewport of [CELULAR, COMPUTADOR]) {
+    const { contexto, page, erros } = await entrar(browser, url, { viewport });
+    assert.match(await texto(page, '.olho'), /^mix de um amigo$/i);
+    assert.equal(await texto(page, 'h1'), 'QUAIS TIMES ESTÃO AQUI?');
+    assert.ok(!/\b4\b|quatro/i.test(await texto(page, '#tela')), 'nada entrega o total');
+    await chutar(page, 'porto');
+    await recado(page, 'Boa! E ainda tem mais.');
+    await chutar(page, 'benfica');
+    await recado(page, 'Benfica não está aqui. 1º erro de 6.');
+    await page.locator('#dica').click();
+    await tocar(page, 160, 100);
+    await page.locator('#acender').click();
+    assert.equal(await texto(page, 'h1'), 'FALTAM 3 TIMES');
+    await page.reload();
+    await page.locator('#titulo').waitFor();
+    assert.equal(await texto(page, 'h1'), 'FALTAM 3 TIMES', 'recarregar volta de onde parou');
+    for (const nome of ['real madrid', 'manchester united', 'são paulo']) await chutar(page, nome);
+    assert.equal(await texto(page, 'h1'), 'VOCÊ ACHOU TODOS!');
+    assert.deepEqual(await page.locator('.gabarito b').allInnerTexts(), ['Manchester United', 'Porto', 'Real Madrid', 'São Paulo']);
+    assert.equal(await page.locator('.gabarito small').count(), 0, 'sem descrição das peças');
+    await page.locator('.gabarito button').nth(3).click();
+    await page.locator('#origem .original .aceso:visible').waitFor();
+    assert.equal(await page.locator('#origem .olho').isVisible(), false);
+    const cor = await page.locator('#origem .original .aceso').evaluate((c) => [[60, 60], [150, 150]].map(([x, y]) => [...c.getContext('2d').getImageData(x, y, 1, 1).data]));
+    perto(cor[0], [230, 30, 30, 255]);
+    assert.equal(cor[1][3], 0, 'só a parte usada acende');
+    await page.locator('#origem .dlg-fechar').click();
+    await page.locator('.gabarito button').nth(0).click();
+    await page.locator('#origem .original .aceso:visible').waitFor();
+    assert.deepEqual(await page.locator('#origem .original .aceso').evaluate((c) => [[20, 20], [100, 50]].map(([x, y]) => c.getContext('2d').getImageData(x, y, 1, 1).data[3])), [255, 0], 'da base, o que saiu não conta');
+    await page.locator('#origem .dlg-fechar').click();
+
+    assert.equal(await page.locator('.numeros').count(), 0, 'não conta na sequência');
+    assert.equal(await page.evaluate(() => localStorage.getItem('decabeca:mix')), null, 'nem mexe no diário');
+    assert.match(await texto(page, '.ingresso'), /mix de um amigo[\s\S]*completei o mix com\s+1 erro/i);
+    await page.locator('#copiar').click();
+    await page.locator('#copiado').filter({ hasText: 'Copiado' }).waitFor();
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `De Cabeça · Mix de um amigo\nCompletei o mix! ${'🟩'.repeat(10)} 1 erro, com dica\nhttps://nathanxavier015.github.io/de-cabeca/mix/#desafio=${CODIGO}`);
+    assert.equal(await page.locator('.ligacoes a', { hasText: 'Criar o meu mix' }).getAttribute('href'), 'criar.html');
+    await semRolagemLateral(page);
+    await page.locator('.ligacoes a', { hasText: 'Jogar o mix de hoje' }).click();
+    await page.locator('.olho').filter({ hasText: /nº 7/i }).waitFor();
+    assert.deepEqual(erros, []);
+    await contexto.close();
+  }
+}
+
+async function imagemDoCriado(browser, url) {
+  const { contexto, page, erros } = await entrar(browser, url, { antes: (p) => p.addInitScript(([chave, valor]) => localStorage.setItem(chave, valor), ['decabeca:mix:criados', JSON.stringify({ [CODIGO]: { mix: 'Q101+Q102+Q103+Q105', chutes: ['Q101', 'Q102', 'Q103', 'Q105'], dica: null, desistiu: false, resultado: { achados: 4, total: 4, erros: 0, dica: false, completo: true, desistiu: false } } })]) });
+  await page.locator('#imagem').click();
+  await page.locator('#dialogo-imagem canvas').waitFor();
+  await page.waitForFunction(() => { const c = document.querySelector('#dialogo-imagem canvas'); return c.width > 500 && c.getContext('2d').getImageData(c.width / 2, c.height * 0.33, 1, 1).data[3] === 255; });
+  const cores = await page.locator('#dialogo-imagem canvas').evaluate((c) => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height / 2).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 210 && d[i + 1] > 150 && d[i + 1] < 190 && d[i + 2] < 70) n++; return n; });
+  assert.ok(cores > 1000, `a coroa aparece na imagem: ${cores} pontos`);
+  assert.deepEqual(erros, []);
+  await contexto.close();
+}
+
+async function codigoDeAmigo(browser, url) {
+  const { contexto, page, erros } = await entrar(browser, url, { onde: '' });
+  await page.locator('#codigo-recebido').fill('abc123');
+  await page.locator('#abrir-codigo button').click();
+  await page.locator('#codigo-ruim', { hasText: 'Esse código está incompleto ou errado.' }).waitFor();
+  assert.equal(await page.locator('#jogador').count(), 1, 'a partida do dia continua na tela');
+  await page.locator('#codigo-recebido').fill(`De Cabeça · Mix de escudos\nhttps://nathanxavier015.github.io/de-cabeca/mix/#desafio=${CODIGO}`);
+  await page.locator('#abrir-codigo button').click();
+  await page.locator('.olho').filter({ hasText: /mix de um amigo/i }).waitFor();
+  for (const ruim of ['abc123', CODIGO.slice(0, -2)]) {
+    await page.goto(`${pasta(url)}#desafio=${ruim}`);
+    await page.locator('h1', { hasText: /código incompleto ou errado/i }).waitFor();
+  }
+  // Um time que não está mais na lista de chutes.
+  const semNome = escreverCodigo({ ...MIX, pecas: MIX.pecas.map((p) => ({ ...p, escudo: p.escudo === 'Q103' ? 'Q999' : p.escudo })) }, (e) => areasDe(e === 'Q999' ? 'Q103' : e));
+  await page.goto(`${pasta(url)}#desafio=${semNome}`);
+  await page.locator('h1', { hasText: /este mix não abre mais/i }).waitFor();
+  assert.deepEqual(erros, []);
+  await contexto.close();
+}
+
+async function escudoQueNaoCarrega(browser, url) {
+  let falhar = true;
+  const { contexto, page } = await entrar(browser, url, { antes: (p) => p.route('**/img/mix/escudos/Q103.png', (r) => (falhar ? r.abort() : r.continue())) });
+  assert.match(await texto(page, '#erro-dados'), /Não foi possível carregar o mix/);
+  falhar = false;
+  await page.locator('#erro-dados button').click();
+  await page.locator('#titulo').waitFor();
+  assert.equal(await texto(page, 'h1'), 'QUAIS TIMES ESTÃO AQUI?');
+  await contexto.close();
+}
+
+rodar('mix-criar', 8793, [recortar, apagar, montarMix, quadroDeCanvas, jogarCriado, imagemDoCriado, codigoDeAmigo, escudoQueNaoCarrega]);

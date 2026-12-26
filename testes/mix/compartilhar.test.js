@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { barra, comoFui, partesDaManchete, textoCompartilhar } from '../../js/mix/compartilhar.js';
+import { barra, comoFui, partesDaManchete, textoCompartilhar, textoDoConvite } from '../../js/mix/compartilhar.js';
 
 const r = { achados: 9, total: 11, erros: 3, dica: false, completo: false, desistiu: false };
 
@@ -21,4 +21,11 @@ test('texto não entrega times nem total', () => {
 test('a frase do ingresso', () => {
   assert.deepEqual(partesDaManchete(r), ['Joguei o mix e tive', '3 erros', 'sem dica']);
   assert.deepEqual(partesDaManchete({ ...r, erros: 0, completo: true, dica: true }), ['Completei o mix com', 'nenhum erro', 'com dica']);
+});
+test('mix criado: o texto leva o código, e nem ele nem o convite dizem quantos são', () => {
+  assert.equal(
+    textoCompartilhar({ codigo: 'aB3', resultado: r }),
+    'De Cabeça · Mix de um amigo\n🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ 3 erros, sem dica\nhttps://nathanxavier015.github.io/de-cabeca/mix/#desafio=aB3',
+  );
+  assert.equal(textoDoConvite('aB3'), 'De Cabeça · Mix de escudos\nMontei um escudo com partes de vários times. Descubra quais são:\nhttps://nathanxavier015.github.io/de-cabeca/mix/#desafio=aB3');
 });

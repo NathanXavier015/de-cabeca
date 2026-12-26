@@ -1,5 +1,6 @@
 // Leitura dos arquivos de dados/mix/.
 import { desembaralhar } from '../comum/embaralho.js';
+import { lerAreas } from './areas.js';
 import { decodificar } from './grade.js';
 
 const BASE = '../dados/mix/';
@@ -25,3 +26,9 @@ export async function carregarDia(data, buscar = fetch, base = BASE) {
   const { times, grade } = desembaralhar(d);
   return { n, tipo, imagem, times, valores: decodificar(grade), l: grade.l, a: grade.a };
 }
+
+/** Os escudos oferecidos na tela de criar, por fama. @returns {Promise<string[]>} */
+export const carregarParaCriar = (buscar = fetch, base = BASE) => ler(`${base}criar.json`, buscar);
+
+/** O mapa de áreas de um escudo. @returns {Promise<import('./areas.js').Areas>} */
+export const carregarAreas = async (escudo, buscar = fetch, base = BASE) => lerAreas(await ler(`${base}areas/${escudo}.json`, buscar));

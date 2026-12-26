@@ -2,7 +2,7 @@
 import { icone } from '../comum/icones.js';
 import { escapar } from '../comum/tela.js';
 import { acoesDoResultado, ingresso, ligarResultado } from '../comum/ui-resultado.js';
-import { barra, CASAS, partesDaManchete, textoCompartilhar } from './compartilhar.js';
+import { barra, CASAS, partesDaManchete } from './compartilhar.js';
 import { ampliar, montarMix } from './ui-mix.js';
 import { criarOrigem } from './ui-origem.js';
 
@@ -12,7 +12,7 @@ const CONVITE = 'Toque em um time ou em uma peça para ver de onde veio.';
 const TEXTO_DO_MIX = 'Escudo misturado, com as respostas embaixo';
 
 const linha = (time, k, achou, mini) => `<li><button type="button" data-k="${k}" data-achou="${achou}">${mini(time)}
-  <span class="quem"><b>${escapar(time.nome)}</b><small>${escapar(time.pecas)}</small></span>
+  <span class="quem"><b>${escapar(time.nome)}</b>${time.pecas ? `<small>${escapar(time.pecas)}</small>` : ''}</span>
   <em>${icone(achou ? 'certo' : 'errado')}<span>${achou ? 'Achou' : 'Faltou'}</span></em></button></li>`;
 
 function ingressoDoMix({ selo, canhoto, resultado }) {
@@ -33,14 +33,13 @@ const numeros = ({ sequencia, melhor, completos, semDica, media }) => `
 /**
  * Monta o fim dentro de `raiz` (substitui o conteúdo).
  * @param {HTMLElement} raiz
- * @param {{ olho: string, mix: Object, imagem: HTMLImageElement, mini: (time: Object) => string, resultado: Object, chutes: string[], resumo: Object, trocado: boolean,
- *   selo: string, data: string, ligacoes: { href: string, texto: string }[], focar: boolean }} o
- *   trocado: o gabarito foi corrigido depois; focar: acabou agora, então as peças acendem uma a uma
+ * @param {{ olho: string, mix: Object, imagem: HTMLImageElement, mini: (time: Object) => string, resultado: Object, chutes: string[], resumo: Object|null, trocado: boolean,
+ *   selo: string, canhoto: [string, string][], texto: () => string, arquivo: string, ligacoes: { href: string, texto: string }[], focar: boolean }} o
+ *   resumo null: não conta na sequência; texto: o de compartilhar; arquivo: o nome da imagem; trocado: o gabarito foi corrigido depois; focar: acabou agora, então as peças acendem uma a uma
  */
-export function montarFim(raiz, { olho, mix, imagem, mini, resultado, chutes, resumo, trocado, selo, data, ligacoes, focar }) {
-  const { times, n, tipo } = mix;
+export function montarFim(raiz, { olho, mix, imagem, mini, resultado, chutes, resumo, trocado, selo, canhoto, texto, arquivo, ligacoes, focar }) {
+  const { times, tipo } = mix;
   const achou = (time) => chutes.includes(time.id);
-  const canhoto = [['Mix', `nº ${n}`], ['Dica', resultado.dica ? 'Sim' : 'Não'], ...(resumo.sequencia ? [['Sequência', `${resumo.sequencia}`]] : [])];
   raiz.innerHTML = `
     <p class="olho">${escapar(olho)}</p>
     <h1 id="titulo" tabindex="-1">${resultado.completo ? `Você achou ${tipo === 'clubes' ? 'todos' : 'todas'}!` : `Você achou ${resultado.achados} de ${resultado.total}`}</h1>
@@ -55,7 +54,7 @@ export function montarFim(raiz, { olho, mix, imagem, mini, resultado, chutes, re
       <div>${ingressoDoMix({ selo, canhoto, resultado })}</div>
       <div class="ao-lado"><p class="muted">O ingresso conta como você foi, sem entregar os times nem quantos são.</p>${acoesDoResultado()}</div>
     </div>
-    ${numeros(resumo)}
+    ${resumo ? numeros(resumo) : ''}
     <p class="ligacoes">${ligacoes.map((l) => `<a class="btn" href="${escapar(l.href)}">${escapar(l.texto)}</a>`).join('')}</p>`;
   const $ = (seletor) => raiz.querySelector(seletor);
   const [legenda, pular] = [$('#legenda'), $('#pular')];
@@ -98,9 +97,9 @@ export function montarFim(raiz, { olho, mix, imagem, mini, resultado, chutes, re
   }
 
   ligarResultado(raiz, {
-    texto: () => textoCompartilhar({ n, data, resultado }), titulo: 'De Cabeça · Mix de escudos',
+    texto, titulo: 'De Cabeça · Mix de escudos',
     desenho: {
-      carregar: () => import('./imagem.js'), arquivo: () => `de-cabeca-mix-${n}.png`,
+      carregar: () => import('./imagem.js'), arquivo: () => arquivo,
       dados: () => ({ selo, canhoto, partes: partesDaManchete(resultado), cheias: barra(resultado.achados, resultado.total), imagem, convite: tipo === 'clubes' ? 'Quais times estão aqui?' : 'Quais seleções estão aqui?' }),
     },
   });

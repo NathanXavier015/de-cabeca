@@ -2,7 +2,7 @@
 // ninguém consegue pôr texto ou imagem própria nele por aqui. Roda no navegador e no Node.
 //
 // Um código publicado abre a mesma receita para sempre: este formato, areas.js e os mapas de áreas não mudam. Outro formato pede outra versão.
-import { abrir, acharCodigo, fechar, lerNumeros, porNumero } from '../comum/codigo.js';
+import { abrir, acharCodigo as acharAte, fechar, lerNumeros, porNumero } from '../comum/codigo.js';
 import { abrirAreas, resumirAreas } from './areas.js';
 import { LIMITES, MAXIMO_DE_PECAS, MAXIMO_DE_TIMES, MINIMO_DE_TIMES, timesDa } from './criacao.js';
 
@@ -14,6 +14,9 @@ const [MENOR_TAMANHO, MAIOR_TAMANHO] = LIMITES.tamanho;
 const POSICOES = MAIOR_POSICAO - MENOR_POSICAO + 1;
 const TAMANHOS = MAIOR_TAMANHO - MENOR_TAMANHO + 1;
 const GIROS = 360 / LIMITES.passoDoGiro;
+
+/** O código dentro do link ou da mensagem que a pessoa colou, ou null. */
+export const acharCodigo = (texto) => acharAte(texto, MAIOR_CODIGO);
 
 const doEscudo = (escudo) => { const [q, v = 1] = escudo.slice(1).split('-').map(Number); return q * VERSOES_DO_ESCUDO + v - 1; };
 const escudoDe = (n) => `Q${Math.floor(n / VERSOES_DO_ESCUDO)}${n % VERSOES_DO_ESCUDO ? `-${(n % VERSOES_DO_ESCUDO) + 1}` : ''}`;
@@ -50,7 +53,7 @@ export function escreverCodigo({ base, apagadas, pecas }, areasDe) {
  * As áreas ainda vêm resumidas: só se abrem com os mapas dos `escudos` (abrirReceita).
  */
 export function lerCodigo(texto) {
-  const codigo = acharCodigo(texto, MAIOR_CODIGO);
+  const codigo = acharCodigo(texto);
   const bytes = codigo && abrir(codigo);
   const numeros = bytes?.[0] === VERSAO ? lerNumeros(bytes.slice(1)) : null;
   if (!numeros) return null;

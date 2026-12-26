@@ -18,11 +18,17 @@ export function partesDaManchete(resultado) {
   return [resultado.completo ? 'Completei o mix com' : 'Joguei o mix e tive', erros, dica];
 }
 
-export function textoCompartilhar({ n, data, resultado }, endereco = ENDERECO) {
+export const linkDoCodigo = (codigo, endereco = ENDERECO) => `https://${endereco}/mix/${escreverRota({ tela: 'desafio', codigo })}`;
+
+/** @param {{ n?: number, data?: string, codigo?: string, resultado: Object }} o  com `codigo`, é um mix criado */
+export function textoCompartilhar({ n, data, codigo, resultado }, endereco = ENDERECO) {
   const cheias = barra(resultado.achados, resultado.total);
   return [
-    `De Cabeça · Mix de escudos nº ${n}`,
+    codigo ? 'De Cabeça · Mix de um amigo' : `De Cabeça · Mix de escudos nº ${n}`,
     `${resultado.completo ? 'Completei o mix! ' : ''}${'🟩'.repeat(cheias)}${'⬜'.repeat(CASAS - cheias)} ${comoFui(resultado)}`,
-    `https://${endereco}/mix/${escreverRota({ tela: 'dia', data })}`,
+    codigo ? linkDoCodigo(codigo, endereco) : `https://${endereco}/mix/${escreverRota({ tela: 'dia', data })}`,
   ].join('\n');
 }
+
+/** Mensagem de quem montou o mix para os amigos. */
+export const textoDoConvite = (codigo, endereco = ENDERECO) => `De Cabeça · Mix de escudos\nMontei um escudo com partes de vários times. Descubra quais são:\n${linkDoCodigo(codigo, endereco)}`;

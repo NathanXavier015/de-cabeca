@@ -43,6 +43,7 @@ export function criarOrigem(raiz, { mix, imagem, textoDoMix }) {
     soAParte = true;
     const { nome, pecas, escudo, origem } = mix.times[k - 1];
     $('.olho').textContent = pecas;
+    $('.olho').hidden = !pecas; // o mix criado não tem descrição
     $('#origem-nome').textContent = nome;
     noMix.acender([k]);
     $('.original').replaceChildren();

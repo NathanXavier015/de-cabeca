@@ -5,8 +5,9 @@ import { escreverRota, lerRota } from '../comum/rota.js';
 import { escapar } from '../comum/tela.js';
 import { montarAnteriores } from '../comum/ui-anteriores.js';
 import { acompanharDia } from '../comum/virada.js';
+import { textoCompartilhar } from './compartilhar.js';
 import { carregarDia, carregarEscudosPequenos, carregarIndice, carregarTimes } from './dados.js';
-import { assinatura, criarHistoricoDoMix, resumir, situacao } from './historico.js';
+import { assinatura, CHAVE_DOS_CRIADOS, criarHistoricoDoMix, resumir, situacao } from './historico.js';
 import { criarPartida } from './partida.js';
 import { montarFim } from './ui-fim.js';
 import { abrirImagem } from './ui-mix.js';
@@ -16,6 +17,8 @@ const tela = document.getElementById('tela');
 const erro = document.getElementById('erro-dados');
 const avisoNovo = document.getElementById('aviso-novo');
 const historico = criarHistoricoDoMix();
+const historicoDosCriados = criarHistoricoDoMix(undefined, CHAVE_DOS_CRIADOS);
+const abrirMontagem = () => Promise.all([import('./criado.js'), import('./codigo.js')]); // só quem abre um link precisa
 const dia = acompanharDia({ aviso: avisoNovo, botao: document.getElementById('ir-novo'), abrir });
 let vez = 0; // só a última tela pedida aparece
 
@@ -42,8 +45,11 @@ function telaDoDia({ mix, imagem, data, primeiro, buscas, pequenos }) {
 
   function fim(resultado, chutes, focar) {
     const anterior = somarDias(data, -1);
+    const resumo = resumir(historico.todos(), dia.hoje());
     montarFim(tela, {
-      ...comum, resultado, chutes, focar, data, selo: dataPorExtenso(data), resumo: resumir(historico.todos(), dia.hoje()),
+      ...comum, resultado, chutes, focar, resumo, selo: dataPorExtenso(data), arquivo: `de-cabeca-mix-${mix.n}.png`,
+      canhoto: [['Mix', `nº ${mix.n}`], ['Dica', resultado.dica ? 'Sim' : 'Não'], ...(resumo.sequencia ? [['Sequência', `${resumo.sequencia}`]] : [])],
+      texto: () => textoCompartilhar({ n: mix.n, data, resultado }),
       trocado: antigo?.resultado === resultado && antigo.mix !== assinado,
       ligacoes: [
         ...(anterior >= primeiro ? [{ href: escreverRota({ tela: 'dia', data: anterior }), texto: data === dia.hoje() ? 'Jogar o de ontem' : 'Jogar o dia anterior' }] : []),
@@ -61,6 +67,32 @@ function telaDoDia({ mix, imagem, data, primeiro, buscas, pequenos }) {
     return fim(partida.resultado(), partida.estado().chutes, false);
   }
   return montarPartida(tela, { ...comum, partida, busca: buscas[mix.tipo], aoMudar: guardar, aoTerminar: () => fim(partida.resultado(), partida.estado().chutes, true) });
+}
+
+/** O mix que um amigo montou: guardado à parte, sem mexer na sequência do diário. */
+function telaDoCriado({ mix, imagem, codigo, busca, pequenos }) {
+  const olho = 'Mix de um amigo';
+  const comum = { olho, mix, imagem, mini: criarMini('clubes', pequenos) };
+  const partida = criarPartida(mix.times.map((t) => t.id), historicoDosCriados.ler(codigo) ?? undefined);
+  const fim = (focar) => montarFim(tela, {
+    ...comum, resultado: partida.resultado(), chutes: partida.estado().chutes, focar, resumo: null, trocado: false, selo: olho, arquivo: 'de-cabeca-mix-de-um-amigo.png',
+    canhoto: [['Mix', 'De um amigo'], ['Dica', partida.dica() ? 'Sim' : 'Não']],
+    texto: () => textoCompartilhar({ codigo, resultado: partida.resultado() }),
+    ligacoes: [{ href: 'criar.html', texto: 'Criar o meu mix' }, { href: escreverRota({ tela: 'dia', data: dia.hoje() }), texto: 'Jogar o mix de hoje' }],
+  });
+  if (partida.encerrada()) return fim(false);
+  const guardar = () => historicoDosCriados.guardar(codigo, { mix: assinatura(mix.times.map((t) => t.id)), ...partida.estado(), resultado: partida.resultado() });
+  return montarPartida(tela, { ...comum, partida, busca, aoMudar: guardar, aoTerminar: () => fim(true) });
+}
+
+const NAO_ABRE = {
+  codigo: ['Código incompleto ou errado', 'Confira se o link ou o código veio inteiro e tente de novo aqui embaixo.'],
+  fora: ['Este mix não abre mais', 'Um dos times dele saiu da nossa lista. Peça para o seu amigo montar outro.'],
+};
+function criadoNaoAbre(falha) {
+  const [titulo, texto] = NAO_ABRE[falha];
+  tela.innerHTML = `<p class="olho">Mix de um amigo</p><h1 id="titulo">${titulo}</h1><p class="intro">${texto}</p>
+    <p class="ligacoes"><a class="btn primary" href="${escreverRota({ tela: 'dia', data: dia.hoje() })}">Jogar o mix de hoje</a></p>`;
 }
 
 /** A fila acabou: oferece o mais novo que a pessoa não terminou. */
@@ -81,14 +113,16 @@ async function abrir() {
     const { indice, buscas, pequenos } = await carregarBase();
     const { primeiro, ultimo } = indice;
     const rota = lerRota(location.hash, { hoje: dia.hoje(), primeiro });
-    const data = rota.data ?? dia.hoje();
-    const anteriores = rota.tela === 'anteriores';
-    const mix = !anteriores && data <= ultimo ? await carregarDia(data) : null;
+    const { data } = rota;
+    const mix = data && data <= ultimo ? await carregarDia(data) : null;
     const imagem = mix && await abrirImagem(`../img/mix/dias/${mix.imagem}`);
+    const criado = rota.tela === 'desafio' ? await abrirMontagem().then(([m]) => m.abrirCriado(rota.codigo, (id) => buscas.clubes.pessoa(id)?.nome ?? null)) : null;
     if (minha !== vez) return;
     erro.hidden = true;
-    if (data === dia.hoje() && !anteriores) avisoNovo.hidden = true;
-    if (anteriores) {
+    if (data === dia.hoje()) avisoNovo.hidden = true;
+    if (criado?.falha) criadoNaoAbre(criado.falha);
+    else if (criado) telaDoCriado({ ...criado, codigo: rota.codigo, busca: buscas.clubes, pequenos });
+    else if (rota.tela === 'anteriores') {
       montarAnteriores(tela, {
         jogo: 'Mix de escudos', titulo: 'Mixes anteriores', intro: 'Todos os dias continuam abertos. Eles não mexem na sua sequência, que só conta o mix do dia.',
         hoje: dia.hoje(), primeiro, ultimo, registros: historico.todos(), situacao,
@@ -104,6 +138,18 @@ async function abrir() {
   }
 }
 
+document.getElementById('abrir-codigo').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const campo = document.getElementById('codigo-recebido');
+  if (!campo.value.trim()) return campo.focus();
+  const [, { acharCodigo, lerCodigo }] = await abrirMontagem();
+  const codigo = lerCodigo(campo.value) && acharCodigo(campo.value);
+  document.getElementById('codigo-ruim').textContent = codigo ? '' : 'Esse código está incompleto ou errado.';
+  if (!codigo) return undefined;
+  campo.value = '';
+  location.hash = escreverRota({ tela: 'desafio', codigo });
+  return undefined;
+});
 erro.addEventListener('click', (e) => { if (e.target.closest('button')) abrir(); });
 addEventListener('hashchange', abrir);
 abrir();
