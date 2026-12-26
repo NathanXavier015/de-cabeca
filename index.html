@@ -6,11 +6,11 @@
 <title>De Cabeça · Jogos de memória sobre futebol</title>
 <!-- Links antigos do Escalações passavam pela raiz: continuam abrindo o mesmo desafio. -->
 <script>if (/(?:^#|&)clube=/.test(location.hash)) location.replace('escalacoes/' + location.hash)</script>
-<meta name="description" content="Jogos de memória sobre futebol: descubra o jogador misterioso do dia ou escreva as escalações do seu time.">
+<meta name="description" content="Jogos de memória sobre futebol: descubra o jogador misterioso do dia, ache os times escondidos em um escudo misturado ou escreva as escalações do seu time.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="De Cabeça">
 <meta property="og:title" content="De Cabeça">
-<meta property="og:description" content="Jogos de memória sobre futebol: descubra o jogador misterioso do dia ou escreva as escalações do seu time.">
+<meta property="og:description" content="Jogos de memória sobre futebol: descubra o jogador misterioso do dia, ache os times escondidos em um escudo misturado ou escreva as escalações do seu time.">
 <meta property="og:url" content="https://nathanxavier015.github.io/de-cabeca/">
 <meta property="og:image" content="https://nathanxavier015.github.io/de-cabeca/apple-touch-icon.png">
 <meta name="twitter:card" content="summary">
@@ -47,6 +47,20 @@
         </span>
       </a>
 
+      <a class="jogo" href="mix/">
+        <svg class="arte" viewBox="0 0 320 150" aria-hidden="true">
+          <g class="escudo-mix"><path d="M112 14h96v66c0 32-22 48-48 58-26-10-48-26-48-58z"/><path class="faixa-mix" d="M112 52h96v22h-96z"/></g>
+          <g class="pecas"><path d="M127 40l4-17 9 9 8-13 8 13 9-9 4 17z"/><circle cx="184" cy="34" r="11"/><path d="M160 82l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z"/></g>
+          <g class="soltas"><circle cx="58" cy="48" r="17"/><path d="M40 118l5-22 11 11 10-16 10 16 11-11 5 22zM262 30l7 15 17 2-12 12 3 16-15-8-15 8 3-16-12-12 17-2zM246 96h36v16c0 9-9 14-18 18-9-4-18-9-18-18z"/></g>
+        </svg>
+        <span class="corpo">
+          <span class="olho" id="hoje-mix">Um mix por dia</span>
+          <b>Mix de escudos</b>
+          <span>Um escudo montado com partes de escudos de vários times. Descubra todos, sem saber quantos são.</span>
+          <span class="btn primary">Jogar</span>
+        </span>
+      </a>
+
       <a class="jogo" href="escalacoes/">
         <svg class="arte" viewBox="0 0 320 150" aria-hidden="true">
           <g class="campo"><rect x="24" y="12" width="272" height="126" rx="7"/><path d="M160 12v126M24 45h34v60H24M296 45h-34v60h34"/><circle cx="160" cy="75" r="22"/></g>
@@ -64,7 +78,7 @@
   </main>
 
   <footer class="rodape">
-    <p>Projeto de fã, sem fins comerciais. Dados do <a href="companheiros/sobre.html">Companheiros</a> e do <a href="escalacoes/sobre.html">Escalações</a>.</p>
+    <p>Projeto de fã, sem fins comerciais. Dados do <a href="companheiros/sobre.html">Companheiros</a>, do <a href="mix/sobre.html">Mix de escudos</a> e do <a href="escalacoes/sobre.html">Escalações</a>.</p>
     <p>Veja também: <a href="https://nathanxavier015.github.io/maiores-do-brasil/">Os maiores do Brasil</a>, o ranking histórico dos clubes.</p>
   </footer>
 </div>

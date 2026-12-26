@@ -1,5 +1,5 @@
 /* Página inicial: um cartão por jogo. */
-.jogos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; margin-top: 26px; }
+.jogos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-top: 26px; }
 .jogo { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; color: var(--fg); text-decoration: none; }
 .jogo:hover { border-color: var(--fg); }
 .arte { display: block; width: 100%; height: 170px; background: var(--accent-soft); }
@@ -16,3 +16,7 @@
 .arte .campo * { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: .55; }
 .arte .certos circle { fill: var(--accent); }
 .arte .faltam circle { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.arte .escudo-mix path { fill: var(--surface); stroke: var(--accent); stroke-width: 3; }
+.arte .escudo-mix .faixa-mix { fill: var(--accent); stroke: none; }
+.arte .pecas * { fill: var(--fg); }
+.arte .soltas * { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }

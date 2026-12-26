@@ -4,10 +4,11 @@ Jogos de memória sobre futebol, direto no navegador:
 
 - **Escalações**: escolha um clube e um período e escreva, contra o relógio, os 11 jogadores que mais jogaram em cada temporada. Um nome certo preenche todas as temporadas em que o jogador aparece.
 - **Companheiros**: descubra o jogador misterioso do dia pelos companheiros de carreira dele, cada um de um clube ou seleção diferente. Os dias passados continuam abertos, e qualquer um pode criar o próprio desafio e mandar por link.
+- **Mix de escudos**: um escudo por dia, montado com partes de escudos de vários times. Descubra todos, com uma dica só e sem saber quantos são. No fim, cada peça mostra de que escudo veio.
 
 **Jogue em https://nathanxavier015.github.io/de-cabeca/**
 
-O site é estático (HTML, CSS e JavaScript puros, sem build e sem dependências) e roda no GitHub Pages. Nos dois jogos, o resultado vira um ingresso que pode ser copiado como texto, mandado pelo WhatsApp ou salvo como imagem (`js/comum/ui-resultado.js`). No Escalações, o link com `#clube=...&de=...&ate=...` abre o mesmo desafio para outra pessoa. No Companheiros, `#dia=AAAA-MM-DD` abre um dia e `#desafio=...` abre um desafio criado: o código leva o desafio inteiro, sem servidor.
+O site é estático (HTML, CSS e JavaScript puros, sem build e sem dependências) e roda no GitHub Pages. Nos três jogos, o resultado vira um ingresso que pode ser copiado como texto, mandado pelo WhatsApp ou salvo como imagem (`js/comum/ui-resultado.js`). No Escalações, o link com `#clube=...&de=...&ate=...` abre o mesmo desafio para outra pessoa. No Companheiros, `#dia=AAAA-MM-DD` abre um dia e `#desafio=...` abre um desafio criado: o código leva o desafio inteiro, sem servidor. O Mix de escudos também tem `#dia=AAAA-MM-DD`.
 
 ## Como os dados funcionam
 
@@ -17,7 +18,7 @@ O site é estático (HTML, CSS e JavaScript puros, sem build e sem dependências
 - A base de carreiras (`dados/carreiras/`), usada pelo Companheiros, reúne os jogadores mais conhecidos e premiados e quem jogou com cada um, por clube, seleção e temporada. Um segundo robô (`robo/atualizar-carreiras.js`) a refaz todo mês a partir da Wikipédia, do Wikidata e da ESPN.
 - Toda quinta, um terceiro robô (`robo/preparar-desafios.js`) prepara os próximos 60 desafios diários e os elencos que a tela de criar usa (`dados/companheiros/`), sem consultar a internet. Antes dele, `robo/atualizar-fotos.js` escolhe a foto de cada jogador entre as que o Wikidata indica no Wikimedia Commons; depois, `robo/atualizar-escudos.js` baixa em `img/times/` o escudo ou a bandeira dos times novos. As fotos não ficam no projeto: o navegador de quem joga as busca no Commons.
 - Como rodar à mão, o que fazer quando a coleta falha e como acrescentar clubes: [docs/OPERACAO.md](docs/OPERACAO.md).
-- De onde vem cada número e quais são as lacunas conhecidas: páginas "Sobre os dados" do próprio site (`escalacoes/sobre.html` e `companheiros/sobre.html`).
+- De onde vem cada número e quais são as lacunas conhecidas: páginas "Sobre os dados" do próprio site (`escalacoes/sobre.html`, `companheiros/sobre.html` e `mix/sobre.html`).
 
 ## Rodar e testar
 
@@ -45,6 +46,7 @@ A prévia do link (`img/og.png`) e o ícone do iOS (`apple-touch-icon.png`) são
 - Plano de implementação: [docs/superpowers/plans/2026-12-10-de-cabeca.md](docs/superpowers/plans/2026-12-10-de-cabeca.md)
 - Base de carreiras: [especificação](docs/superpowers/specs/2026-12-23-base-de-carreiras-design.md) e [plano](docs/superpowers/plans/2026-12-23-base-de-carreiras.md)
 - Companheiros: [desafio diário](docs/superpowers/specs/2026-12-24-companheiros-design.md), [desafio criado](docs/superpowers/specs/2026-12-24-criar-desafio-design.md), [escudos e apelidos](docs/superpowers/specs/2026-12-24-visual-companheiros-design.md), [fotos](docs/superpowers/specs/2026-12-24-fotos-companheiros-design.md), [marcas nos chutes e ingresso](docs/superpowers/specs/2026-12-24-palpites-e-ingresso-design.md) e [plano](docs/superpowers/plans/2026-12-24-companheiros.md)
+- Mix de escudos: [especificação](docs/superpowers/specs/2026-12-26-mix-de-escudos-design.md) e [plano](docs/superpowers/plans/2026-12-26-mix-de-escudos.md)
 - Operação dos robôs: [docs/OPERACAO.md](docs/OPERACAO.md)
 
 ## Créditos e licenças
@@ -54,6 +56,7 @@ A prévia do link (`img/og.png`) e o ícone do iOS (`apple-touch-icon.png`) são
 - Nomes em português e carreiras que faltam na Wikipédia: Wikidata (licença CC0). Leituras por página: Wikimedia (CC0).
 - Fontes Barlow e Barlow Condensed (Barlow Project Authors): SIL Open Font License; o texto está em [fontes/OFL.txt](fontes/OFL.txt).
 - Escudos e bandeiras do Companheiros: ESPN e Wikimedia Commons (origem de cada um em `dados/carreiras/escudos.csv`; sem linha lá, é da ESPN).
+- Escudos do Mix de escudos: ESPN, TheSportsDB e arquivos do dono do projeto (origem de cada um em `ferramentas/mix/escudos.csv`).
 - Fotos dos jogadores: autores do Wikimedia Commons. Autor e licença de cada uma em `dados/carreiras/fotos.json` e, no jogo, ao ampliar a foto. Os dados delas vêm da cópia do Commons no [QLever](https://qlever.dev/) (Universidade de Freiburg).
 - Escudos e logos pertencem aos respectivos clubes; os do Escalações são os mesmos do projeto irmão [Maiores do Brasil](https://github.com/NathanXavier015/maiores-do-brasil), o ranking histórico dos clubes.
 
