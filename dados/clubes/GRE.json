@@ -2341,8 +2341,10 @@
    "outros": []
   },
   "77610": {
-   "nome": "Marcos Antonio",
-   "outros": []
+   "nome": "Marco Antônio",
+   "outros": [
+    "Marcos Antonio"
+   ]
   },
   "77636": {
    "nome": "Evaldo",
@@ -2353,8 +2355,10 @@
    "outros": []
   },
   "77989": {
-   "nome": "Lucas",
-   "outros": []
+   "nome": "Lucas Leiva",
+   "outros": [
+    "Lucas"
+   ]
   },
   "78961": {
    "nome": "Patrício",
@@ -2389,8 +2393,11 @@
    "outros": []
   },
   "83227": {
-   "nome": "Marcos Antonelli Romulo",
-   "outros": []
+   "nome": "Rômulo",
+   "outros": [
+    "Marcos Antonelli Romulo",
+    "Rômulo Antoneli"
+   ]
   },
   "83995": {
    "nome": "Bruno Teles",
@@ -2442,8 +2449,10 @@
    ]
   },
   "96522": {
-   "nome": "Marcel Augusto Ortolan",
-   "outros": []
+   "nome": "Marcel",
+   "outros": [
+    "Marcel Augusto Ortolan"
+   ]
   },
   "96814": {
    "nome": "Léo",
@@ -2476,8 +2485,10 @@
    "outros": []
   },
   "106822": {
-   "nome": "Maximiliano López",
-   "outros": []
+   "nome": "Maxi López",
+   "outros": [
+    "Maximiliano López"
+   ]
   },
   "108103": {
    "nome": "Lucas Silva",
@@ -2499,7 +2510,9 @@
   },
   "113878": {
    "nome": "Kléber",
-   "outros": []
+   "outros": [
+    "Kléber Gladiador"
+   ]
   },
   "114636": {
    "nome": "Paulo Sérgio",
@@ -2614,8 +2627,10 @@
    "outros": []
   },
   "155610": {
-   "nome": "Alex Teles",
-   "outros": []
+   "nome": "Alex Telles",
+   "outros": [
+    "Alex Teles"
+   ]
   },
   "155698": {
    "nome": "Jonas",
@@ -2684,7 +2699,9 @@
   "198940": {
    "nome": "Everton",
    "outros": [
-    "Everton Sousa Soares"
+    "Everton Sousa Soares",
+    "Everton Cebolinha",
+    "Cebolinha"
    ]
   },
   "198983": {
@@ -2734,7 +2751,8 @@
   "216254": {
    "nome": "Arthur",
    "outros": [
-    "Arthur Henrique Ramos de Oliveira Melo"
+    "Arthur Henrique Ramos de Oliveira Melo",
+    "Arthur Melo"
    ]
   },
   "216846": {
@@ -2812,12 +2830,16 @@
    "outros": []
   },
   "287664": {
-   "nome": "Mateus Tetê",
-   "outros": []
+   "nome": "Tetê",
+   "outros": [
+    "Mateus Tetê"
+   ]
   },
   "296573": {
-   "nome": "Ferreira",
-   "outros": []
+   "nome": "Ferreirinha",
+   "outros": [
+    "Ferreira"
+   ]
   },
   "303030": {
    "nome": "Erick Noriega",

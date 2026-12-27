@@ -264,3 +264,5 @@ VAS;2025;148973;148973-VAS
 # "Thiago Cardoso", zagueiro nascido em 1991, mas ele joga de atacante no São Paulo 2006-2007 (aos 14 anos pela data), no Cruzeiro 2008-2011 e
 # no Santos 2013, onde nunca aparece junto do 43901. Fica o id com mais jogos no Santos (43901).
 SAN;*;75549;43901
+# Marcelo Cirino: no Athletico 2013 a ESPN usa outro id (138458, nascimento 22/06/1992); é o mesmo do 198974 (22/01/1992).
+CAP;*;138458;198974

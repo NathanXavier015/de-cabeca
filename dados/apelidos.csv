@@ -76,7 +76,7 @@ id_espn;apelido;outros
 113865;Zé Carlos;
 105185;Fábio Luciano;
 186447;João Paulo;
-259879;João Victor;
+259879;Victor Sá;João Victor
 114065;João Vitor;
 144196;Leandro Damião;
 12908;Fábio Rochemback;
@@ -87,11 +87,11 @@ id_espn;apelido;outros
 94341;Júnior César;
 77839;Rafael Sóbis;
 83168;André Dias;
-133194;André Felipe;
+133194;André;André Felipe|André Balada
 99349;Léo;
 94240;Rômulo;
 147552;Márcio Careca;
-199071;Kléber;
+199071;Kléber;Kléber Gladiador
 97417;Jorge Wagner;
 147553;Héracles;
 157230;Fabrício;
@@ -102,9 +102,93 @@ id_espn;apelido;outros
 129515;Valdivia;Jorge Valdivia
 69878;Valdivia;Jorge Valdivia
 77757;Leonardo Silva;Léo Silva
-196822;Léo Silva;Leonardo Silva
+196822;Leonardo Silva;Léo Silva
 103132;Léo Silva;
 113878-FLA;Kléberson;
 113878-CAP;Kléberson;
 95558-PAL2007;Caio;
 96520;Souza;
+# Revisão de 2026-12-27: nome como o jogador é conhecido (camisa, imprensa, torcida).
+74807;Ruy;Ruy Cabeção
+88306;Fahel;
+130674;Marcelo Cordeiro;
+17670;Loco Abreu;Sebastián Abreu
+82222;Seedorf;Clarence Seedorf
+233578;Guilherme;Guilherme Augusto
+301621;Chay;Chayene
+192510;Diego Gonçalves;
+306764;Danilo;Danilo Santos
+170362;Marçal;Fernando Marçal
+174782;Eduardo;Carlos Eduardo
+233241;John;John Victor
+74947;Petkovic;Pet|Dejan Petkovic
+106583;Nacho Fernández;Ignacio Fernández
+70647;Viáfara;Julián Viáfara|Julián Ramiro Viáfara
+102501;Marcelo Ramos;
+99119;Pedro Botelho;
+137722;João Paulo;
+138458;Marcelo Cirino;
+87193;Amoroso;Márcio Amoroso
+75163;Bruno Octávio;
+20123;Ronaldo;Ronaldo Fenômeno
+119170;Willian;Willian Bigode
+304533;Wesley;Wesley Ribeiro
+347456;Kaio César;Kaio
+82409;Fábio Júnior;
+12658;Élber;Giovane Élber
+113878;Kléber;Kléber Gladiador
+34220;Montillo;Walter Montillo
+134307;Rafael Cabral;Rafael
+201807;Ramon;Ramon Menezes
+186589;Willian Oliveira;Willian
+76755;Adriano;Adriano Imperador
+199044;Wallace;Wallace Reis
+166874;Hernane;Hernane Brocador
+173588;Renê;René
+252107;Vinícius Júnior;Vini Jr|Vinicius Jr
+255617;Michael;Michael Delgado
+113882;Conca;Darío Conca
+134639;Leandro Euzébio;Leandro
+92792;Bruno;Bruno Vieira
+175902;Ganso;PH Ganso|Paulo Henrique Ganso
+276023;Freytes;Juan Freytes
+199958;Lucho Acosta;Luciano Acosta
+77989;Lucas Leiva;Lucas
+96522;Marcel;Marcel Augusto Ortolan
+106822;Maxi López;Maximiliano López
+77610;Marco Antônio;Marcos Antonio
+155610;Alex Telles;Alex Teles
+198940;Everton;Everton Cebolinha|Cebolinha
+216254;Arthur;Arthur Melo
+296573;Ferreirinha;Ferreira
+287664;Tetê;Mateus Tetê
+20120;D'Alessandro;Andrés D'Alessandro|Dalessandro|D'Ale
+285029;Bernabei;Alexandro Bernabei
+77760;Juninho Paulista;Juninho
+99069;Alex Mineiro;Alexander Pereira
+120904;Maikon Leite;Maikon
+158275;Luan;Luan Garcia
+382966;Allan;Allan Elias
+94746;Ganso;PH Ganso
+99056;Zé Eduardo;Zé Love
+273414;Lucas Braga;Lucas
+235894;Igor Vinícius;Igor
+309275;Ângelo;Ângelo Gabriel
+371527;JP Chermont;João Pedro Chermont
+75535;Fabão;Fabao
+79692;Aloísio;Aloísio Chulapa
+201531;Arboleda;Robert Arboleda
+205872;Anderson Martins;Anderson Vieira
+162558;Calleri;Jonathan Calleri
+75053;Ramon;Ramon Menezes
+69860;Conca;Darío Conca
+103327;Perdigão;Perdigao
+107203;Felipe;Felipe Maestro
+12630;Juninho Pernambucano;Juninho
+152333;Fellipe Bastos;Felipe Bastos
+251876;Ricardo Graça;Ricardo
+155442;Anderson Conceição;Anderson
+314864;Figueiredo;Lucas Figueiredo
+132948;Neymar;Neymar Jr
+197209;Conca;Darío Conca
+83227;Rômulo;Rômulo Antoneli|Marcos Antonelli Romulo

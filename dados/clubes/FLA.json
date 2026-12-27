@@ -775,7 +775,7 @@
      "jogos": 44
     },
     {
-     "id": "94390",
+     "id": "199044",
      "pos": "DEF",
      "min": 4050,
      "tit": 45,
@@ -2459,8 +2459,11 @@
    "outros": []
   },
   "74947": {
-   "nome": "Dejan Petkovic",
-   "outros": []
+   "nome": "Petkovic",
+   "outros": [
+    "Dejan Petkovic",
+    "Pet"
+   ]
   },
   "75126": {
    "nome": "Felipe",
@@ -2472,7 +2475,9 @@
   },
   "76755": {
    "nome": "Adriano",
-   "outros": []
+   "outros": [
+    "Adriano Imperador"
+   ]
   },
   "77574": {
    "nome": "Júnior César",
@@ -2503,10 +2508,6 @@
   },
   "94120": {
    "nome": "David Braz",
-   "outros": []
-  },
-  "94390": {
-   "nome": "Wallace",
    "outros": []
   },
   "94810": {
@@ -2619,7 +2620,9 @@
   },
   "166874": {
    "nome": "Hernane",
-   "outros": []
+   "outros": [
+    "Hernane Brocador"
+   ]
   },
   "168981": {
    "nome": "Gustavo Henrique",
@@ -2643,8 +2646,10 @@
    "outros": []
   },
   "173588": {
-   "nome": "René",
-   "outros": []
+   "nome": "Renê",
+   "outros": [
+    "René"
+   ]
   },
   "173594": {
    "nome": "Amaral",
@@ -2713,8 +2718,10 @@
    ]
   },
   "199044": {
-   "nome": "Wallace Reis",
-   "outros": []
+   "nome": "Wallace",
+   "outros": [
+    "Wallace Reis"
+   ]
   },
   "199045": {
    "nome": "Éverton",
@@ -2796,7 +2803,10 @@
   },
   "252107": {
    "nome": "Vinícius Júnior",
-   "outros": []
+   "outros": [
+    "Vini Jr",
+    "Vinicius Jr"
+   ]
   },
   "252316": {
    "nome": "Léo Ortiz",
@@ -2807,8 +2817,10 @@
    "outros": []
   },
   "255617": {
-   "nome": "Michael Delgado",
-   "outros": []
+   "nome": "Michael",
+   "outros": [
+    "Michael Delgado"
+   ]
   },
   "257051": {
    "nome": "Hugo Souza",

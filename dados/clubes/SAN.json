@@ -2243,8 +2243,10 @@
  ],
  "jogadores": {
   "34220": {
-   "nome": "Walter Montillo",
-   "outros": []
+   "nome": "Montillo",
+   "outros": [
+    "Walter Montillo"
+   ]
   },
   "37377": {
    "nome": "Renato",
@@ -2352,7 +2354,8 @@
   },
   "85718": {
    "nome": "André",
-   "outros": []
+   "outros": [],
+   "detalhe": "meia, n. 1985"
   },
   "87739": {
    "nome": "Maldonado",
@@ -2383,7 +2386,8 @@
   "94746": {
    "nome": "Ganso",
    "outros": [
-    "Paulo Henrique Ganso"
+    "Paulo Henrique Ganso",
+    "PH Ganso"
    ]
   },
   "97416": {
@@ -2400,7 +2404,9 @@
   },
   "99056": {
    "nome": "Zé Eduardo",
-   "outros": []
+   "outros": [
+    "Zé Love"
+   ]
   },
   "99236": {
    "nome": "Danilo",
@@ -2471,17 +2477,24 @@
   },
   "132948": {
    "nome": "Neymar",
-   "outros": []
-  },
-  "133194": {
-   "nome": "André Felipe",
    "outros": [
-    "Andre Felipe"
+    "Neymar Jr"
    ]
   },
+  "133194": {
+   "nome": "André",
+   "outros": [
+    "Andre Felipe",
+    "André Felipe",
+    "André Balada"
+   ],
+   "detalhe": "atacante, n. 1990"
+  },
   "134307": {
-   "nome": "Rafael",
-   "outros": []
+   "nome": "Rafael Cabral",
+   "outros": [
+    "Rafael"
+   ]
   },
   "136889": {
    "nome": "Camacho",
@@ -2684,12 +2697,16 @@
    ]
   },
   "233578": {
-   "nome": "Guilherme Augusto",
-   "outros": []
+   "nome": "Guilherme",
+   "outros": [
+    "Guilherme Augusto"
+   ]
   },
   "235894": {
-   "nome": "Igor",
-   "outros": []
+   "nome": "Igor Vinícius",
+   "outros": [
+    "Igor"
+   ]
   },
   "236353": {
    "nome": "Gonzalo Escobar",
@@ -2716,8 +2733,10 @@
    "outros": []
   },
   "273414": {
-   "nome": "Lucas",
-   "outros": []
+   "nome": "Lucas Braga",
+   "outros": [
+    "Lucas"
+   ]
   },
   "279454": {
    "nome": "Álvaro Barreal",
@@ -2744,8 +2763,10 @@
    "outros": []
   },
   "309275": {
-   "nome": "Ângelo Gabriel",
-   "outros": []
+   "nome": "Ângelo",
+   "outros": [
+    "Ângelo Gabriel"
+   ]
   },
   "314947": {
    "nome": "Kaiky",
@@ -2760,8 +2781,10 @@
    "outros": []
   },
   "371527": {
-   "nome": "João Pedro Chermont",
-   "outros": []
+   "nome": "JP Chermont",
+   "outros": [
+    "João Pedro Chermont"
+   ]
   },
   "399179": {
    "nome": "Gabriel Bontempo",

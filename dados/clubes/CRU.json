@@ -2227,12 +2227,17 @@
    "outros": []
   },
   "12658": {
-   "nome": "Giovane Elber",
-   "outros": []
+   "nome": "Élber",
+   "outros": [
+    "Giovane Elber",
+    "Giovane Élber"
+   ]
   },
   "34220": {
-   "nome": "Walter Montillo",
-   "outros": []
+   "nome": "Montillo",
+   "outros": [
+    "Walter Montillo"
+   ]
   },
   "46765": {
    "nome": "Felipe Augusto",
@@ -2307,8 +2312,10 @@
    "outros": []
   },
   "82409": {
-   "nome": "Fábio Júnior dos Santos",
-   "outros": []
+   "nome": "Fábio Júnior",
+   "outros": [
+    "Fábio Júnior dos Santos"
+   ]
   },
   "82411": {
    "nome": "Martinez",
@@ -2423,7 +2430,9 @@
   },
   "113878": {
    "nome": "Kléber",
-   "outros": []
+   "outros": [
+    "Kléber Gladiador"
+   ]
   },
   "116803": {
    "nome": "Dedé",
@@ -2431,8 +2440,9 @@
   },
   "119170": {
    "nome": "Willian",
-   "outros": [],
-   "detalhe": "meia, n. 1986"
+   "outros": [
+    "Willian Bigode"
+   ]
   },
   "119171": {
    "nome": "Wallyson",
@@ -2463,8 +2473,10 @@
    "outros": []
   },
   "134307": {
-   "nome": "Rafael",
-   "outros": []
+   "nome": "Rafael Cabral",
+   "outros": [
+    "Rafael"
+   ]
   },
   "136325": {
    "nome": "Diego Renan",
@@ -2535,9 +2547,10 @@
    "outros": []
   },
   "186589": {
-   "nome": "Willian",
-   "outros": [],
-   "detalhe": "meia, n. 1993"
+   "nome": "Willian Oliveira",
+   "outros": [
+    "Willian"
+   ]
   },
   "187032": {
    "nome": "Diogo Barbosa",
@@ -2597,8 +2610,10 @@
    "outros": []
   },
   "201807": {
-   "nome": "Ramon Menezes",
-   "outros": []
+   "nome": "Ramon",
+   "outros": [
+    "Ramon Menezes"
+   ]
   },
   "203715": {
    "nome": "Neto Moura",

@@ -2130,8 +2130,10 @@
  ],
  "jogadores": {
   "12630": {
-   "nome": "Juninho",
-   "outros": []
+   "nome": "Juninho Pernambucano",
+   "outros": [
+    "Juninho"
+   ]
   },
   "36805": {
    "nome": "Nenê",
@@ -2153,8 +2155,10 @@
    "outros": []
   },
   "69860": {
-   "nome": "Darío Conca",
-   "outros": []
+   "nome": "Conca",
+   "outros": [
+    "Darío Conca"
+   ]
   },
   "72678": {
    "nome": "Pablo Guiñazú",
@@ -2212,7 +2216,9 @@
   },
   "75053": {
    "nome": "Ramon",
-   "outros": []
+   "outros": [
+    "Ramon Menezes"
+   ]
   },
   "75061": {
    "nome": "Ygor",
@@ -2341,8 +2347,10 @@
    "outros": []
   },
   "103327": {
-   "nome": "Perdigao",
-   "outros": []
+   "nome": "Perdigão",
+   "outros": [
+    "Perdigao"
+   ]
   },
   "105326": {
    "nome": "Abuda",
@@ -2354,7 +2362,9 @@
   },
   "107203": {
    "nome": "Felipe",
-   "outros": []
+   "outros": [
+    "Felipe Maestro"
+   ]
   },
   "111921": {
    "nome": "Jumar",
@@ -2458,16 +2468,22 @@
    "outros": []
   },
   "152333": {
-   "nome": "Felipe Bastos",
-   "outros": []
+   "nome": "Fellipe Bastos",
+   "outros": [
+    "Felipe Bastos"
+   ]
   },
   "155442": {
-   "nome": "Anderson",
-   "outros": []
+   "nome": "Anderson Conceição",
+   "outros": [
+    "Anderson"
+   ]
   },
   "158275": {
    "nome": "Luan",
-   "outros": []
+   "outros": [
+    "Luan Garcia"
+   ]
   },
   "165749": {
    "nome": "Germán Cano",
@@ -2576,7 +2592,8 @@
   "199071": {
    "nome": "Kléber",
    "outros": [
-    "Kleber"
+    "Kleber",
+    "Kléber Gladiador"
    ]
   },
   "199678": {
@@ -2683,8 +2700,10 @@
    "outros": []
   },
   "251876": {
-   "nome": "Ricardo",
-   "outros": []
+   "nome": "Ricardo Graça",
+   "outros": [
+    "Ricardo"
+   ]
   },
   "269924": {
    "nome": "Hugo Moura",
@@ -2727,8 +2746,10 @@
    "outros": []
   },
   "314864": {
-   "nome": "Lucas Figueiredo",
-   "outros": []
+   "nome": "Figueiredo",
+   "outros": [
+    "Lucas Figueiredo"
+   ]
   },
   "317383": {
    "nome": "Alan Saldivia",

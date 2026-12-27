@@ -666,7 +666,7 @@
      "jogos": 28
     },
     {
-     "id": "138458",
+     "id": "198974",
      "pos": "ATA",
      "min": 2590,
      "tit": 30,
@@ -2077,8 +2077,11 @@
    "outros": []
   },
   "70647": {
-   "nome": "Julián Ramiro Viáfara",
-   "outros": []
+   "nome": "Viáfara",
+   "outros": [
+    "Julián Ramiro Viáfara",
+    "Julián Viáfara"
+   ]
   },
   "70664": {
    "nome": "Valencia",
@@ -2210,8 +2213,10 @@
    "outros": []
   },
   "99119": {
-   "nome": "Pedro",
-   "outros": []
+   "nome": "Pedro Botelho",
+   "outros": [
+    "Pedro"
+   ]
   },
   "99144": {
    "nome": "Rafael Miranda",
@@ -2236,8 +2241,10 @@
    ]
   },
   "102501": {
-   "nome": "Marcelo",
-   "outros": []
+   "nome": "Marcelo Ramos",
+   "outros": [
+    "Marcelo"
+   ]
   },
   "103329": {
    "nome": "Claiton",
@@ -2314,15 +2321,13 @@
    "outros": []
   },
   "137722": {
-   "nome": "João Paulo Da Silva Araujo",
-   "outros": []
+   "nome": "João Paulo",
+   "outros": [
+    "João Paulo Da Silva Araujo"
+   ]
   },
   "138398": {
    "nome": "Neto",
-   "outros": []
-  },
-  "138458": {
-   "nome": "Marcelo Cirino Da Silva",
    "outros": []
   },
   "139701": {

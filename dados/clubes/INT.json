@@ -2280,8 +2280,12 @@
    "outros": []
   },
   "20120": {
-   "nome": "Andrés D'Alessandro",
-   "outros": []
+   "nome": "D'Alessandro",
+   "outros": [
+    "Andrés D'Alessandro",
+    "Dalessandro",
+    "D'Ale"
+   ]
   },
   "22438": {
    "nome": "Juan",
@@ -2546,8 +2550,10 @@
    "detalhe": "meia, n. 1992"
   },
   "173588": {
-   "nome": "René",
-   "outros": []
+   "nome": "Renê",
+   "outros": [
+    "René"
+   ]
   },
   "173667": {
    "nome": "Oscar",
@@ -2705,8 +2711,11 @@
    "outros": []
   },
   "285029": {
-   "nome": "Alexander Bernabei",
-   "outros": []
+   "nome": "Bernabei",
+   "outros": [
+    "Alexander Bernabei",
+    "Alexandro Bernabei"
+   ]
   },
   "286704": {
    "nome": "Rodrigo Villagra",

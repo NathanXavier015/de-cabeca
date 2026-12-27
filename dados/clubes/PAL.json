@@ -2405,9 +2405,10 @@
    ]
   },
   "77760": {
-   "nome": "Juninho",
-   "outros": [],
-   "detalhe": "meia, 2006 no clube"
+   "nome": "Juninho Paulista",
+   "outros": [
+    "Juninho"
+   ]
   },
   "77761": {
    "nome": "Alceu",
@@ -2495,8 +2496,10 @@
    ]
   },
   "99069": {
-   "nome": "Alexander Pereira",
-   "outros": []
+   "nome": "Alex Mineiro",
+   "outros": [
+    "Alexander Pereira"
+   ]
   },
   "99110": {
    "nome": "Lucas",
@@ -2543,7 +2546,9 @@
   },
   "113878": {
    "nome": "Kléber",
-   "outros": []
+   "outros": [
+    "Kléber Gladiador"
+   ]
   },
   "114065": {
    "nome": "João Vitor",
@@ -2570,7 +2575,9 @@
   },
   "119170": {
    "nome": "Willian",
-   "outros": []
+   "outros": [
+    "Willian Bigode"
+   ]
   },
   "119205": {
    "nome": "Keirrison",
@@ -2581,8 +2588,10 @@
    "outros": []
   },
   "120904": {
-   "nome": "Maikon",
-   "outros": []
+   "nome": "Maikon Leite",
+   "outros": [
+    "Maikon"
+   ]
   },
   "125575": {
    "nome": "Tinga",
@@ -2594,7 +2603,8 @@
   },
   "130742": {
    "nome": "Danilo",
-   "outros": []
+   "outros": [],
+   "detalhe": "defensor, 2009–2010 no clube"
   },
   "130743": {
    "nome": "Maurício Ramos",
@@ -2624,8 +2634,7 @@
   },
   "151557": {
    "nome": "Juninho",
-   "outros": [],
-   "detalhe": "defensor, n. 1990"
+   "outros": []
   },
   "151575": {
    "nome": "Wesley",
@@ -2633,7 +2642,9 @@
   },
   "158275": {
    "nome": "Luan",
-   "outros": [],
+   "outros": [
+    "Luan Garcia"
+   ],
    "detalhe": "defensor, n. 1993"
   },
   "167195": {
@@ -2815,8 +2826,11 @@
    "outros": []
   },
   "306764": {
-   "nome": "Danilo Santos",
-   "outros": []
+   "nome": "Danilo",
+   "outros": [
+    "Danilo Santos"
+   ],
+   "detalhe": "meia, n. 2001"
   },
   "311743": {
    "nome": "Flaco López",
@@ -2839,8 +2853,10 @@
    "outros": []
   },
   "382966": {
-   "nome": "Allan Elias",
-   "outros": []
+   "nome": "Allan",
+   "outros": [
+    "Allan Elias"
+   ]
   },
   "95558-PAL2007": {
    "nome": "Caio",

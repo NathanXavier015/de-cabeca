@@ -2030,13 +2030,15 @@
    "outros": []
   },
   "74947": {
-   "nome": "Dejan Petkovic",
-   "outros": []
+   "nome": "Petkovic",
+   "outros": [
+    "Dejan Petkovic",
+    "Pet"
+   ]
   },
   "74951": {
    "nome": "Leandro",
-   "outros": [],
-   "detalhe": "atacante, n. 1980"
+   "outros": []
   },
   "75383": {
    "nome": "Jaílson",
@@ -2051,8 +2053,10 @@
    "outros": []
   },
   "75535": {
-   "nome": "Fabao",
-   "outros": []
+   "nome": "Fabão",
+   "outros": [
+    "Fabao"
+   ]
   },
   "75542": {
    "nome": "Danilo",
@@ -2079,7 +2083,9 @@
   },
   "76755": {
    "nome": "Adriano",
-   "outros": []
+   "outros": [
+    "Adriano Imperador"
+   ]
   },
   "77605": {
    "nome": "Hugo",
@@ -2119,7 +2125,9 @@
   },
   "79692": {
    "nome": "Aloísio",
-   "outros": []
+   "outros": [
+    "Aloísio Chulapa"
+   ]
   },
   "82402": {
    "nome": "Júlio César",
@@ -2150,15 +2158,19 @@
   },
   "86860": {
    "nome": "Bruno",
-   "outros": []
+   "outros": [],
+   "detalhe": "goleiro, n. 1984"
   },
   "86901": {
    "nome": "Jorge Henrique",
    "outros": []
   },
   "92792": {
-   "nome": "Bruno Vieira",
-   "outros": []
+   "nome": "Bruno",
+   "outros": [
+    "Bruno Vieira"
+   ],
+   "detalhe": "defensor, n. 1985"
   },
   "93542": {
    "nome": "Ceará",
@@ -2224,8 +2236,10 @@
    "outros": []
   },
   "106583": {
-   "nome": "Ignacio Fernández",
-   "outros": []
+   "nome": "Nacho Fernández",
+   "outros": [
+    "Ignacio Fernández"
+   ]
   },
   "107189": {
    "nome": "Júlio César",
@@ -2253,8 +2267,10 @@
    "outros": []
   },
   "113882": {
-   "nome": "Darío Conca",
-   "outros": []
+   "nome": "Conca",
+   "outros": [
+    "Darío Conca"
+   ]
   },
   "114661": {
    "nome": "Washington",
@@ -2274,7 +2290,9 @@
   },
   "119170": {
    "nome": "Willian",
-   "outros": []
+   "outros": [
+    "Willian Bigode"
+   ]
   },
   "121774": {
    "nome": "Jean",
@@ -2302,9 +2320,10 @@
    "outros": []
   },
   "134639": {
-   "nome": "Leandro",
-   "outros": [],
-   "detalhe": "defensor, n. 1981"
+   "nome": "Leandro Euzébio",
+   "outros": [
+    "Leandro"
+   ]
   },
   "139718": {
    "nome": "Paulinho",
@@ -2328,7 +2347,9 @@
   },
   "158275": {
    "nome": "Luan",
-   "outros": []
+   "outros": [
+    "Luan Garcia"
+   ]
   },
   "158298": {
    "nome": "Wellington Nem",
@@ -2372,8 +2393,10 @@
    "outros": []
   },
   "173588": {
-   "nome": "René",
-   "outros": []
+   "nome": "Renê",
+   "outros": [
+    "René"
+   ]
   },
   "173621": {
    "nome": "Willian Arão",
@@ -2586,8 +2609,10 @@
    "outros": []
   },
   "233241": {
-   "nome": "John Victor",
-   "outros": []
+   "nome": "John",
+   "outros": [
+    "John Victor"
+   ]
   },
   "233416": {
    "nome": "Maycon",
@@ -2676,8 +2701,11 @@
    "outros": []
   },
   "306764": {
-   "nome": "Danilo Santos",
-   "outros": []
+   "nome": "Danilo",
+   "outros": [
+    "Danilo Santos"
+   ],
+   "detalhe": "meia, n. 2001"
   },
   "334756": {
    "nome": "Cuiabano",

@@ -56,18 +56,18 @@
      "jogos": 17
     },
     {
+     "id": "74807",
+     "pos": "DEF",
+     "min": 1330,
+     "tit": 15,
+     "jogos": 15
+    },
+    {
      "id": "74811",
      "pos": "DEF",
      "min": 1260,
      "tit": 14,
      "jogos": 14
-    },
-    {
-     "id": "74807",
-     "pos": "DEF",
-     "min": 1170,
-     "tit": 13,
-     "jogos": 13
     },
     {
      "id": "74825",
@@ -2290,8 +2290,10 @@
  ],
  "jogadores": {
   "17670": {
-   "nome": "Sebastián Abreu",
-   "outros": []
+   "nome": "Loco Abreu",
+   "outros": [
+    "Sebastián Abreu"
+   ]
   },
   "23783": {
    "nome": "Roger Carvalho",
@@ -2323,8 +2325,11 @@
    "outros": []
   },
   "74807": {
-   "nome": "Ruy Bueno Neto",
-   "outros": []
+   "nome": "Ruy",
+   "outros": [
+    "Ruy Bueno Neto",
+    "Ruy Cabeção"
+   ]
   },
   "74811": {
    "nome": "Asprilla",
@@ -2399,8 +2404,10 @@
    "outros": []
   },
   "82222": {
-   "nome": "Clarence Seedorf",
-   "outros": []
+   "nome": "Seedorf",
+   "outros": [
+    "Clarence Seedorf"
+   ]
   },
   "82402": {
    "nome": "Júlio César",
@@ -2428,8 +2435,10 @@
    "outros": []
   },
   "88306": {
-   "nome": "Leandro Fahel",
-   "outros": []
+   "nome": "Fahel",
+   "outros": [
+    "Leandro Fahel"
+   ]
   },
   "90718": {
    "nome": "Keisuke Honda",
@@ -2530,8 +2539,10 @@
    "outros": []
   },
   "130674": {
-   "nome": "Marcelo",
-   "outros": []
+   "nome": "Marcelo Cordeiro",
+   "outros": [
+    "Marcelo"
+   ]
   },
   "130919": {
    "nome": "Renan",
@@ -2615,8 +2626,10 @@
    "outros": []
   },
   "170362": {
-   "nome": "Fernando Marçal",
-   "outros": []
+   "nome": "Marçal",
+   "outros": [
+    "Fernando Marçal"
+   ]
   },
   "171993": {
    "nome": "Gabriel",
@@ -2636,8 +2649,10 @@
    "outros": []
   },
   "174782": {
-   "nome": "Carlos Eduardo",
-   "outros": []
+   "nome": "Eduardo",
+   "outros": [
+    "Carlos Eduardo"
+   ]
   },
   "176379": {
    "nome": "Leonel Di Plácido",
@@ -2672,8 +2687,10 @@
    "outros": []
   },
   "192510": {
-   "nome": "Diego",
-   "outros": []
+   "nome": "Diego Gonçalves",
+   "outros": [
+    "Diego"
+   ]
   },
   "196823": {
    "nome": "Júnior César",
@@ -2825,16 +2842,20 @@
    "outros": []
   },
   "233241": {
-   "nome": "John Victor",
-   "outros": []
+   "nome": "John",
+   "outros": [
+    "John Victor"
+   ]
   },
   "233363": {
    "nome": "Marcinho",
    "outros": []
   },
   "233578": {
-   "nome": "Guilherme Augusto",
-   "outros": []
+   "nome": "Guilherme",
+   "outros": [
+    "Guilherme Augusto"
+   ]
   },
   "233806": {
    "nome": "Matheus Babi",
@@ -2887,9 +2908,10 @@
    ]
   },
   "259879": {
-   "nome": "João Victor",
+   "nome": "Victor Sá",
    "outros": [
-    "Joao Victor"
+    "Joao Victor",
+    "João Victor"
    ]
   },
   "266281": {
@@ -2921,8 +2943,10 @@
    "outros": []
   },
   "301621": {
-   "nome": "Chayene",
-   "outros": []
+   "nome": "Chay",
+   "outros": [
+    "Chayene"
+   ]
   },
   "301780": {
    "nome": "Jeffinho",
@@ -2937,8 +2961,10 @@
    "outros": []
   },
   "306764": {
-   "nome": "Danilo Santos",
-   "outros": []
+   "nome": "Danilo",
+   "outros": [
+    "Danilo Santos"
+   ]
   },
   "310205": {
    "nome": "Erison",
