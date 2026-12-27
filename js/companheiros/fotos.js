@@ -45,7 +45,14 @@ export function criarFotos(porId, agora = Date.now) {
   const falhas = new Map(); // endereço -> quando falhou. O Commons limita os pedidos: insistir só piora
   const emDescanso = (endereco) => agora() - (falhas.get(endereco) ?? -Infinity) < DESCANSO_MS;
   const codigoDe = (p) => porId[p.id] ?? p.foto ?? null;
+  /** null: não tem foto, ou ela falhou agora há pouco. */
+  const endereco = (p, largura) => {
+    const codigo = codigoDe(p);
+    const url = codigo && enderecoDaFoto(codigo, largura);
+    return url && !emDescanso(url) ? url : null;
+  };
   return {
+    endereco,
     codigo: codigoDe,
     tem: (p) => codigoDe(p) !== null,
     naoAbriu: (endereco) => { falhas.set(endereco, agora()); },
@@ -56,13 +63,12 @@ export function criarFotos(porId, agora = Date.now) {
      *   longa: está numa lista longa, só carrega quando aparece na tela
      */
     quadro(p, { largura = 120, amplia = false, esconder = false, adiar = false, longa = false } = {}) {
-      const codigo = esconder ? null : codigoDe(p);
-      const endereco = codigo && enderecoDaFoto(codigo, largura);
-      if (!codigo || emDescanso(endereco)) return '<span class="foto" aria-hidden="true"></span>';
-      const img = `<img ${adiar ? 'data-src' : 'src'}="${escapar(endereco)}" alt=""${longa ? ' loading="lazy"' : ''}>`;
+      const url = esconder ? null : endereco(p, largura);
+      if (!url) return '<span class="foto" aria-hidden="true"></span>';
+      const img = `<img ${adiar ? 'data-src' : 'src'}="${escapar(url)}" alt=""${longa ? ' loading="lazy"' : ''}>`;
       if (!amplia) return `<span class="foto" aria-hidden="true">${img}</span>`;
       const nome = escapar(nomeInteiro(p));
-      return `<button type="button" class="foto" data-foto="${escapar(codigo)}" data-id="${escapar(p.id)}" data-nome="${nome}" aria-label="Ampliar a foto de ${nome}">${img}</button>`;
+      return `<button type="button" class="foto" data-foto="${escapar(codigoDe(p))}" data-id="${escapar(p.id)}" data-nome="${nome}" aria-label="Ampliar a foto de ${nome}">${img}</button>`;
     },
   };
 }

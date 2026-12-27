@@ -5,7 +5,7 @@ import { lerAreas } from '../../js/mix/areas.js';
 import { abrirReceita, escreverCodigo, escreverMontagem, lerCodigo, lerMontagem } from '../../js/mix/codigo.js';
 import { comporGrade } from '../../js/mix/criacao.js';
 import { areaEm, arquivosDeCriar } from '../apoio/escudos.js';
-import { abrir, rodar } from './apoio.mjs';
+import { abrir, abrirDetalhes, anotarImagem, rodar } from './apoio.mjs';
 
 const perto = (cor, esperada, folga = 6, recado = '') => assert.ok(cor.every((v, i) => Math.abs(v - esperada[i]) <= folga), `${recado} ${cor} ≠ ${esperada}`);
 const [BRANCO, AMARELO, AZUL, COROA] = [[255, 255, 255, 255], [250, 210, 0, 255], [20, 60, 170, 255], [220, 170, 40, 255]];
@@ -146,7 +146,7 @@ async function tocar(page, x, y) {
 
 async function jogarCriado(browser, url) {
   for (const viewport of [CELULAR, COMPUTADOR]) {
-    const { contexto, page, erros } = await entrar(browser, url, { viewport });
+    const { contexto, page, erros } = await entrar(browser, url, { viewport, antes: anotarImagem });
     assert.match(await texto(page, '.olho'), /^mix de um amigo$/i);
     assert.equal(await texto(page, 'h1'), 'QUAIS TIMES ESTÃO AQUI?');
     assert.ok(!/\b4\b|quatro/i.test(await texto(page, '#tela')), 'nada entrega o total');
@@ -176,6 +176,13 @@ async function jogarCriado(browser, url) {
     await page.locator('#origem .original .aceso:visible').waitFor();
     assert.deepEqual(await page.locator('#origem .original .aceso').evaluate((c) => [[20, 20], [100, 50]].map(([x, y]) => c.getContext('2d').getImageData(x, y, 1, 1).data[3])), [255, 0], 'da base, o que saiu não conta');
     await page.locator('#origem .dlg-fechar').click();
+
+    // Com detalhes, na ordem e com a hora da dica, que sobreviveu ao recarregar. Sem descrição, a peça acesa é a do time.
+    const { escritos, tamanho, arquivo } = await abrirDetalhes(page);
+    assert.equal(arquivo, 'de-cabeca-mix-de-um-amigo-detalhes.png');
+    assert.ok(tamanho[1] > 1100, `${tamanho}`);
+    assert.match(escritos, /COMPLETEI O MIX! \| 1 erro, com dica \| MEUS CHUTES \| 1 \| Porto \| 2 \| Benfica \| Pedi a dica: faltavam 3\. Peça acesa: Real Madrid \| 3 \| Real Madrid \| 4 \| Manchester United \| 5 \| São Paulo \| Jogue em/);
+    await page.keyboard.press('Escape');
 
     assert.equal(await page.locator('.numeros').count(), 0, 'não conta na sequência');
     assert.equal(await page.evaluate(() => localStorage.getItem('decabeca:mix')), null, 'nem mexe no diário');

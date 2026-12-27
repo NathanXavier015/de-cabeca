@@ -16,8 +16,11 @@ export const ingresso = ({ jogo, selo, corpo, canhoto }) => `
     <dl class="canhoto">${canhoto.map(([rotulo, valor]) => `<div><dt>${escapar(rotulo)}</dt><dd>${valor}</dd></div>`).join('')}</dl>
   </article>`;
 
-/** Os botões. O principal é o que funciona melhor no aparelho: a folha do celular ou copiar. */
-export function acoesDoResultado() {
+/**
+ * Os botões. O principal é o que funciona melhor no aparelho: a folha do celular ou copiar.
+ * @param {string} [mostra]  o que a imagem com detalhes entrega; vazio = a partida não tem detalhes
+ */
+export function acoesDoResultado(mostra = '') {
   const folha = temFolha();
   const botaoCopiar = `<button type="button" id="copiar" class="${folha ? 'acao' : 'btn primary principal'}">${icone('copiar')}<span>${folha ? 'Copiar' : 'Copiar resultado'}</span></button>`;
   return `
@@ -27,6 +30,7 @@ export function acoesDoResultado() {
       ${folha ? botaoCopiar : ''}
       <button type="button" id="imagem" class="acao" aria-haspopup="dialog">${icone('imagem')}<span>Imagem</span></button>
     </div>
+    ${mostra ? `<button type="button" id="detalhes" class="acao larga" aria-haspopup="dialog">${icone('lista')}<span>Com detalhes <small>${escapar(mostra)}</small></span></button>` : ''}
     <div id="caixa-texto"></div>
     <p id="copiado" class="copiado" aria-live="polite"></p>
     ${htmlDaImagem()}`;

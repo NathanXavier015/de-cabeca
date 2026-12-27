@@ -47,3 +47,12 @@ test('volta de onde parou, e o gabarito corrigido reconta os chutes', () => {
   const corrigida = criarPartida(['A', 'D', 'E'], p.estado());
   assert.deepEqual([corrigida.achados(), corrigida.erros(), corrigida.dica()], [['A', 'D'], 0, null], 'dica de um time que saiu é devolvida');
 });
+test('guarda depois de quantos chutes a dica foi pedida', () => {
+  const p = criarPartida(['A', 'B', 'C']);
+  assert.equal(p.estado().dicaApos, null);
+  p.chutar('A'); p.chutar('X'); p.usarDica('B'); p.chutar('B');
+  assert.equal(p.estado().dicaApos, 2);
+  assert.equal(criarPartida(['A', 'B', 'C'], p.estado()).estado().dicaApos, 2, 'recarregar não perde');
+  assert.equal(criarPartida(['A', 'B'], { chutes: ['A'], dica: 'B', desistiu: false }).estado().dicaApos, null, 'partida de antes');
+  assert.equal(criarPartida(['A', 'D'], p.estado()).estado().dicaApos, null, 'a dica devolvida leva a hora junto');
+});

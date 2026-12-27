@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { embaralhar } from '../../js/comum/embaralho.js';
 import { desafioDeTeste } from '../apoio/companheiros.js';
-import { abrir, rodar } from './apoio.mjs';
+import { abrir, abrirDetalhes, anotarImagem, rodar } from './apoio.mjs';
 
 const CELULAR = { width: 390, height: 844 };
 const COMPUTADOR = { width: 1280, height: 900 };
@@ -286,6 +286,86 @@ async function compartilharNoCelular(browser, url) {
   await contexto.close();
 }
 
+/** A imagem com detalhes mostra a resposta e a tabela dos chutes; a janela e o texto avisam, e a imagem de sempre não muda. */
+async function comDetalhes(browser, url) {
+  const { contexto, page, erros } = await abrir(browser, CELULAR, { hasTouch: true, isMobile: true });
+  await anotarImagem(page);
+  await page.addInitScript(([v]) => {
+    localStorage.setItem('decabeca:companheiros', v);
+    window.enviados = [];
+    navigator.canShare = () => true;
+    navigator.share = async (d) => { window.enviados.push([d.text, ...(d.files ?? []).map((f) => f.name)]); };
+  }, [JSON.stringify({ '2027-01-05': registro({ lances: ['Q2', null, 'Q1'], resultado: acertou }) })]);
+  await page.route('**/creditos/*.json', (r) => r.fulfill({ json: { Q1: ['Fulano', 'CC BY 4.0'], Q2: [null, 'CC BY-SA 3.0'] } }));
+  await page.clock.install({ time: new Date(HOJE) });
+  await page.goto(pagina(url));
+  assert.match(await texto(page, '#detalhes'), /Com detalhes\s+Mostra a resposta e os seus chutes/);
+  const resposta = desafioDeTeste().resposta.nome.toUpperCase();
+  const { escritos, desenhados, tamanho, arquivo } = await abrirDetalhes(page);
+  assert.equal(arquivo, 'de-cabeca-companheiros-36-detalhes.png');
+  assert.ok(tamanho[0] === 1080 && tamanho[1] > 900 && tamanho[1] < 1500, `${tamanho}`);
+  for (const t of [resposta, 'Acertei na 3ª pista', 'É ELE!', 'Bruno', 'Pulou', 'Fotos do Wikimedia Commons: Fulano (CC BY 4.0)', 'a de Bruno Fernandes', '(CC BY-SA 3.0)']) assert.ok(escritos.includes(t), `falta ${t}: ${escritos}`);
+  assert.ok(desenhados.some((e) => e.includes('upload.wikimedia.org')) && desenhados.some((e) => e.includes('/img/times/')), 'fotos e escudos');
+  const janela = page.locator('#dialogo-imagem');
+  assert.match(await janela.innerText(), /Resultado com detalhes[\s\S]*Tem spoiler/i);
+  assert.equal(await janela.locator('.seg').isVisible(), false, 'um tamanho só');
+  await semRolagemLateral(page);
+  await janela.locator('#compartilhar-imagem').click();
+  await page.waitForFunction(() => window.enviados.length === 1);
+  const [[mensagem, nome]] = await page.evaluate(() => window.enviados);
+  assert.equal(nome, 'de-cabeca-companheiros-36-detalhes.png');
+  assert.match(mensagem, /nº 36\nTem spoiler: a imagem mostra a resposta\.\nAcertei na 3ª pista .+\nhttps/);
+
+  // A de sempre continua sem entregar nada.
+  await page.keyboard.press('Escape');
+  await page.evaluate(() => { window.escritos = []; });
+  await page.locator('#imagem').click();
+  await page.locator('#baixar[href^="blob:"]').waitFor({ state: 'attached' });
+  assert.deepEqual(await janela.locator('canvas').evaluate((c) => [c.width, c.height]), [1080, 1920]);
+  assert.doesNotMatch(await janela.innerText(), /spoiler/i);
+  assert.ok(!(await page.evaluate(() => window.escritos.join(' '))).toUpperCase().includes(resposta));
+  assert.equal(await page.locator('#baixar').getAttribute('download'), 'de-cabeca-companheiros-36.png');
+  assert.deepEqual(erros, []);
+  await contexto.close();
+}
+
+/** Fotos que não vêm ou demoram: a imagem sai com silhuetas, e a que atrasou não estraga a que a pessoa abriu depois. */
+async function detalhesSemFotos(browser, url) {
+  const guardado = { '2027-01-05': registro({ lances: ['Q2', null, 'Q1'], resultado: acertou }) };
+  const { contexto, page } = await abrir(browser, COMPUTADOR);
+  await anotarImagem(page);
+  let soltar;
+  const espera = new Promise((ok) => { soltar = ok; });
+  await page.route('https://upload.wikimedia.org/**', async (r) => { if (r.request().headers()['sec-fetch-mode'] === 'cors') await espera; await r.abort(); });
+  await page.addInitScript((v) => localStorage.setItem('decabeca:companheiros', v), JSON.stringify(guardado));
+  await page.clock.setFixedTime(new Date(HOJE));
+  await page.goto(pagina(url));
+  await page.locator('#detalhes').waitFor();
+  // Enquanto as fotos não vêm, a pessoa troca para a imagem de sempre.
+  await page.locator('#detalhes').click();
+  await page.locator('.dlg-status', { hasText: 'Gerando' }).waitFor();
+  await page.keyboard.press('Escape');
+  await page.locator('#imagem').click();
+  const pronta = page.locator('#baixar[href^="blob:"]');
+  await pronta.waitFor({ state: 'attached' });
+  soltar();
+  await page.waitForTimeout(300);
+  assert.deepEqual([await pronta.getAttribute('download'), await page.locator('#dialogo-imagem canvas').evaluate((c) => c.height)], ['de-cabeca-companheiros-36.png', 1920]);
+  await page.keyboard.press('Escape');
+  const { escritos, desenhados } = await abrirDetalhes(page);
+  assert.ok(escritos.includes('É ELE!') && !escritos.includes('Commons'), escritos);
+  assert.ok(!desenhados.some((e) => e.includes('wikimedia')));
+  await contexto.close();
+}
+
+/** Desafio corrigido depois: os chutes eram de outro, então não há detalhes para mostrar. */
+async function semDetalhesDoCorrigido(browser, url) {
+  const { contexto, page } = await entrar(browser, url, { guardado: { '2027-01-05': registro({ resposta: 'Q99', resultado: acertou }) } });
+  await page.locator('#trocado').waitFor();
+  assert.equal(await page.locator('#detalhes').count(), 0);
+  await contexto.close();
+}
+
 async function continuar(browser, url) {
   const { contexto, page } = await entrar(browser, url);
   await chutar(page, 'bruno');
@@ -435,4 +515,4 @@ async function semDados(browser, url) {
   await contexto.close();
 }
 
-await rodar('companheiros', 8787, [acertarNaTerceira, fotos, celularEstreito, semLista, perderTudo, semCarreiras, redeLenta, trocarDeDiaAntesDasMarcas, compartilharNoCelular, continuar, desafioCorrigido, desafioCompletado, sugestoes, anteriores, viradaDoDia, semDados]);
+await rodar('companheiros', 8787, [acertarNaTerceira, fotos, celularEstreito, semLista, perderTudo, semCarreiras, redeLenta, trocarDeDiaAntesDasMarcas, compartilharNoCelular, comDetalhes, detalhesSemFotos, semDetalhesDoCorrigido, continuar, desafioCorrigido, desafioCompletado, sugestoes, anteriores, viradaDoDia, semDados]);

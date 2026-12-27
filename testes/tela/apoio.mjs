@@ -83,12 +83,31 @@ async function esperarServidor(url) {
 // `opcoes` vai para o contexto do navegador (ex.: { reducedMotion: 'reduce' }).
 export async function abrir(browser, viewport, opcoes = {}) {
   const contexto = await browser.newContext({ viewport, deviceScaleFactor: 1, ...opcoes });
-  await contexto.route('https://upload.wikimedia.org/**', (rota) => (rota.request().url().includes('Nao_abre') ? rota.abort() : rota.fulfill({ path: join(RAIZ, 'apple-touch-icon.png') })));
+  await contexto.route('https://upload.wikimedia.org/**', (rota) => (rota.request().url().includes('Nao_abre') ? rota.abort() : rota.fulfill({ path: join(RAIZ, 'apple-touch-icon.png'), headers: { 'access-control-allow-origin': '*' } })));
   const page = await contexto.newPage();
   const erros = [];
   page.on('console', (m) => { if (m.type() === 'error' && !m.location().url.includes('Nao_abre')) erros.push(m.text()); });
   page.on('pageerror', (e) => erros.push(String(e)));
   return { contexto, page, erros };
+}
+
+/** Anota o que as imagens de resultado escrevem e desenham; ler com `naImagem`. Chamar antes de abrir a página. */
+export const anotarImagem = (page) => page.addInitScript(() => {
+  window.escritos = [];
+  window.desenhados = [];
+  const { fillText, drawImage } = CanvasRenderingContext2D.prototype;
+  CanvasRenderingContext2D.prototype.fillText = function anotar(t, ...resto) { if (this.canvas.height > 1) window.escritos.push(String(t)); return fillText.call(this, t, ...resto); };
+  CanvasRenderingContext2D.prototype.drawImage = function anotar(img, ...resto) { if (this.canvas.height > 1 && img.src) window.desenhados.push(img.src); return drawImage.call(this, img, ...resto); };
+});
+/** Abre a imagem com detalhes e espera ficar pronta. @returns {Promise<{ escritos: string, desenhados: string[], tamanho: number[], arquivo: string }>} */
+export async function abrirDetalhes(page) {
+  await page.evaluate(() => { window.escritos = []; window.desenhados = []; });
+  await page.locator('#detalhes').click();
+  await page.locator('#baixar[href^="blob:"]').waitFor({ state: 'attached' });
+  return page.evaluate(() => {
+    const c = document.querySelector('#dialogo-imagem canvas');
+    return { escritos: window.escritos.join(' | '), desenhados: window.desenhados, tamanho: [c.width, c.height], arquivo: document.querySelector('#baixar').download };
+  });
 }
 
 // Sobe o servidor na porta dada, roda cada verificação com o navegador e sai com 0 (OK) ou 1 (FALHOU).

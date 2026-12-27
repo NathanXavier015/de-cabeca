@@ -8,7 +8,7 @@ Jogos de memória sobre futebol, direto no navegador:
 
 **Jogue em https://nathanxavier015.github.io/de-cabeca/**
 
-O site é estático (HTML, CSS e JavaScript puros, sem build e sem dependências) e roda no GitHub Pages. Nos três jogos, o resultado vira um ingresso que pode ser copiado como texto, mandado pelo WhatsApp ou salvo como imagem (`js/comum/ui-resultado.js`). No Escalações, o link com `#clube=...&de=...&ate=...` abre o mesmo desafio para outra pessoa. No Companheiros, `#dia=AAAA-MM-DD` abre um dia e `#desafio=...` abre um desafio criado: o código leva o desafio inteiro, sem servidor. O Mix de escudos funciona igual: `#dia=AAAA-MM-DD` abre um dia, e `#desafio=...`, um mix criado.
+O site é estático (HTML, CSS e JavaScript puros, sem build e sem dependências) e roda no GitHub Pages. Nos três jogos, o resultado vira um ingresso que pode ser copiado como texto, mandado pelo WhatsApp ou salvo como imagem (`js/comum/ui-resultado.js`), sem entregar a resposta. O botão "Com detalhes" faz outra imagem, com a resposta e os chutes na ordem (`detalhes.js` de cada jogo). No Escalações, o link com `#clube=...&de=...&ate=...` abre o mesmo desafio para outra pessoa. No Companheiros, `#dia=AAAA-MM-DD` abre um dia e `#desafio=...` abre um desafio criado: o código leva o desafio inteiro, sem servidor. O Mix de escudos funciona igual: `#dia=AAAA-MM-DD` abre um dia, e `#desafio=...`, um mix criado.
 
 ## Como os dados funcionam
 

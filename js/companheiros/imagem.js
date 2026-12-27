@@ -1,7 +1,6 @@
 // Imagem do resultado (Canvas 2D), nos formatos story e post: a silhueta do misterioso, como a pessoa foi e uma casa por pista.
 // Sem nomes nem fotos: quem recebe ainda vai jogar.
-import { canhoto, carregarFontes, COR, escrever, FORMATOS, fundo, marca, retangulo, rodape } from '../comum/desenho.js';
-import { TRACOS } from '../comum/icones.js';
+import { canhoto, carregarFontes, COR, escrever, FORMATOS, fundo, marca, retangulo, rodape, tracar } from '../comum/desenho.js';
 
 const CASAS = {
   erro: { cor: COR.painel, traco: COR.ruim, icone: 'errado' }, quase: { cor: '#FFB454', traco: '#3A2200', icone: 'errado' },
@@ -50,16 +49,7 @@ function casa(ctx, tipo, k, x, y, lado) {
     escrever(ctx, String(k + 1), x + lado / 2, y + lado * 0.68, { peso: 800, max: lado * 0.5, min: 12, cor: COR.fraco, alinhar: 'center' });
     return;
   }
-  const escala = (lado * 0.56) / 24;
-  ctx.save();
-  ctx.translate(x + lado * 0.22, y + lado * 0.22);
-  ctx.scale(escala, escala);
-  ctx.strokeStyle = traco;
-  ctx.lineWidth = 3;
-  ctx.lineCap = 'round';
-  ctx.lineJoin = 'round';
-  for (const d of TRACOS[icone]) ctx.stroke(new Path2D(d));
-  ctx.restore();
+  tracar(ctx, icone, x + lado * 0.22, y + lado * 0.22, lado * 0.56, traco);
 }
 
 function fileira(ctx, casas, w, m, y, maximo) {

@@ -1,7 +1,7 @@
 // testes/tela/mix.mjs — uso: node testes/tela/mix.mjs (porta 8792)
 import assert from 'node:assert/strict';
 import { diaDeTeste } from '../apoio/mix.js';
-import { abrir, rodar } from './apoio.mjs';
+import { abrir, abrirDetalhes, anotarImagem, rodar } from './apoio.mjs';
 
 const CELULAR = { width: 390, height: 844 };
 const COMPUTADOR = { width: 1280, height: 900 };
@@ -377,6 +377,7 @@ async function gabaritoCorrigido(browser, url) {
   assert.equal(await texto(a.page, '#trocado'), 'Este gabarito foi corrigido depois que você jogou. Seu resultado continua valendo.');
   assert.equal(await texto(a.page, 'h1'), 'VOCÊ ACHOU 2 DE 3');
   assert.equal(await a.page.locator('.gabarito button').count(), 4, 'o gabarito é o novo');
+  assert.equal(await a.page.locator('#detalhes').count(), 0, 'os chutes eram para outro gabarito: não há detalhes para mostrar');
   await a.contexto.close();
   const noMeio = { '2027-01-05': registro({ mix: 'Q101+Q102+Q99', chutes: ['Q99', 'Q103'], dica: 'Q99' }) };
   const b = await entrar(browser, url, { guardado: noMeio });
@@ -426,6 +427,35 @@ async function imagemDoResultado(browser, url) {
   await contexto.close();
 }
 
+/** Com detalhes: os chutes na ordem, a dica na hora em que foi pedida e quem faltou. */
+async function comDetalhes(browser, url) {
+  const { contexto, page, erros: doConsole } = await entrar(browser, url, { viewport: CELULAR, antes: anotarImagem });
+  await chutar(page, 'porto');
+  await chutar(page, 'benfica');
+  page.on('dialog', (d) => d.accept());
+  await page.locator('#desistir').click();
+  await page.locator('#detalhes').waitFor();
+  const { escritos, tamanho, arquivo } = await abrirDetalhes(page);
+  assert.equal(arquivo, 'de-cabeca-mix-7-detalhes.png');
+  assert.ok(tamanho[0] === 1080 && tamanho[1] > 1100, `${tamanho}`);
+  assert.match(escritos, /ACHEI 1 DE 4 \| 1 erro, sem dica, e desisti \| MEUS CHUTES \| 1 \| Porto .*\| 2 \| Benfica \| FALTARAM \|/);
+  await semRolagemLateral(page);
+  await page.keyboard.press('Escape');
+
+  // Recarregar mostra o mesmo; com a dica no meio, ela tem lugar.
+  await page.evaluate(() => {
+    const g = JSON.parse(localStorage.getItem('decabeca:mix'));
+    const r = g['2027-01-05'];
+    g['2027-01-05'] = { ...r, dica: 'Q101', dicaApos: 1, resultado: { ...r.resultado, dica: true } };
+    localStorage.setItem('decabeca:mix', JSON.stringify(g));
+  });
+  await page.reload();
+  await page.locator('#detalhes').waitFor();
+  assert.match((await abrirDetalhes(page)).escritos, /1 \| Porto .*\| Pedi a dica: faltavam 3\. Peça acesa: [^|]+\| 2 \| Benfica/);
+  assert.deepEqual(doConsole, []);
+  await contexto.close();
+}
+
 /** Uma peça branca acesa (as estrelas do Cruzeiro, o I da Inter) tem que aparecer no fundo claro. */
 async function pecaBrancaApareceAcesa(browser, url) {
   const { contexto, page } = await entrar(browser, url);
@@ -458,5 +488,5 @@ async function pecaBrancaApareceAcesa(browser, url) {
   await contexto.close();
 }
 
-rodar('mix', 8792, [toqueNoBuraco, perder, completar, desistir, gabaritoCorrigido, anteriores, imagemDoResultado,
+rodar('mix', 8792, [toqueNoBuraco, perder, completar, desistir, gabaritoCorrigido, anteriores, imagemDoResultado, comDetalhes,
   jogarComDica, guardarADica, toqueNoVazio, dicaPeloTeclado, ampliar, selecoes, imagemQueNaoVem, dadosQueNaoVem, celularEstreito, temaEscuro, semArmazenamento, viradaDoDia, filaVazia, pecaBrancaApareceAcesa]);

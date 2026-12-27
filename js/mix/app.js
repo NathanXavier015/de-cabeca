@@ -39,16 +39,20 @@ function carregarBase() {
 /** O escudo pequeno de um time que a pessoa já achou. Seleção usa o da federação: o do site é a bandeira. */
 const criarMini = (tipo, pequenos) => ({ id, escudo }) => `<img class="escudo" src="${tipo === 'clubes' && pequenos.has(id) ? `../img/times/${escapar(id)}.png` : `../img/mix/escudos/${escapar(escudo)}`}" alt="" decoding="async">`;
 
+/** O maior escudo que houver, para a imagem com detalhes. Quem foi chutado errado só tem o pequeno. */
+const criarEscudo = (pequenos) => ({ id, escudo }) => (escudo ? `../img/mix/escudos/${escudo}` : pequenos.has(id) ? `../img/times/${id}.png` : null);
+const nomeNa = (busca) => (id) => busca.pessoa(id)?.nome ?? 'Outro time';
+
 function telaDoDia({ mix, imagem, data, primeiro, buscas, pequenos }) {
   const antigo = historico.ler(data);
   const assinado = assinatura(mix.times.map((t) => t.id));
-  const comum = { olho: `Jogo 3 · ${dataPorExtenso(data)} · nº ${mix.n}`, mix, imagem, mini: criarMini(mix.tipo, pequenos) };
+  const comum = { olho: `Jogo 3 · ${dataPorExtenso(data)} · nº ${mix.n}`, mix, imagem, mini: criarMini(mix.tipo, pequenos), escudo: criarEscudo(pequenos), nome: nomeNa(buscas[mix.tipo]) };
 
-  function fim(resultado, chutes, focar) {
+  function fim(resultado, lances, focar) {
     const anterior = somarDias(data, -1);
     const resumo = resumir(historico.todos(), dia.hoje());
     montarFim(tela, {
-      ...comum, resultado, chutes, focar, resumo, selo: dataPorExtenso(data), arquivo: `de-cabeca-mix-${mix.n}.png`,
+      ...comum, resultado, lances, focar, resumo, selo: dataPorExtenso(data), arquivo: `de-cabeca-mix-${mix.n}.png`,
       canhoto: [['Mix', `nº ${mix.n}`], ['Dica', resultado.dica ? 'Sim' : 'Não'], ...(resumo.sequencia ? [['Sequência', `${resumo.sequencia}`]] : [])],
       texto: () => textoCompartilhar({ n: mix.n, data, resultado }),
       trocado: antigo?.resultado === resultado && antigo.mix !== assinado,
@@ -58,25 +62,25 @@ function telaDoDia({ mix, imagem, data, primeiro, buscas, pequenos }) {
       ],
     });
   }
-  if (antigo?.resultado) return fim(antigo.resultado, antigo.chutes, false);
+  if (antigo?.resultado) return fim(antigo.resultado, antigo, false);
 
   const noDia = data === dia.hoje();
   const partida = criarPartida(mix.times.map((t) => t.id), antigo ?? undefined);
   const guardar = () => historico.guardar(data, { mix: assinado, ...partida.estado(), resultado: partida.resultado(), noDia });
   if (partida.encerrada()) { // o gabarito corrigido completou a partida de quem estava no meio
     guardar();
-    return fim(partida.resultado(), partida.estado().chutes, false);
+    return fim(partida.resultado(), partida.estado(), false);
   }
-  return montarPartida(tela, { ...comum, partida, busca: buscas[mix.tipo], aoMudar: guardar, aoTerminar: () => fim(partida.resultado(), partida.estado().chutes, true) });
+  return montarPartida(tela, { ...comum, partida, busca: buscas[mix.tipo], aoMudar: guardar, aoTerminar: () => fim(partida.resultado(), partida.estado(), true) });
 }
 
 /** O mix que um amigo montou: guardado à parte, sem mexer na sequência do diário. */
 function telaDoCriado({ mix, imagem, codigo, busca, pequenos }) {
   const olho = 'Mix de um amigo';
-  const comum = { olho, mix, imagem, mini: criarMini('clubes', pequenos) };
+  const comum = { olho, mix, imagem, mini: criarMini('clubes', pequenos), escudo: criarEscudo(pequenos), nome: nomeNa(busca) };
   const partida = criarPartida(mix.times.map((t) => t.id), historicoDosCriados.ler(codigo) ?? undefined);
   const fim = (focar) => montarFim(tela, {
-    ...comum, resultado: partida.resultado(), chutes: partida.estado().chutes, focar, resumo: null, trocado: false, selo: olho, arquivo: 'de-cabeca-mix-de-um-amigo.png',
+    ...comum, resultado: partida.resultado(), lances: partida.estado(), focar, resumo: null, trocado: false, selo: olho, arquivo: 'de-cabeca-mix-de-um-amigo.png',
     canhoto: [['Mix', 'De um amigo'], ['Dica', partida.dica() ? 'Sim' : 'Não']],
     texto: () => textoCompartilhar({ codigo, resultado: partida.resultado() }),
     ligacoes: [{ href: 'criar.html', texto: 'Criar o meu mix' }, { href: escreverRota({ tela: 'dia', data: dia.hoje() }), texto: 'Jogar o mix de hoje' }],

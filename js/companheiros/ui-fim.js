@@ -2,7 +2,8 @@
 import { icone } from '../comum/icones.js';
 import { escapar } from '../comum/tela.js';
 import { acoesDoResultado, ingresso, ligarResultado } from '../comum/ui-resultado.js';
-import { casas, partesDaManchete, sinaisDosLances } from './compartilhar.js';
+import { casas, manchete, partesDaManchete, sinaisDosLances } from './compartilhar.js';
+import { carregarCredito } from './dados.js';
 import { avaliarLances, notaDe } from './palpite.js';
 import { enderecoNaWikipedia, nomeComLink, nomeInteiro } from './pessoa.js';
 import { listaDeChutes } from './ui-palpites.js';
@@ -81,21 +82,30 @@ export function montarFim(raiz, { olho, desafio, resultado, lances, pessoa, escu
     <h2>Mostre para os amigos</h2>
     <div class="resultado${focar ? ' agora' : ''}">
       <div id="ingresso">${oIngresso()}</div>
-      <div class="ao-lado"><p class="muted">O ingresso conta como você foi, sem entregar a resposta.</p>${acoesDoResultado()}</div>
+      <div class="ao-lado"><p class="muted">O ingresso conta como você foi, sem entregar a resposta.</p>${acoesDoResultado(lances.length ? 'Mostra a resposta e os seus chutes' : '')}</div>
     </div>
     ${lances.some((id) => id && id !== resposta.id) ? '<section id="chutes" class="chutes" aria-label="Seus chutes"></section>' : ''}
     ${resumo ? estatisticas(resumo, resultado) : ''}
     <p class="ligacoes">${ligacoes.map((l) => `<a class="btn" href="${escapar(l.href)}">${escapar(l.texto)}</a>`).join('')}</p>`;
   const $ = (seletor) => raiz.querySelector(seletor);
+  const quem = (id) => (id === resposta.id ? resposta : pessoa(id) ?? { id, nome: 'Alguém' });
+  const conferir = () => avaliarLances({ lances, desafio, modo }, avaliar);
   const envio = ligarResultado(raiz, {
     texto: () => texto(sinais()), titulo: 'De Cabeça · Companheiros',
-    desenho: { carregar: () => import('./imagem.js'), arquivo: () => arquivo, dados: () => ({ selo, canhoto, partes: partesDaManchete(resultado, modo), casas: casas(resultado, total, modo, sinais()) }) },
+    desenho: {
+      carregar: () => import('./imagem.js'), arquivo: () => arquivo,
+      dados: () => ({ selo, canhoto, partes: partesDaManchete(resultado, modo), casas: casas(resultado, total, modo, sinais()) }),
+      detalhes: {
+        carregar: () => import('./detalhes.js'),
+        dados: async () => ({ selo, comoFoi: manchete(resultado, modo), desafio, lances, modo, marcas: await conferir(), pessoa: quem, foto: fotos.endereco, escudo: escudos.endereco, creditoDe: (id) => carregarCredito(id) }),
+      },
+    },
   });
   const [chutes, lugarDoIngresso] = [$('#chutes'), $('#ingresso')];
-  const desenharChutes = () => { chutes.innerHTML = listaDeChutes({ lances, desafio, marcas, pessoa: (id) => (id === resposta.id ? resposta : pessoa(id) ?? { id, nome: 'Alguém' }), foto: (p) => fotos.quadro(p), escudos }); };
+  const desenharChutes = () => { chutes.innerHTML = listaDeChutes({ lances, desafio, marcas, pessoa: quem, foto: (p) => fotos.quadro(p), escudos }); };
   if (chutes) {
     desenharChutes();
-    avaliarLances({ lances, desafio, modo }, avaliar).then((prontas) => {
+    conferir().then((prontas) => {
       marcas = prontas;
       desenharChutes();
       lugarDoIngresso.innerHTML = oIngresso();

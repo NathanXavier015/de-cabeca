@@ -3,7 +3,7 @@
 // Com SALVAR_IMAGENS=<pasta>, grava resumo-story.png e resumo-post.png nessa pasta.
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { abrir, rodar } from './apoio.mjs';
+import { abrir, abrirDetalhes, anotarImagem, rodar } from './apoio.mjs';
 
 const base = (url) => url.replace('index.html', '');
 const tamanho = (page) => page.locator('#dialogo-imagem canvas').evaluate((c) => [c.width, c.height]);
@@ -85,4 +85,27 @@ async function compartilharImagem(browser, url) {
   await contexto.close();
 }
 
-rodar('imagem', 8784, [imagemDoResumo, compartilharImagem]);
+// Com detalhes: as escalações com a ordem em que cada um foi lembrado e o que a pessoa tentou e não estava.
+async function comDetalhes(browser, url) {
+  for (const [periodo, viewport] of [['de=2016&ate=2018', { width: 390, height: 844 }], ['de=2016&ate=2016', { width: 1280, height: 900 }]]) {
+    const { contexto, page, erros } = await abrir(browser, viewport);
+    await anotarImagem(page);
+    await page.goto(`${base(url)}escalacoes/#clube=CAM&${periodo}`);
+    await page.locator('#jogar:not([disabled])').click();
+    for (const n of ['Fred', 'neto berola', 'Victor']) { await page.locator('#chute').fill(n); await page.locator('#chute').press('Enter'); }
+    page.once('dialog', (d) => d.accept());
+    await page.locator('#desistir').click();
+    const { escritos, desenhados, tamanho, arquivo } = await abrirDetalhes(page);
+    assert.match(arquivo, /^de-cabeca-escalacoes-CAM-2016-201\d-detalhes\.png$/);
+    assert.ok(tamanho[0] === 1080 && tamanho[1] > 800, `${tamanho}`);
+    assert.match(escritos, /ATLÉTICO-MG 2016/);
+    assert.match(escritos, /2016 \| \d+\/11 \| 2 \| Victor/, 'o goleiro foi o segundo');
+    assert.match(escritos, /TENTEI, MAS NÃO ESTAVA \| Neto Berola/);
+    assert.equal(desenhados.filter((e) => e.includes('/img/escudos/')).length, 1);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.deepEqual(erros, []);
+    await contexto.close();
+  }
+}
+
+rodar('imagem', 8784, [imagemDoResumo, compartilharImagem, comDetalhes]);

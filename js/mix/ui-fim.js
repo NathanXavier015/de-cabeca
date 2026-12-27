@@ -33,11 +33,12 @@ const numeros = ({ sequencia, melhor, completos, semDica, media }) => `
 /**
  * Monta o fim dentro de `raiz` (substitui o conteúdo).
  * @param {HTMLElement} raiz
- * @param {{ olho: string, mix: Object, imagem: HTMLImageElement, mini: (time: Object) => string, resultado: Object, chutes: string[], resumo: Object|null, trocado: boolean,
+ * @param {{ olho: string, mix: Object, imagem: HTMLImageElement, mini: (time: Object) => string, resultado: Object, lances: { chutes: string[], dica: string|null, dicaApos?: number|null }, nome: (id: string) => string, escudo: (time: Object) => string|null, resumo: Object|null, trocado: boolean,
  *   selo: string, canhoto: [string, string][], texto: () => string, arquivo: string, ligacoes: { href: string, texto: string }[], focar: boolean }} o
+ *   lances: o estado da partida; nome: de qualquer time que se pode chutar; escudo: o endereço do maior que houver
  *   resumo null: não conta na sequência; texto: o de compartilhar; arquivo: o nome da imagem; trocado: o gabarito foi corrigido depois; focar: acabou agora, então as peças acendem uma a uma
  */
-export function montarFim(raiz, { olho, mix, imagem, mini, resultado, chutes, resumo, trocado, selo, canhoto, texto, arquivo, ligacoes, focar }) {
+export function montarFim(raiz, { olho, mix, imagem, mini, resultado, lances: { chutes, dica, dicaApos }, nome, escudo, resumo, trocado, selo, canhoto, texto, arquivo, ligacoes, focar }) {
   const { times, tipo } = mix;
   const achou = (time) => chutes.includes(time.id);
   raiz.innerHTML = `
@@ -52,7 +53,7 @@ export function montarFim(raiz, { olho, mix, imagem, mini, resultado, chutes, re
     <h2>Mostre para os amigos</h2>
     <div class="resultado${focar ? ' agora' : ''}">
       <div>${ingressoDoMix({ selo, canhoto, resultado })}</div>
-      <div class="ao-lado"><p class="muted">O ingresso conta como você foi, sem entregar os times nem quantos são.</p>${acoesDoResultado()}</div>
+      <div class="ao-lado"><p class="muted">O ingresso conta como você foi, sem entregar os times nem quantos são.</p>${acoesDoResultado(trocado ? '' : `Mostra ${tipo === 'clubes' ? 'os times' : 'as seleções'} e os seus chutes`)}</div>
     </div>
     ${resumo ? numeros(resumo) : ''}
     <p class="ligacoes">${ligacoes.map((l) => `<a class="btn" href="${escapar(l.href)}">${escapar(l.texto)}</a>`).join('')}</p>`;
@@ -101,6 +102,7 @@ export function montarFim(raiz, { olho, mix, imagem, mini, resultado, chutes, re
     desenho: {
       carregar: () => import('./imagem.js'), arquivo: () => arquivo,
       dados: () => ({ selo, canhoto, partes: partesDaManchete(resultado), cheias: barra(resultado.achados, resultado.total), imagem, convite: tipo === 'clubes' ? 'Quais times estão aqui?' : 'Quais seleções estão aqui?' }),
+      detalhes: { carregar: () => import('./detalhes.js'), dados: () => ({ selo, resultado, mix, imagem, chutes, dica, dicaApos, nome, escudo }) },
     },
   });
   if (focar) $('#titulo').focus({ preventScroll: true });

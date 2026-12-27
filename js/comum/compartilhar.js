@@ -5,6 +5,9 @@ export const temFolha = () => matchMedia('(pointer: coarse)').matches && typeof 
 
 export const enderecoDoWhatsapp = (texto) => `https://wa.me/?text=${encodeURIComponent(texto)}`;
 
+/** O texto que acompanha a imagem com detalhes: o aviso vem logo depois do nome do jogo. */
+export const comSpoiler = (texto) => texto.replace('\n', '\nTem spoiler: a imagem mostra a resposta.\n');
+
 /** Copia; se o navegador não deixar, mostra em `caixa` o texto já selecionado. */
 export async function copiar({ texto, caixa, avisar }) {
   try {

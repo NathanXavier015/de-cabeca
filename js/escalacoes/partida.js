@@ -13,6 +13,7 @@ export function criarPartida({ clube, de, ate, agora = () => Date.now() }) {
   const indice = criarIndiceDeChutes(clube.jogadores, ids);
   const inicio = agora();
   const acertados = new Set();
+  const lances = []; // na ordem: { ids } de quem estava, { texto } do que não estava
   let fim = null; // { motivo, tempoMs }
 
   const decorrido = () => Math.min(Math.max(agora() - inicio, 0), duracaoMs);
@@ -33,10 +34,14 @@ export function criarPartida({ clube, de, ate, agora = () => Date.now() }) {
     if (fim) return { tipo: 'encerrada', ids: [], vagas: 0, temporadas: 0 };
     const r = resolverChute(indice, texto);
     if (r.tipo === 'vazio') return { tipo: 'vazio', ids: [], vagas: 0, temporadas: 0 };
-    if (r.tipo === 'nenhum') return { tipo: 'nao-esta', ids: [], vagas: 0, temporadas: 0 };
+    if (r.tipo === 'nenhum') {
+      lances.push({ texto: String(texto).replace(/\s+/g, ' ').trim() });
+      return { tipo: 'nao-esta', ids: [], vagas: 0, temporadas: 0 };
+    }
     if (r.tipo === 'ambiguo') return { tipo: 'ambiguo', ids: r.ids, vagas: 0, temporadas: 0 };
     const novos = r.ids.filter((id) => !acertados.has(id));
     if (novos.length === 0) return { tipo: 'ja-foi', ids: r.ids, vagas: 0, temporadas: 0 };
+    lances.push({ ids: novos });
     let vagas = 0;
     const anos = new Set();
     for (const id of novos) {
@@ -78,6 +83,7 @@ export function criarPartida({ clube, de, ate, agora = () => Date.now() }) {
       total,
       motivo: fim ? fim.motivo : null,
       tempoMs: fim ? fim.tempoMs : decorrido(),
+      lances: [...lances],
       temporadas: temporadas.map((t) => ({
         ano: t.ano,
         vagas: t.time.map((v) => ({ id: v.id, pos: v.pos, min: v.min, acertou: acertados.has(v.id) })),

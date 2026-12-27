@@ -1,5 +1,6 @@
 // Peças das imagens de resultado (Canvas 2D), iguais nos dois jogos: cores, letras, gramado, marca e rodapé.
 import { ENDERECO } from '../config.js';
+import { TRACOS } from './icones.js';
 
 export const FORMATOS = { story: { w: 1080, h: 1920 }, post: { w: 1080, h: 1350 } };
 
@@ -43,6 +44,19 @@ export function retangulo(ctx, x, y, w, h, r) {
   ctx.beginPath();
   if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
   else ctx.rect(x, y, w, h);
+}
+
+/** Um ícone de linha (icones.js) no quadrado de lado `lado`. */
+export function tracar(ctx, nome, x, y, lado, cor, grossura = 3) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(lado / 24, lado / 24);
+  ctx.strokeStyle = cor;
+  ctx.lineWidth = grossura;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (const d of TRACOS[nome]) ctx.stroke(new Path2D(d));
+  ctx.restore();
 }
 
 // Degradê do gramado, faixas de grama cortada e a moldura do campo.

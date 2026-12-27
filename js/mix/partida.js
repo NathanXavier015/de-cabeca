@@ -5,11 +5,13 @@ export const MAX_ERROS = 6;
 
 /**
  * @param {string[]} times  os do mix
- * @param {{ chutes: string[], dica: string|null, desistiu: boolean }} [antes]  para voltar de onde parou
+ * @param {{ chutes: string[], dica: string|null, dicaApos?: number|null, desistiu: boolean }} [antes]  para voltar de onde parou
+ *   dicaApos: quantos chutes já tinham sido feitos quando a dica foi pedida; null nas partidas de antes de ele existir
  */
 export function criarPartida(times, antes) {
   const chutes = [...(antes?.chutes ?? [])];
   let dica = times.includes(antes?.dica) ? antes.dica : null;
+  let dicaApos = dica && Number.isInteger(antes.dicaApos) && antes.dicaApos >= 0 && antes.dicaApos <= chutes.length ? antes.dicaApos : null;
   let desistiu = antes?.desistiu ?? false;
 
   const achados = () => chutes.filter((id) => times.includes(id));
@@ -31,6 +33,7 @@ export function criarPartida(times, antes) {
       if (dica) return 'usada';
       if (chutes.includes(id)) return 'achado';
       dica = id;
+      dicaApos = chutes.length;
       return 'ok';
     },
     desistir() {
@@ -45,6 +48,6 @@ export function criarPartida(times, antes) {
     resultado: () => (encerrada()
       ? { achados: achados().length, total: times.length, erros: erros(), dica: dica !== null, completo: completo(), desistiu }
       : null),
-    estado: () => ({ chutes: [...chutes], dica, desistiu }),
+    estado: () => ({ chutes: [...chutes], dica, dicaApos, desistiu }),
   };
 }

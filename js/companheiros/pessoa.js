@@ -35,6 +35,7 @@ export function criarEscudos(ids, pasta = '../img/times/') {
   const com = new Set(ids);
   return {
     tem: (time) => com.has(time),
+    endereco: (time) => (com.has(time) ? `${pasta}${time}.png` : null),
     /** @param {string} nome  vazio quando o nome já está escrito ao lado */
     imagem: (time, nome) => (com.has(time) ? `<img class="escudo" src="${pasta}${escapar(time)}.png" alt="${escapar(nome)}" width="40" height="40" loading="lazy" decoding="async">` : NEUTRO),
   };

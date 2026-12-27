@@ -85,3 +85,8 @@ test('chutar depois de desistir devolve encerrada', () => {
   assert.deepEqual(p.chutar('Victor'), { tipo: 'encerrada', ids: [], vagas: 0, temporadas: 0 });
   assert.equal(p.acertos(), 0);
 });
+test('o resultado conta os lances na ordem: os certos e os que não estavam', () => {
+  const { p } = nova();
+  for (const n of ['Fred', ' Pelé ', 'Fred', '', 'Victor']) p.chutar(n);
+  assert.deepEqual(p.resultado().lances.map((l) => l.texto ?? l.ids.length), [1, 'Pelé', 1]);
+});

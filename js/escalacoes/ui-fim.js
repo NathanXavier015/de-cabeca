@@ -140,7 +140,7 @@ export function montarFim(raiz, { resultado, analise, clube, recorde, aoJogarDeN
       <div class="ao-lado">
         <h2 id="motivo">${MOTIVOS[resultado.motivo] ?? 'Fim de jogo'}</h2>
         <p id="recorde" class="recorde${recorde?.novo ? ' novo' : ''}">${escapar(textoRecorde)}</p>
-        ${acoesDoResultado()}
+        ${acoesDoResultado('Mostra os jogadores, a ordem em que você lembrou e o que tentou')}
         <div class="de-novo">
           <button type="button" id="jogar-de-novo" class="btn">${icone('denovo')}Jogar de novo</button>
           <button type="button" id="trocar" class="btn">Trocar time ou período</button>
@@ -172,7 +172,8 @@ export function montarFim(raiz, { resultado, analise, clube, recorde, aoJogarDeN
   const $ = (seletor) => raiz.querySelector(seletor);
   ligarResultado(raiz, {
     texto: () => texto, titulo: 'De Cabeça · Escalações',
-    desenho: { carregar: () => import('./imagem.js'), dados: () => ({ resultado, analise, clube }), arquivo: () => nomeDoArquivo({ sigla: clube.sigla, de: resultado.de, ate: resultado.ate }) },
+    desenho: { carregar: () => import('./imagem.js'), dados: () => ({ resultado, analise, clube }), arquivo: () => nomeDoArquivo({ sigla: clube.sigla, de: resultado.de, ate: resultado.ate }),
+      detalhes: { carregar: () => import('./detalhes.js'), dados: () => ({ resultado, analise, clube }) } },
   });
   $('#jogar-de-novo').addEventListener('click', () => aoJogarDeNovo());
   $('#trocar').addEventListener('click', () => aoTrocar());
