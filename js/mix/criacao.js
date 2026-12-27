@@ -17,6 +17,8 @@ const entre = (v, [menor, maior]) => Math.min(maior, Math.max(menor, Math.round(
 export const idDe = (escudo) => escudo.split('-')[0];
 /** Os times da receita, sem repetir. A base é o primeiro. */
 export const timesDa = ({ base, pecas }) => [...new Set([base, ...pecas.map((p) => p.escudo)].map(idDe))];
+/** Já há o que perder, ou só a base escolhida? */
+export const temTrabalho = ({ apagadas, pecas }) => apagadas.length + pecas.length > 0;
 
 /** A peça com as mudanças, em inteiros e dentro dos limites. */
 export function ajustar(peca, mudancas) {

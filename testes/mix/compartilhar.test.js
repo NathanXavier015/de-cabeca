@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { barra, comoFui, partesDaManchete, textoCompartilhar, textoDoConvite } from '../../js/mix/compartilhar.js';
+import { barra, comoFui, linkDaMontagem, partesDaManchete, textoCompartilhar, textoDoConvite } from '../../js/mix/compartilhar.js';
 
 const r = { achados: 9, total: 11, erros: 3, dica: false, completo: false, desistiu: false };
 
@@ -28,4 +28,7 @@ test('mix criado: o texto leva o código, e nem ele nem o convite dizem quantos 
     'De Cabeça · Mix de um amigo\n🟩🟩🟩🟩🟩🟩🟩🟩⬜⬜ 3 erros, sem dica\nhttps://nathanxavier015.github.io/de-cabeca/mix/#desafio=aB3',
   );
   assert.equal(textoDoConvite('aB3'), 'De Cabeça · Mix de escudos\nMontei um escudo com partes de vários times. Descubra quais são:\nhttps://nathanxavier015.github.io/de-cabeca/mix/#desafio=aB3');
+});
+test('o link de continuar é só o endereço, para colar na barra, e abre a tela de criar', () => {
+  assert.equal(linkDaMontagem('aB3'), 'https://nathanxavier015.github.io/de-cabeca/mix/criar.html#montagem=aB3');
 });

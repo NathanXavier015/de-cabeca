@@ -1,13 +1,17 @@
 // O código de um mix criado: a receita inteira em números. Quem abre o link monta o mix com os escudos do site:
 // ninguém consegue pôr texto ou imagem própria nele por aqui. Roda no navegador e no Node.
 //
-// Um código publicado abre a mesma receita para sempre: este formato, areas.js e os mapas de áreas não mudam. Outro formato pede outra versão.
+// São dois códigos com o mesmo formato: o de jogar, que vai para os amigos, e o de continuar, com que a pessoa guarda a montagem no meio.
+// O número da frente é outro, para o link de jogar não abrir a montagem: ela mostra os times.
+//
+// Um código publicado abre a mesma receita para sempre: este formato, areas.js e os mapas de áreas não mudam. Outro formato pede outro número.
 import { abrir, acharCodigo as acharAte, fechar, lerNumeros, porNumero } from '../comum/codigo.js';
 import { abrirAreas, resumirAreas } from './areas.js';
 import { LIMITES, MAXIMO_DE_PECAS, MAXIMO_DE_TIMES, MINIMO_DE_TIMES, timesDa } from './criacao.js';
 
-const VERSAO = 1;
+const [JOGAR, CONTINUAR] = [1, 2]; // o número da frente
 const MAIOR_CODIGO = 3000;
+const MAIOR_MONTAGEM = 40000; // a de continuar não pode se perder: vale até a mais recortada
 const VERSOES_DO_ESCUDO = 4;
 const [MENOR_POSICAO, MAIOR_POSICAO] = LIMITES.posicao;
 const [MENOR_TAMANHO, MAIOR_TAMANHO] = LIMITES.tamanho;
@@ -21,9 +25,8 @@ export const acharCodigo = (texto) => acharAte(texto, MAIOR_CODIGO);
 const doEscudo = (escudo) => { const [q, v = 1] = escudo.slice(1).split('-').map(Number); return q * VERSOES_DO_ESCUDO + v - 1; };
 const escudoDe = (n) => `Q${Math.floor(n / VERSOES_DO_ESCUDO)}${n % VERSOES_DO_ESCUDO ? `-${(n % VERSOES_DO_ESCUDO) + 1}` : ''}`;
 
-/** @param {Object} receita  criacao.js  @param {(escudo: string) => import('./areas.js').Areas} areasDe */
-export function escreverCodigo({ base, apagadas, pecas }, areasDe) {
-  const bytes = [VERSAO];
+function escrever(tipo, { base, apagadas, pecas }, areasDe) {
+  const bytes = [tipo];
   const por = (n) => porNumero(bytes, n);
   const porAreas = (escudo, lista) => {
     const pares = resumirAreas(areasDe(escudo), lista);
@@ -47,32 +50,31 @@ export function escreverCodigo({ base, apagadas, pecas }, areasDe) {
   });
   return fechar(bytes);
 }
+/** O código de jogar. @param {Object} receita  criacao.js  @param {(escudo: string) => import('./areas.js').Areas} areasDe */
+export const escreverCodigo = (receita, areasDe) => escrever(JOGAR, receita, areasDe);
+/** O código de continuar: vale também para um mix que ainda não dá para mandar. */
+export const escreverMontagem = (receita, areasDe) => escrever(CONTINUAR, receita, areasDe);
 
-/**
- * Aceita o código, o link ou a mensagem inteira. Código cortado, digitado errado ou impossível → null.
- * As áreas ainda vêm resumidas: só se abrem com os mapas dos `escudos` (abrirReceita).
- */
-export function lerCodigo(texto) {
-  const codigo = acharCodigo(texto);
+function ler(tipo, codigo) {
   const bytes = codigo && abrir(codigo);
-  const numeros = bytes?.[0] === VERSAO ? lerNumeros(bytes.slice(1)) : null;
+  const numeros = bytes?.[0] === tipo ? lerNumeros(bytes.slice(1)) : null;
   if (!numeros) return null;
   let i = 0;
   let inteiro = true;
-  const ler = (maximo = Infinity) => {
+  const proximo = (maximo = Infinity) => {
     const n = numeros[i++];
     if (!(n <= maximo)) inteiro = false; // também quando os números acabaram
     return inteiro ? n : 0;
   };
-  const lista = (maximo, item) => Array.from({ length: ler(maximo) }, item);
-  const lerPares = () => lista(255, () => { const n = ler(511); return [n >> 1, n % 2 === 1]; });
+  const lista = (maximo, item) => Array.from({ length: proximo(maximo) }, item);
+  const lerPares = () => lista(255, () => { const n = proximo(511); return [n >> 1, n % 2 === 1]; });
 
-  const escudos = lista(MAXIMO_DE_TIMES * VERSOES_DO_ESCUDO, () => escudoDe(ler()));
+  const escudos = lista(MAXIMO_DE_TIMES * VERSOES_DO_ESCUDO, () => escudoDe(proximo()));
   const apagadas = lista(255, lerPares);
   const pecas = [];
-  for (const quantas = ler(MAXIMO_DE_PECAS); pecas.length < quantas && inteiro;) {
-    const cabeca = ler();
-    let lugar = ler(GIROS * POSICOES * POSICOES * TAMANHOS - 1);
+  for (const quantas = proximo(MAXIMO_DE_PECAS); pecas.length < quantas && inteiro;) {
+    const cabeca = proximo();
+    let lugar = proximo(GIROS * POSICOES * POSICOES * TAMANHOS - 1);
     const tirar = (n) => { const resto = lugar % n; lugar = Math.floor(lugar / n); return resto; };
     const tamanho = tirar(TAMANHOS) + MENOR_TAMANHO;
     const y = tirar(POSICOES) + MENOR_POSICAO;
@@ -84,9 +86,20 @@ export function lerCodigo(texto) {
   }
   if (!inteiro || i !== numeros.length || !apagadas.every((pares) => pares.length)) return null;
   const [base] = escudos;
-  const times = base ? timesDa({ base, pecas }).length : 0;
-  return times >= MINIMO_DE_TIMES && times <= MAXIMO_DE_TIMES ? { escudos, base, apagadas, pecas } : null;
+  return base ? { escudos, base, apagadas, pecas } : null;
 }
+
+/**
+ * Aceita o código, o link ou a mensagem inteira. Código cortado, digitado errado ou impossível → null.
+ * As áreas ainda vêm resumidas: só se abrem com os mapas dos `escudos` (abrirReceita).
+ */
+export function lerCodigo(texto) {
+  const fechada = ler(JOGAR, acharCodigo(texto));
+  const times = fechada ? timesDa(fechada).length : 0;
+  return times >= MINIMO_DE_TIMES && times <= MAXIMO_DE_TIMES ? fechada : null;
+}
+/** O mesmo para o código de continuar, com quantos times houver. */
+export const lerMontagem = (codigo) => ler(CONTINUAR, acharAte(codigo, MAIOR_MONTAGEM));
 
 /** A receita pronta, ou null se o código cita área que não existe. */
 export function abrirReceita({ base, apagadas, pecas }, areasDe) {

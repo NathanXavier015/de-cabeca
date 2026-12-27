@@ -147,7 +147,8 @@ export function pintar(ctx, { base, pecas, escala, x0, y0 }) {
   for (const { corte, peca } of pecas) {
     const maior = Math.max(corte.width, corte.height);
     const naTela = peca.tamanho * escala;
-    const nivel = niveisDe(corte)[Math.max(0, Math.floor(Math.log2(maior / naTela)))];
+    const niveis = niveisDe(corte);
+    const nivel = niveis[Math.min(niveis.length - 1, Math.max(0, Math.floor(Math.log2(maior / naTela))))];
     const [l, a] = [(corte.width / maior) * peca.tamanho, (corte.height / maior) * peca.tamanho];
     naBase();
     ctx.translate(peca.x, peca.y);

@@ -2,7 +2,7 @@
 // Os escudos de teste e o que há em cada um: testes/apoio/escudos.js.
 import assert from 'node:assert/strict';
 import { lerAreas } from '../../js/mix/areas.js';
-import { abrirReceita, escreverCodigo, lerCodigo } from '../../js/mix/codigo.js';
+import { abrirReceita, escreverCodigo, escreverMontagem, lerCodigo, lerMontagem } from '../../js/mix/codigo.js';
 import { comporGrade } from '../../js/mix/criacao.js';
 import { areaEm, arquivosDeCriar } from '../apoio/escudos.js';
 import { abrir, rodar } from './apoio.mjs';
@@ -76,6 +76,16 @@ async function montarMix(browser, url) {
   const VERMELHA = [230, 30, 30, 255];
   [BRANCO, vermelho(50), COROA, VERMELHA, VERMELHA, vermelho(130), AMARELO, COROA].forEach((cor, i) => perto(r.cores[i], cor, 8, `ponto ${i}:`));
   assert.equal(r.cores[8][3], 0, 'fora da base é transparente');
+}
+
+// Uma janela que encolhe até quase sumir ainda pede um desenho: ele não pode dar erro.
+async function pintarMinusculo(browser, url) {
+  const desenhou = await noSite(browser, url, ({ pintar, cortar, escudos: { Q101, Q102 } }, { peca }) => {
+    const ctx = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d');
+    pintar(ctx, { base: cortar(Q101.imagem, Q101.areas, [1]), pecas: [{ peca, corte: cortar(Q102.imagem, Q102.areas, peca.areas) }], escala: 1 / 250, x0: 0, y0: 0 });
+    return true;
+  }, { peca: { ...LETRA, tamanho: 16 } });
+  assert.equal(desenhou, true);
 }
 
 // A partida, o fim e a ampliação recebem um canvas como recebem uma imagem.
@@ -643,6 +653,89 @@ async function filtrar(browser, url) {
   await sem.contexto.close();
 }
 
+/** O link de continuar leva a montagem para outro navegador, mesmo antes de dar para mandar. */
+async function continuarPeloLink(browser, url) {
+  const naBarra = (page) => page.evaluate(() => location.hash);
+  const aberta = (page) => page.locator('#mesa canvas').waitFor();
+  const codigoDe = (link) => link.split('#montagem=')[1];
+  const DOIS = { ...TRES, pecas: TRES.pecas.slice(0, 1) };
+  for (const viewport of [COMPUTADOR, CELULAR]) {
+    const daqui = await criar(browser, url, { viewport, antes: comRascunho(DOIS) });
+    await aberta(daqui.page);
+    await conferido(daqui.page);
+    assert.equal(await daqui.page.locator('#mandar').isVisible(), false, 'ainda não dá para mandar');
+    await daqui.page.locator('#guardar-link').click();
+    await daqui.page.locator('#guardado').filter({ hasText: 'Copiado' }).waitFor();
+    await semRolagemLateral(daqui.page);
+    const link = await daqui.page.evaluate(() => navigator.clipboard.readText());
+    assert.match(link, /^https:\/\/\S+\/mix\/criar\.html#montagem=[0-9A-Za-z]+$/, 'só o endereço');
+    assert.deepEqual(abrirReceita(lerMontagem(codigoDe(link)), areasDe), DOIS);
+    // Mudou depois: o link copiado ficou para trás, e o recado de copiado sai.
+    await daqui.page.locator('#pecas .escolher').first().click();
+    await daqui.page.locator('[data-acao="espelhar"]').click();
+    assert.equal(await texto(daqui.page, '#guardado'), '');
+    assert.deepEqual(daqui.erros, []);
+    await daqui.contexto.close();
+
+    const la = await criar(browser, url, { viewport, onde: `criar.html#montagem=${codigoDe(link)}` });
+    await aberta(la.page);
+    assert.deepEqual(await rascunho(la.page), DOIS, 'fica guardada neste também');
+    assert.equal(await naBarra(la.page), '', 'a barra de endereço não entrega a resposta');
+    await la.page.locator('#pecas .escolher').first().click();
+    await la.page.locator('[data-acao="espelhar"]').click();
+    const mexida = await rascunho(la.page);
+    assert.equal(mexida.pecas[0].espelho, true);
+    await la.page.reload();
+    await aberta(la.page);
+    assert.deepEqual(await rascunho(la.page), mexida, 'recarregar não volta ao que veio no link');
+    assert.deepEqual(la.erros, []);
+    await la.contexto.close();
+  }
+
+  // Já havia outra montagem aqui: pergunta antes de trocar. A mesma, ou só uma base escolhida, não pergunta.
+  const OUTRA = { base: 'Q113', apagadas: [], pecas: [{ ...LETRA, x: 80 }] };
+  const abrirCom = async (guardada, resposta) => {
+    const perguntas = [];
+    const o = await criar(browser, url, {
+      onde: `criar.html#montagem=${escreverMontagem(DOIS, areasDe)}`,
+      antes: async (page) => { await comRascunho(guardada)(page); page.on('dialog', (d) => { perguntas.push(d.message()); return resposta ? d.accept() : d.dismiss(); }); },
+    });
+    await aberta(o.page);
+    const fim = { perguntas: perguntas.length, base: (await rascunho(o.page)).base, barra: await naBarra(o.page) };
+    assert.deepEqual(o.erros, []);
+    await o.contexto.close();
+    return fim;
+  };
+  assert.deepEqual(await abrirCom(OUTRA, true), { perguntas: 1, base: 'Q101', barra: '' });
+  assert.deepEqual(await abrirCom(OUTRA, false), { perguntas: 1, base: 'Q113', barra: '' });
+  assert.deepEqual(await abrirCom(DOIS, false), { perguntas: 0, base: 'Q101', barra: '' });
+  assert.deepEqual(await abrirCom({ ...OUTRA, pecas: [] }, false), { perguntas: 0, base: 'Q101', barra: '' });
+
+  // Link cortado, ou o de jogar no lugar do de continuar: avisa e não mexe no que está guardado.
+  for (const ruim of [escreverMontagem(DOIS, areasDe).slice(0, -3), CODIGO]) {
+    const o = await criar(browser, url, { onde: `criar.html#montagem=${ruim}`, antes: comRascunho(OUTRA) });
+    await aberta(o.page);
+    assert.match(await texto(o.page, '#erro-dados'), /incompleto ou errado/);
+    assert.equal((await rascunho(o.page)).base, 'Q113');
+    assert.equal(await naBarra(o.page), '');
+    await o.contexto.close();
+  }
+
+  // Sem conexão na hora de abrir: tentar de novo ainda abre a do link. Colado com a tela já aberta: também abre.
+  let falhar = true;
+  const o = await criar(browser, url, { onde: `criar.html#montagem=${escreverMontagem(DOIS, areasDe)}`, antes: (page) => page.route('**/dados/mix/areas/Q102.json', (r) => (falhar ? r.abort() : r.continue())) });
+  assert.match(await texto(o.page, '#erro-dados'), /Não foi possível carregar/);
+  falhar = false;
+  await o.page.locator('#erro-dados button').click();
+  await aberta(o.page);
+  assert.deepEqual(await rascunho(o.page), DOIS);
+  o.page.once('dialog', (d) => d.accept());
+  await o.page.evaluate((codigo) => { location.hash = `montagem=${codigo}`; }, escreverMontagem(OUTRA, areasDe));
+  await o.page.locator('#pecas li', { hasText: 'Base: Benfica' }).waitFor();
+  assert.deepEqual(await rascunho(o.page), OUTRA);
+  await o.contexto.close();
+}
+
 async function limitesEFalhas(browser, url) {
   const cheia = { ...TRES, pecas: Array.from({ length: 24 }, (_, k) => PECA(['Q102', 'Q103'][k % 2], 20 + 7 * k, 60 + 40 * (k % 3), 20, [100, 100])) };
   const { contexto, page } = await criar(browser, url, { antes: comRascunho(cheia) });
@@ -668,6 +761,6 @@ async function limitesEFalhas(browser, url) {
   await outro.contexto.close();
 }
 
-rodar('mix-criar', 8793, [recortar, apagar, montarMix, quadroDeCanvas, jogarCriado, imagemDoCriado, codigoDeAmigo, escudoQueNaoCarrega,
+rodar('mix-criar', 8793, [recortar, apagar, montarMix, pintarMinusculo, quadroDeCanvas, jogarCriado, imagemDoCriado, codigoDeAmigo, escudoQueNaoCarrega,
   abrindoComAviso, linkDeRegraAntiga,
-  montarDoComeco, filtrar, soTeclado, recorte, pecaEscondida, desfazerDepoisDoControle, conferirDepois, voltarERecarregar, peloToque, limitesEFalhas]);
+  montarDoComeco, filtrar, soTeclado, recorte, pecaEscondida, desfazerDepoisDoControle, conferirDepois, voltarERecarregar, continuarPeloLink, peloToque, limitesEFalhas]);

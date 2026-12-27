@@ -117,7 +117,8 @@ Página própria, no celular ou no computador:
 2. **Peças:** escolher outro clube e tocar na parte do escudo dele que interessa. Ela pode entrar solta, para a pessoa pôr onde quiser, ou **no lugar de um símbolo da base**, já na posição e no tamanho do que saiu. Também dá para só apagar um símbolo.
 3. **Recorte:** um toque pega uma área, e outros toques somam ou tiram. "Com o que está dentro" pega também o miolo, como os gomos de uma bola.
 4. **Ajuste:** arrastar, girar, mudar o tamanho, espelhar, **repetir do outro lado** (para os pares simétricos), pôr na frente ou atrás, desfazer. O teclado também move a peça.
-5. **Mandar:** com 3 a 16 clubes e até 24 peças, saem o link e o código, e dá para testar antes. O rascunho fica salvo.
+5. **Mandar:** com 3 a 16 clubes e até 24 peças, saem o link e o código, e dá para testar antes.
+6. **Continuar depois** (pedido do dono): o rascunho fica salvo no aparelho, e um segundo link leva a montagem para outro lugar, mesmo incompleta. Ele abre a tela de criar e mostra os times; por isso o link de jogar não abre a montagem, nem trocando o endereço à mão. Se já houver outra montagem no aparelho, pergunta antes de trocar.
 
 - O link leva a receita: base, o que foi apagado, peças, recortes e posições. São cerca de 90 letras em um mix pequeno e 330 no maior. Como no Companheiros, o código é embaralhado e tem dígito de conferência; ninguém consegue pôr texto ou imagem própria no site por ele.
 - Quem abre joga a mesma partida do diário, com a mesma dica única e "Mix de um amigo" no lugar da data. O gabarito também mostra de onde veio cada peça, só sem a descrição por escrito. Não conta na sequência.

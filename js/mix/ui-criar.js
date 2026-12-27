@@ -1,11 +1,12 @@
 // Montagem de um mix: a base, as peças e o link. As contas ficam em criacao.js; o desenho e os gestos, em ui-mesa.js.
+import { compartilhar, copiar, temFolha } from '../comum/compartilhar.js';
 import { criarRecado, escapar } from '../comum/tela.js';
 import { montarMandar } from '../comum/ui-mandar.js';
 import { caixa } from './areas.js';
-import { escreverCodigo } from './codigo.js';
-import { textoDoConvite } from './compartilhar.js';
+import { escreverCodigo, escreverMontagem } from './codigo.js';
+import { linkDaMontagem, textoDoConvite } from './compartilhar.js';
 import {
-  ajustar, comporGrade, eixoDe, LIMITES, MAXIMO_DE_PECAS, MAXIMO_DE_TIMES, MINIMO_DE_TIMES, noLugar, problemas, repetirDoOutroLado, timesDa, transformar,
+  ajustar, comporGrade, eixoDe, LIMITES, MAXIMO_DE_PECAS, MAXIMO_DE_TIMES, MINIMO_DE_TIMES, noLugar, problemas, repetirDoOutroLado, temTrabalho, timesDa, transformar,
 } from './criacao.js';
 import { eSeta } from './grade.js';
 import { abrirComRecado, montarClubes } from './ui-clubes.js';
@@ -49,11 +50,20 @@ export function montarCriacao(raiz, { acervo, busca, filtros, oferecidos, nome, 
       <h2>3. Mande para os amigos</h2>
       <p id="faltam" class="nota" role="status"></p>
       <div id="caixa-mandar"></div>
+      <h2>Continuar depois</h2>
+      <p class="nota">Este aparelho já guarda a sua montagem. Para continuar em outro, ou para começar outro mix sem perder este, guarde o link.</p>
+      <div class="mandar">
+        <p>O link leva a montagem como ela está agora. Ele <b>mostra os times</b>: não mande para quem vai jogar.</p>
+        <div id="caixa-continuar"></div>
+        <div class="ligacoes"><button type="button" id="guardar-link" class="btn"></button></div>
+        <p id="guardado" class="copiado" aria-live="polite"></p>
+      </div>
       <p class="ligacoes"><button type="button" id="outro" class="btn">Começar outro</button></p>
     </section>`;
   const $ = (seletor) => raiz.querySelector(seletor);
   const avisar = criarRecado($('#recado'));
   const mandar = montarMandar($('#caixa-mandar'));
+  const avisarGuardado = criarRecado($('#guardado'));
   let receita = null;
   let escolhida = null; // posição em receita.pecas
   let voltas = []; // as receitas de antes
@@ -160,6 +170,8 @@ export function montarCriacao(raiz, { acervo, busca, filtros, oferecidos, nome, 
     mostrarLista();
     $('#como-mexer').hidden = !receita.pecas.length;
     $('#desfazer').disabled = !voltas.length;
+    $('#caixa-continuar').replaceChildren(); // o link copiado antes ficou para trás
+    avisarGuardado('');
     $('#caixa-mandar').inert = true;
     clearTimeout(conta);
     conta = setTimeout(conferir, ESPERA_DA_CONTA_MS);
@@ -288,6 +300,14 @@ export function montarCriacao(raiz, { acervo, busca, filtros, oferecidos, nome, 
     e.preventDefault();
   });
 
+  // ---- Continuar depois ----
+  const folha = temFolha();
+  $('#guardar-link').textContent = folha ? 'Compartilhar link para continuar' : 'Copiar link para continuar';
+  $('#guardar-link').addEventListener('click', () => {
+    const texto = linkDaMontagem(escreverMontagem(receita, acervo.areasDe));
+    (folha ? compartilhar : copiar)({ texto, caixa: $('#caixa-continuar'), avisar: avisarGuardado });
+  });
+
   // ---- Desfazer e recomeçar ----
   function desfazer() {
     encerrarGesto();
@@ -304,7 +324,7 @@ export function montarCriacao(raiz, { acervo, busca, filtros, oferecidos, nome, 
     desfazer();
   });
   $('#outro').addEventListener('click', () => {
-    if (receita.pecas.length + receita.apagadas.length && !confirm('Começar outro mix? O que você montou aqui se perde.')) return;
+    if (temTrabalho(receita) && !confirm('Começar outro mix? O que você montou aqui se perde. Para não perder, cancele e guarde o link de continuar.')) return;
     aoMudar(null);
     pedirBase();
     scrollTo(0, 0);

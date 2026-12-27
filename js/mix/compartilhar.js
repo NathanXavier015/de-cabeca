@@ -19,6 +19,8 @@ export function partesDaManchete(resultado) {
 }
 
 export const linkDoCodigo = (codigo, endereco = ENDERECO) => `https://${endereco}/mix/${escreverRota({ tela: 'desafio', codigo })}`;
+/** O link de continuar uma montagem. Sem texto junto: serve para colar na barra de endereço. */
+export const linkDaMontagem = (codigo, endereco = ENDERECO) => `https://${endereco}/mix/criar.html#montagem=${codigo}`;
 
 /** @param {{ n?: number, data?: string, codigo?: string, resultado: Object }} o  com `codigo`, é um mix criado */
 export function textoCompartilhar({ n, data, codigo, resultado }, endereco = ENDERECO) {

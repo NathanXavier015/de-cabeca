@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { codificar } from '../../js/mix/grade.js';
 import { lerAreas } from '../../js/mix/areas.js';
-import { abrirReceita, escreverCodigo, lerCodigo } from '../../js/mix/codigo.js';
+import { abrirReceita, escreverCodigo, escreverMontagem, lerCodigo, lerMontagem } from '../../js/mix/codigo.js';
 
 // Um escudo com 20 áreas em faixas; a 20 cerca a 19.
 const areas = lerAreas({ ...codificar(40, 40, Uint8Array.from({ length: 1600 }, (_, p) => {
@@ -56,4 +56,39 @@ test('código bem escrito com mix impossível também é recusado', () => {
   assert.equal(com({ pecas: [peca({ areas: [] }), ...receita.pecas] }), null, 'peça vazia');
   const pequena = lerAreas({ ...codificar(2, 1, Uint8Array.of(1, 2)), cores: [[0, 0, 0], [0, 0, 0]] });
   assert.equal(abrirReceita(lerCodigo(FIXO), () => pequena), null, 'área que não existe');
+});
+
+// ---- O link de continuar ----
+const continuar = (r) => { const fechada = lerMontagem(escreverMontagem(r, areasDe)); return fechada && abrirReceita(fechada, areasDe); };
+// Está guardado por quem deixou um mix pela metade: a leitura dele não pode mudar.
+const MONTAGEM_FIXA = 'zEgdnlwBlqNEPPrQ83KQp766Hx6G2o9fOTunnSiE2TdkdOPMQFH8mOx38BKktX5Zvk7uqRHv44jvu5CJvR';
+
+test('montagem: vai e volta, mesmo só com a base, com dois times ou com times demais', () => {
+  const [so, dois] = [{ base: 'Q80955', apagadas: [], pecas: [] }, { ...receita, pecas: [peca()] }];
+  const muitos = { ...receita, pecas: Array.from({ length: 24 }, (_, k) => peca({ escudo: `Q${k + 1}`, x: 10 * k })) };
+  for (const r of [receita, so, dois, muitos]) assert.deepEqual(continuar(r), r);
+});
+
+test('montagem: a mais recortada também cabe', () => {
+  const muitas = lerAreas({ ...codificar(60, 20, Uint8Array.from({ length: 1200 }, (_, p) => (p % 60 % 2 && Math.floor(p / 60) % 2 ? Math.min(255, 1 + (p % 60 >> 1) + 30 * (p / 120 >> 0)) : 0))), cores: Array.from({ length: 255 }, () => [1, 2, 3]) });
+  const areasDaPeca = (k) => Array.from({ length: 200 }, (_, i) => i + 1 + k);
+  const r = { base: 'Q80955', apagadas: [], pecas: Array.from({ length: 24 }, (_, k) => peca({ escudo: 'Q18739', areas: areasDaPeca(k) })) };
+  const codigo = escreverMontagem(r, () => muitas);
+  assert.ok(codigo.length > 3000, `${codigo.length} letras`);
+  assert.deepEqual(abrirReceita(lerMontagem(codigo), () => muitas), r);
+});
+
+test('montagem: o código fixo abre a mesma receita para sempre', () => {
+  assert.equal(escreverMontagem(receita, areasDe), MONTAGEM_FIXA);
+  assert.deepEqual(abrirReceita(lerMontagem(MONTAGEM_FIXA), areasDe), receita);
+});
+
+test('o código de jogar não abre a montagem, que mostra a resposta, nem o contrário', () => {
+  assert.equal(lerMontagem(FIXO), null);
+  assert.equal(lerCodigo(escreverMontagem(receita, areasDe)), null);
+});
+
+test('montagem cortada, com letra trocada ou outra coisa: recusa', () => {
+  const codigo = escreverMontagem(receita, areasDe);
+  for (const ruim of ['', 'oi', codigo.slice(0, -1), codigo.slice(1), codigo + codigo, `${codigo.slice(0, 5)}${codigo[5] === 'a' ? 'b' : 'a'}${codigo.slice(6)}`, '%E7', null, undefined]) assert.equal(lerMontagem(ruim), null, String(ruim).slice(0, 20));
 });
