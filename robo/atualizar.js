@@ -2,7 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { CLUBES, clubePorSigla } from '../js/config.js';
+import { CAMPEOES, CLUBES, clubePorSigla } from '../js/config.js';
 import { coletarAno } from './coleta.js';
 import { criarCliente } from './espn.js';
 import { lerApelidos, consultarWikidata } from './nomes.js';
@@ -11,6 +11,7 @@ import { lerCorrecoes, idSeparado } from './correcoes.js';
 import { lerExtras } from './extras.js';
 import { consultarNascimentos } from './atletas.js';
 import { idsHomonimos, primeirasAparicoes } from './homonimos.js';
+import { campeaoDaTabela, lerCampeoes, publicarCampeoes } from './campeoes.js';
 
 const lerJson = (caminho) => (existsSync(caminho) ? JSON.parse(readFileSync(caminho, 'utf8')) : null);
 function gravar(caminho, texto) {
@@ -29,6 +30,42 @@ export function conferirTemporadas(resultado) {
     const perdido = [...publicados].find((a) => !anosNovos.has(a));
     if (perdido !== undefined) throw new Error(`temporada publicada sem dados brutos: ${clube.sigla} ${perdido}`);
   }
+}
+
+// Lista de campeões (dados/campeoes.csv): do ano seguinte ao último até o ano de `hoje`, acrescenta o 1º colocado da tabela
+// da ESPN quando ela está completa. Para no primeiro ano incompleto ou com falha. Um 1º fora dos 13 clubes não entra (o log
+// avisa) e não trava os anos seguintes. Sem o arquivo, não pede nada. O arquivo só muda quando entra um ano, e só ganha
+// linhas no fim (comentários ficam). Devolve a lista e se o arquivo mudou.
+export async function atualizarCampeoes({ dados, cliente, hoje, log = console.log }) {
+  const caminho = join(dados, 'campeoes.csv');
+  if (!existsSync(caminho)) return { campeoes: new Map(), mudou: false };
+  const texto = readFileSync(caminho, 'utf8');
+  const campeoes = lerCampeoes(texto);
+  const novos = [];
+  if (typeof cliente?.tabela === 'function' && campeoes.size > 0) {
+    const atual = Number(hoje.slice(0, 4));
+    for (let ano = Math.max(...campeoes.keys()) + 1; ano <= atual; ano++) {
+      let tabela;
+      try {
+        tabela = await cliente.tabela('bra.1', ano);
+      } catch (e) {
+        log(`Tabela do Brasileirão ${ano} indisponível: ${e.message}`);
+        break;
+      }
+      const { completa, idEspn, nome } = campeaoDaTabela(tabela);
+      if (!completa) break;
+      const clube = CLUBES.find((c) => c.espn === idEspn);
+      if (!clube) {
+        log(`Campeão brasileiro de ${ano} (${nome ?? idEspn}) não é um dos clubes do jogo: o ano fica de fora dos campeões.`);
+        continue;
+      }
+      campeoes.set(ano, clube.sigla);
+      novos.push(`${ano};${clube.sigla}`);
+      log(`Campeão brasileiro de ${ano}: ${clube.nome}`);
+    }
+  }
+  if (novos.length > 0) gravar(caminho, `${texto}${texto === '' || texto.endsWith('\n') ? '' : '\n'}${novos.join('\n')}\n`);
+  return { campeoes, mudou: novos.length > 0 };
 }
 
 export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikidata = fetch, maxConsultas = 500, log = console.log }) {
@@ -53,6 +90,9 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
     }
   }
 
+  // 1b. Campeões brasileiros: a lista ganha o ano que acabou (pela tabela da ESPN).
+  const { campeoes, mudou: campeoesMudaram } = await atualizarCampeoes({ dados, cliente, hoje, log });
+
   // 2. Recalcula todos os clubes a partir dos brutos.
   const apelidos = lerApelidos(existsSync(join(dados, 'apelidos.csv')) ? readFileSync(join(dados, 'apelidos.csv'), 'utf8') : '');
   const correcoes = lerCorrecoes(existsSync(join(dados, 'correcoes-ids.csv')) ? readFileSync(join(dados, 'correcoes-ids.csv'), 'utf8') : '');
@@ -67,10 +107,17 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
   });
   // Primeira aparição de cada id em qualquer clube: uma data de nascimento que o põe em campo aos 14 anos é descartada.
   const primeiras = primeirasAparicoes(entradas.map((e) => e.brutosPorAno));
-  const publicar = (wikidata) => entradas.map((e) => ({
-    ...e,
-    novo: publicarClube({ clube: e.clube, brutosPorAno: e.brutosPorAno, hoje, publicados: e.publicados, apelidos, wikidata, correcoes, nascimentos, primeiras }),
-  }));
+  // Time dos campeões: montado dos mesmos brutos, só com o Brasileirão de cada campeão.
+  const atualCampeoes = lerJson(join(dados, 'clubes', `${CAMPEOES.sigla}.json`));
+  const publicadosCampeoes = new Set((atualCampeoes?.temporadas ?? []).map((t) => t.ano));
+  const publicar = (wikidata) => [
+    ...entradas.map((e) => ({
+      ...e,
+      novo: publicarClube({ clube: e.clube, brutosPorAno: e.brutosPorAno, hoje, publicados: e.publicados, apelidos, wikidata, correcoes, nascimentos, primeiras }),
+    })),
+    { clube: CAMPEOES, atual: atualCampeoes, publicados: publicadosCampeoes,
+      novo: publicarCampeoes({ campeoes, entradas, hoje, publicados: publicadosCampeoes, apelidos, wikidata, correcoes, nascimentos, primeiras }) },
+  ];
 
   let resultado = publicar(cache);
   conferirTemporadas(resultado);
@@ -115,8 +162,8 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
     conferirTemporadas(resultado);
   }
 
-  // 4. Arquivos dos clubes, só quando o conteúdo muda.
-  const alterados = [];
+  // 4. Arquivos dos clubes (e o dos campeões), só quando o conteúdo muda.
+  const alterados = campeoesMudaram ? ['dados/campeoes.csv'] : [];
   const publicadosAgora = [];
   for (const { clube, novo } of resultado) {
     if (!novo) continue;
@@ -130,7 +177,7 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
 
   // 5. Índice.
   const caminhoIndice = join(dados, 'indice.json');
-  if (alterados.length > 0 || !existsSync(caminhoIndice)) {
+  if (alterados.some((a) => a.startsWith('dados/clubes/')) || !existsSync(caminhoIndice)) {
     gravar(caminhoIndice, JSON.stringify(montarIndice(publicadosAgora, hoje), null, 1) + '\n');
     alterados.push('dados/indice.json');
   }

@@ -27,10 +27,10 @@
 <link rel="stylesheet" href="../css/escalacoes.css">
 <!-- O índice e o clube do link baixam junto com a página, sem esperar os módulos. -->
 <link rel="preload" href="../dados/indice.json" as="fetch" crossorigin>
-<!-- SIGLAS repete as siglas de js/config.js (testes/escolha.test.js confere): sigla desconhecida não gera pedido. -->
+<!-- SIGLAS repete as siglas de TIMES em js/config.js (testes/escolha.test.js confere): sigla desconhecida não gera pedido. -->
 <script>
   (function () {
-    var SIGLAS = ['CAM', 'CAP', 'BOT', 'COR', 'CRU', 'FLA', 'FLU', 'GRE', 'INT', 'PAL', 'SAN', 'SAO', 'VAS'];
+    var SIGLAS = ['CAM', 'CAP', 'BOT', 'COR', 'CRU', 'FLA', 'FLU', 'GRE', 'INT', 'PAL', 'SAN', 'SAO', 'VAS', 'CBR'];
     var achado = /(?:^#|&)clube=([A-Za-z]{3})(?:&|$)/.exec(location.hash);
     var sigla = achado && achado[1].toUpperCase();
     if (!sigla || SIGLAS.indexOf(sigla) < 0) return;

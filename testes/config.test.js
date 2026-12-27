@@ -25,3 +25,17 @@ test('constantes do jogo', () => {
   assert.equal(MIN_JOGOS_VALIDOS, 20);
   assert.deepEqual(TIPOS_DE_AVISO, ['sem-estadual', 'estadual-incompleto', 'brasileirao-incompleto', 'jogos-descartados']);
 });
+
+test('time dos campeões: 14º time, fora da lista de clubes coletados', async () => {
+  const { CAMPEOES, TIMES, timePorSigla } = await import('../js/config.js');
+  assert.equal(CAMPEOES.sigla, 'CBR');
+  assert.equal(timePorSigla('CBR').nome, 'Campeões brasileiros');
+  assert.equal(timePorSigla('CBR').escudo, 'campeoes.svg');
+  assert.match(timePorSigla('CBR').nota, /Brasileirão/);
+  assert.equal(timePorSigla('FLA').nome, 'Flamengo');
+  assert.equal(timePorSigla('XYZ'), null);
+  assert.equal(clubePorSigla('CBR'), null);
+  assert.equal(TIMES.length, 14);
+  assert.equal(TIMES.at(-1), CAMPEOES);
+  assert.ok(/^#[0-9A-F]{6}$/.test(CAMPEOES.cor) && /^#[0-9A-F]{6}$/.test(CAMPEOES.cor2));
+});

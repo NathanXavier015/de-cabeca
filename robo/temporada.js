@@ -4,13 +4,14 @@ import { avisosDaTemporada } from './qualidade.js';
 import { aplicarCorrecoes } from './correcoes.js';
 
 // Monta a temporada de um clube a partir dos dados brutos; null se não há jogos válidos suficientes.
-// correcoes: ids da ESPN a fundir ou separar (ver correcoes.js).
-export function montarTemporada(clube, ano, brutosOriginais, correcoes = []) {
+// correcoes: ids da ESPN a fundir ou separar (ver correcoes.js). ligas: as que contam (o time dos campeões usa só 'bra.1').
+export function montarTemporada(clube, ano, brutosOriginais, correcoes = [], ligas = Object.keys(LIGAS)) {
   const brutos = aplicarCorrecoes(clube.sigla, ano, brutosOriginais, correcoes);
   const partidas = Object.values(brutos.partidas);
   const competicoes = [];
   const validas = [];
   for (const [liga, { nome }] of Object.entries(LIGAS)) {
+    if (!ligas.includes(liga)) continue;
     const jogos = (brutos.ligas[liga] ?? []).filter((e) => e.concluido).length;
     if (jogos < 1) continue;
     const daLiga = partidas.filter((p) => p.liga === liga && p.titulares === 11);

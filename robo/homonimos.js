@@ -137,7 +137,8 @@ function textoDosAnos(anos) {
 }
 
 // Devolve uma cópia de jogadores com `detalhe` só nos que ainda têm homônimo no clube.
-export function anotarDetalhes(jogadores, temporadas, nascimentos) {
+// sufixoDosAnos: o que vem depois dos anos quando falta o nascimento (" no clube"; o time dos campeões usa "").
+export function anotarDetalhes(jogadores, temporadas, nascimentos, { sufixoDosAnos = ' no clube' } = {}) {
   const resultado = { ...jogadores };
   const info = (id) => {
     const anos = [], porPos = new Map();
@@ -157,7 +158,7 @@ export function anotarDetalhes(jogadores, temporadas, nascimentos) {
     const dados = ids.map((id) => ({ id, ...info(id), nascimento: nascimentoDe(nascimentos, id) }));
     // Curto, para caber numa linha do cartão: "defensor, n. 2000" ou "defensor, 2012–2013 no clube".
     const montar = (d, comAnos) => [d.posicao, d.nascimento ? `n. ${d.nascimento.slice(0, 4)}` : null,
-      !d.nascimento || comAnos ? `${textoDosAnos(d.anos)} no clube` : null].filter(Boolean).join(', ');
+      !d.nascimento || comAnos ? `${textoDosAnos(d.anos)}${sufixoDosAnos}` : null].filter(Boolean).join(', ');
     let textos = dados.map((d) => montar(d, false));
     if (new Set(textos).size < textos.length) textos = dados.map((d) => montar(d, true));
     dados.forEach((d, i) => { resultado[d.id] = { ...jogadores[d.id], detalhe: textos[i] }; });
