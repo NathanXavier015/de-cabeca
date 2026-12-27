@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { minutoDe, grupoDaPosicao, extrairEventos, extrairPartida } from '../../robo/extrair.js';
+import { minutoDe, grupoDaPosicao, extrairEventos, extrairPartida, trocasDosLances } from '../../robo/extrair.js';
 
 const ler = (n) => JSON.parse(readFileSync(new URL(`../fixtures/espn/${n}`, import.meta.url), 'utf8'));
 
@@ -43,10 +43,74 @@ test('partida válida: minutos de titulares e de quem entrou', () => {
   assert.equal(j('207269'), undefined); // Guilherme Arana ficou no banco
 });
 
-test('titulares contados por time', () => {
-  assert.equal(extrairPartida(ler('sum_240876.json'), '2022', 'bra.1').titulares, 14);
+test('titulares contados por time: só quem jogou, quando isso fecha 11', () => {
+  // A ESPN lista o Cruzeiro com 14 "titulares" (3 não jogaram: active=false); só os ativos contam.
+  const cru = extrairPartida(ler('sum_240876.json'), '2022', 'bra.1');
+  assert.deepEqual([cru.titulares, cru.jogadores.length], [11, 14]);
+  for (const id of ['95031', '98988', '94480']) assert.equal(cru.jogadores.find((x) => x.id === id), undefined, id);
   const cam = extrairPartida(ler('sum_240876.json'), '7632', 'bra.1');
   assert.deepEqual([cam.titulares, cam.jogadores.length, cam.data], [11, 14, '2008-07-13']);
+});
+
+test('trocas do jogo de 2008 vêm dos lances', () => {
+  const p = extrairPartida(ler('sum_240876.json'), '2022', 'bra.1');
+  const j = (id) => p.jogadores.find((x) => x.id === id);
+  assert.deepEqual([j('120219').sai, j('74902').ent, j('75464').sai, j('121040').ent, j('77776').sai, j('82401').ent], [39, 39, 55, 55, 64, 64]);
+  assert.deepEqual([j('82399').ent, j('82399').sai], [0, 90]);
+});
+
+// Resumo sintético do time '7': `roster` são linhas do elenco; `lances`, o keyEvents.
+const atleta = (id) => ({ id, displayName: id.toUpperCase() });
+const linha = (id, extra = {}) => ({ athlete: atleta(id), starter: true, active: true, position: { abbreviation: 'CM' }, ...extra });
+const onze = (prefixo = 't') => Array.from({ length: 11 }, (_, i) => linha(`${prefixo}${i}`));
+const troca = (minuto, entra, sai, time = '7') => ({ type: { text: 'Substitution' }, clock: { displayValue: minuto }, team: { id: time },
+  participants: [{ athlete: { id: entra } }, { athlete: { id: sai } }] });
+const resumoCom = (roster, lances = []) => ({ header: { id: '9', competitions: [{ date: '2009-05-01T00:00Z' }] },
+  rosters: [{ team: { id: '7' }, roster }], keyEvents: lances });
+
+test('regra antiga quando os ativos não fecham 11', () => {
+  const umInativo = onze();
+  umInativo[3].active = false;
+  const a = extrairPartida(resumoCom(umInativo), '7', 'bra.1');
+  assert.deepEqual([a.titulares, a.jogadores.length], [11, 11]);
+  const semCampo = onze().map(({ active, ...r }) => r);
+  assert.equal(extrairPartida(resumoCom(semCampo), '7', 'bra.1').titulares, 11);
+  const doze = [...onze(), linha('t11')];
+  doze[0].active = false;
+  doze[1].active = false; // 12 "titulares", 10 ativos (jogo de 2006): segue inválido, como hoje
+  assert.equal(extrairPartida(resumoCom(doze), '7', 'bra.1').titulares, 12);
+});
+
+test('mesmo atleta duas vezes: vale a entrada', () => {
+  const roster = [...onze(), linha('x', { active: false }), linha('x', { starter: false, subbedIn: true, plays: [] })];
+  roster[5].subbedOut = true;
+  const p = extrairPartida(resumoCom(roster, [troca("54'", 'x', 't5')]), '7', 'bra.1');
+  assert.equal(p.titulares, 11);
+  const x = p.jogadores.filter((j) => j.id === 'x');
+  assert.deepEqual(x.map(({ tit, ent, sai }) => ({ tit, ent, sai })), [{ tit: false, ent: 54, sai: 90 }]);
+  assert.equal(p.jogadores.find((j) => j.id === 't5').sai, 54);
+});
+
+test('lance vence o roster; reserva que entra e sai; lances estranhos são ignorados', () => {
+  const plays = (m) => [{ substitution: true, clock: { displayValue: m } }];
+  const roster = [...onze(),
+    linha('r1', { starter: false, subbedIn: true, plays: plays("70'") }),
+    linha('r2', { starter: false, subbedIn: true, subbedOut: true, plays: [] }),
+    linha('r3', { starter: false, subbedIn: true, plays: plays("77'") })];
+  Object.assign(roster[0], { subbedOut: true, plays: plays("70'") });
+  Object.assign(roster[1], { subbedOut: true, plays: [] });
+  Object.assign(roster[2], { subbedOut: true, plays: plays("77'") });
+  const lances = [troca("62'", 'r1', 't0'), troca("30'", 'r2', 't1'), troca("80'", 'r9', 'r2'),
+    troca("10'", 'r3', 't2', '8'), // outro time
+    { type: { text: 'Substitution' }, clock: { displayValue: "11'" }, team: { id: '7' } }, // sem participants
+    { ...troca("12'", 'r3', 't2'), clock: {} }]; // sem relógio
+  const p = extrairPartida(resumoCom(roster, lances), '7', 'bra.1');
+  const j = (id) => p.jogadores.find((x) => x.id === id);
+  assert.deepEqual([j('t0').sai, j('r1').ent], [62, 62]);
+  assert.deepEqual([j('r2').ent, j('r2').sai, j('t1').sai], [30, 80, 30]);
+  assert.deepEqual([j('t2').sai, j('r3').ent], [77, 77]);
+  assert.deepEqual(Object.fromEntries(trocasDosLances(resumoCom(roster, lances), '7')),
+    { r1: { ent: 62 }, t0: { sai: 62 }, r2: { ent: 30, sai: 80 }, t1: { sai: 30 }, r9: { ent: 80 } });
 });
 
 test('time ausente do resumo: partida sem escalação', () => {
