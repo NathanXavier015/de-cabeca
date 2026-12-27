@@ -2,14 +2,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { CLUBES, clubePorSigla, POSICOES, TIPOS_DE_AVISO } from '../js/config.js';
+import { CLUBES, TIMES, clubePorSigla, timePorSigla, POSICOES, TIPOS_DE_AVISO } from '../js/config.js';
+import { lerCampeoes } from '../robo/campeoes.js';
 
 const pasta = new URL('../dados/', import.meta.url);
 const ler = (p) => JSON.parse(readFileSync(new URL(p, pasta), 'utf8'));
 const indice = ler('indice.json');
-const siglas = CLUBES.map((c) => c.sigla).sort();
+const siglas = TIMES.map((c) => c.sigla).sort(); // os 13 clubes e os campeões (CBR)
 
-test('os 13 clubes publicados, até pelo menos 2025', () => {
+test('os 13 clubes e os campeões publicados, até pelo menos 2025', () => {
   assert.deepEqual(readdirSync(new URL('clubes/', pasta)).map((f) => f.replace('.json', '')).sort(), siglas);
   assert.deepEqual(Object.keys(indice.clubes).sort(), siglas);
   for (const [sigla, c] of Object.entries(indice.clubes)) {
@@ -20,7 +21,7 @@ test('os 13 clubes publicados, até pelo menos 2025', () => {
 test('cada temporada: 11 vagas, um goleiro, ordem, nomes e avisos válidos', () => {
   for (const sigla of siglas) {
     const c = ler(`clubes/${sigla}.json`);
-    assert.equal(c.nome, clubePorSigla(sigla).nome);
+    assert.equal(c.nome, timePorSigla(sigla).nome);
     for (const t of c.temporadas) {
       const onde = `${sigla} ${t.ano}`;
       assert.equal(t.time.length, 11, onde);
@@ -35,6 +36,16 @@ test('cada temporada: 11 vagas, um goleiro, ordem, nomes e avisos válidos', () 
       assert.ok(t.avisos.every((a) => TIPOS_DE_AVISO.includes(a.tipo) && a.texto), onde);
     }
   }
+});
+test('campeões: cada ano é do campeão da lista, só com o Brasileirão', () => {
+  const lista = lerCampeoes(readFileSync(new URL('campeoes.csv', pasta), 'utf8'));
+  const cbr = ler('clubes/CBR.json');
+  for (const t of cbr.temporadas) {
+    assert.equal(t.clube, lista.get(t.ano), `CBR ${t.ano}`);
+    assert.ok(clubePorSigla(t.clube), `CBR ${t.ano}`);
+    assert.deepEqual(t.competicoes.map((x) => x.liga), ['bra.1'], `CBR ${t.ano}`);
+  }
+  assert.deepEqual(CLUBES.filter((c) => c.sigla === 'CBR'), []);
 });
 test('conferência com valores medidos: Atlético-MG 2024', () => {
   const cam = ler('clubes/CAM.json');
