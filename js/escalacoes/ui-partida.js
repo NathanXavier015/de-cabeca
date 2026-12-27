@@ -17,11 +17,11 @@ export const textoDasCompeticoes = (competicoes = []) =>
 export const vagasEmOrdem = (time) =>
   [...time].sort((a, b) => (ORDEM_POSICOES[a.pos] ?? 9) - (ORDEM_POSICOES[b.pos] ?? 9) || b.min - a.min);
 
-/** No time dos campeões, o clube campeão do ano (escudo e nome) para o cabeçalho do cartão; '' nos clubes. */
+/** No time dos campeões, o clube campeão do ano (escudo e nome), numa linha logo abaixo do cabeçalho do cartão; '' nos clubes. */
 export function campeaoDoCartao(t) {
   const clube = t.clube ? clubePorSigla(t.clube) : null;
   if (!clube) return '';
-  return `<span class="campeao"><img src="../img/escudos/${encodeURIComponent(clube.escudo)}" alt="" width="18" height="18">${escapar(clube.nome)}</span>`;
+  return `<p class="campeao"><img src="../img/escudos/${encodeURIComponent(clube.escudo)}" alt="" width="18" height="18">${escapar(clube.nome)}</p>`;
 }
 
 function cartao(t) {
@@ -33,7 +33,8 @@ function cartao(t) {
   const vagas = vagasEmOrdem(t.time).map((v) =>
     `<li class="vaga" data-id="${escapar(v.id)}" data-pos="${escapar(v.pos)}"></li>`).join('');
   return `<article class="temporada" data-ano="${t.ano}" aria-labelledby="ano-${t.ano}">
-    <header><h2 class="ano" id="ano-${t.ano}">${t.ano}</h2>${campeaoDoCartao(t)}${selo}<span class="contagem" aria-label="0 de 11">0/11</span></header>
+    <header><h2 class="ano" id="ano-${t.ano}">${t.ano}</h2>${selo}<span class="contagem" aria-label="0 de 11">0/11</span></header>
+    ${campeaoDoCartao(t)}
     ${avisos}
     <ol class="vagas">${vagas}</ol>
     <p class="competicoes">${escapar(textoDasCompeticoes(t.competicoes))}</p>

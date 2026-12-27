@@ -24,11 +24,6 @@ export function lerCampeoes(texto) {
   return mapa;
 }
 
-/** Texto do arquivo, com cabeçalho e anos em ordem. */
-export function escreverCampeoes(mapa) {
-  return [CABECALHO, ...[...mapa].sort(([a], [b]) => a - b).map(([ano, sigla]) => `${ano};${sigla}`)].join('\n') + '\n';
-}
-
 const estatistica = (entrada, nome) => entrada?.stats?.find((s) => s.name === nome)?.value;
 
 /**

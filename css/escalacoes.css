@@ -11,6 +11,8 @@
 .clube[aria-pressed="true"] { border: 2px solid var(--fg); padding: 7px 9px; }
 .clube:disabled { cursor: default; color: var(--muted); background: transparent; }
 .clube:disabled .escudo { opacity: .45; filter: grayscale(1); }
+/* Campeões brasileiros: fileira própria depois dos clubes, para o nome caber inteiro. */
+.clube[data-sigla="CBR"] { grid-column: 1 / -1; }
 @media (max-width: 520px) { .clubes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Escolha: período */
@@ -166,6 +168,6 @@
 .detalhe { font-size: .78em; font-weight: 400; color: var(--muted); }
 .vaga .nome .detalhe { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.25; }
 
-/* Time dos campeões: o campeão do ano no cabeçalho do cartão (escudo e nome, cortado com reticência se faltar espaço). */
-.temporada .campeao { display: inline-flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; text-overflow: ellipsis; }
-.temporada .campeao img { flex: none; width: 18px; height: 18px; object-fit: contain; align-self: center; }
+/* Time dos campeões: o campeão do ano numa linha logo abaixo do ano (escudo e nome inteiro). */
+.temporada .campeao { display: flex; align-items: center; gap: 6px; margin: 2px 0 0; font-size: 14px; font-weight: 600; color: var(--fg); line-height: 1.3; overflow-wrap: anywhere; }
+.temporada .campeao img { flex: none; width: 18px; height: 18px; object-fit: contain; filter: var(--escudo-halo); }

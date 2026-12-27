@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { clubePorSigla } from '../../js/config.js';
-import { lerCampeoes, escreverCampeoes, campeaoDaTabela, publicarCampeoes } from '../../robo/campeoes.js';
+import { lerCampeoes, campeaoDaTabela, publicarCampeoes } from '../../robo/campeoes.js';
 
 const ONZE = ['g', 'd1', 'd2', 'd3', 'd4', 'm1', 'm2', 'm3', 'm4', 'a1', 'a2'];
 const POS = { g: 'G', d: 'CD', m: 'CM', a: 'CF' };
@@ -37,10 +37,6 @@ test('lerCampeoes: recusa sigla desconhecida, ano inválido e ano repetido, com 
   assert.throws(() => lerCampeoes('ano;sigla\n2010;XYZ\n'), /linha 2.*XYZ/);
   assert.throws(() => lerCampeoes('ano;sigla\n20x0;FLA\n'), /linha 2/);
   assert.throws(() => lerCampeoes('ano;sigla\n2010;FLU\n2010;FLA\n'), /linha 3.*2010/);
-});
-
-test('escreverCampeoes: cabeçalho e anos em ordem', () => {
-  assert.equal(escreverCampeoes(new Map([[2010, 'FLU'], [2009, 'FLA']])), 'ano;sigla\n2009;FLA\n2010;FLU\n');
 });
 
 const tabela = (jogos) => ({ children: [{ standings: { entries: jogos.map((j, k) => ({
