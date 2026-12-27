@@ -5,13 +5,121 @@
  "nota": null,
  "temporadas": [
   {
+   "ano": 2006,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 24
+    },
+    {
+     "liga": "bra.camp.carioca",
+     "nome": "Carioca",
+     "jogos": 11,
+     "usados": 0
+    },
+    {
+     "liga": "conmebol.sudamericana",
+     "nome": "Sul-Americana",
+     "jogos": 4,
+     "usados": 4
+    }
+   ],
+   "time": [
+    {
+     "id": "74915",
+     "pos": "GOL",
+     "min": 1170,
+     "tit": 13,
+     "jogos": 13
+    },
+    {
+     "id": "74918",
+     "pos": "DEF",
+     "min": 1869,
+     "tit": 21,
+     "jogos": 21
+    },
+    {
+     "id": "74928",
+     "pos": "DEF",
+     "min": 1800,
+     "tit": 20,
+     "jogos": 20
+    },
+    {
+     "id": "77641",
+     "pos": "DEF",
+     "min": 1509,
+     "tit": 17,
+     "jogos": 17
+    },
+    {
+     "id": "74925",
+     "pos": "DEF",
+     "min": 1080,
+     "tit": 12,
+     "jogos": 12
+    },
+    {
+     "id": "74927",
+     "pos": "DEF",
+     "min": 990,
+     "tit": 11,
+     "jogos": 11
+    },
+    {
+     "id": "74941",
+     "pos": "MEI",
+     "min": 1800,
+     "tit": 20,
+     "jogos": 20
+    },
+    {
+     "id": "74945",
+     "pos": "MEI",
+     "min": 1678,
+     "tit": 19,
+     "jogos": 19
+    },
+    {
+     "id": "74934",
+     "pos": "MEI",
+     "min": 1080,
+     "tit": 12,
+     "jogos": 12
+    },
+    {
+     "id": "74947",
+     "pos": "MEI",
+     "min": 900,
+     "tit": 10,
+     "jogos": 10
+    },
+    {
+     "id": "87556",
+     "pos": "ATA",
+     "min": 2230,
+     "tit": 25,
+     "jogos": 25
+    }
+   ],
+   "avisos": [
+    {
+     "tipo": "jogos-descartados",
+     "texto": "25 jogos sem escalação confiável ficaram fora da conta."
+    }
+   ]
+  },
+  {
    "ano": 2007,
    "competicoes": [
     {
      "liga": "bra.1",
      "nome": "Brasileirão",
      "jogos": 38,
-     "usados": 27
+     "usados": 38
     },
     {
      "liga": "bra.camp.carioca",
@@ -24,87 +132,82 @@
     {
      "id": "74915",
      "pos": "GOL",
-     "min": 2610,
-     "tit": 29,
-     "jogos": 29
-    },
-    {
-     "id": "94340",
-     "pos": "DEF",
-     "min": 2790,
-     "tit": 31,
-     "jogos": 31
+     "min": 3556,
+     "tit": 40,
+     "jogos": 40
     },
     {
      "id": "94341",
      "pos": "DEF",
-     "min": 2700,
-     "tit": 30,
-     "jogos": 30
+     "min": 3510,
+     "tit": 39,
+     "jogos": 39
+    },
+    {
+     "id": "94340",
+     "pos": "DEF",
+     "min": 3420,
+     "tit": 38,
+     "jogos": 38
     },
     {
      "id": "74928",
      "pos": "DEF",
-     "min": 2610,
-     "tit": 29,
-     "jogos": 29
+     "min": 3240,
+     "tit": 36,
+     "jogos": 36
     },
     {
      "id": "74918",
      "pos": "DEF",
-     "min": 2026,
-     "tit": 23,
-     "jogos": 23
-    },
-    {
-     "id": "94339",
-     "pos": "DEF",
-     "min": 1876,
-     "tit": 21,
-     "jogos": 21
+     "min": 2926,
+     "tit": 33,
+     "jogos": 33
     },
     {
      "id": "74934",
      "pos": "MEI",
-     "min": 2753,
-     "tit": 32,
-     "jogos": 32
+     "min": 3473,
+     "tit": 40,
+     "jogos": 40
     },
     {
      "id": "77717",
      "pos": "MEI",
-     "min": 1833,
-     "tit": 18,
-     "jogos": 28
+     "min": 2158,
+     "tit": 20,
+     "jogos": 36
     },
     {
      "id": "74945",
      "pos": "MEI",
-     "min": 1709,
-     "tit": 20,
-     "jogos": 22
+     "min": 2086,
+     "tit": 24,
+     "jogos": 28
     },
     {
-     "id": "76277",
-     "pos": "ATA",
-     "min": 2028,
-     "tit": 22,
-     "jogos": 24
+     "id": "96473",
+     "pos": "MEI",
+     "min": 2082,
+     "tit": 27,
+     "jogos": 27
     },
     {
      "id": "100664",
      "pos": "ATA",
-     "min": 1954,
-     "tit": 22,
-     "jogos": 23
+     "min": 2741,
+     "tit": 31,
+     "jogos": 32
+    },
+    {
+     "id": "76277",
+     "pos": "ATA",
+     "min": 2475,
+     "tit": 27,
+     "jogos": 30
     }
    ],
-   "avisos": [
-    {
-     "tipo": "jogos-descartados",
-     "texto": "11 jogos sem escalação confiável ficaram fora da conta."
-    }
-   ]
+   "avisos": []
   },
   {
    "ano": 2008,
@@ -113,106 +216,101 @@
      "liga": "bra.1",
      "nome": "Brasileirão",
      "jogos": 38,
-     "usados": 28
+     "usados": 38
     },
     {
      "liga": "bra.camp.carioca",
      "nome": "Carioca",
      "jogos": 18,
-     "usados": 14
+     "usados": 18
     },
     {
      "liga": "conmebol.libertadores",
      "nome": "Libertadores",
      "jogos": 14,
-     "usados": 6
+     "usados": 14
     }
    ],
    "time": [
     {
      "id": "74915",
      "pos": "GOL",
-     "min": 3240,
-     "tit": 36,
-     "jogos": 36
+     "min": 4950,
+     "tit": 55,
+     "jogos": 55
     },
     {
      "id": "94341",
      "pos": "DEF",
-     "min": 3330,
-     "tit": 37,
-     "jogos": 39
+     "min": 4670,
+     "tit": 52,
+     "jogos": 54
     },
     {
      "id": "94340",
      "pos": "DEF",
-     "min": 3330,
-     "tit": 37,
-     "jogos": 37
+     "min": 4590,
+     "tit": 51,
+     "jogos": 51
     },
     {
      "id": "74928",
      "pos": "DEF",
-     "min": 2914,
-     "tit": 33,
-     "jogos": 33
+     "min": 3994,
+     "tit": 45,
+     "jogos": 45
     },
     {
      "id": "107341",
      "pos": "DEF",
-     "min": 1493,
-     "tit": 18,
-     "jogos": 18
-    },
-    {
-     "id": "74934",
-     "pos": "MEI",
-     "min": 3346,
-     "tit": 40,
-     "jogos": 40
+     "min": 2476,
+     "tit": 29,
+     "jogos": 29
     },
     {
      "id": "113882",
      "pos": "MEI",
-     "min": 3317,
-     "tit": 38,
-     "jogos": 38
+     "min": 4588,
+     "tit": 51,
+     "jogos": 55
+    },
+    {
+     "id": "74934",
+     "pos": "MEI",
+     "min": 4455,
+     "tit": 54,
+     "jogos": 55
     },
     {
      "id": "96473",
      "pos": "MEI",
-     "min": 2119,
-     "tit": 24,
-     "jogos": 27
+     "min": 2702,
+     "tit": 31,
+     "jogos": 34
     },
     {
      "id": "75061",
      "pos": "MEI",
-     "min": 1714,
-     "tit": 20,
-     "jogos": 23
+     "min": 2626,
+     "tit": 31,
+     "jogos": 34
     },
     {
      "id": "114661",
      "pos": "ATA",
-     "min": 3558,
-     "tit": 41,
-     "jogos": 41
+     "min": 4857,
+     "tit": 56,
+     "jogos": 56
     },
     {
      "id": "100664",
      "pos": "ATA",
-     "min": 1536,
-     "tit": 19,
-     "jogos": 19
+     "min": 2590,
+     "tit": 32,
+     "jogos": 32
     }
    ],
-   "avisos": [
-    {
-     "tipo": "jogos-descartados",
-     "texto": "22 jogos sem escalação confiável ficaram fora da conta."
-    }
-   ]
+   "avisos": []
   },
   {
    "ano": 2009,
@@ -221,106 +319,101 @@
      "liga": "bra.1",
      "nome": "Brasileirão",
      "jogos": 38,
-     "usados": 13
+     "usados": 38
     },
     {
      "liga": "bra.camp.carioca",
      "nome": "Carioca",
      "jogos": 17,
-     "usados": 14
+     "usados": 17
     },
     {
      "liga": "conmebol.sudamericana",
      "nome": "Sul-Americana",
      "jogos": 10,
-     "usados": 3
+     "usados": 10
     }
    ],
    "time": [
     {
-     "id": "74915",
+     "id": "115185",
      "pos": "GOL",
-     "min": 1260,
-     "tit": 14,
-     "jogos": 14
+     "min": 2565,
+     "tit": 28,
+     "jogos": 29
     },
     {
      "id": "94340",
      "pos": "DEF",
-     "min": 1800,
-     "tit": 20,
-     "jogos": 20
+     "min": 3960,
+     "tit": 44,
+     "jogos": 44
     },
     {
      "id": "101283",
      "pos": "DEF",
-     "min": 1546,
-     "tit": 17,
-     "jogos": 19
+     "min": 3340,
+     "tit": 38,
+     "jogos": 41
     },
     {
      "id": "75539",
      "pos": "DEF",
-     "min": 1440,
-     "tit": 16,
-     "jogos": 16
+     "min": 2664,
+     "tit": 30,
+     "jogos": 30
     },
     {
      "id": "77826",
      "pos": "DEF",
-     "min": 1222,
-     "tit": 15,
-     "jogos": 15
+     "min": 2248,
+     "tit": 27,
+     "jogos": 27
     },
     {
-     "id": "131050",
+     "id": "198885",
      "pos": "DEF",
-     "min": 941,
-     "tit": 11,
-     "jogos": 11
+     "min": 2070,
+     "tit": 23,
+     "jogos": 23
     },
     {
      "id": "113882",
      "pos": "MEI",
-     "min": 2507,
-     "tit": 29,
-     "jogos": 29
-    },
-    {
-     "id": "131051",
-     "pos": "MEI",
-     "min": 1255,
-     "tit": 15,
-     "jogos": 18
+     "min": 5318,
+     "tit": 61,
+     "jogos": 61
     },
     {
      "id": "77709",
      "pos": "MEI",
-     "min": 1031,
-     "tit": 12,
-     "jogos": 12
+     "min": 2623,
+     "tit": 31,
+     "jogos": 31
+    },
+    {
+     "id": "131051",
+     "pos": "MEI",
+     "min": 2452,
+     "tit": 29,
+     "jogos": 33
+    },
+    {
+     "id": "114306",
+     "pos": "MEI",
+     "min": 2091,
+     "tit": 24,
+     "jogos": 27
     },
     {
      "id": "47265",
      "pos": "ATA",
-     "min": 1199,
-     "tit": 14,
-     "jogos": 14
-    },
-    {
-     "id": "100664",
-     "pos": "ATA",
-     "min": 1020,
-     "tit": 12,
-     "jogos": 12
+     "min": 2601,
+     "tit": 30,
+     "jogos": 30
     }
    ],
-   "avisos": [
-    {
-     "tipo": "jogos-descartados",
-     "texto": "35 jogos sem escalação confiável ficaram fora da conta."
-    }
-   ]
+   "avisos": []
   },
   {
    "ano": 2010,
@@ -329,98 +422,98 @@
      "liga": "bra.1",
      "nome": "Brasileirão",
      "jogos": 38,
-     "usados": 21
+     "usados": 38
     },
     {
      "liga": "bra.camp.carioca",
      "nome": "Carioca",
      "jogos": 17,
-     "usados": 12
+     "usados": 15
     }
    ],
    "time": [
     {
      "id": "115185",
      "pos": "GOL",
-     "min": 1644,
-     "tit": 19,
-     "jogos": 19
+     "min": 2364,
+     "tit": 27,
+     "jogos": 27
     },
     {
      "id": "101283",
      "pos": "DEF",
-     "min": 2763,
-     "tit": 31,
-     "jogos": 31
+     "min": 4338,
+     "tit": 49,
+     "jogos": 49
     },
     {
      "id": "198885",
      "pos": "DEF",
-     "min": 2594,
-     "tit": 30,
-     "jogos": 30
+     "min": 4034,
+     "tit": 46,
+     "jogos": 46
     },
     {
      "id": "134639",
      "pos": "DEF",
-     "min": 2193,
-     "tit": 24,
-     "jogos": 25
+     "min": 3723,
+     "tit": 41,
+     "jogos": 42
     },
     {
      "id": "82402",
      "pos": "DEF",
-     "min": 1725,
-     "tit": 20,
-     "jogos": 24
+     "min": 2603,
+     "tit": 30,
+     "jogos": 38
     },
     {
      "id": "94339",
      "pos": "DEF",
-     "min": 1182,
-     "tit": 14,
-     "jogos": 15
+     "min": 2175,
+     "tit": 25,
+     "jogos": 27
     },
     {
      "id": "113882",
      "pos": "MEI",
-     "min": 2862,
-     "tit": 32,
-     "jogos": 32
-    },
-    {
-     "id": "131051",
-     "pos": "MEI",
-     "min": 2087,
-     "tit": 24,
-     "jogos": 24
+     "min": 4655,
+     "tit": 52,
+     "jogos": 52
     },
     {
      "id": "77709",
      "pos": "MEI",
-     "min": 1702,
-     "tit": 20,
-     "jogos": 21
+     "min": 2927,
+     "tit": 34,
+     "jogos": 35
     },
     {
-     "id": "47265",
-     "pos": "ATA",
-     "min": 1414,
-     "tit": 16,
-     "jogos": 16
+     "id": "131051",
+     "pos": "MEI",
+     "min": 2802,
+     "tit": 32,
+     "jogos": 33
     },
     {
      "id": "114661",
      "pos": "ATA",
-     "min": 1168,
-     "tit": 13,
-     "jogos": 14
+     "min": 2140,
+     "tit": 24,
+     "jogos": 26
+    },
+    {
+     "id": "47265",
+     "pos": "ATA",
+     "min": 1948,
+     "tit": 22,
+     "jogos": 23
     }
    ],
    "avisos": [
     {
      "tipo": "jogos-descartados",
-     "texto": "22 jogos sem escalação confiável ficaram fora da conta."
+     "texto": "2 jogos sem escalação confiável ficaram fora da conta."
     }
    ]
   },
@@ -431,106 +524,101 @@
      "liga": "bra.1",
      "nome": "Brasileirão",
      "jogos": 38,
-     "usados": 22
+     "usados": 38
     },
     {
      "liga": "bra.camp.carioca",
      "nome": "Carioca",
      "jogos": 17,
-     "usados": 9
+     "usados": 17
     },
     {
      "liga": "conmebol.libertadores",
      "nome": "Libertadores",
      "jogos": 8,
-     "usados": 3
+     "usados": 8
     }
    ],
    "time": [
     {
      "id": "83928",
      "pos": "GOL",
-     "min": 1980,
-     "tit": 22,
-     "jogos": 22
+     "min": 3510,
+     "tit": 39,
+     "jogos": 39
     },
     {
      "id": "101283",
      "pos": "DEF",
-     "min": 2798,
-     "tit": 32,
-     "jogos": 32
+     "min": 5381,
+     "tit": 61,
+     "jogos": 61
     },
     {
      "id": "198885",
      "pos": "DEF",
-     "min": 2240,
-     "tit": 25,
-     "jogos": 25
+     "min": 4262,
+     "tit": 48,
+     "jogos": 48
     },
     {
      "id": "99111",
      "pos": "DEF",
-     "min": 2122,
-     "tit": 24,
-     "jogos": 25
+     "min": 3718,
+     "tit": 42,
+     "jogos": 44
+    },
+    {
+     "id": "134639",
+     "pos": "DEF",
+     "min": 2849,
+     "tit": 33,
+     "jogos": 33
     },
     {
      "id": "77823",
      "pos": "MEI",
-     "min": 2171,
-     "tit": 24,
-     "jogos": 25
+     "min": 4286,
+     "tit": 48,
+     "jogos": 50
     },
     {
      "id": "77708",
      "pos": "MEI",
-     "min": 2045,
-     "tit": 25,
-     "jogos": 28
+     "min": 3540,
+     "tit": 41,
+     "jogos": 47
     },
     {
      "id": "131051",
      "pos": "MEI",
-     "min": 1793,
-     "tit": 20,
-     "jogos": 22
+     "min": 3097,
+     "tit": 35,
+     "jogos": 38
     },
     {
      "id": "70664",
      "pos": "MEI",
-     "min": 1514,
-     "tit": 18,
-     "jogos": 22
-    },
-    {
-     "id": "130932",
-     "pos": "MEI",
-     "min": 1265,
-     "tit": 15,
-     "jogos": 21
+     "min": 2446,
+     "tit": 29,
+     "jogos": 35
     },
     {
      "id": "47265",
      "pos": "ATA",
-     "min": 2153,
-     "tit": 24,
-     "jogos": 25
+     "min": 3703,
+     "tit": 42,
+     "jogos": 43
     },
     {
      "id": "75165",
      "pos": "ATA",
-     "min": 1277,
-     "tit": 14,
-     "jogos": 22
+     "min": 2658,
+     "tit": 29,
+     "jogos": 43
     }
    ],
-   "avisos": [
-    {
-     "tipo": "jogos-descartados",
-     "texto": "29 jogos sem escalação confiável ficaram fora da conta."
-    }
-   ]
+   "avisos": []
   },
   {
    "ano": 2012,
@@ -539,104 +627,104 @@
      "liga": "bra.1",
      "nome": "Brasileirão",
      "jogos": 38,
-     "usados": 34
+     "usados": 38
     },
     {
      "liga": "bra.camp.carioca",
      "nome": "Carioca",
      "jogos": 19,
-     "usados": 12
+     "usados": 16
     },
     {
      "liga": "conmebol.libertadores",
      "nome": "Libertadores",
      "jogos": 10,
-     "usados": 7
+     "usados": 10
     }
    ],
    "time": [
     {
      "id": "83928",
      "pos": "GOL",
-     "min": 4410,
-     "tit": 49,
-     "jogos": 49
+     "min": 5310,
+     "tit": 59,
+     "jogos": 59
     },
     {
      "id": "99111",
      "pos": "DEF",
-     "min": 3932,
-     "tit": 45,
-     "jogos": 46
+     "min": 4607,
+     "tit": 53,
+     "jogos": 54
     },
     {
      "id": "92792",
      "pos": "DEF",
-     "min": 3564,
-     "tit": 42,
-     "jogos": 42
+     "min": 4216,
+     "tit": 50,
+     "jogos": 50
     },
     {
      "id": "198885",
      "pos": "DEF",
-     "min": 3124,
-     "tit": 34,
-     "jogos": 36
+     "min": 3738,
+     "tit": 41,
+     "jogos": 43
     },
     {
      "id": "134639",
      "pos": "DEF",
-     "min": 2483,
-     "tit": 29,
-     "jogos": 30
+     "min": 2933,
+     "tit": 34,
+     "jogos": 35
     },
     {
      "id": "158296",
      "pos": "DEF",
-     "min": 2340,
-     "tit": 26,
-     "jogos": 26
-    },
-    {
-     "id": "77823",
-     "pos": "MEI",
-     "min": 3631,
-     "tit": 42,
-     "jogos": 42
+     "min": 2880,
+     "tit": 32,
+     "jogos": 32
     },
     {
      "id": "121774",
      "pos": "MEI",
-     "min": 3497,
-     "tit": 37,
-     "jogos": 45
+     "min": 4256,
+     "tit": 45,
+     "jogos": 55
+    },
+    {
+     "id": "77823",
+     "pos": "MEI",
+     "min": 4209,
+     "tit": 48,
+     "jogos": 50
     },
     {
      "id": "100664",
      "pos": "MEI",
-     "min": 3177,
-     "tit": 37,
-     "jogos": 40
+     "min": 3860,
+     "tit": 45,
+     "jogos": 48
     },
     {
      "id": "158298",
      "pos": "MEI",
-     "min": 2640,
-     "tit": 33,
-     "jogos": 37
+     "min": 3344,
+     "tit": 41,
+     "jogos": 46
     },
     {
      "id": "47265",
      "pos": "ATA",
-     "min": 3259,
-     "tit": 37,
-     "jogos": 37
+     "min": 3790,
+     "tit": 44,
+     "jogos": 44
     }
    ],
    "avisos": [
     {
      "tipo": "jogos-descartados",
-     "texto": "14 jogos sem escalação confiável ficaram fora da conta."
+     "texto": "3 jogos sem escalação confiável ficaram fora da conta."
     }
    ]
   },
@@ -647,7 +735,7 @@
      "liga": "bra.1",
      "nome": "Brasileirão",
      "jogos": 38,
-     "usados": 17
+     "usados": 36
     },
     {
      "liga": "bra.copa_do_brazil",
@@ -665,92 +753,92 @@
      "liga": "conmebol.libertadores",
      "nome": "Libertadores",
      "jogos": 10,
-     "usados": 6
+     "usados": 10
     }
    ],
    "time": [
     {
      "id": "83928",
      "pos": "GOL",
-     "min": 2790,
-     "tit": 31,
-     "jogos": 31
+     "min": 4590,
+     "tit": 51,
+     "jogos": 51
     },
     {
      "id": "198885",
      "pos": "DEF",
-     "min": 2427,
-     "tit": 28,
-     "jogos": 28
+     "min": 4004,
+     "tit": 46,
+     "jogos": 46
     },
     {
      "id": "99111",
      "pos": "DEF",
-     "min": 2378,
-     "tit": 27,
-     "jogos": 27
+     "min": 3773,
+     "tit": 43,
+     "jogos": 43
     },
     {
      "id": "134639",
      "pos": "DEF",
-     "min": 2313,
-     "tit": 26,
-     "jogos": 26
+     "min": 3645,
+     "tit": 41,
+     "jogos": 41
     },
     {
      "id": "92792",
      "pos": "DEF",
-     "min": 2198,
-     "tit": 26,
-     "jogos": 26
+     "min": 3388,
+     "tit": 41,
+     "jogos": 41
     },
     {
      "id": "115491",
      "pos": "DEF",
-     "min": 1800,
-     "tit": 20,
-     "jogos": 20
+     "min": 2070,
+     "tit": 23,
+     "jogos": 23
     },
     {
      "id": "77823",
      "pos": "MEI",
-     "min": 2750,
-     "tit": 32,
-     "jogos": 34
-    },
-    {
-     "id": "77638",
-     "pos": "MEI",
-     "min": 2623,
-     "tit": 31,
-     "jogos": 36
+     "min": 4712,
+     "tit": 54,
+     "jogos": 56
     },
     {
      "id": "121774",
      "pos": "MEI",
-     "min": 2588,
-     "tit": 29,
-     "jogos": 29
+     "min": 4011,
+     "tit": 46,
+     "jogos": 46
+    },
+    {
+     "id": "77638",
+     "pos": "MEI",
+     "min": 3861,
+     "tit": 46,
+     "jogos": 56
     },
     {
      "id": "134836",
      "pos": "MEI",
-     "min": 2193,
-     "tit": 24,
-     "jogos": 33
+     "min": 2793,
+     "tit": 31,
+     "jogos": 45
     },
     {
      "id": "77839",
      "pos": "ATA",
-     "min": 2459,
-     "tit": 27,
-     "jogos": 34
+     "min": 4050,
+     "tit": 46,
+     "jogos": 53
     }
    ],
    "avisos": [
     {
      "tipo": "jogos-descartados",
-     "texto": "27 jogos sem escalação confiável ficaram fora da conta."
+     "texto": "4 jogos sem escalação confiável ficaram fora da conta."
     }
    ]
   },
@@ -2239,6 +2327,14 @@
     "Roger Machado"
    ]
   },
+  "74925": {
+   "nome": "Rissut",
+   "outros": []
+  },
+  "74927": {
+   "nome": "Rogério",
+   "outros": []
+  },
   "74928": {
    "nome": "Thiago Silva",
    "outros": []
@@ -2247,11 +2343,19 @@
    "nome": "Arouca",
    "outros": []
   },
+  "74941": {
+   "nome": "Marcão",
+   "outros": []
+  },
   "74945": {
    "nome": "Romeu",
    "outros": [
     "Romeu Pereira dos Santos"
    ]
+  },
+  "74947": {
+   "nome": "Dejan Petkovic",
+   "outros": []
   },
   "75061": {
    "nome": "Ygor",
@@ -2285,6 +2389,12 @@
   "77638": {
    "nome": "Wagner",
    "outros": []
+  },
+  "77641": {
+   "nome": "Marcelo",
+   "outros": [
+    "Marcelo Vieira da Silva Júnior"
+   ]
   },
   "77708": {
    "nome": "Marquinhos",
@@ -2322,6 +2432,12 @@
   "83928": {
    "nome": "Diego Cavalieri",
    "outros": []
+  },
+  "87556": {
+   "nome": "Tuta",
+   "outros": [
+    "Moacir Bastos"
+   ]
   },
   "92792": {
    "nome": "Bruno Vieira",
@@ -2386,6 +2502,10 @@
    "nome": "Darío Conca",
    "outros": []
   },
+  "114306": {
+   "nome": "Dieguinho",
+   "outros": []
+  },
   "114661": {
    "nome": "Washington",
    "outros": []
@@ -2411,23 +2531,13 @@
    "outros": [],
    "detalhe": "goleiro, n. 1986"
   },
-  "130932": {
-   "nome": "Souza",
-   "outros": []
-  },
-  "131050": {
-   "nome": "Leandro",
-   "outros": [],
-   "detalhe": "defensor, 2009 no clube"
-  },
   "131051": {
    "nome": "Diguinho",
    "outros": []
   },
   "134639": {
    "nome": "Leandro",
-   "outros": [],
-   "detalhe": "defensor, n. 1981"
+   "outros": []
   },
   "134836": {
    "nome": "Rhayner",

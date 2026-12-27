@@ -11,96 +11,92 @@
      "liga": "bra.1",
      "nome": "Brasileirão",
      "jogos": 38,
-     "usados": 26
+     "usados": 38
     }
    ],
    "time": [
     {
-     "id": "99124",
+     "id": "99125",
      "pos": "GOL",
-     "min": 900,
-     "tit": 10,
-     "jogos": 10
+     "min": 1260,
+     "tit": 14,
+     "jogos": 14
     },
     {
      "id": "99138",
      "pos": "DEF",
-     "min": 2026,
-     "tit": 23,
-     "jogos": 23
+     "min": 3106,
+     "tit": 35,
+     "jogos": 35
     },
     {
      "id": "99131",
      "pos": "DEF",
-     "min": 1955,
-     "tit": 22,
-     "jogos": 22
+     "min": 2945,
+     "tit": 33,
+     "jogos": 33
     },
     {
      "id": "75152",
      "pos": "DEF",
-     "min": 1546,
-     "tit": 17,
-     "jogos": 18
+     "min": 2498,
+     "tit": 28,
+     "jogos": 29
     },
     {
      "id": "99130",
      "pos": "DEF",
-     "min": 1350,
-     "tit": 15,
-     "jogos": 15
+     "min": 1890,
+     "tit": 21,
+     "jogos": 21
     },
     {
      "id": "75881",
      "pos": "MEI",
-     "min": 1761,
-     "tit": 20,
-     "jogos": 21
+     "min": 2407,
+     "tit": 27,
+     "jogos": 29
     },
     {
      "id": "99142",
      "pos": "MEI",
-     "min": 1139,
-     "tit": 14,
-     "jogos": 15
+     "min": 1739,
+     "tit": 21,
+     "jogos": 22
     },
     {
      "id": "104736",
      "pos": "MEI",
-     "min": 1085,
-     "tit": 12,
-     "jogos": 13
-    },
-    {
-     "id": "99144",
-     "pos": "MEI",
-     "min": 1031,
-     "tit": 12,
-     "jogos": 12
+     "min": 1715,
+     "tit": 19,
+     "jogos": 20
     },
     {
      "id": "99146",
      "pos": "ATA",
-     "min": 2001,
-     "tit": 24,
-     "jogos": 25
+     "min": 2786,
+     "tit": 34,
+     "jogos": 35
     },
     {
      "id": "75124",
      "pos": "ATA",
-     "min": 1800,
-     "tit": 20,
-     "jogos": 20
+     "min": 2673,
+     "tit": 30,
+     "jogos": 30
+    },
+    {
+     "id": "99148",
+     "pos": "ATA",
+     "min": 1469,
+     "tit": 18,
+     "jogos": 27
     }
    ],
    "avisos": [
     {
      "tipo": "sem-estadual",
      "texto": "Sem o Mineiro: a fonte não tem os jogos do estadual deste ano."
-    },
-    {
-     "tipo": "jogos-descartados",
-     "texto": "12 jogos sem escalação confiável ficaram fora da conta."
     }
    ]
   },
@@ -111,102 +107,98 @@
      "liga": "bra.1",
      "nome": "Brasileirão",
      "jogos": 38,
-     "usados": 22
+     "usados": 38
     },
     {
      "liga": "conmebol.sudamericana",
      "nome": "Sul-Americana",
      "jogos": 2,
-     "usados": 1
+     "usados": 2
     }
    ],
    "time": [
     {
      "id": "99125",
      "pos": "GOL",
-     "min": 1503,
-     "tit": 16,
-     "jogos": 17
+     "min": 2313,
+     "tit": 25,
+     "jogos": 26
     },
     {
      "id": "99130",
      "pos": "DEF",
-     "min": 1565,
-     "tit": 18,
-     "jogos": 18
-    },
-    {
-     "id": "101283",
-     "pos": "DEF",
-     "min": 1115,
-     "tit": 13,
-     "jogos": 13
-    },
-    {
-     "id": "104773",
-     "pos": "DEF",
-     "min": 1012,
-     "tit": 12,
-     "jogos": 12
+     "min": 2825,
+     "tit": 32,
+     "jogos": 32
     },
     {
      "id": "99139",
      "pos": "DEF",
-     "min": 945,
-     "tit": 11,
-     "jogos": 11
-    },
-    {
-     "id": "99138",
-     "pos": "DEF",
-     "min": 900,
-     "tit": 10,
-     "jogos": 10
-    },
-    {
-     "id": "107092",
-     "pos": "MEI",
-     "min": 1919,
+     "min": 1836,
      "tit": 22,
      "jogos": 22
     },
     {
+     "id": "99138",
+     "pos": "DEF",
+     "min": 1755,
+     "tit": 20,
+     "jogos": 20
+    },
+    {
+     "id": "101283",
+     "pos": "DEF",
+     "min": 1655,
+     "tit": 19,
+     "jogos": 19
+    },
+    {
+     "id": "104773",
+     "pos": "DEF",
+     "min": 1654,
+     "tit": 19,
+     "jogos": 20
+    },
+    {
+     "id": "107092",
+     "pos": "MEI",
+     "min": 3218,
+     "tit": 37,
+     "jogos": 37
+    },
+    {
      "id": "99143",
      "pos": "MEI",
-     "min": 1317,
-     "tit": 15,
-     "jogos": 16
+     "min": 2423,
+     "tit": 27,
+     "jogos": 29
     },
     {
      "id": "119181",
      "pos": "MEI",
-     "min": 1020,
-     "tit": 12,
-     "jogos": 12
+     "min": 1835,
+     "tit": 22,
+     "jogos": 23
     },
     {
      "id": "74947",
      "pos": "MEI",
-     "min": 886,
-     "tit": 9,
-     "jogos": 16
+     "min": 1735,
+     "tit": 18,
+     "jogos": 27
     },
     {
-     "id": "119184",
-     "pos": "ATA",
-     "min": 950,
-     "tit": 12,
-     "jogos": 13
+     "id": "99144",
+     "pos": "MEI",
+     "min": 1465,
+     "tit": 17,
+     "jogos": 19
     }
    ],
    "avisos": [
     {
      "tipo": "sem-estadual",
      "texto": "Sem o Mineiro: a fonte não tem os jogos do estadual deste ano."
-    },
-    {
-     "tipo": "jogos-descartados",
-     "texto": "17 jogos sem escalação confiável ficaram fora da conta."
     }
    ]
   },
@@ -217,102 +209,302 @@
      "liga": "bra.1",
      "nome": "Brasileirão",
      "jogos": 38,
-     "usados": 20
+     "usados": 38
     },
     {
      "liga": "conmebol.sudamericana",
      "nome": "Sul-Americana",
      "jogos": 2,
-     "usados": 0
+     "usados": 2
     }
    ],
    "time": [
     {
      "id": "68707",
      "pos": "GOL",
-     "min": 900,
-     "tit": 10,
-     "jogos": 10
+     "min": 1260,
+     "tit": 14,
+     "jogos": 14
     },
     {
      "id": "99131",
      "pos": "DEF",
-     "min": 1596,
-     "tit": 18,
-     "jogos": 18
+     "min": 2956,
+     "tit": 33,
+     "jogos": 35
     },
     {
      "id": "118081",
      "pos": "DEF",
-     "min": 1530,
-     "tit": 17,
-     "jogos": 17
+     "min": 2851,
+     "tit": 32,
+     "jogos": 32
     },
     {
      "id": "119876",
      "pos": "DEF",
-     "min": 973,
-     "tit": 11,
-     "jogos": 11
+     "min": 1873,
+     "tit": 21,
+     "jogos": 21
     },
     {
      "id": "82413",
      "pos": "MEI",
-     "min": 1782,
-     "tit": 20,
-     "jogos": 20
-    },
-    {
-     "id": "107092",
-     "pos": "MEI",
-     "min": 1467,
-     "tit": 17,
-     "jogos": 17
+     "min": 2733,
+     "tit": 31,
+     "jogos": 31
     },
     {
      "id": "101290",
      "pos": "MEI",
-     "min": 1056,
+     "min": 2454,
+     "tit": 29,
+     "jogos": 30
+    },
+    {
+     "id": "107092",
+     "pos": "MEI",
+     "min": 2217,
+     "tit": 26,
+     "jogos": 26
+    },
+    {
+     "id": "83930",
+     "pos": "MEI",
+     "min": 1845,
+     "tit": 21,
+     "jogos": 24
+    },
+    {
+     "id": "79694",
+     "pos": "MEI",
+     "min": 1512,
      "tit": 13,
-     "jogos": 13
-    },
-    {
-     "id": "75308",
-     "pos": "MEI",
-     "min": 790,
-     "tit": 9,
-     "jogos": 9
-    },
-    {
-     "id": "75999",
-     "pos": "MEI",
-     "min": 744,
-     "tit": 10,
-     "jogos": 11
+     "jogos": 28
     },
     {
      "id": "83942",
      "pos": "ATA",
-     "min": 1500,
-     "tit": 17,
-     "jogos": 17
+     "min": 3020,
+     "tit": 34,
+     "jogos": 34
     },
     {
      "id": "99146",
      "pos": "ATA",
-     "min": 1368,
-     "tit": 18,
-     "jogos": 18
+     "min": 2422,
+     "tit": 32,
+     "jogos": 35
     }
    ],
    "avisos": [
     {
      "tipo": "sem-estadual",
      "texto": "Sem o Mineiro: a fonte não tem os jogos do estadual deste ano."
+    }
+   ]
+  },
+  {
+   "ano": 2010,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 38
     },
     {
-     "tipo": "jogos-descartados",
-     "texto": "20 jogos sem escalação confiável ficaram fora da conta."
+     "liga": "conmebol.sudamericana",
+     "nome": "Sul-Americana",
+     "jogos": 6,
+     "usados": 6
+    }
+   ],
+   "time": [
+    {
+     "id": "75451",
+     "pos": "GOL",
+     "min": 1620,
+     "tit": 18,
+     "jogos": 18
+    },
+    {
+     "id": "118081",
+     "pos": "DEF",
+     "min": 3179,
+     "tit": 36,
+     "jogos": 39
+    },
+    {
+     "id": "82406",
+     "pos": "DEF",
+     "min": 1989,
+     "tit": 21,
+     "jogos": 24
+    },
+    {
+     "id": "73603",
+     "pos": "DEF",
+     "min": 1663,
+     "tit": 20,
+     "jogos": 20
+    },
+    {
+     "id": "99143",
+     "pos": "MEI",
+     "min": 2537,
+     "tit": 29,
+     "jogos": 32
+    },
+    {
+     "id": "75991",
+     "pos": "MEI",
+     "min": 2077,
+     "tit": 21,
+     "jogos": 31
+    },
+    {
+     "id": "107093",
+     "pos": "MEI",
+     "min": 2054,
+     "tit": 25,
+     "jogos": 26
+    },
+    {
+     "id": "135352",
+     "pos": "MEI",
+     "min": 1990,
+     "tit": 22,
+     "jogos": 26
+    },
+    {
+     "id": "83942",
+     "pos": "ATA",
+     "min": 2385,
+     "tit": 28,
+     "jogos": 29
+    },
+    {
+     "id": "74897",
+     "pos": "ATA",
+     "min": 2240,
+     "tit": 25,
+     "jogos": 31
+    },
+    {
+     "id": "74908",
+     "pos": "ATA",
+     "min": 1843,
+     "tit": 21,
+     "jogos": 27
+    }
+   ],
+   "avisos": [
+    {
+     "tipo": "sem-estadual",
+     "texto": "Sem o Mineiro: a fonte não tem os jogos do estadual deste ano."
+    }
+   ]
+  },
+  {
+   "ano": 2011,
+   "competicoes": [
+    {
+     "liga": "bra.1",
+     "nome": "Brasileirão",
+     "jogos": 38,
+     "usados": 38
+    },
+    {
+     "liga": "conmebol.sudamericana",
+     "nome": "Sul-Americana",
+     "jogos": 2,
+     "usados": 2
+    }
+   ],
+   "time": [
+    {
+     "id": "130499",
+     "pos": "GOL",
+     "min": 2610,
+     "tit": 29,
+     "jogos": 29
+    },
+    {
+     "id": "77757",
+     "pos": "DEF",
+     "min": 3039,
+     "tit": 34,
+     "jogos": 34
+    },
+    {
+     "id": "75316",
+     "pos": "DEF",
+     "min": 2818,
+     "tit": 32,
+     "jogos": 32
+    },
+    {
+     "id": "76376",
+     "pos": "MEI",
+     "min": 2447,
+     "tit": 28,
+     "jogos": 34
+    },
+    {
+     "id": "152735",
+     "pos": "MEI",
+     "min": 2221,
+     "tit": 26,
+     "jogos": 26
+    },
+    {
+     "id": "99143",
+     "pos": "MEI",
+     "min": 2184,
+     "tit": 25,
+     "jogos": 29
+    },
+    {
+     "id": "158272",
+     "pos": "MEI",
+     "min": 1792,
+     "tit": 19,
+     "jogos": 23
+    },
+    {
+     "id": "75205",
+     "pos": "MEI",
+     "min": 1705,
+     "tit": 19,
+     "jogos": 19
+    },
+    {
+     "id": "107041",
+     "pos": "ATA",
+     "min": 2133,
+     "tit": 24,
+     "jogos": 33
+    },
+    {
+     "id": "110243",
+     "pos": "ATA",
+     "min": 1822,
+     "tit": 21,
+     "jogos": 25
+    },
+    {
+     "id": "133194",
+     "pos": "ATA",
+     "min": 1505,
+     "tit": 18,
+     "jogos": 23
+    }
+   ],
+   "avisos": [
+    {
+     "tipo": "sem-estadual",
+     "texto": "Sem o Mineiro: a fonte não tem os jogos do estadual deste ano."
     }
    ]
   },
@@ -323,96 +515,92 @@
      "liga": "bra.1",
      "nome": "Brasileirão",
      "jogos": 38,
-     "usados": 26
+     "usados": 38
     }
    ],
    "time": [
     {
      "id": "75314",
      "pos": "GOL",
-     "min": 1710,
-     "tit": 19,
-     "jogos": 19
+     "min": 2610,
+     "tit": 29,
+     "jogos": 29
     },
     {
      "id": "77574",
      "pos": "DEF",
-     "min": 1879,
-     "tit": 21,
-     "jogos": 22
-    },
-    {
-     "id": "77757",
-     "pos": "DEF",
-     "min": 1811,
-     "tit": 20,
-     "jogos": 22
-    },
-    {
-     "id": "75316",
-     "pos": "DEF",
-     "min": 1779,
-     "tit": 20,
-     "jogos": 20
+     "min": 2779,
+     "tit": 31,
+     "jogos": 32
     },
     {
      "id": "134915",
      "pos": "DEF",
-     "min": 1754,
-     "tit": 21,
-     "jogos": 22
+     "min": 2768,
+     "tit": 32,
+     "jogos": 34
     },
     {
-     "id": "74812",
+     "id": "77757",
      "pos": "DEF",
-     "min": 1027,
-     "tit": 12,
-     "jogos": 14
+     "min": 2756,
+     "tit": 30,
+     "jogos": 33
+    },
+    {
+     "id": "75316",
+     "pos": "DEF",
+     "min": 2589,
+     "tit": 29,
+     "jogos": 29
     },
     {
      "id": "158272",
      "pos": "MEI",
-     "min": 2215,
-     "tit": 25,
-     "jogos": 25
+     "min": 3147,
+     "tit": 36,
+     "jogos": 36
     },
     {
      "id": "75205",
      "pos": "MEI",
-     "min": 1847,
-     "tit": 22,
-     "jogos": 22
+     "min": 2732,
+     "tit": 32,
+     "jogos": 32
     },
     {
      "id": "119198",
      "pos": "MEI",
-     "min": 1700,
-     "tit": 20,
-     "jogos": 22
+     "min": 2358,
+     "tit": 28,
+     "jogos": 30
     },
     {
      "id": "20128",
      "pos": "ATA",
-     "min": 2057,
-     "tit": 23,
-     "jogos": 23
+     "min": 2862,
+     "tit": 32,
+     "jogos": 32
     },
     {
      "id": "125506",
      "pos": "ATA",
-     "min": 1876,
-     "tit": 22,
-     "jogos": 22
+     "min": 2476,
+     "tit": 29,
+     "jogos": 29
+    },
+    {
+     "id": "75124",
+     "pos": "ATA",
+     "min": 1493,
+     "tit": 20,
+     "jogos": 21
     }
    ],
    "avisos": [
     {
      "tipo": "sem-estadual",
      "texto": "Sem o Mineiro: a fonte não tem os jogos do estadual deste ano."
-    },
-    {
-     "tipo": "jogos-descartados",
-     "texto": "12 jogos sem escalação confiável ficaram fora da conta."
     }
    ]
   },
@@ -423,7 +611,7 @@
      "liga": "bra.1",
      "nome": "Brasileirão",
      "jogos": 38,
-     "usados": 18
+     "usados": 38
     },
     {
      "liga": "bra.copa_do_brazil",
@@ -435,7 +623,7 @@
      "liga": "conmebol.libertadores",
      "nome": "Libertadores",
      "jogos": 14,
-     "usados": 6
+     "usados": 14
     },
     {
      "liga": "fifa.cwc",
@@ -448,79 +636,79 @@
     {
      "id": "75314",
      "pos": "GOL",
-     "min": 1800,
-     "tit": 20,
-     "jogos": 20
+     "min": 4050,
+     "tit": 45,
+     "jogos": 45
     },
     {
      "id": "77757",
      "pos": "DEF",
-     "min": 2070,
-     "tit": 23,
-     "jogos": 23
+     "min": 3780,
+     "tit": 42,
+     "jogos": 42
     },
     {
      "id": "134915",
      "pos": "DEF",
-     "min": 1975,
-     "tit": 23,
-     "jogos": 23
+     "min": 3718,
+     "tit": 43,
+     "jogos": 44
     },
     {
      "id": "75316",
      "pos": "DEF",
-     "min": 1445,
-     "tit": 17,
-     "jogos": 17
+     "min": 3200,
+     "tit": 37,
+     "jogos": 37
     },
     {
      "id": "77574",
      "pos": "DEF",
-     "min": 1257,
-     "tit": 13,
-     "jogos": 16
+     "min": 2400,
+     "tit": 26,
+     "jogos": 30
     },
     {
      "id": "75205",
      "pos": "MEI",
-     "min": 2020,
-     "tit": 24,
-     "jogos": 24
+     "min": 3880,
+     "tit": 46,
+     "jogos": 46
     },
     {
      "id": "48445",
      "pos": "MEI",
-     "min": 1459,
-     "tit": 17,
-     "jogos": 20
+     "min": 2963,
+     "tit": 33,
+     "jogos": 41
     },
     {
      "id": "20128",
      "pos": "MEI",
-     "min": 1260,
-     "tit": 14,
-     "jogos": 14
+     "min": 2668,
+     "tit": 30,
+     "jogos": 30
     },
     {
      "id": "83942",
      "pos": "ATA",
-     "min": 1921,
-     "tit": 23,
-     "jogos": 23
+     "min": 3365,
+     "tit": 41,
+     "jogos": 41
     },
     {
      "id": "125506",
      "pos": "ATA",
-     "min": 1487,
-     "tit": 18,
-     "jogos": 18
+     "min": 3079,
+     "tit": 36,
+     "jogos": 37
     },
     {
      "id": "174474",
      "pos": "ATA",
-     "min": 1328,
-     "tit": 13,
-     "jogos": 24
+     "min": 2846,
+     "tit": 30,
+     "jogos": 49
     }
    ],
    "avisos": [
@@ -530,7 +718,7 @@
     },
     {
      "tipo": "jogos-descartados",
-     "texto": "30 jogos sem escalação confiável ficaram fora da conta."
+     "texto": "2 jogos sem escalação confiável ficaram fora da conta."
     }
    ]
   },
@@ -2007,8 +2195,16 @@
    "nome": "Fabián Carini",
    "outros": []
   },
-  "74812": {
-   "nome": "Rafael Marques",
+  "73603": {
+   "nome": "Jairo Campos",
+   "outros": []
+  },
+  "74897": {
+   "nome": "Diego Souza",
+   "outros": []
+  },
+  "74908": {
+   "nome": "Obina",
    "outros": []
   },
   "74947": {
@@ -2027,10 +2223,6 @@
    "nome": "Pierre",
    "outros": []
   },
-  "75308": {
-   "nome": "Correa",
-   "outros": []
-  },
   "75314": {
    "nome": "Victor",
    "outros": []
@@ -2039,12 +2231,20 @@
    "nome": "Réver",
    "outros": []
   },
+  "75451": {
+   "nome": "Fábio Costa",
+   "outros": []
+  },
   "75881": {
    "nome": "Bilu",
    "outros": []
   },
-  "75999": {
-   "nome": "Júnior",
+  "75991": {
+   "nome": "Ricardinho",
+   "outros": []
+  },
+  "76376": {
+   "nome": "Richarlyson",
    "outros": []
   },
   "77574": {
@@ -2057,8 +2257,20 @@
     "Léo Silva"
    ]
   },
+  "79694": {
+   "nome": "Evandro Goebel",
+   "outros": []
+  },
+  "82406": {
+   "nome": "Leandro",
+   "outros": []
+  },
   "82413": {
    "nome": "Jonilson",
+   "outros": []
+  },
+  "83930": {
+   "nome": "Renan",
    "outros": []
   },
   "83942": {
@@ -2067,10 +2279,6 @@
   },
   "94548": {
    "nome": "Adílson",
-   "outros": []
-  },
-  "99124": {
-   "nome": "Diego",
    "outros": []
   },
   "99125": {
@@ -2115,6 +2323,10 @@
    "nome": "Eder Luis",
    "outros": []
   },
+  "99148": {
+   "nome": "Vanderlei",
+   "outros": []
+  },
   "101283": {
    "nome": "Mariano",
    "outros": []
@@ -2137,12 +2349,24 @@
    "nome": "Ignacio Fernández",
    "outros": []
   },
+  "107041": {
+   "nome": "Magno Alves",
+   "outros": []
+  },
   "107092": {
    "nome": "Márcio Araújo",
    "outros": []
   },
+  "107093": {
+   "nome": "Zé Luis",
+   "outros": []
+  },
   "109909": {
    "nome": "Lucas Pratto",
+   "outros": []
+  },
+  "110243": {
+   "nome": "Daniel Carvalho",
    "outros": []
   },
   "115499": {
@@ -2155,10 +2379,6 @@
   },
   "119181": {
    "nome": "Renan Oliveira",
-   "outros": []
-  },
-  "119184": {
-   "nome": "Marques",
    "outros": []
   },
   "119198": {
@@ -2177,8 +2397,22 @@
    "nome": "Jô",
    "outros": []
   },
+  "130499": {
+   "nome": "Renan Ribeiro",
+   "outros": []
+  },
+  "133194": {
+   "nome": "André Felipe",
+   "outros": [
+    "Andre Felipe"
+   ]
+  },
   "134915": {
    "nome": "Marcos Rocha",
+   "outros": []
+  },
+  "135352": {
+   "nome": "Diego Macedo",
    "outros": []
   },
   "138983": {
@@ -2201,6 +2435,10 @@
   },
   "152706": {
    "nome": "Rodrigo Battaglia",
+   "outros": []
+  },
+  "152735": {
+   "nome": "Fillipe Soutto",
    "outros": []
   },
   "154662": {
