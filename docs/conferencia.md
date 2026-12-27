@@ -34,7 +34,7 @@ Competições: Brasileirão 38/38 · Sul-Americana 2/2
 
 Avisos: Sem o Mineiro: a fonte não tem os jogos do estadual deste ano.
 
-GOL Edson (2.313 min) · DEF Leandro Almeida (2.825 min) · DEF Vinícius (1.836 min) · DEF Marcos (1.755 min) · DEF Mariano (1.655 min) · DEF César Prates (1.654 min) · MEI Márcio Araújo (3.218 min) · MEI Serginho (2.423 min) · MEI Renan Oliveira (1.835 min) · MEI Dejan Petkovic (1.735 min) · MEI Rafael Miranda (1.465 min)
+GOL Edson (2.313 min) · DEF Leandro Almeida (2.825 min) · DEF Vinícius (1.836 min) · DEF Marcos (1.755 min) · DEF Mariano (1.655 min) · DEF César Prates (1.654 min) · MEI Márcio Araújo (3.218 min) · MEI Serginho (2.423 min) · MEI Renan Oliveira (1.835 min) · MEI Dejan Petkovic (1.735 min) · MEI Rafael Miranda (1.491 min)
 
 ### 2009 · dados parciais
 
@@ -188,7 +188,7 @@ GOL Julián Ramiro Viáfara (1.800 min) · DEF Danilo (3.027 min) · DEF Jancarl
 
 Competições: Brasileirão 38/38 · Sul-Americana 4/4
 
-GOL Galatto (2.860 min) · DEF Antonio Carlos (3.195 min) · DEF Danilo (2.430 min) · DEF Rhodolfo (1.544 min) · DEF Nei (1.505 min) · MEI Ferreira (2.849 min) · MEI Valencia (2.458 min) · MEI Chico (2.352 min) · MEI Netinho (1.937 min) · MEI Márcio Azevedo (1.617 min) · ATA Alan Bahia (3.025 min)
+GOL Galatto (2.860 min) · DEF Antonio Carlos (3.195 min) · DEF Danilo (2.430 min) · DEF Rhodolfo (1.544 min) · MEI Ferreira (2.849 min) · MEI Valencia (2.458 min) · MEI Chico (2.352 min) · MEI Netinho (1.937 min) · MEI Márcio Azevedo (1.617 min) · ATA Alan Bahia (3.025 min) · ATA Pedro Oldoni (1.535 min)
 
 ### 2009
 
@@ -1362,7 +1362,7 @@ GOL Diego Cavalieri (3.780 min) · DEF Dininho (3.450 min) · DEF Gustavo (2.361
 
 Competições: Brasileirão 38/38 · Paulista 23/23 · Sul-Americana 6/6
 
-GOL Marcos (5.028 min) · DEF Leandro (5.160 min) · DEF Elder Granja (4.352 min) · DEF Gustavo (4.210 min) · MEI Diego Souza (4.359 min) · MEI Martinez (3.502 min) · MEI Pierre (3.473 min) · MEI Léo Lima (3.082 min) · MEI Valdivia (3.002 min) · ATA Alexander Pereira (4.878 min) · ATA Kléber (3.490 min)
+GOL Marcos (5.028 min) · DEF Leandro (5.160 min) · DEF Elder Granja (4.352 min) · DEF Gustavo (4.210 min) · MEI Diego Souza (4.359 min) · MEI Martinez (3.506 min) · MEI Pierre (3.473 min) · MEI Léo Lima (3.082 min) · MEI Valdivia (3.002 min) · ATA Alexander Pereira (4.878 min) · ATA Kléber (3.490 min)
 
 ### 2009
 
@@ -1374,7 +1374,7 @@ GOL Marcos (4.815 min) · DEF Pablo Armero (4.740 min) · DEF Danilo (4.601 min)
 
 Competições: Brasileirão 38/38 · Paulista 19/19 · Sul-Americana 8/8
 
-GOL Deola (2.916 min) · DEF Danilo (4.765 min) · DEF Maurício Ramos (3.086 min) · DEF Vitor (2.357 min) · DEF Gabriel Silva (2.195 min) · MEI Márcio Araújo (4.897 min) · MEI Edinho (4.331 min) · MEI Pierre (3.433 min) · MEI Marcos Assunção (2.680 min) · MEI Tinga (2.156 min) · ATA Kléber (2.448 min)
+GOL Deola (2.916 min) · DEF Danilo (4.765 min) · DEF Maurício Ramos (3.086 min) · DEF Vitor (2.357 min) · DEF Gabriel Silva (2.195 min) · MEI Márcio Araújo (4.897 min) · MEI Edinho (4.331 min) · MEI Pierre (3.433 min) · MEI Marcos Assunção (2.680 min) · MEI Tinga (2.183 min) · ATA Kléber (2.448 min)
 
 ### 2011 · dados parciais
 
@@ -1382,7 +1382,7 @@ Competições: Brasileirão 35/38 · Paulista 12/21 · Sul-Americana 2/2
 
 Avisos: 12 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Deola (2.340 min) · DEF Tinga (3.818 min) · DEF Thiago Heleno (3.026 min) · DEF Gabriel Silva (1.973 min) · DEF Henrique (1.885 min) · DEF Maurício Ramos (1.722 min) · MEI Márcio Araújo (3.887 min) · MEI Marcos Assunção (3.820 min) · MEI Patrick Hiago (2.119 min) · ATA Luan (3.645 min) · ATA Kléber (2.743 min)
+GOL Deola (2.340 min) · DEF Tinga (3.587 min) · DEF Thiago Heleno (3.026 min) · DEF Gabriel Silva (1.973 min) · DEF Henrique (1.885 min) · DEF Maurício Ramos (1.722 min) · MEI Márcio Araújo (3.887 min) · MEI Marcos Assunção (3.820 min) · MEI Patrick Hiago (2.029 min) · ATA Luan (3.645 min) · ATA Kléber (2.743 min)
 
 ### 2012 · dados parciais
 
@@ -1390,7 +1390,7 @@ Competições: Brasileirão 38/38 · Paulista 19/20 · Sul-Americana 4/4
 
 Avisos: 1 jogo sem escalação confiável ficou fora da conta.
 
-GOL Bruno (3.600 min) · DEF Juninho (4.513 min) · DEF Henrique (4.143 min) · DEF Maurício Ramos (2.899 min) · DEF José Manuel Barbosa (2.892 min) · DEF Leandro Amaro (2.892 min) · MEI Márcio Araújo (3.790 min) · MEI Marcos Assunção (3.020 min) · MEI João Vitor (2.582 min) · ATA Hernán Barcos (4.036 min) · ATA Maikon (2.320 min)
+GOL Bruno (3.600 min) · DEF Juninho (4.513 min) · DEF Henrique (4.143 min) · DEF Maurício Ramos (2.899 min) · DEF José Manuel Barbosa (2.892 min) · DEF Leandro Amaro (2.892 min) · MEI Márcio Araújo (3.790 min) · MEI Marcos Assunção (3.020 min) · MEI João Vitor (2.582 min) · ATA Hernán Barcos (4.036 min) · ATA Maikon (2.230 min)
 
 ### 2013 · dados parciais
 
@@ -1502,7 +1502,7 @@ Competições: Brasileirão 38/38 · Paulista 20/21 · Libertadores 14/14
 
 Avisos: 1 jogo sem escalação confiável ficou fora da conta.
 
-GOL Fábio Costa (5.760 min) · DEF Adaílton (4.950 min) · DEF Kléber (4.624 min) · DEF Domingos (2.689 min) · DEF Marcelo (2.530 min) · MEI Rodrigo Souto (4.894 min) · MEI Maldonado (3.554 min) · MEI Rodrigo Tabata (2.907 min) · MEI Cléber Santana (2.763 min) · MEI Pedrinho (2.593 min) · ATA Marcos Aurélio (4.165 min)
+GOL Fábio Costa (5.760 min) · DEF Adaílton (4.950 min) · DEF Kléber (4.624 min) · DEF Domingos (2.689 min) · DEF Marcelo (2.530 min) · MEI Rodrigo Souto (4.894 min) · MEI Maldonado (3.554 min) · MEI Rodrigo Tabata (2.922 min) · MEI Cléber Santana (2.763 min) · MEI Pedrinho (2.593 min) · ATA Marcos Aurélio (4.165 min)
 
 ### 2008
 
@@ -1514,7 +1514,7 @@ GOL Fábio Costa (4.140 min) · DEF Domingos (4.225 min) · DEF Kléber (3.969 m
 
 Competições: Brasileirão 38/38 · Paulista 22/22
 
-GOL Fábio Costa (2.348 min) · DEF Fabão (3.317 min) · DEF Pará (3.195 min) · DEF Léo (2.444 min) · DEF Luizinho (2.335 min) · MEI Rodrigo Souto (4.744 min) · MEI Madson (4.443 min) · MEI Ganso (3.317 min) · MEI Roberto Brum (2.598 min) · ATA Kléber Pereira (4.257 min) · ATA Neymar (2.380 min)
+GOL Fábio Costa (2.348 min) · DEF Fabão (3.317 min) · DEF Pará (3.195 min) · DEF Léo (2.444 min) · DEF Luizinho (2.335 min) · MEI Rodrigo Souto (4.744 min) · MEI Madson (4.443 min) · MEI Ganso (3.362 min) · MEI Roberto Brum (2.598 min) · ATA Kléber Pereira (4.257 min) · ATA Neymar (2.380 min)
 
 ### 2010
 
@@ -1644,7 +1644,7 @@ GOL Rogério Ceni (6.120 min) · DEF Miranda (5.650 min) · DEF André Dias (3.9
 
 Competições: Brasileirão 38/38 · Paulista 21/21 · Libertadores 10/10 · Sul-Americana 2/2
 
-GOL Rogério Ceni (6.030 min) · DEF André Dias (5.186 min) · MEI Jorge Wagner (5.458 min) · MEI Miranda (4.788 min) · MEI Hernanes (4.578 min) · MEI Zé Luis (4.159 min) · MEI Richarlyson (3.983 min) · MEI Joílson (3.810 min) · MEI Hugo (3.505 min) · ATA Borges (4.138 min) · ATA Dagoberto (3.018 min)
+GOL Rogério Ceni (6.030 min) · DEF André Dias (5.186 min) · MEI Jorge Wagner (5.458 min) · MEI Miranda (4.788 min) · MEI Hernanes (4.578 min) · MEI Zé Luis (4.159 min) · MEI Richarlyson (3.983 min) · MEI Joílson (3.822 min) · MEI Hugo (3.505 min) · ATA Borges (4.138 min) · ATA Dagoberto (3.018 min)
 
 ### 2009 · dados parciais
 
