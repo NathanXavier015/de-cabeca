@@ -95,7 +95,7 @@ function gabarito(resultado, clube, nome) {
       + `<span class="nome">${escapar(nome(v.id))}${detalheHtml(clube, v.id)}</span>${v.acertou ? '' : oculto(' (esqueceu)')}</li>`).join('');
     const competicoes = dados.competicoes ? `<p class="competicoes">${escapar(textoDasCompeticoes(dados.competicoes))}</p>` : '';
     return `<article class="temporada" data-ano="${t.ano}" aria-labelledby="gabarito-${t.ano}">
-      <header><h3 class="ano" id="gabarito-${t.ano}">${t.ano}</h3>${campeaoDoCartao(dados)}${selo}<span class="contagem" aria-label="${x} de ${t.vagas.length}">${x}/${t.vagas.length}</span></header>
+      <header><h3 class="ano" id="gabarito-${t.ano}">${t.ano}</h3>${selo}<span class="contagem" aria-label="${x} de ${t.vagas.length}">${x}/${t.vagas.length}</span></header>${campeaoDoCartao(dados)}
       <ol class="vagas">${vagas}</ol>${competicoes}</article>`;
   }).join('');
 }

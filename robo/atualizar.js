@@ -11,7 +11,7 @@ import { lerCorrecoes, idSeparado } from './correcoes.js';
 import { lerExtras } from './extras.js';
 import { consultarNascimentos } from './atletas.js';
 import { idsHomonimos, primeirasAparicoes } from './homonimos.js';
-import { campeaoDaTabela, escreverCampeoes, lerCampeoes, publicarCampeoes } from './campeoes.js';
+import { campeaoDaTabela, lerCampeoes, publicarCampeoes } from './campeoes.js';
 
 const lerJson = (caminho) => (existsSync(caminho) ? JSON.parse(readFileSync(caminho, 'utf8')) : null);
 function gravar(caminho, texto) {
@@ -33,16 +33,18 @@ export function conferirTemporadas(resultado) {
 }
 
 // Lista de campeões (dados/campeoes.csv): do ano seguinte ao último até o ano de `hoje`, acrescenta o 1º colocado da tabela
-// da ESPN quando ela está completa. Para no primeiro ano incompleto, com falha ou com o 1º fora dos 13 clubes (avisa no log).
-// Sem o arquivo, não pede nada. Devolve a lista e se o arquivo mudou.
+// da ESPN quando ela está completa. Para no primeiro ano incompleto ou com falha. Um 1º fora dos 13 clubes não entra (o log
+// avisa) e não trava os anos seguintes. Sem o arquivo, não pede nada. O arquivo só muda quando entra um ano, e só ganha
+// linhas no fim (comentários ficam). Devolve a lista e se o arquivo mudou.
 export async function atualizarCampeoes({ dados, cliente, hoje, log = console.log }) {
   const caminho = join(dados, 'campeoes.csv');
   if (!existsSync(caminho)) return { campeoes: new Map(), mudou: false };
   const texto = readFileSync(caminho, 'utf8');
   const campeoes = lerCampeoes(texto);
-  if (typeof cliente?.tabela === 'function') {
+  const novos = [];
+  if (typeof cliente?.tabela === 'function' && campeoes.size > 0) {
     const atual = Number(hoje.slice(0, 4));
-    for (let ano = Math.max(0, ...campeoes.keys()) + 1; campeoes.size > 0 && ano <= atual; ano++) {
+    for (let ano = Math.max(...campeoes.keys()) + 1; ano <= atual; ano++) {
       let tabela;
       try {
         tabela = await cliente.tabela('bra.1', ano);
@@ -55,16 +57,15 @@ export async function atualizarCampeoes({ dados, cliente, hoje, log = console.lo
       const clube = CLUBES.find((c) => c.espn === idEspn);
       if (!clube) {
         log(`Campeão brasileiro de ${ano} (${nome ?? idEspn}) não é um dos clubes do jogo: o ano fica de fora dos campeões.`);
-        break;
+        continue;
       }
       campeoes.set(ano, clube.sigla);
+      novos.push(`${ano};${clube.sigla}`);
       log(`Campeão brasileiro de ${ano}: ${clube.nome}`);
     }
   }
-  const novo = escreverCampeoes(campeoes);
-  const mudou = campeoes.size > 0 && novo !== texto;
-  if (mudou) gravar(caminho, novo);
-  return { campeoes, mudou };
+  if (novos.length > 0) gravar(caminho, `${texto}${texto === '' || texto.endsWith('\n') ? '' : '\n'}${novos.join('\n')}\n`);
+  return { campeoes, mudou: novos.length > 0 };
 }
 
 export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikidata = fetch, maxConsultas = 500, log = console.log }) {

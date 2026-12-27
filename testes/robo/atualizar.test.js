@@ -211,3 +211,19 @@ test('campeões: temporada publicada do CBR não sai mais', async () => {
   writeFileSync(join(raiz, 'dados/campeoes.csv'), 'ano;sigla\n');
   await assert.rejects(rodar(raiz), /CBR 2024/);
 });
+
+test('campeões: um campeão de fora dos 13 não trava os anos seguintes', async () => {
+  const raiz = comCampeoes('ano;sigla\n2023;CAM\n');
+  await rodar(raiz, { hoje: '2025-12-20', cliente: comTabela((_liga, ano) => tabelaFalsa(ano === 2024 ? '9999' : '7632')) });
+  assert.equal(readFileSync(join(raiz, 'dados/campeoes.csv'), 'utf8'), 'ano;sigla\n2023;CAM\n2025;CAM\n');
+});
+
+test('campeões: o CSV só muda quando entra um ano novo, e os comentários ficam', async () => {
+  const texto = 'ano;sigla\n# 2006: São Paulo, conferir à mão\n2023;CAM';
+  const raiz = comCampeoes(texto);
+  const { alterados } = await rodar(raiz, { cliente: comTabela(tabelaFalsa('7632', 5)) });
+  assert.equal(readFileSync(join(raiz, 'dados/campeoes.csv'), 'utf8'), texto);
+  assert.ok(!alterados.includes('dados/campeoes.csv'));
+  await rodar(raiz, { cliente: comTabela(tabelaFalsa('7632')) });
+  assert.equal(readFileSync(join(raiz, 'dados/campeoes.csv'), 'utf8'), `${texto}\n2024;CAM\n`);
+});
