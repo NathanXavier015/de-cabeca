@@ -32,7 +32,9 @@ const diasAntes = (data, n) => new Date(Date.parse(data) - n * DIA).toISOString(
 // `hoje` (AAAA-MM-DD): um 404 de jogo dos últimos 7 dias pode ser só atraso da ESPN, então não vira definitivo.
 // `idsVizinhos`: ids já guardados nos anos vizinhos do clube; um evento do placar com esse id não entra de novo.
 // `extras`: lista completa de dados/eventos-extras.csv (lerExtras); entram só os do clube, ano e liga, e a agenda vence em id repetido.
-export async function coletarAno({ cliente, clube, ano, brutos, hoje = null, extras = [], idsVizinhos = new Set(), log = () => {} }) {
+// `refazer`: baixa de novo o resumo dos jogos já guardados; o novo só entra se tiver 11 titulares ou se o guardado não tinha
+// (nenhum jogo válido deixa de valer), e resumo que não vem mantém o guardado.
+export async function coletarAno({ cliente, clube, ano, brutos, hoje = null, extras = [], idsVizinhos = new Set(), refazer = false, log = () => {} }) {
   const recente = hoje ? diasAntes(hoje, 7) : null;
   const saida = brutos ? structuredClone(brutos) : { ano, ligas: {}, partidas: {} };
   for (const liga of ligasDoClube(clube)) {
@@ -54,7 +56,16 @@ export async function coletarAno({ cliente, clube, ano, brutos, hoje = null, ext
     const eventos = [...porId.values()].sort((a, b) => a.data.localeCompare(b.data));
     saida.ligas[liga] = eventos;
     for (const e of eventos) {
-      if (!e.concluido || saida.partidas[e.id]) continue;
+      if (!e.concluido) continue;
+      const guardada = saida.partidas[e.id];
+      if (guardada) {
+        if (!refazer) continue;
+        const r = await cliente.resumo(liga, e.id);
+        if (!r) continue;
+        const nova = extrairPartida(r, clube.espn, liga, { id: e.id, data: e.data });
+        if (nova.titulares === 11 || guardada.titulares !== 11) saida.partidas[e.id] = nova;
+        continue;
+      }
       const r = await cliente.resumo(liga, e.id);
       if (!r && recente && e.data >= recente) continue; // tenta de novo na próxima execução
       saida.partidas[e.id] = r

@@ -70,8 +70,10 @@ test('Wikidata fora do ar não impede a publicação', async () => {
   assert.equal(lerJson(raiz, 'dados/clubes/CAM.json').temporadas.length, 1);
 });
 test('argumentos da linha de comando', () => {
-  assert.deepEqual(lerArgumentos([], '2026-12-10'), { siglas: CLUBES.map((c) => c.sigla), anos: [2025, 2026], hoje: '2026-12-10' });
-  assert.deepEqual(lerArgumentos(['--clubes', 'CAM,FLA', '--desde', '2006', '--ate', '2008', '--hoje', '2009-01-01'], 'x', {}), { siglas: ['CAM', 'FLA'], anos: [2006, 2007, 2008], hoje: '2009-01-01' });
+  assert.deepEqual(lerArgumentos([], '2026-12-10'), { siglas: CLUBES.map((c) => c.sigla), anos: [2025, 2026], hoje: '2026-12-10', refazer: false });
+  assert.deepEqual(lerArgumentos(['--clubes', 'CAM,FLA', '--desde', '2006', '--ate', '2008', '--hoje', '2009-01-01'], 'x', {}), { siglas: ['CAM', 'FLA'], anos: [2006, 2007, 2008], hoje: '2009-01-01', refazer: false });
+  const r = lerArgumentos(['--refazer-jogos', '--desde', '2006', '--ate', '2013'], '2026-12-10', {});
+  assert.deepEqual([r.refazer, r.anos], [true, [2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013]]);
   assert.deepEqual(lerArgumentos(['--sem-coleta'], '2026-12-10').anos, []);
   assert.throws(() => lerArgumentos(['--clubes', 'XYZ'], '2026-12-10'), /clube desconhecido: XYZ/);
 });
@@ -86,6 +88,7 @@ test('argumentos inválidos dão erro em português', () => {
     [['--hoje', '10/12/2026'], /AAAA-MM-DD/],
     [['--hoje', '2026-13-45'], /AAAA-MM-DD/],
     [['--desde', '2010', '--ate', '2009'], /--desde .* não pode ser depois de --ate/],
+    [['--refazer-jogos', '--sem-coleta'], /--refazer-jogos não combina com --sem-coleta/],
   ]) assert.throws(() => lerArgumentos(args, '2026-12-10', {}), erro, args.join(' '));
 });
 test('ESPN fora do ar deixa o bruto existente idêntico', async () => {
@@ -226,4 +229,19 @@ test('campeões: o CSV só muda quando entra um ano novo, e os comentários fica
   assert.ok(!alterados.includes('dados/campeoes.csv'));
   await rodar(raiz, { cliente: comTabela(tabelaFalsa('7632')) });
   assert.equal(readFileSync(join(raiz, 'dados/campeoes.csv'), 'utf8'), `${texto}\n2024;CAM\n`);
+});
+
+test('--refazer-jogos baixa de novo os resumos guardados', async () => {
+  const raiz = mkdtempSync(join(tmpdir(), 'decabeca-'));
+  await rodar(raiz);
+  const contar = async (refazer) => {
+    const base = clienteFalso();
+    let pedidos = 0;
+    const cliente = { ...base, resumo: async (...a) => { pedidos++; return base.resumo(...a); } };
+    await rodar(raiz, { cliente, refazer });
+    return pedidos;
+  };
+  assert.equal(await contar(false), 0);
+  assert.equal(await contar(true), 22); // os 22 jogos concluídos guardados (2 deles sem resumo continuam vazios)
+  assert.equal(lerJson(raiz, 'dados/clubes/CAM.json').temporadas.length, 1);
 });

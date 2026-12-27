@@ -179,3 +179,29 @@ test('sem hoje, não consulta o placar de ANO+1', async () => {
   await coletarAno({ cliente, clube: cam, ano: 2024, brutos: null });
   assert.ok(cliente.pedidos.includes('placar bra.1 2024') && !cliente.pedidos.includes('placar bra.1 2025'));
 });
+
+test('refazer: baixa de novo o jogo guardado e troca pela extração nova', async () => {
+  const cru = clubePorSigla('CRU');
+  const guardado = { id: '240876', liga: 'bra.1', data: '2008-07-13', titulares: 14, jogadores: [] };
+  const brutos = { ano: 2008, ligas: { 'bra.1': [{ id: '240876', data: '2008-07-13', estado: 'post', concluido: true }] }, partidas: { '240876': guardado } };
+  const agendas = { 'bra.1 2008': { events: [ev('240876', '2008-07-13')] } };
+  const sem = clienteFalso({ agendas, resumos: { '240876': ler('sum_240876.json') } });
+  const igual = await coletarAno({ cliente: sem, clube: cru, ano: 2008, brutos: structuredClone(brutos) });
+  assert.ok(!sem.pedidos.includes('resumo 240876'));
+  assert.equal(igual.partidas['240876'].titulares, 14);
+  const com = clienteFalso({ agendas, resumos: { '240876': ler('sum_240876.json') } });
+  const novo = await coletarAno({ cliente: com, clube: cru, ano: 2008, brutos: structuredClone(brutos), refazer: true });
+  assert.ok(com.pedidos.includes('resumo 240876'));
+  assert.deepEqual([novo.partidas['240876'].titulares, novo.partidas['240876'].jogadores.length], [11, 14]);
+});
+test('refazer: não troca jogo válido por inválido; sem resumo, fica o antigo', async () => {
+  const guardado = { id: 'j', liga: 'bra.1', data: '2024-05-01', titulares: 11, jogadores: [{ id: 'velho', nome: 'Velho', pos: 'G', tit: true, ent: 0, sai: 90 }] };
+  const brutos = { ano: 2024, ligas: { 'bra.1': [{ id: 'j', data: '2024-05-01', estado: 'post', concluido: true }] }, partidas: { j: guardado } };
+  const agendas = { 'bra.1 2024': { events: [ev('j', '2024-05-01')] } };
+  const doze = { header: { id: 'j', competitions: [{ date: '2024-05-01T19:00Z' }] },
+    rosters: [{ team: { id: cam.espn }, roster: Array.from({ length: 12 }, (_, i) => ({ athlete: { id: `n${i}` }, starter: true })) }] };
+  const pior = await coletarAno({ cliente: clienteFalso({ agendas, resumos: { j: doze } }), clube: cam, ano: 2024, brutos: structuredClone(brutos), refazer: true });
+  assert.deepEqual(pior.partidas.j, guardado);
+  const sumiu = await coletarAno({ cliente: clienteFalso({ agendas }), clube: cam, ano: 2024, brutos: structuredClone(brutos), refazer: true });
+  assert.deepEqual(sumiu.partidas.j, guardado);
+});

@@ -19,6 +19,7 @@ No GitHub: Actions, "Atualizar dados", "Run workflow". O campo "argumentos" é o
 - `--clubes CAM,FLA`
 - `--clubes CAM --desde 2007 --ate 2026`
 - `--sem-coleta` (só recalcula a partir dos brutos, sem consultar a ESPN)
+- `--refazer-jogos` (junto com `--desde`/`--ate`: baixa de novo o resumo dos jogos já guardados nesses anos; veja "Titulares de cada jogo")
 - `--hoje 2026-12-20` (simula a data; só local, o Actions recusa)
 
 Localmente: `node robo/atualizar.js [mesmos argumentos]`.
@@ -51,6 +52,9 @@ Os jogos de cada clube, liga e ano vêm de três fontes, somadas na coleta (a ag
 1. **Agenda do clube** (`teams/<id>/schedule`).
 2. **Placar anual da liga** (`<liga>/scoreboard?dates=AAAA&limit=1000`), que completa a agenda quando ela omite jogos (caso: Carioca 2025, Mineiro 2023 e Libertadores 2006). Entram só os eventos em que o time do clube aparece (pelo id ESPN, nunca pelo nome). Nas ligas nacionais e estaduais vale o `season.year` do evento (consulta `dates=ANO` e `dates=ANO+1`, este só se não passar do ano de hoje); nas continentais vale o ano da data do evento (consulta só `dates=ANO`). Um id já guardado nos brutos do ano anterior ou do seguinte do mesmo clube não entra de novo. Custo: cerca de 2 a 3 requisições por liga e ano coletado.
 3. **Jogos extras** (`dados/eventos-extras.csv`), para o que nem o placar anual traz (veja abaixo).
+
+### Titulares de cada jogo
+Um jogo só entra na conta dos minutos com 11 titulares. Titular é quem a ESPN marca como titular e ativo (`starter` e `active`), quando isso fecha 11: de 2008 a 2013 ela lista como titulares jogadores que não entraram (`active: false`, às vezes o mesmo atleta duas vezes). Se os ativos não fecham 11, vale a contagem antiga (todas as linhas de titular). O minuto das trocas vem dos lances do jogo (`keyEvents` do tipo `Substitution`: o primeiro participante entra, o segundo sai); sem lance, do `plays` de cada jogador no elenco; sem nenhum, titular fica até 90 e reserva soma 0. Os brutos guardam só o jogo já extraído, então uma mudança nessa regra só vale para jogos antigos com `--refazer-jogos` (ex.: `node robo/atualizar.js --desde 2006 --ate 2013 --refazer-jogos`, cerca de uma hora para os 13 clubes): o jogo novo substitui o guardado só se tiver 11 titulares ou se o guardado não tinha, e resumo que não vem mantém o guardado.
 
 ### Jogos extras
 Às vezes a agenda do clube na ESPN (`teams/<id>/schedule`) não lista uma competição inteira (caso: Série B 2015 do Botafogo), embora o placar diário da liga e os resumos dos jogos existam. Esses jogos entram por `dados/eventos-extras.csv` (colunas `sigla;ano;liga;id;data`, data `AAAA-MM-DD`; linhas com `#` são comentários; uma linha inválida aborta o robô informando o número da linha). Na coleta, os extras do clube, ano e liga somam-se à agenda; se o mesmo id vier nos dois, vale a agenda. O resto do fluxo é igual (resumo, titulares, regra do 404 recente).

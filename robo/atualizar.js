@@ -68,7 +68,7 @@ export async function atualizarCampeoes({ dados, cliente, hoje, log = console.lo
   return { campeoes, mudou: novos.length > 0 };
 }
 
-export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikidata = fetch, maxConsultas = 500, log = console.log }) {
+export async function atualizar({ raiz, cliente, siglas, anos, hoje, refazer = false, buscarWikidata = fetch, maxConsultas = 500, log = console.log }) {
   const dados = join(raiz, 'dados');
 
   const caminhoExtras = join(dados, 'eventos-extras.csv');
@@ -84,7 +84,7 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
         const vizinho = lerJson(join(dados, 'brutos', sigla, `${v}.json`));
         for (const eventos of Object.values(vizinho?.ligas ?? {})) for (const e of eventos) idsVizinhos.add(e.id);
       }
-      const brutos = await coletarAno({ cliente, clube, ano, brutos: lerJson(caminho), hoje, extras, idsVizinhos, log });
+      const brutos = await coletarAno({ cliente, clube, ano, brutos: lerJson(caminho), hoje, extras, idsVizinhos, refazer, log });
       gravar(caminho, JSON.stringify(brutos) + '\n');
       log(`${sigla} ${ano}: ${Object.keys(brutos.partidas).length} partidas`);
     }
@@ -189,7 +189,7 @@ export async function atualizar({ raiz, cliente, siglas, anos, hoje, buscarWikid
 }
 
 export function lerArgumentos(argv, hoje, ambiente = process.env) {
-  const opcoes = { hoje, siglas: CLUBES.map((c) => c.sigla), desde: null, ate: null, semColeta: false };
+  const opcoes = { hoje, siglas: CLUBES.map((c) => c.sigla), desde: null, ate: null, semColeta: false, refazer: false };
   const valor = (i, nome) => {
     const v = argv[i];
     if (v === undefined || v.startsWith('--')) throw new Error(`falta o valor depois de ${nome}`);
@@ -203,6 +203,7 @@ export function lerArgumentos(argv, hoje, ambiente = process.env) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--sem-coleta') opcoes.semColeta = true;
+    else if (a === '--refazer-jogos') opcoes.refazer = true;
     else if (a === '--clubes') opcoes.siglas = valor(++i, a).split(',').map((s) => s.trim()).filter(Boolean);
     else if (a === '--desde') opcoes.desde = ano(++i, a);
     else if (a === '--ate') opcoes.ate = ano(++i, a);
@@ -214,6 +215,7 @@ export function lerArgumentos(argv, hoje, ambiente = process.env) {
       }
     } else throw new Error(`argumento desconhecido: ${a}`);
   }
+  if (opcoes.refazer && opcoes.semColeta) throw new Error('--refazer-jogos não combina com --sem-coleta');
   for (const s of opcoes.siglas) if (!clubePorSigla(s)) throw new Error(`clube desconhecido: ${s}`);
   const atual = Number(opcoes.hoje.slice(0, 4));
   const ate = opcoes.ate ?? atual;
@@ -221,15 +223,15 @@ export function lerArgumentos(argv, hoje, ambiente = process.env) {
   if (desde > ate) throw new Error(`--desde (${desde}) não pode ser depois de --ate (${ate})`);
   const anos = [];
   if (!opcoes.semColeta) for (let a = desde; a <= ate; a++) anos.push(a);
-  return { siglas: opcoes.siglas, anos, hoje: opcoes.hoje };
+  return { siglas: opcoes.siglas, anos, hoje: opcoes.hoje, refazer: opcoes.refazer };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const hoje = new Date().toISOString().slice(0, 10);
     const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
-    const { siglas, anos, hoje: dia } = lerArgumentos(process.argv.slice(2), hoje);
-    const { alterados } = await atualizar({ raiz, cliente: criarCliente(), siglas, anos, hoje: dia });
+    const { siglas, anos, hoje: dia, refazer } = lerArgumentos(process.argv.slice(2), hoje);
+    const { alterados } = await atualizar({ raiz, cliente: criarCliente(), siglas, anos, hoje: dia, refazer });
     console.log(alterados.length ? `Alterados: ${alterados.join(', ')}` : 'Nada mudou.');
   } catch (e) {
     console.error(e.message);
