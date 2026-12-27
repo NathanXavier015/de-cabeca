@@ -161,3 +161,26 @@ test('jogo da agenda sem status na competição usa o status do próprio evento'
   const agenda = { events: [{ id: '1', date: '2024-05-01T19:00Z', status: { type: { state: 'post', completed: true } }, competitions: [{}] }] };
   assert.deepEqual(extrairEventos(agenda), [{ id: '1', data: '2024-05-01', estado: 'post', concluido: true }]);
 });
+
+test('reserva que entrou conta mesmo marcado como não ativo', () => {
+  // INT 2013 (365534), SAN 2007 (217026), CAP 2008 (240846): reservas reais vêm com active=false e o lance da entrada.
+  const roster = [...onze(), linha('r', { starter: false, active: false, subbedIn: true, plays: [] }), linha('banco', { starter: false, active: false })];
+  roster[4].subbedOut = true;
+  const p = extrairPartida(resumoCom(roster, [troca("45'", 'r', 't4')]), '7', 'bra.1');
+  assert.equal(p.titulares, 11);
+  const r = p.jogadores.find((j) => j.id === 'r');
+  assert.deepEqual(r && { tit: r.tit, ent: r.ent, sai: r.sai }, { tit: false, ent: 45, sai: 90 });
+  assert.equal(p.jogadores.find((j) => j.id === 't4').sai, 45);
+  assert.equal(p.jogadores.find((j) => j.id === 'banco'), undefined);
+});
+
+test('cada jogador entra uma vez por jogo; a linha de titular ativo vence', () => {
+  // SAN 2008 (234750) repete a mesma linha de reserva; PAL 2011 tem o Tinga como titular ativo e como reserva.
+  const copia = () => linha('f', { starter: false, subbedIn: true, plays: [{ substitution: true, clock: { displayValue: "60'" } }] });
+  const roster = [...onze(), copia(), copia(), copia(), linha('t0', { starter: false, active: false, subbedIn: true, plays: [] })];
+  roster[1].subbedOut = true;
+  const p = extrairPartida(resumoCom(roster, [troca("60'", 'f', 't1')]), '7', 'bra.1');
+  assert.deepEqual(p.jogadores.filter((j) => j.id === 'f').map(({ ent, sai }) => [ent, sai]), [[60, 90]]);
+  assert.deepEqual(p.jogadores.filter((j) => j.id === 't0').map(({ tit, ent, sai }) => [tit, ent, sai]), [[true, 0, 90]]);
+  assert.equal(p.jogadores.length, 12);
+});

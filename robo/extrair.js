@@ -71,6 +71,8 @@ export function trocasDosLances(resumo, idTime) {
 // `padrao` ({ id, data }): valores do jogo na agenda, usados quando o resumo vem sem cabeçalho ou sem data.
 // Titular é quem a ESPN marca como titular e ativo, quando isso fecha 11 (de 2008 a 2013 ela lista como titulares
 // jogadores que não entraram, com active=false); senão, vale a contagem de todas as linhas de titular, como antes.
+// Nesse modo, linha não ativa só fica se o jogador entrou (subbedIn): a ESPN marca alguns reservas reais como não ativos.
+// Cada jogador entra uma vez por jogo (a ESPN repete linhas): vale a de titular ativo, depois a de reserva.
 // O minuto das trocas vem dos lances do jogo; sem ele, do `plays` do elenco; sem nenhum, titular fica até 90 e reserva entra aos 90.
 export function extrairPartida(resumo, idTime, liga, padrao = {}) {
   const dataDoResumo = resumo?.header?.competitions?.[0]?.date;
@@ -86,19 +88,27 @@ export function extrairPartida(resumo, idTime, liga, padrao = {}) {
   if (!escalacao) return partida;
   const todas = escalacao.roster ?? [];
   const soQuemJogou = todas.filter((r) => r.starter && r.active === true).length === 11;
-  const lista = soQuemJogou ? todas.filter((r) => r.active !== false) : todas;
+  const lista = soQuemJogou ? todas.filter((r) => r.active !== false || r.subbedIn) : todas;
   partida.titulares = soQuemJogou ? 11 : todas.filter((r) => r.starter).length;
   const trocas = trocasDosLances(resumo, idTime);
-  for (const r of lista) {
-    if (!r.athlete?.id) continue;
-    if (!r.starter && !r.subbedIn) continue;
+  const escolhidas = new Map(); // id → { r, titular, ordem }
+  lista.forEach((r, ordem) => {
+    if (!r.athlete?.id) return;
+    const titular = Boolean(r.starter) && !(soQuemJogou && r.active === false);
+    if (!titular && !r.subbedIn) return;
+    const peso = (x) => (x.titular && x.r.active !== false ? 0 : x.titular ? 2 : 1);
+    const atual = escolhidas.get(r.athlete.id);
+    const nova = { r, titular, ordem };
+    if (!atual || peso(nova) < peso(atual)) escolhidas.set(r.athlete.id, nova);
+  });
+  for (const { r, titular } of [...escolhidas.values()].sort((a, b) => a.ordem - b.ordem)) {
     const doLance = trocas.get(r.athlete.id) ?? {};
     const subs = (r.plays ?? [])
       .filter((p) => p.substitution === true)
       .map((p) => minutoDe(p.clock?.displayValue))
       .filter((m) => m !== null);
     let ent, sai;
-    if (r.starter) {
+    if (titular) {
       ent = 0;
       sai = doLance.sai ?? (r.subbedOut ? (subs[0] ?? 90) : 90);
     } else {
@@ -108,8 +118,8 @@ export function extrairPartida(resumo, idTime, liga, padrao = {}) {
     partida.jogadores.push({
       id: r.athlete.id,
       nome: nomeDoAtleta(r.athlete),
-      pos: r.starter ? r.position?.abbreviation ?? null : null,
-      tit: Boolean(r.starter),
+      pos: titular ? r.position?.abbreviation ?? null : null,
+      tit: titular,
       ent,
       sai: Math.max(sai, ent),
     });
