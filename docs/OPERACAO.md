@@ -151,7 +151,7 @@ Cada aviso vem uma vez só, mesmo depois de fechado.
 ## Quando o aviso da fila chegar
 1. Peça ao Claude um lote novo. Escudo que falta entra com uma linha em `ferramentas/mix/escudos.csv` e `node ferramentas/mix/escudos.mjs`.
 2. Veja a folha: `node ferramentas/mix/folha.mjs 013 014 015 --saida folha.png`. Com `--conferir`, ela acende cada time no mix e no escudo de onde a peça veio.
-3. Os aprovados entram no fim de `dados/mix/calendario.csv` (`data;receita`), um por dia, sem pular nenhum.
+3. Os aprovados entram no fim de `dados/mix/calendario.csv` (`data;receita`), um por dia, sem pular nenhum. Os de seleção ficam espalhados entre os de clube, um a cada 6 dias mais ou menos: se o lote novo tiver muitos, redistribua os dias que ainda não chegaram.
 4. Rode `node ferramentas/mix/publicar.mjs` e `npm test`, e envie para o ramo principal.
 5. Feche a issue.
 
