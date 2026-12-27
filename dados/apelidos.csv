@@ -192,3 +192,9 @@ id_espn;apelido;outros
 132948;Neymar;Neymar Jr
 197209;Conca;Darío Conca
 83227;Rômulo;Rômulo Antoneli|Marcos Antonelli Romulo
+# A ESPN reaproveitou estes cadastros com o nome de outra pessoa.
+# 94463: lateral Artur (José Artur Barbosa de Oliveira, n. 22/10/1984, a mesma data do cadastro), Palmeiras 2012.
+94463;Artur;José Artur Barbosa
+# 198973: zagueiro camisa 4 do Athletico de 2014 a jul/2017, criado em 2014 junto com os cadastros novos de Manoel, Dráusio e Marcelo Cirino;
+# o zagueiro Cleberson (no Athletico desde 2012, Figueirense em 2018) some dos jogos em 2014 quando este aparece.
+198973;Cleberson;

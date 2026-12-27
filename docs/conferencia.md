@@ -222,7 +222,7 @@ Competições: Brasileirão 37/38 · Copa do Brasil 0/2 · Libertadores 8/8
 
 Avisos: 3 jogos sem escalação confiável ficaram fora da conta.
 
-GOL Weverton (3.780 min) · DEF Kieran Gibbons (3.600 min) · DEF Natanael (3.387 min) · DEF Sueliton (3.187 min) · MEI Deivid (3.239 min) · MEI Marcão (2.666 min) · MEI Paulinho Dias (2.262 min) · MEI Bady (1.649 min) · ATA Marcelo Cirino (2.985 min) · ATA Douglas Coutinho (1.636 min) · ATA Ederson (1.542 min)
+GOL Weverton (3.780 min) · DEF Cleberson (3.600 min) · DEF Natanael (3.387 min) · DEF Sueliton (3.187 min) · MEI Deivid (3.239 min) · MEI Marcão (2.666 min) · MEI Paulinho Dias (2.262 min) · MEI Bady (1.649 min) · ATA Marcelo Cirino (2.985 min) · ATA Douglas Coutinho (1.636 min) · ATA Ederson (1.542 min)
 
 ### 2015 · dados parciais
 
@@ -1374,7 +1374,7 @@ Competições: Brasileirão 38/38 · Paulista 19/20 · Sul-Americana 4/4
 
 Avisos: 1 jogo sem escalação confiável ficou fora da conta.
 
-GOL Bruno (3.600 min) · DEF Juninho (4.513 min) · DEF Henrique (4.143 min) · DEF Maurício Ramos (2.899 min) · DEF José Manuel Barbosa (2.892 min) · DEF Leandro Amaro (2.892 min) · MEI Márcio Araújo (3.790 min) · MEI Marcos Assunção (3.020 min) · MEI João Vitor (2.582 min) · ATA Hernán Barcos (4.036 min) · ATA Maikon Leite (2.230 min)
+GOL Bruno (3.600 min) · DEF Juninho (4.513 min) · DEF Henrique (4.143 min) · DEF Maurício Ramos (2.899 min) · DEF Artur (2.892 min) · DEF Leandro Amaro (2.892 min) · MEI Márcio Araújo (3.790 min) · MEI Marcos Assunção (3.020 min) · MEI João Vitor (2.582 min) · ATA Hernán Barcos (4.036 min) · ATA Maikon Leite (2.230 min)
 
 ### 2013 · dados parciais
 
@@ -1467,8 +1467,6 @@ Competições: Brasileirão 37/38 · Copa do Brasil 9/9 · Paulista 12/12 · Lib
 Avisos: 1 jogo sem escalação confiável ficou fora da conta.
 
 GOL Carlos Miguel (6.120 min) · DEF Murilo (5.098 min) · DEF Gustavo Gómez (5.071 min) · DEF Agustín Giay (3.923 min) · DEF Joaquín Piquerez (2.989 min) · MEI Marlon Freitas (5.426 min) · MEI Andreas Pereira (4.725 min) · MEI Jhon Arias (3.972 min) · MEI Maurício (3.267 min) · MEI Allan (2.906 min) · ATA Flaco López (4.915 min)
-
-⚠ José Manuel Barbosa (id 94463)
 
 ## Santos (SAN) · ano confiável 2016
 
