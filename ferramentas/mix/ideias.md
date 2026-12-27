@@ -42,9 +42,9 @@ Encaixe, pelo que o dono corrigiu nos doze primeiros:
 | 40 | Genoa | simetria | o grifo e o leão do Sporting frente a frente; coroa do Real Madrid no meio; quatro cabeças do Cagliari nos quatro cantos da cruz |
 | 41 | Leganés | troca e palavra | listras do Espanyol nas listras; coroa do Cádiz na coroa; C do Lens, D do Dínamo Zagreb e L do Lyon |
 | 42 | Reading | troca | leão do Zaragoza no leão; coroa do Santo André na coroa; bola do Basel na bola; listras do Flamengo em um dos quartos listrados |
-| 43 | Beşiktaş | troca | lua do Portsmouth na lua; estrela do Botafogo na estrela; “1903” do Grêmio no “1903”; águia de duas cabeças do Vitesse em cima (o apelido é Águias Negras) |
-| 44 | País de Gales | tema: a bicharada | dragão no meio; águia da Áustria, elefante da Costa do Marfim, leão da República Tcheca, galo da França e corvo do Japão em volta |
-| 45 | Brasil | troca | cruz da Finlândia na cruz; bola de Camarões, estrela de Marrocos e coroa da Hungria nos cantos; leão da Holanda no meio |
-| 46 | Uruguai | troca | bola da Áustria na bola; ramos da Bulgária nos trigos; cruz da Suécia nas faixas; estrela de Camarões no alto; samambaia da Nova Zelândia |
-| 47 | Japão | encaixe | o corvo segura a bola de Camarões; lua e estrela da Turquia no lugar do sol; coroa da Bélgica na cabeça; dragão da China embaixo |
-| 48 | Espanha | simetria | leões da Noruega nas colunas; coroa da Hungria na coroa; leão da Escócia no leão; cinco escudos de Portugal no meio |
+| 43 | Beşiktaş | troca | B do Sport Boys no B e K do Karlsruher no K; lua e estrela do Portsmouth na lua e na estrela; “1903” do Grêmio no “1903”; águia de duas cabeças do Konyaspor em cima (o apelido é Águias Negras) |
+| 44 | País de Gales | tema: a bicharada | dragão no meio; canguru da Austrália, águia da Áustria e galo da França em cima; leão da Escócia e corvo do Japão dos lados; tigre da Coreia do Sul embaixo |
+| 45 | Brasil | conceito: as finais que o Brasil venceu | a cruz com CBF no meio e um rival em cada canto: bola da Suécia (1958), leão da República Tcheca (1962), listras da Itália (1970 e 1994) e águia da Alemanha (2002) |
+| 46 | Uruguai | tema: América do Sul | bola da Colômbia na bola, com o condor da Bolívia pousado; louros da Argentina nos trigos; estrela e escudinho do Chile no lugar das letras |
+| 47 | Japão | tema: Ásia | o corvo segura a bola do Catar no lugar do sol; asa da Indonésia na asa; chamas da Índia como cauda; dragão e fênix da China no lugar das letras |
+| 48 | Espanha | troca | coroa da Hungria na coroa; leões da Holanda nas colunas; cabeça de boi da Romênia no castelo; leão da Noruega no leão; rosa da Inglaterra nas flores do meio; bola da Sérvia no círculo |
